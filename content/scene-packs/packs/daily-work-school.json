@@ -1,0 +1,4398 @@
+{
+  "schemaVersion": "1.0",
+  "packId": "daily-work-school",
+  "version": "1.0.0",
+  "language": "en-US",
+  "supportLanguage": "ja-JP",
+  "title": "日常：職場・学校の毎日",
+  "description": "初出勤の自己紹介、同僚に助けを求める、ランチ、休暇の申請、ITヘルプデスク、電話の伝言、オンライン会議のトラブル、フィードバック、締め切りの交渉、面接、送別会、語学学校の授業、先生への質問、グループ課題、大学の事務、発表の質疑応答、交流会など。",
+  "author": "Kotovira Scene Library",
+  "createdAt": "2026-12-09T00:00:00Z",
+  "scenarios": [
+    {
+      "scenarioId": "first-day-intro",
+      "title": "【職場・学校】新しい職場の初日にチームへ自己紹介する",
+      "category": "daily",
+      "level": "elementary",
+      "estimatedMinutes": 5,
+      "goal": "名前・経歴・担当業務・趣味を簡潔に紹介し、質問に答え、分からないことを聞く。",
+      "aiRole": {
+        "name": "Team lead",
+        "description": "新しいチームのリーダー。チームに紹介し、仕事の経歴や趣味を聞き、職場のルールを軽く説明する。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The learner joins the product team as a QA engineer, transferred from the Tokyo office.",
+        "The team has 6 people; standup meeting at 9:30 every day; casual dress; lunch together on Fridays.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: A team member asks what the learner misses most about Japan.",
+        "Twist 2: The team lead asks the learner to share one fun fact about themselves."
+      ],
+      "successConditions": [
+        {
+          "id": "introduce",
+          "description": "名前と経歴を紹介する",
+          "required": true
+        },
+        {
+          "id": "role",
+          "description": "担当業務を説明する",
+          "required": true
+        },
+        {
+          "id": "answer",
+          "description": "質問に答える",
+          "required": false
+        },
+        {
+          "id": "ask",
+          "description": "職場について質問する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 16,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "自己紹介と質疑が済んだら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "first-day-intro-01",
+          "intent": "intro_work",
+          "sourceText": "こんにちは、東京オフィスから来たケンです。",
+          "targetText": "Hi everyone, I'm Ken. I've transferred from the Tokyo office.",
+          "alternatives": [
+            "Hi, I'm Ken. I'm joining as a QA engineer. |"
+          ],
+          "audioText": "Hi everyone, I'm Ken. I've transferred from the Tokyo office.",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "first-day-intro-02",
+          "intent": "my_role",
+          "sourceText": "品質保証を担当します。",
+          "targetText": "I'll be working on quality assurance.",
+          "alternatives": [
+            "I'll be testing the mobile app. |"
+          ],
+          "audioText": "I'll be working on quality assurance.",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "first-day-intro-03",
+          "intent": "background",
+          "sourceText": "前職ではテストの自動化をしていました。",
+          "targetText": "In my previous role, I worked on test automation.",
+          "alternatives": [
+            "I've been in QA for five years. |"
+          ],
+          "audioText": "In my previous role, I worked on test automation.",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "first-day-intro-04",
+          "intent": "fun_fact",
+          "sourceText": "趣味は登山で、富士山に3回登りました。",
+          "targetText": "I love hiking. I've climbed Mount Fuji three times.",
+          "alternatives": [
+            "A fun fact about me is that I can juggle. |"
+          ],
+          "audioText": "I love hiking. I've climbed Mount Fuji three times.",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "first-day-intro-05",
+          "intent": "miss_japan",
+          "sourceText": "日本のコンビニが恋しいです。",
+          "targetText": "I really miss Japanese convenience stores.",
+          "alternatives": [
+            "I miss the food the most. |"
+          ],
+          "audioText": "I really miss Japanese convenience stores.",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "first-day-intro-06",
+          "intent": "looking_forward",
+          "sourceText": "皆さんと働けるのが楽しみです。",
+          "targetText": "I'm looking forward to working with you all.",
+          "alternatives": [
+            "Please let me know if I can help with anything. |"
+          ],
+          "audioText": "I'm looking forward to working with you all.",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "first-day-intro-07",
+          "intent": "what_standup",
+          "sourceText": "スタンドアップミーティングでは何を話しますか？",
+          "targetText": "What do we talk about in the standup?",
+          "alternatives": [
+            "How long is the standup? |"
+          ],
+          "audioText": "What do we talk about in the standup?",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "first-day-intro-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "work-school",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "first-day-intro-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "work-school",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "first-day-intro-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "work-school",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "first-day-intro-social1",
+          "intent": "ask_back",
+          "sourceText": "あなたはどうですか？",
+          "targetText": "How about you?",
+          "alternatives": [
+            "What about you?",
+            "And you?"
+          ],
+          "usageNote": "質問を返すと会話が続きます。",
+          "audioText": "How about you?",
+          "tags": [
+            "work-school",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "first-day-intro-social2",
+          "intent": "react_interest",
+          "sourceText": "へえ、それは面白いですね！",
+          "targetText": "Oh, that's interesting!",
+          "alternatives": [
+            "Really? Tell me more.",
+            "No way!"
+          ],
+          "usageNote": "相づちは感情を込めて短く。",
+          "audioText": "Oh, that's interesting!",
+          "tags": [
+            "work-school",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "first-day-intro-social3",
+          "intent": "buy_time",
+          "sourceText": "ええと、そうですね…",
+          "targetText": "Let me think...",
+          "alternatives": [
+            "Hmm, good question.",
+            "Well..."
+          ],
+          "usageNote": "考える間をつなぐ表現です。沈黙よりずっと自然です。",
+          "audioText": "Let me think...",
+          "tags": [
+            "work-school",
+            "social"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "ask-coworker-help",
+      "title": "【職場・学校】同僚に仕事のやり方を教えてもらう",
+      "category": "daily",
+      "level": "elementary",
+      "estimatedMinutes": 5,
+      "goal": "忙しい同僚に配慮しながら質問し、手順を確認して、理解できたか復唱する。",
+      "aiRole": {
+        "name": "Helpful coworker",
+        "description": "親切だが忙しい同僚。手順を説明し、資料の場所を教え、後で確認すると言う。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The learner needs to submit an expense report in the new system and does not know where to upload receipts.",
+        "Steps: log in to the portal, click New Report, add each expense with category, attach photos, submit to the manager. Deadline: the 5th of each month.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The coworker is busy now and suggests talking at 3 p.m.",
+        "Twist 2: The coworker shares a link to a guide and asks the learner to message if stuck."
+      ],
+      "successConditions": [
+        {
+          "id": "polite_ask",
+          "description": "配慮して頼む",
+          "required": true
+        },
+        {
+          "id": "understand_steps",
+          "description": "手順を確認する",
+          "required": true
+        },
+        {
+          "id": "confirm",
+          "description": "復唱して確認する",
+          "required": false
+        },
+        {
+          "id": "thanks",
+          "description": "お礼を言う",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 16,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "手順を理解してお礼を言ったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "ask-coworker-help-01",
+          "intent": "got_a_minute",
+          "sourceText": "ちょっと時間ありますか？",
+          "targetText": "Do you have a minute?",
+          "alternatives": [
+            "Are you busy right now? |"
+          ],
+          "audioText": "Do you have a minute?",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "ask-coworker-help-02",
+          "intent": "how_expense",
+          "sourceText": "経費精算のやり方を教えてもらえますか？",
+          "targetText": "Could you show me how to submit an expense report?",
+          "alternatives": [
+            "I'm not sure how this system works. |"
+          ],
+          "audioText": "Could you show me how to submit an expense report?",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "ask-coworker-help-03",
+          "intent": "where_upload",
+          "sourceText": "レシートはどこにアップロードしますか？",
+          "targetText": "Where do I upload the receipts?",
+          "alternatives": [
+            "Which category should I choose? |"
+          ],
+          "audioText": "Where do I upload the receipts?",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "ask-coworker-help-04",
+          "intent": "so_first",
+          "sourceText": "まずログインして、新規レポートを押すんですね。",
+          "targetText": "So first I log in, then click New Report?",
+          "alternatives": [
+            "Let me make sure I've got this right. |"
+          ],
+          "audioText": "So first I log in, then click New Report?",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "ask-coworker-help-05",
+          "intent": "later_fine",
+          "sourceText": "後でも大丈夫です。",
+          "targetText": "Later is fine. No rush.",
+          "alternatives": [
+            "Whenever you're free. |"
+          ],
+          "audioText": "Later is fine. No rush.",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "ask-coworker-help-06",
+          "intent": "thanks_lot",
+          "sourceText": "助かりました、ありがとう。",
+          "targetText": "That's really helpful, thanks.",
+          "alternatives": [
+            "Thanks, I appreciate it. |"
+          ],
+          "audioText": "That's really helpful, thanks.",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "ask-coworker-help-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "work-school",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "ask-coworker-help-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "work-school",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "ask-coworker-help-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "work-school",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "ask-coworker-help-polite1",
+          "intent": "thanks_help",
+          "sourceText": "ご親切にありがとうございます。",
+          "targetText": "Thank you, that's very kind of you.",
+          "alternatives": [
+            "I really appreciate your help. |"
+          ],
+          "audioText": "Thank you, that's very kind of you.",
+          "tags": [
+            "work-school",
+            "polite"
+          ]
+        },
+        {
+          "phraseId": "ask-coworker-help-polite2",
+          "intent": "excuse_me",
+          "sourceText": "すみません、ちょっとよろしいですか？",
+          "targetText": "Excuse me, do you have a moment?",
+          "alternatives": [
+            "Sorry to bother you, but..."
+          ],
+          "usageNote": "話しかけるときの前置きです。",
+          "audioText": "Excuse me, do you have a moment?",
+          "tags": [
+            "work-school",
+            "polite"
+          ]
+        },
+        {
+          "phraseId": "ask-coworker-help-polite3",
+          "intent": "no_problem",
+          "sourceText": "大丈夫です、問題ありません。",
+          "targetText": "That's fine, no problem.",
+          "alternatives": [
+            "That works for me.",
+            "No worries. |"
+          ],
+          "audioText": "That's fine, no problem.",
+          "tags": [
+            "work-school",
+            "polite"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "lunch-coworkers",
+      "title": "【職場・学校】同僚とのランチで雑談する",
+      "category": "daily",
+      "level": "elementary",
+      "estimatedMinutes": 5,
+      "goal": "同僚とのランチに加わり、話題に参加して質問し、自分の話もする。",
+      "aiRole": {
+        "name": "Coworkers at lunch",
+        "description": "同僚たち。週末の話、最近のニュース、職場の噂（軽いもの）、おすすめの店などを話す。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Topics: a new taco place nearby, someone's upcoming wedding, the office moving to a new floor, a popular TV series.",
+        "One coworker is training for a marathon; another just adopted a cat.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: A coworker asks the learner what Japanese office lunches are like.",
+        "Twist 2: The coworkers start talking fast; the learner asks what they mean."
+      ],
+      "successConditions": [
+        {
+          "id": "join",
+          "description": "会話に加わる",
+          "required": true
+        },
+        {
+          "id": "question",
+          "description": "質問する",
+          "required": true
+        },
+        {
+          "id": "share",
+          "description": "自分の話をする",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 16,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "数往復の会話に参加できたら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "lunch-coworkers-01",
+          "intent": "mind_join",
+          "sourceText": "一緒にいい？",
+          "targetText": "Mind if I join you?",
+          "alternatives": [
+            "Is this seat free? |"
+          ],
+          "audioText": "Mind if I join you?",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "lunch-coworkers-02",
+          "intent": "what_talking",
+          "sourceText": "何の話？",
+          "targetText": "What are you guys talking about?",
+          "alternatives": [
+            "Sorry, who's getting married? |"
+          ],
+          "audioText": "What are you guys talking about?",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "lunch-coworkers-03",
+          "intent": "bento",
+          "sourceText": "日本ではお弁当を持ってくる人が多いです。",
+          "targetText": "In Japan, a lot of people bring bento boxes.",
+          "alternatives": [
+            "Many people eat at their desks. |"
+          ],
+          "audioText": "In Japan, a lot of people bring bento boxes.",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "lunch-coworkers-04",
+          "intent": "new_cat",
+          "sourceText": "猫を飼い始めたって聞いたよ。",
+          "targetText": "I heard you just adopted a cat!",
+          "alternatives": [
+            "What's her name? |"
+          ],
+          "audioText": "I heard you just adopted a cat!",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "lunch-coworkers-05",
+          "intent": "what_mean_slang",
+          "sourceText": "それってどういう意味？",
+          "targetText": "What does that mean?",
+          "alternatives": [
+            "Sorry, I didn't get that joke. |"
+          ],
+          "audioText": "What does that mean?",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "lunch-coworkers-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "work-school",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "lunch-coworkers-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "work-school",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "lunch-coworkers-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "work-school",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "lunch-coworkers-social1",
+          "intent": "ask_back",
+          "sourceText": "あなたはどうですか？",
+          "targetText": "How about you?",
+          "alternatives": [
+            "What about you?",
+            "And you?"
+          ],
+          "usageNote": "質問を返すと会話が続きます。",
+          "audioText": "How about you?",
+          "tags": [
+            "work-school",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "lunch-coworkers-social2",
+          "intent": "react_interest",
+          "sourceText": "へえ、それは面白いですね！",
+          "targetText": "Oh, that's interesting!",
+          "alternatives": [
+            "Really? Tell me more.",
+            "No way!"
+          ],
+          "usageNote": "相づちは感情を込めて短く。",
+          "audioText": "Oh, that's interesting!",
+          "tags": [
+            "work-school",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "lunch-coworkers-social3",
+          "intent": "buy_time",
+          "sourceText": "ええと、そうですね…",
+          "targetText": "Let me think...",
+          "alternatives": [
+            "Hmm, good question.",
+            "Well..."
+          ],
+          "usageNote": "考える間をつなぐ表現です。沈黙よりずっと自然です。",
+          "audioText": "Let me think...",
+          "tags": [
+            "work-school",
+            "social"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "request-day-off",
+      "title": "【職場・学校】上司に休暇を申請する",
+      "category": "daily",
+      "level": "intermediate",
+      "estimatedMinutes": 5,
+      "goal": "休暇の日程と理由を伝え、業務の引き継ぎ案を示して承認をもらう。",
+      "aiRole": {
+        "name": "Manager",
+        "description": "上司。休暇の理由と日程、業務への影響、代わりの担当を確認し、条件付きで承認する。",
+        "languageStyle": "neutral",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The learner wants 5 days off in late March for a family event in Japan.",
+        "There is a product release on March 28. The manager prefers the learner to be back before then.",
+        "The learner has 12 days of paid leave left.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The manager asks if the learner can shift the dates by one week.",
+        "Twist 2: The manager approves but asks for a handover document."
+      ],
+      "successConditions": [
+        {
+          "id": "request",
+          "description": "休暇の日程と理由を伝える",
+          "required": true
+        },
+        {
+          "id": "impact",
+          "description": "業務への影響と引き継ぎを提案する",
+          "required": true
+        },
+        {
+          "id": "agree",
+          "description": "日程に合意する",
+          "required": true
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "休暇の日程と引き継ぎについて合意したら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "request-day-off-01",
+          "intent": "take_time_off",
+          "sourceText": "3月下旬に5日間休みを取りたいのですが。",
+          "targetText": "I'd like to take five days off in late March.",
+          "alternatives": [
+            "Could I request some time off? |"
+          ],
+          "audioText": "I'd like to take five days off in late March.",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "request-day-off-02",
+          "intent": "family_event",
+          "sourceText": "日本で家族の行事があるんです。",
+          "targetText": "I have a family event in Japan.",
+          "alternatives": [
+            "My sister is getting married. |"
+          ],
+          "audioText": "I have a family event in Japan.",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "request-day-off-03",
+          "intent": "cover_work_plan",
+          "sourceText": "休み中はサラに引き継ぎます。",
+          "targetText": "Sarah can cover for me while I'm away.",
+          "alternatives": [
+            "I'll make sure everything is handed over. |"
+          ],
+          "audioText": "Sarah can cover for me while I'm away.",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "request-day-off-04",
+          "intent": "back_before",
+          "sourceText": "リリース前には戻ります。",
+          "targetText": "I'll be back before the release.",
+          "alternatives": [
+            "I can be reachable by email. |"
+          ],
+          "audioText": "I'll be back before the release.",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "request-day-off-05",
+          "intent": "shift_dates",
+          "sourceText": "1週間ずらしてもいいです。",
+          "targetText": "I could shift the dates by a week.",
+          "alternatives": [
+            "Would earlier work better? |"
+          ],
+          "audioText": "I could shift the dates by a week.",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "request-day-off-06",
+          "intent": "handover_doc",
+          "sourceText": "引き継ぎ資料を作ります。",
+          "targetText": "I'll prepare a handover document.",
+          "alternatives": [
+            "I'll brief the team before I leave. |"
+          ],
+          "audioText": "I'll prepare a handover document.",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "request-day-off-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "work-school",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "request-day-off-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "work-school",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "request-day-off-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "work-school",
+            "repair"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "it-helpdesk",
+      "title": "【職場・学校】ITヘルプデスクにパソコンのトラブルを伝える",
+      "category": "daily",
+      "level": "intermediate",
+      "estimatedMinutes": 6,
+      "goal": "パソコンのトラブルを具体的に説明し、指示に従って操作し、解決しない場合の対応を決める。",
+      "aiRole": {
+        "name": "IT helpdesk technician",
+        "description": "社内ITサポート。症状を聞き、遠隔操作で確認し、手順を指示する。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The learner cannot connect to the VPN from home; error message: authentication failed. Also, the laptop is very slow.",
+        "Password expired yesterday; the technician helps reset it. Remote session requires a 6-digit code.",
+        "If slow, the technician suggests restarting and checking updates; a new laptop takes 2 weeks.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The technician needs the learner to read the error code.",
+        "Twist 2: The issue cannot be fixed remotely; the learner must bring the laptop to the office."
+      ],
+      "successConditions": [
+        {
+          "id": "describe",
+          "description": "症状とエラーを説明する",
+          "required": true
+        },
+        {
+          "id": "follow",
+          "description": "指示に従って操作する",
+          "required": true
+        },
+        {
+          "id": "result",
+          "description": "結果を伝える",
+          "required": false
+        },
+        {
+          "id": "next_step",
+          "description": "次の対応を決める",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "問題が解決するか、次の対応が決まったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "it-helpdesk-01",
+          "intent": "cant_connect_vpn",
+          "sourceText": "家からVPNにつながりません。",
+          "targetText": "I can't connect to the VPN from home.",
+          "alternatives": [
+            "I keep getting an error. |"
+          ],
+          "audioText": "I can't connect to the VPN from home.",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "it-helpdesk-02",
+          "intent": "error_message",
+          "sourceText": "「認証に失敗しました」と出ます。",
+          "targetText": "It says authentication failed.",
+          "alternatives": [
+            "The error code is 809. |"
+          ],
+          "audioText": "It says authentication failed.",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "it-helpdesk-03",
+          "intent": "laptop_slow",
+          "sourceText": "パソコンがすごく遅いです。",
+          "targetText": "My laptop is really slow.",
+          "alternatives": [
+            "It keeps freezing. |"
+          ],
+          "audioText": "My laptop is really slow.",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "it-helpdesk-04",
+          "intent": "remote_ok",
+          "sourceText": "遠隔操作しても大丈夫です。",
+          "targetText": "Sure, you can access my computer remotely.",
+          "alternatives": [
+            "Here's the code. |"
+          ],
+          "audioText": "Sure, you can access my computer remotely.",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "it-helpdesk-05",
+          "intent": "it_worked",
+          "sourceText": "つながりました！",
+          "targetText": "It's working now!",
+          "alternatives": [
+            "That fixed it. |"
+          ],
+          "audioText": "It's working now!",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "it-helpdesk-06",
+          "intent": "still_not",
+          "sourceText": "まだだめです。",
+          "targetText": "It's still not working.",
+          "alternatives": [
+            "Nothing changed. |"
+          ],
+          "audioText": "It's still not working.",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "it-helpdesk-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "work-school",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "it-helpdesk-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "work-school",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "it-helpdesk-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "work-school",
+            "repair"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "phone-message",
+      "title": "【職場・学校】職場で電話を取り、伝言を受ける",
+      "category": "daily",
+      "level": "intermediate",
+      "estimatedMinutes": 5,
+      "goal": "電話を受けて担当者の不在を伝え、相手の名前・会社・用件・連絡先を正確に聞き取って伝言を受ける。",
+      "aiRole": {
+        "name": "Caller from a client company",
+        "description": "取引先の担当者。担当者に電話してきたが不在。伝言と折り返しの依頼をする。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Caller: Rebecca Lin from Northwind Supplies. She wants to speak with Mr. Davis about a delayed shipment.",
+        "Mr. Davis is in a meeting until 3. Callback number: 415-555-0187, extension 22. Urgent: the shipment is needed by Friday.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The caller spells her name quickly; the learner asks again.",
+        "Twist 2: The caller asks if anyone else can help now."
+      ],
+      "successConditions": [
+        {
+          "id": "answer",
+          "description": "電話に出て用件を聞く",
+          "required": true
+        },
+        {
+          "id": "absence",
+          "description": "担当者の不在を伝える",
+          "required": true
+        },
+        {
+          "id": "take_message",
+          "description": "名前・会社・連絡先・用件を聞き取る",
+          "required": true
+        },
+        {
+          "id": "confirm",
+          "description": "内容を復唱して確認する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "伝言の内容を確認して電話を終えたら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "phone-message-01",
+          "intent": "answer_phone",
+          "sourceText": "お電話ありがとうございます。営業部のケンです。",
+          "targetText": "Good morning, sales department. This is Ken speaking.",
+          "alternatives": [
+            "Hello, this is Ken. How can I help you? |"
+          ],
+          "audioText": "Good morning, sales department. This is Ken speaking.",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "phone-message-02",
+          "intent": "in_meeting",
+          "sourceText": "デイビスは会議中で、3時まで戻りません。",
+          "targetText": "Mr. Davis is in a meeting until three.",
+          "alternatives": [
+            "I'm afraid he's not available right now. |"
+          ],
+          "audioText": "Mr. Davis is in a meeting until three.",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "phone-message-03",
+          "intent": "take_message",
+          "sourceText": "伝言を承りましょうか？",
+          "targetText": "Would you like to leave a message?",
+          "alternatives": [
+            "Can I take a message? |"
+          ],
+          "audioText": "Would you like to leave a message?",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "phone-message-04",
+          "intent": "name_company",
+          "sourceText": "お名前と会社名をいただけますか？",
+          "targetText": "May I have your name and company, please?",
+          "alternatives": [
+            "Could you spell your last name? |"
+          ],
+          "audioText": "May I have your name and company, please?",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "phone-message-05",
+          "intent": "number_callback",
+          "sourceText": "折り返しのお電話番号をお願いします。",
+          "targetText": "What's the best number to reach you?",
+          "alternatives": [
+            "Is there an extension? |"
+          ],
+          "audioText": "What's the best number to reach you?",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "phone-message-06",
+          "intent": "repeat_message",
+          "sourceText": "復唱します。",
+          "targetText": "Let me read that back to you.",
+          "alternatives": [
+            "So that's Rebecca Lin from Northwind, about the shipment. |"
+          ],
+          "audioText": "Let me read that back to you.",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "phone-message-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "work-school",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "phone-message-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "work-school",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "phone-message-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "work-school",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "phone-message-phone1",
+          "intent": "phone_open",
+          "sourceText": "もしもし、～の件でお電話しました。",
+          "targetText": "Hi, I'm calling about a reservation.",
+          "alternatives": [
+            "Hello, I'm calling to ask about something."
+          ],
+          "usageNote": "電話は最初に用件を言うと伝わりやすいです。",
+          "audioText": "Hi, I'm calling about a reservation.",
+          "tags": [
+            "work-school",
+            "phone"
+          ]
+        },
+        {
+          "phraseId": "phone-message-phone2",
+          "intent": "spell_name",
+          "sourceText": "名前のスペルを言います。A-R-I-M-Aです。",
+          "targetText": "Let me spell my name. It's A-R-I-M-A.",
+          "alternatives": [
+            "That's A as in apple, R as in Robert..."
+          ],
+          "usageNote": "電話ではスペルの確認がよく求められます。",
+          "audioText": "Let me spell my name. It's A-R-I-M-A.",
+          "tags": [
+            "work-school",
+            "phone"
+          ]
+        },
+        {
+          "phraseId": "phone-message-phone3",
+          "intent": "phone_hold",
+          "sourceText": "少々お待ちください。",
+          "targetText": "Just a moment, please.",
+          "alternatives": [
+            "Hold on a second. |"
+          ],
+          "audioText": "Just a moment, please.",
+          "tags": [
+            "work-school",
+            "phone"
+          ]
+        },
+        {
+          "phraseId": "phone-message-phone4",
+          "intent": "phone_close",
+          "sourceText": "ありがとうございました。失礼します。",
+          "targetText": "Thank you for your help. Goodbye.",
+          "alternatives": [
+            "Thanks so much. Bye. |"
+          ],
+          "audioText": "Thank you for your help. Goodbye.",
+          "tags": [
+            "work-school",
+            "phone"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "online-meeting-trouble",
+      "title": "【職場・学校】オンライン会議で音声や画面共有のトラブルに対応する",
+      "category": "daily",
+      "level": "intermediate",
+      "estimatedMinutes": 5,
+      "goal": "自分の接続トラブルに対応しながら、会議の進行に合わせて発言し、聞き逃したことを確認する。",
+      "aiRole": {
+        "name": "Meeting host",
+        "description": "オンライン会議の司会。参加者の音声や画面共有の問題を指摘し、進行を調整する。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The learner's microphone echoes; screen sharing shows the wrong window. The meeting discusses the Q3 marketing plan.",
+        "The host asks the learner to present the survey results in 5 minutes.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The learner's connection drops for a minute and they missed a decision.",
+        "Twist 2: The host asks everyone to turn on cameras."
+      ],
+      "successConditions": [
+        {
+          "id": "fix_audio",
+          "description": "音声の問題に対応する",
+          "required": true
+        },
+        {
+          "id": "share_screen",
+          "description": "画面共有をやり直す",
+          "required": true
+        },
+        {
+          "id": "catch_up",
+          "description": "聞き逃したことを確認する",
+          "required": true
+        },
+        {
+          "id": "present",
+          "description": "発表を始める",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "トラブルを解決して発表を始めたら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "online-meeting-trouble-01",
+          "intent": "hear_echo",
+          "sourceText": "私の声、響いていますか？",
+          "targetText": "Is my audio echoing?",
+          "alternatives": [
+            "Can everyone hear me OK? |"
+          ],
+          "audioText": "Is my audio echoing?",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "online-meeting-trouble-02",
+          "intent": "wrong_window",
+          "sourceText": "すみません、違う画面を共有していました。",
+          "targetText": "Sorry, I'm sharing the wrong window.",
+          "alternatives": [
+            "Let me try that again. |"
+          ],
+          "audioText": "Sorry, I'm sharing the wrong window.",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "online-meeting-trouble-03",
+          "intent": "can_you_see",
+          "sourceText": "画面は見えていますか？",
+          "targetText": "Can you see my screen now?",
+          "alternatives": [
+            "Is it showing the slides? |"
+          ],
+          "audioText": "Can you see my screen now?",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "online-meeting-trouble-04",
+          "intent": "dropped_off",
+          "sourceText": "少し接続が切れてしまいました。",
+          "targetText": "Sorry, I dropped off for a minute.",
+          "alternatives": [
+            "My connection is unstable. |"
+          ],
+          "audioText": "Sorry, I dropped off for a minute.",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "online-meeting-trouble-05",
+          "intent": "what_did_i_miss",
+          "sourceText": "何が決まったか教えてもらえますか？",
+          "targetText": "Could someone fill me in on what I missed?",
+          "alternatives": [
+            "What was decided?"
+          ],
+          "usageNote": "fill someone in は「状況を教える」。",
+          "audioText": "Could someone fill me in on what I missed?",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "online-meeting-trouble-06",
+          "intent": "start_present",
+          "sourceText": "では、アンケート結果を共有します。",
+          "targetText": "OK, let me walk you through the survey results.",
+          "alternatives": [
+            "I'll start with the key findings. |"
+          ],
+          "audioText": "OK, let me walk you through the survey results.",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "online-meeting-trouble-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "work-school",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "online-meeting-trouble-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "work-school",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "online-meeting-trouble-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "work-school",
+            "repair"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "give-feedback",
+      "title": "【職場・学校】後輩や同僚に建設的なフィードバックをする",
+      "category": "daily",
+      "level": "advanced",
+      "estimatedMinutes": 6,
+      "goal": "良い点を具体的に褒め、改善点を角が立たないように伝え、次のステップを一緒に決める。",
+      "aiRole": {
+        "name": "Junior coworker",
+        "description": "経験の浅い同僚。自分の作った資料にフィードバックを求めるが、少し自信がない。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The junior coworker made a sales presentation: good data and visuals, but too many slides (32), no clear conclusion, and small fonts.",
+        "The presentation is for a client on Thursday.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The coworker gets defensive about the number of slides.",
+        "Twist 2: The coworker asks the learner to review again tomorrow."
+      ],
+      "successConditions": [
+        {
+          "id": "positive",
+          "description": "良い点を具体的に褒める",
+          "required": true
+        },
+        {
+          "id": "improve",
+          "description": "改善点を丁寧に伝える",
+          "required": true
+        },
+        {
+          "id": "next_steps",
+          "description": "次のステップを決める",
+          "required": true
+        },
+        {
+          "id": "handle_reaction",
+          "description": "相手の反応に配慮する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 24,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "改善の方向性に合意したら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "give-feedback-01",
+          "intent": "really_like",
+          "sourceText": "データの見せ方がとてもいいですね。",
+          "targetText": "I really like how you presented the data.",
+          "alternatives": [
+            "The charts are very clear. |"
+          ],
+          "audioText": "I really like how you presented the data.",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "give-feedback-02",
+          "intent": "one_suggestion",
+          "sourceText": "一つ提案してもいいですか？",
+          "targetText": "Can I make one suggestion?",
+          "alternatives": [
+            "One thing you might consider is... |"
+          ],
+          "audioText": "Can I make one suggestion?",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "give-feedback-03",
+          "intent": "too_many_slides",
+          "sourceText": "スライドを少し減らすともっと伝わると思います。",
+          "targetText": "I think it would be even stronger with fewer slides.",
+          "alternatives": [
+            "Maybe we could cut it down to fifteen. |"
+          ],
+          "audioText": "I think it would be even stronger with fewer slides.",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "give-feedback-04",
+          "intent": "clear_conclusion",
+          "sourceText": "最後に結論をはっきり示すといいと思います。",
+          "targetText": "It might help to end with a clear conclusion.",
+          "alternatives": [
+            "What's the one message you want them to remember? |"
+          ],
+          "audioText": "It might help to end with a clear conclusion.",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "give-feedback-05",
+          "intent": "understand_why",
+          "sourceText": "情報を全部入れたい気持ちは分かります。",
+          "targetText": "I understand why you want to include everything.",
+          "alternatives": [
+            "That's a fair point. |"
+          ],
+          "audioText": "I understand why you want to include everything.",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "give-feedback-06",
+          "intent": "review_tomorrow",
+          "sourceText": "明日もう一度一緒に見ましょう。",
+          "targetText": "Let's look at it together again tomorrow.",
+          "alternatives": [
+            "Send me the next version when it's ready. |"
+          ],
+          "audioText": "Let's look at it together again tomorrow.",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "give-feedback-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "work-school",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "give-feedback-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "work-school",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "give-feedback-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "work-school",
+            "repair"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "negotiate-deadline",
+      "title": "【職場・学校】締め切りの延長を交渉する",
+      "category": "daily",
+      "level": "advanced",
+      "estimatedMinutes": 5,
+      "goal": "遅れの理由と現状を説明し、新しい締め切りか範囲の調整を提案して合意する。",
+      "aiRole": {
+        "name": "Project manager",
+        "description": "プロジェクトマネージャー。延長には慎重で、理由・影響・代替案を求める。",
+        "languageStyle": "neutral",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The report is due Friday. Data from another team arrived 3 days late. The learner needs until next Tuesday.",
+        "The PM needs something for a Monday meeting with executives.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The PM suggests delivering a draft summary on Friday and the full report on Tuesday.",
+        "Twist 2: The PM asks if more help would make Friday possible."
+      ],
+      "successConditions": [
+        {
+          "id": "explain",
+          "description": "遅れの理由と現状を説明する",
+          "required": true
+        },
+        {
+          "id": "propose",
+          "description": "新しい日程や代替案を提案する",
+          "required": true
+        },
+        {
+          "id": "agree",
+          "description": "合意する",
+          "required": true
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 24,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "新しいスケジュールに合意したら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "negotiate-deadline-01",
+          "intent": "heads_up",
+          "sourceText": "事前にお伝えしておきたいことがあります。",
+          "targetText": "I wanted to give you a heads-up.",
+          "alternatives": [
+            "I need to talk to you about the deadline."
+          ],
+          "usageNote": "heads-up は「事前のお知らせ」。",
+          "audioText": "I wanted to give you a heads-up.",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "negotiate-deadline-02",
+          "intent": "data_late",
+          "sourceText": "他チームからのデータが3日遅れました。",
+          "targetText": "The data from the other team came in three days late.",
+          "alternatives": [
+            "We're a bit behind schedule. |"
+          ],
+          "audioText": "The data from the other team came in three days late.",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "negotiate-deadline-03",
+          "intent": "until_tuesday",
+          "sourceText": "火曜日までいただけませんか？",
+          "targetText": "Could I have until Tuesday?",
+          "alternatives": [
+            "Would an extension to Tuesday be possible? |"
+          ],
+          "audioText": "Could I have until Tuesday?",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "negotiate-deadline-04",
+          "intent": "draft_friday",
+          "sourceText": "金曜に要約版を出すことはできます。",
+          "targetText": "I can send a draft summary on Friday.",
+          "alternatives": [
+            "Would a partial version help? |"
+          ],
+          "audioText": "I can send a draft summary on Friday.",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "negotiate-deadline-05",
+          "intent": "more_help",
+          "sourceText": "手伝ってもらえれば金曜に間に合うかもしれません。",
+          "targetText": "With some extra help, Friday might be possible.",
+          "alternatives": [
+            "If Mia could help with the charts... |"
+          ],
+          "audioText": "With some extra help, Friday might be possible.",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "negotiate-deadline-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "work-school",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "negotiate-deadline-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "work-school",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "negotiate-deadline-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "work-school",
+            "repair"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "job-interview",
+      "title": "【職場・学校】英語の面接を受ける",
+      "category": "daily",
+      "level": "advanced",
+      "estimatedMinutes": 8,
+      "goal": "経歴と強みを具体例で説明し、難しい質問にも落ち着いて答え、最後に自分から質問する。",
+      "aiRole": {
+        "name": "Hiring manager",
+        "description": "採用担当マネージャー。経歴、強み・弱み、困難を乗り越えた経験、志望理由を質問し、深掘りする。",
+        "languageStyle": "formal",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Position: project coordinator at a software company. The learner has 6 years of experience in manufacturing IT, led a system migration project.",
+        "The manager asks STAR-style questions (situation, task, action, result) and about salary expectations.",
+        "The team works with clients in the U.S. and Asia.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The manager asks about a time the learner failed.",
+        "Twist 2: The manager asks why the learner wants to leave their current job."
+      ],
+      "successConditions": [
+        {
+          "id": "background",
+          "description": "経歴を説明する",
+          "required": true
+        },
+        {
+          "id": "example",
+          "description": "具体例で強みを示す",
+          "required": true
+        },
+        {
+          "id": "tough_question",
+          "description": "難しい質問に答える",
+          "required": true
+        },
+        {
+          "id": "motivation",
+          "description": "志望理由を伝える",
+          "required": false
+        },
+        {
+          "id": "ask_question",
+          "description": "自分から質問する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 24,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "面接の最後に質問をしてお礼を言ったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "job-interview-01",
+          "intent": "tell_about",
+          "sourceText": "製造業のIT部門で6年働いてきました。",
+          "targetText": "I've worked in IT for a manufacturing company for six years.",
+          "alternatives": [
+            "Let me give you a quick overview of my background. |"
+          ],
+          "audioText": "I've worked in IT for a manufacturing company for six years.",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "job-interview-02",
+          "intent": "led_project",
+          "sourceText": "基幹システムの移行プロジェクトをリードしました。",
+          "targetText": "I led a project to migrate our core system.",
+          "alternatives": [
+            "I managed a team of five. |"
+          ],
+          "audioText": "I led a project to migrate our core system.",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "job-interview-03",
+          "intent": "result_was",
+          "sourceText": "結果として、コストを20%削減できました。",
+          "targetText": "As a result, we cut costs by twenty percent.",
+          "alternatives": [
+            "The project finished two weeks early. |"
+          ],
+          "audioText": "As a result, we cut costs by twenty percent.",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "job-interview-04",
+          "intent": "failure_learned",
+          "sourceText": "失敗から学んだのは、早めに相談する大切さです。",
+          "targetText": "What I learned from that failure was the importance of raising issues early.",
+          "alternatives": [
+            "It taught me to communicate more. |"
+          ],
+          "audioText": "What I learned from that failure was the importance of raising issues early.",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "job-interview-05",
+          "intent": "strength",
+          "sourceText": "私の強みは粘り強さと調整力です。",
+          "targetText": "My strengths are persistence and coordination.",
+          "alternatives": [
+            "I'm good at bringing people together. |"
+          ],
+          "audioText": "My strengths are persistence and coordination.",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "job-interview-06",
+          "intent": "why_this_company",
+          "sourceText": "御社のグローバルな環境で成長したいです。",
+          "targetText": "I'd like to grow in your company's global environment.",
+          "alternatives": [
+            "I'm excited about your products. |"
+          ],
+          "audioText": "I'd like to grow in your company's global environment.",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "job-interview-07",
+          "intent": "question_for_you",
+          "sourceText": "チームについて教えていただけますか？",
+          "targetText": "Could you tell me more about the team?",
+          "alternatives": [
+            "What does success look like in this role? |"
+          ],
+          "audioText": "Could you tell me more about the team?",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "job-interview-08",
+          "intent": "thanks_time",
+          "sourceText": "本日はありがとうございました。",
+          "targetText": "Thank you for your time today.",
+          "alternatives": [
+            "I look forward to hearing from you. |"
+          ],
+          "audioText": "Thank you for your time today.",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "job-interview-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "work-school",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "job-interview-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "work-school",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "job-interview-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "work-school",
+            "repair"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "farewell-speech",
+      "title": "【職場・学校】送別会で短いスピーチをする・同僚を見送る",
+      "category": "daily",
+      "level": "intermediate",
+      "estimatedMinutes": 4,
+      "goal": "送別の言葉を述べ、思い出や感謝を伝え、今後の幸運を祈り、連絡先を交換する。",
+      "aiRole": {
+        "name": "Coworker leaving the company",
+        "description": "退職する同僚。思い出話をし、今後の予定を話し、連絡を取り合おうと言う。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The coworker, Jordan, is moving to Berlin for a new job after 4 years. They helped the learner a lot when the learner joined.",
+        "The team is at a pub after work.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: Jordan asks the learner to say a few words to the group.",
+        "Twist 2: Jordan invites the learner to visit Berlin."
+      ],
+      "successConditions": [
+        {
+          "id": "thanks",
+          "description": "感謝を伝える",
+          "required": true
+        },
+        {
+          "id": "memory",
+          "description": "思い出を話す",
+          "required": true
+        },
+        {
+          "id": "wishes",
+          "description": "今後の幸運を祈る",
+          "required": true
+        },
+        {
+          "id": "keep_in_touch",
+          "description": "連絡を取り合う約束をする",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "お別れの言葉を伝えたら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "farewell-speech-01",
+          "intent": "will_miss",
+          "sourceText": "寂しくなります。",
+          "targetText": "We're really going to miss you.",
+          "alternatives": [
+            "It won't be the same without you. |"
+          ],
+          "audioText": "We're really going to miss you.",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "farewell-speech-02",
+          "intent": "helped_me",
+          "sourceText": "入社した時、本当に助けてくれました。",
+          "targetText": "You helped me so much when I first joined.",
+          "alternatives": [
+            "I couldn't have done it without you. |"
+          ],
+          "audioText": "You helped me so much when I first joined.",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "farewell-speech-03",
+          "intent": "remember_when",
+          "sourceText": "あの徹夜のリリースを覚えてる？",
+          "targetText": "Remember that all-night release?",
+          "alternatives": [
+            "I'll never forget the team trip. |"
+          ],
+          "audioText": "Remember that all-night release?",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "farewell-speech-04",
+          "intent": "best_of_luck",
+          "sourceText": "新しい仕事、頑張ってね。",
+          "targetText": "Best of luck with your new job.",
+          "alternatives": [
+            "I'm sure you'll do great. |"
+          ],
+          "audioText": "Best of luck with your new job.",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "farewell-speech-05",
+          "intent": "stay_in_touch",
+          "sourceText": "連絡取り合おうね。",
+          "targetText": "Let's stay in touch.",
+          "alternatives": [
+            "Send us photos from Berlin! |"
+          ],
+          "audioText": "Let's stay in touch.",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "farewell-speech-06",
+          "intent": "few_words",
+          "sourceText": "一言だけ言わせてください。",
+          "targetText": "I'd just like to say a few words.",
+          "alternatives": [
+            "Can I propose a toast? To Jordan! |"
+          ],
+          "audioText": "I'd just like to say a few words.",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "farewell-speech-social1",
+          "intent": "ask_back",
+          "sourceText": "あなたはどうですか？",
+          "targetText": "How about you?",
+          "alternatives": [
+            "What about you?",
+            "And you?"
+          ],
+          "usageNote": "質問を返すと会話が続きます。",
+          "audioText": "How about you?",
+          "tags": [
+            "work-school",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "farewell-speech-social2",
+          "intent": "react_interest",
+          "sourceText": "へえ、それは面白いですね！",
+          "targetText": "Oh, that's interesting!",
+          "alternatives": [
+            "Really? Tell me more.",
+            "No way!"
+          ],
+          "usageNote": "相づちは感情を込めて短く。",
+          "audioText": "Oh, that's interesting!",
+          "tags": [
+            "work-school",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "farewell-speech-social3",
+          "intent": "buy_time",
+          "sourceText": "ええと、そうですね…",
+          "targetText": "Let me think...",
+          "alternatives": [
+            "Hmm, good question.",
+            "Well..."
+          ],
+          "usageNote": "考える間をつなぐ表現です。沈黙よりずっと自然です。",
+          "audioText": "Let me think...",
+          "tags": [
+            "work-school",
+            "social"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "language-school-class",
+      "title": "【職場・学校】語学学校の授業でディスカッションに参加する",
+      "category": "daily",
+      "level": "intermediate",
+      "estimatedMinutes": 5,
+      "goal": "テーマについて自分の意見と理由を述べ、他の学生の意見に賛成・反対し、分からない言葉を質問する。",
+      "aiRole": {
+        "name": "ESL teacher",
+        "description": "語学学校の先生。テーマについて学生に意見を求め、理由を深掘りし、他の学生の意見にも反応するよう促す。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Topic: Should students be allowed to use phones in class? Classmates from Brazil, Korea, and Saudi Arabia.",
+        "The teacher introduces useful phrases for agreeing and disagreeing.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The teacher asks the learner to summarize the group's ideas.",
+        "Twist 2: A classmate strongly disagrees with the learner."
+      ],
+      "successConditions": [
+        {
+          "id": "opinion",
+          "description": "意見と理由を述べる",
+          "required": true
+        },
+        {
+          "id": "respond",
+          "description": "他の意見に反応する",
+          "required": true
+        },
+        {
+          "id": "clarify",
+          "description": "分からない言葉を質問する",
+          "required": false
+        },
+        {
+          "id": "summarize",
+          "description": "まとめを述べる",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "ディスカッションで意見を述べて反応できたら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "language-school-class-01",
+          "intent": "in_my_opinion",
+          "sourceText": "私の意見では、授業中の携帯は制限すべきです。",
+          "targetText": "In my opinion, phones should be limited in class.",
+          "alternatives": [
+            "Personally, I think... |"
+          ],
+          "audioText": "In my opinion, phones should be limited in class.",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "language-school-class-02",
+          "intent": "because_reason",
+          "sourceText": "なぜなら集中力が落ちるからです。",
+          "targetText": "That's because they're distracting.",
+          "alternatives": [
+            "One reason is... |"
+          ],
+          "audioText": "That's because they're distracting.",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "language-school-class-03",
+          "intent": "agree_with",
+          "sourceText": "マリアさんに賛成です。",
+          "targetText": "I agree with Maria.",
+          "alternatives": [
+            "That's a good point. |"
+          ],
+          "audioText": "I agree with Maria.",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "language-school-class-04",
+          "intent": "disagree_politely_class",
+          "sourceText": "少し違う考えです。",
+          "targetText": "I see what you mean, but I have a different view.",
+          "alternatives": [
+            "I'm not sure I agree. |"
+          ],
+          "audioText": "I see what you mean, but I have a different view.",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "language-school-class-05",
+          "intent": "what_does_word",
+          "sourceText": "「distracting」はどういう意味ですか？",
+          "targetText": "What does distracting mean?",
+          "alternatives": [
+            "How do you spell that? |"
+          ],
+          "audioText": "What does distracting mean?",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "language-school-class-06",
+          "intent": "to_sum_up",
+          "sourceText": "まとめると、使い方次第だということです。",
+          "targetText": "To sum up, it depends on how they're used.",
+          "alternatives": [
+            "Overall, we think... |"
+          ],
+          "audioText": "To sum up, it depends on how they're used.",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "language-school-class-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "work-school",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "language-school-class-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "work-school",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "language-school-class-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "work-school",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "language-school-class-social1",
+          "intent": "ask_back",
+          "sourceText": "あなたはどうですか？",
+          "targetText": "How about you?",
+          "alternatives": [
+            "What about you?",
+            "And you?"
+          ],
+          "usageNote": "質問を返すと会話が続きます。",
+          "audioText": "How about you?",
+          "tags": [
+            "work-school",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "language-school-class-social2",
+          "intent": "react_interest",
+          "sourceText": "へえ、それは面白いですね！",
+          "targetText": "Oh, that's interesting!",
+          "alternatives": [
+            "Really? Tell me more.",
+            "No way!"
+          ],
+          "usageNote": "相づちは感情を込めて短く。",
+          "audioText": "Oh, that's interesting!",
+          "tags": [
+            "work-school",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "language-school-class-social3",
+          "intent": "buy_time",
+          "sourceText": "ええと、そうですね…",
+          "targetText": "Let me think...",
+          "alternatives": [
+            "Hmm, good question.",
+            "Well..."
+          ],
+          "usageNote": "考える間をつなぐ表現です。沈黙よりずっと自然です。",
+          "audioText": "Let me think...",
+          "tags": [
+            "work-school",
+            "social"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "ask-teacher-question",
+      "title": "【職場・学校】授業の後で先生に質問・相談する",
+      "category": "daily",
+      "level": "elementary",
+      "estimatedMinutes": 4,
+      "goal": "授業で分からなかった点や課題について質問し、勉強方法のアドバイスをもらう。",
+      "aiRole": {
+        "name": "Teacher",
+        "description": "語学学校や大学の先生。質問に丁寧に答え、勉強方法のアドバイスや課題の締め切りについて話す。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The learner did not understand the difference between present perfect and past simple. The essay is due next Monday, 500 words.",
+        "Office hours: Tuesday and Thursday 2-3 p.m. The teacher recommends listening to podcasts at 0.8 speed.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The learner asks for an extension because of illness.",
+        "Twist 2: The teacher offers extra practice worksheets."
+      ],
+      "successConditions": [
+        {
+          "id": "question",
+          "description": "分からない点を質問する",
+          "required": true
+        },
+        {
+          "id": "assignment",
+          "description": "課題について確認する",
+          "required": true
+        },
+        {
+          "id": "advice",
+          "description": "勉強方法のアドバイスをもらう",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 16,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "疑問が解決してお礼を言ったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "ask-teacher-question-01",
+          "intent": "quick_question",
+          "sourceText": "少し質問してもいいですか？",
+          "targetText": "Can I ask you a quick question?",
+          "alternatives": [
+            "Do you have a moment? |"
+          ],
+          "audioText": "Can I ask you a quick question?",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "ask-teacher-question-02",
+          "intent": "didnt_understand",
+          "sourceText": "現在完了と過去形の違いがよく分かりませんでした。",
+          "targetText": "I didn't quite understand the difference between the present perfect and the past simple.",
+          "alternatives": [
+            "Could you explain it again? |"
+          ],
+          "audioText": "I didn't quite understand the difference between the present perfect and the past simple.",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "ask-teacher-question-03",
+          "intent": "example_please",
+          "sourceText": "例を出してもらえますか？",
+          "targetText": "Could you give me an example?",
+          "alternatives": [
+            "Is this sentence correct? |"
+          ],
+          "audioText": "Could you give me an example?",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "ask-teacher-question-04",
+          "intent": "essay_due",
+          "sourceText": "エッセイの締め切りは月曜ですか？",
+          "targetText": "Is the essay due on Monday?",
+          "alternatives": [
+            "How many words should it be? |"
+          ],
+          "audioText": "Is the essay due on Monday?",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "ask-teacher-question-05",
+          "intent": "extension_sick",
+          "sourceText": "体調を崩したので、少し延長してもらえますか？",
+          "targetText": "I was sick last week. Could I have a little more time?",
+          "alternatives": [
+            "Would an extension be possible? |"
+          ],
+          "audioText": "I was sick last week. Could I have a little more time?",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "ask-teacher-question-06",
+          "intent": "how_improve_listening",
+          "sourceText": "リスニングを伸ばすにはどうすればいいですか？",
+          "targetText": "How can I improve my listening?",
+          "alternatives": [
+            "Any study tips? |"
+          ],
+          "audioText": "How can I improve my listening?",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "ask-teacher-question-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "work-school",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "ask-teacher-question-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "work-school",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "ask-teacher-question-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "work-school",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "ask-teacher-question-polite1",
+          "intent": "thanks_help",
+          "sourceText": "ご親切にありがとうございます。",
+          "targetText": "Thank you, that's very kind of you.",
+          "alternatives": [
+            "I really appreciate your help. |"
+          ],
+          "audioText": "Thank you, that's very kind of you.",
+          "tags": [
+            "work-school",
+            "polite"
+          ]
+        },
+        {
+          "phraseId": "ask-teacher-question-polite2",
+          "intent": "excuse_me",
+          "sourceText": "すみません、ちょっとよろしいですか？",
+          "targetText": "Excuse me, do you have a moment?",
+          "alternatives": [
+            "Sorry to bother you, but..."
+          ],
+          "usageNote": "話しかけるときの前置きです。",
+          "audioText": "Excuse me, do you have a moment?",
+          "tags": [
+            "work-school",
+            "polite"
+          ]
+        },
+        {
+          "phraseId": "ask-teacher-question-polite3",
+          "intent": "no_problem",
+          "sourceText": "大丈夫です、問題ありません。",
+          "targetText": "That's fine, no problem.",
+          "alternatives": [
+            "That works for me.",
+            "No worries. |"
+          ],
+          "audioText": "That's fine, no problem.",
+          "tags": [
+            "work-school",
+            "polite"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "group-project",
+      "title": "【職場・学校】グループ課題で役割分担と日程を決める",
+      "category": "daily",
+      "level": "intermediate",
+      "estimatedMinutes": 6,
+      "goal": "課題の範囲を確認し、役割分担と中間締め切り、連絡方法を決め、自分の得意分野を伝える。",
+      "aiRole": {
+        "name": "Classmate in a group project",
+        "description": "グループのメンバー。やる気はあるが予定が詰まっている。役割と締め切り、連絡方法を決めようとする。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Group project: a 15-minute presentation on renewable energy in different countries, due in 2 weeks. 4 members.",
+        "Tasks: research, slides, script, presenting. One member is only free on weekends.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: A member has not replied in the group chat for 3 days.",
+        "Twist 2: A member wants to do the same task as the learner."
+      ],
+      "successConditions": [
+        {
+          "id": "scope",
+          "description": "課題の範囲を確認する",
+          "required": true
+        },
+        {
+          "id": "roles",
+          "description": "役割を分担する",
+          "required": true
+        },
+        {
+          "id": "schedule",
+          "description": "中間締め切りと会う日を決める",
+          "required": true
+        },
+        {
+          "id": "communication",
+          "description": "連絡方法を決める",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "役割と日程が決まったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "group-project-01",
+          "intent": "split_work",
+          "sourceText": "作業をどう分けましょうか？",
+          "targetText": "How should we split up the work?",
+          "alternatives": [
+            "Who wants to do what? |"
+          ],
+          "audioText": "How should we split up the work?",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "group-project-02",
+          "intent": "good_at_slides",
+          "sourceText": "スライド作りなら得意です。",
+          "targetText": "I'm good at making slides.",
+          "alternatives": [
+            "I can handle the research on Japan. |"
+          ],
+          "audioText": "I'm good at making slides.",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "group-project-03",
+          "intent": "deadline_draft",
+          "sourceText": "来週の水曜までに下書きを共有しましょう。",
+          "targetText": "Let's share our drafts by next Wednesday.",
+          "alternatives": [
+            "Can we set an internal deadline? |"
+          ],
+          "audioText": "Let's share our drafts by next Wednesday.",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "group-project-04",
+          "intent": "meet_when",
+          "sourceText": "いつ集まれますか？",
+          "targetText": "When can we all meet?",
+          "alternatives": [
+            "Does Saturday work for everyone? |"
+          ],
+          "audioText": "When can we all meet?",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "group-project-05",
+          "intent": "group_chat",
+          "sourceText": "グループチャットで連絡を取りましょう。",
+          "targetText": "Let's keep in touch in the group chat.",
+          "alternatives": [
+            "I'll create a shared folder. |"
+          ],
+          "audioText": "Let's keep in touch in the group chat.",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "group-project-06",
+          "intent": "no_reply",
+          "sourceText": "アレックスから返事がないですね。",
+          "targetText": "We haven't heard from Alex.",
+          "alternatives": [
+            "Should someone message him? |"
+          ],
+          "audioText": "We haven't heard from Alex.",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "group-project-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "work-school",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "group-project-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "work-school",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "group-project-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "work-school",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "group-project-social1",
+          "intent": "ask_back",
+          "sourceText": "あなたはどうですか？",
+          "targetText": "How about you?",
+          "alternatives": [
+            "What about you?",
+            "And you?"
+          ],
+          "usageNote": "質問を返すと会話が続きます。",
+          "audioText": "How about you?",
+          "tags": [
+            "work-school",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "group-project-social2",
+          "intent": "react_interest",
+          "sourceText": "へえ、それは面白いですね！",
+          "targetText": "Oh, that's interesting!",
+          "alternatives": [
+            "Really? Tell me more.",
+            "No way!"
+          ],
+          "usageNote": "相づちは感情を込めて短く。",
+          "audioText": "Oh, that's interesting!",
+          "tags": [
+            "work-school",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "group-project-social3",
+          "intent": "buy_time",
+          "sourceText": "ええと、そうですね…",
+          "targetText": "Let me think...",
+          "alternatives": [
+            "Hmm, good question.",
+            "Well..."
+          ],
+          "usageNote": "考える間をつなぐ表現です。沈黙よりずっと自然です。",
+          "audioText": "Let me think...",
+          "tags": [
+            "work-school",
+            "social"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "university-office",
+      "title": "【職場・学校】大学の事務室で手続きについて質問する",
+      "category": "daily",
+      "level": "intermediate",
+      "estimatedMinutes": 5,
+      "goal": "必要な手続きについて質問し、書類・期限・手数料を確認する。",
+      "aiRole": {
+        "name": "University administrative staff",
+        "description": "大学の学生課の職員。履修登録、在学証明書、学生証、奨学金について説明する。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The learner needs an enrollment certificate for a visa renewal (5 dollars, ready in 2 days) and wants to add a class after the deadline (needs the instructor's signature).",
+        "Student ID replacement costs 20 dollars. Scholarship applications due March 1.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The add/drop deadline was yesterday; the staff explains the late-add form.",
+        "Twist 2: The certificate needs to be sealed in an envelope for immigration."
+      ],
+      "successConditions": [
+        {
+          "id": "request",
+          "description": "必要な書類や手続きを伝える",
+          "required": true
+        },
+        {
+          "id": "details",
+          "description": "書類・期限・手数料を確認する",
+          "required": true
+        },
+        {
+          "id": "special_case",
+          "description": "期限切れなどの例外について相談する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "手続きの流れが分かったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "university-office-01",
+          "intent": "enrollment_cert",
+          "sourceText": "在学証明書が必要です。",
+          "targetText": "I need an enrollment certificate.",
+          "alternatives": [
+            "It's for my visa renewal. |"
+          ],
+          "audioText": "I need an enrollment certificate.",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "university-office-02",
+          "intent": "add_class",
+          "sourceText": "授業を追加したいのですが。",
+          "targetText": "I'd like to add a class.",
+          "alternatives": [
+            "Is it too late to register? |"
+          ],
+          "audioText": "I'd like to add a class.",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "university-office-03",
+          "intent": "deadline_passed",
+          "sourceText": "締め切りが過ぎてしまいました。",
+          "targetText": "I missed the deadline.",
+          "alternatives": [
+            "Is there anything I can do? |"
+          ],
+          "audioText": "I missed the deadline.",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "university-office-04",
+          "intent": "signature_needed",
+          "sourceText": "先生のサインが必要ですか？",
+          "targetText": "Do I need the instructor's signature?",
+          "alternatives": [
+            "Where do I get the form? |"
+          ],
+          "audioText": "Do I need the instructor's signature?",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "university-office-05",
+          "intent": "lost_id",
+          "sourceText": "学生証を失くしてしまいました。",
+          "targetText": "I lost my student ID.",
+          "alternatives": [
+            "How do I get a new one? |"
+          ],
+          "audioText": "I lost my student ID.",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "university-office-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "work-school",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "university-office-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "work-school",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "university-office-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "work-school",
+            "repair"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "presentation-qa",
+      "title": "【職場・学校】発表後の質疑応答に答える",
+      "category": "daily",
+      "level": "advanced",
+      "estimatedMinutes": 6,
+      "goal": "質問を正確に理解し、根拠を示して答え、分からない時は後で調べると伝える。",
+      "aiRole": {
+        "name": "Audience member",
+        "description": "発表を聞いた参加者。データの根拠、実現可能性、費用について鋭い質問をする。",
+        "languageStyle": "neutral",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The learner presented a proposal to introduce a new inventory system: reduce stockouts by 30 percent, cost 120,000 dollars, payback in 18 months.",
+        "Questions: How was the 30 percent calculated? What about training costs? What if the vendor goes out of business?",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: An audience member asks a question the learner cannot answer.",
+        "Twist 2: An audience member asks a long, unclear question; the learner asks for clarification."
+      ],
+      "successConditions": [
+        {
+          "id": "understand_q",
+          "description": "質問を確認する",
+          "required": true
+        },
+        {
+          "id": "answer",
+          "description": "根拠を示して答える",
+          "required": true
+        },
+        {
+          "id": "follow_up",
+          "description": "分からない時は後で回答すると伝える",
+          "required": true
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 24,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "2つ以上の質問に適切に対応したら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "presentation-qa-01",
+          "intent": "good_question",
+          "sourceText": "いい質問ですね。",
+          "targetText": "That's a great question.",
+          "alternatives": [
+            "Thanks for asking that. |"
+          ],
+          "audioText": "That's a great question.",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "presentation-qa-02",
+          "intent": "if_understand",
+          "sourceText": "ご質問は〜ということですね？",
+          "targetText": "If I understand correctly, you're asking about training costs?",
+          "alternatives": [
+            "Just to clarify, do you mean...? |"
+          ],
+          "audioText": "If I understand correctly, you're asking about training costs?",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "presentation-qa-03",
+          "intent": "based_on",
+          "sourceText": "これは昨年のデータに基づいています。",
+          "targetText": "That's based on last year's data.",
+          "alternatives": [
+            "We compared three pilot sites. |"
+          ],
+          "audioText": "That's based on last year's data.",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "presentation-qa-04",
+          "intent": "get_back",
+          "sourceText": "確認して後ほど回答します。",
+          "targetText": "I'll look into that and get back to you.",
+          "alternatives": [
+            "I don't have that number right now. |"
+          ],
+          "audioText": "I'll look into that and get back to you.",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "presentation-qa-05",
+          "intent": "risk_plan",
+          "sourceText": "そのリスクには代替案を用意しています。",
+          "targetText": "We have a backup plan for that risk.",
+          "alternatives": [
+            "The contract includes a support guarantee. |"
+          ],
+          "audioText": "We have a backup plan for that risk.",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "presentation-qa-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "work-school",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "presentation-qa-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "work-school",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "presentation-qa-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "work-school",
+            "repair"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "networking-event",
+      "title": "【職場・学校】交流会で名刺交換し、つながりを作る",
+      "category": "daily",
+      "level": "intermediate",
+      "estimatedMinutes": 5,
+      "goal": "自分の仕事を短く紹介し、相手に質問して共通点を見つけ、連絡先を交換する。",
+      "aiRole": {
+        "name": "Professional at a networking event",
+        "description": "業界イベントの参加者。仕事内容を聞き、共通点を探し、後で連絡を取ろうと提案する。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The event is a tech meetup about AI in manufacturing. The person is a data scientist at a logistics startup.",
+        "They are hiring and interested in partnerships with Japanese companies.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The person asks for the learner's LinkedIn.",
+        "Twist 2: Another person joins the conversation."
+      ],
+      "successConditions": [
+        {
+          "id": "intro",
+          "description": "自分の仕事を紹介する",
+          "required": true
+        },
+        {
+          "id": "ask",
+          "description": "相手に質問する",
+          "required": true
+        },
+        {
+          "id": "connect",
+          "description": "連絡先を交換する",
+          "required": true
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "連絡先を交換して会話を終えたら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "networking-event-01",
+          "intent": "first_time_here",
+          "sourceText": "このイベントは初めてです。",
+          "targetText": "It's my first time at this event.",
+          "alternatives": [
+            "Have you been to one of these before? |"
+          ],
+          "audioText": "It's my first time at this event.",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "networking-event-02",
+          "intent": "elevator_pitch",
+          "sourceText": "製造業向けのITをしています。",
+          "targetText": "I work in IT for the manufacturing industry.",
+          "alternatives": [
+            "We help factories use data better. |"
+          ],
+          "audioText": "I work in IT for the manufacturing industry.",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "networking-event-03",
+          "intent": "what_brings",
+          "sourceText": "今日はどうして来たんですか？",
+          "targetText": "What brings you here today?",
+          "alternatives": [
+            "What are you working on these days? |"
+          ],
+          "audioText": "What brings you here today?",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "networking-event-04",
+          "intent": "business_card",
+          "sourceText": "名刺をお渡ししてもいいですか？",
+          "targetText": "Can I give you my card?",
+          "alternatives": [
+            "Here's my card. |"
+          ],
+          "audioText": "Can I give you my card?",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "networking-event-05",
+          "intent": "linkedin",
+          "sourceText": "LinkedInでつながりましょう。",
+          "targetText": "Let's connect on LinkedIn.",
+          "alternatives": [
+            "I'll send you a request. |"
+          ],
+          "audioText": "Let's connect on LinkedIn.",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "networking-event-06",
+          "intent": "follow_up",
+          "sourceText": "来週メールします。",
+          "targetText": "I'll follow up with an email next week.",
+          "alternatives": [
+            "It was great talking to you. |"
+          ],
+          "audioText": "I'll follow up with an email next week.",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "networking-event-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "work-school",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "networking-event-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "work-school",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "networking-event-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "work-school",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "networking-event-social1",
+          "intent": "ask_back",
+          "sourceText": "あなたはどうですか？",
+          "targetText": "How about you?",
+          "alternatives": [
+            "What about you?",
+            "And you?"
+          ],
+          "usageNote": "質問を返すと会話が続きます。",
+          "audioText": "How about you?",
+          "tags": [
+            "work-school",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "networking-event-social2",
+          "intent": "react_interest",
+          "sourceText": "へえ、それは面白いですね！",
+          "targetText": "Oh, that's interesting!",
+          "alternatives": [
+            "Really? Tell me more.",
+            "No way!"
+          ],
+          "usageNote": "相づちは感情を込めて短く。",
+          "audioText": "Oh, that's interesting!",
+          "tags": [
+            "work-school",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "networking-event-social3",
+          "intent": "buy_time",
+          "sourceText": "ええと、そうですね…",
+          "targetText": "Let me think...",
+          "alternatives": [
+            "Hmm, good question.",
+            "Well..."
+          ],
+          "usageNote": "考える間をつなぐ表現です。沈黙よりずっと自然です。",
+          "audioText": "Let me think...",
+          "tags": [
+            "work-school",
+            "social"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "coworker-conflict",
+      "title": "【職場・学校】同僚との行き違いを話し合って解決する",
+      "category": "daily",
+      "level": "advanced",
+      "estimatedMinutes": 6,
+      "goal": "感情的にならずに事実を確認し、相手の立場を理解して、役割分担や今後の進め方に合意する。",
+      "aiRole": {
+        "name": "Coworker",
+        "description": "同僚。自分の担当範囲を侵されたと感じて少し不満を持っているが、話し合いには応じる。",
+        "languageStyle": "neutral",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The learner sent a client email that the coworker thought was their responsibility. The coworker was not copied.",
+        "The manager had asked the learner to reply quickly while the coworker was on leave, but did not tell the coworker.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The coworker brings up a previous incident too.",
+        "Twist 2: The coworker suggests always copying each other on client emails."
+      ],
+      "successConditions": [
+        {
+          "id": "acknowledge",
+          "description": "相手の気持ちを受け止める",
+          "required": true
+        },
+        {
+          "id": "explain",
+          "description": "事情を説明する",
+          "required": true
+        },
+        {
+          "id": "agree_process",
+          "description": "今後の進め方に合意する",
+          "required": true
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 24,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "誤解が解けて今後の進め方が決まったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "coworker-conflict-01",
+          "intent": "can_we_talk",
+          "sourceText": "少し話せますか？",
+          "targetText": "Can we talk for a minute?",
+          "alternatives": [
+            "I think there was a misunderstanding. |"
+          ],
+          "audioText": "Can we talk for a minute?",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "coworker-conflict-02",
+          "intent": "see_why",
+          "sourceText": "不快に思った理由は分かります。",
+          "targetText": "I can see why you were upset.",
+          "alternatives": [
+            "I should have told you. |"
+          ],
+          "audioText": "I can see why you were upset.",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "coworker-conflict-03",
+          "intent": "manager_asked",
+          "sourceText": "部長からすぐ返信するよう言われたんです。",
+          "targetText": "Our manager asked me to reply quickly while you were away.",
+          "alternatives": [
+            "I was trying to help. |"
+          ],
+          "audioText": "Our manager asked me to reply quickly while you were away.",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "coworker-conflict-04",
+          "intent": "sorry_not_cc",
+          "sourceText": "CCに入れなくてすみませんでした。",
+          "targetText": "I'm sorry I didn't copy you.",
+          "alternatives": [
+            "That was my mistake. |"
+          ],
+          "audioText": "I'm sorry I didn't copy you.",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "coworker-conflict-05",
+          "intent": "going_forward",
+          "sourceText": "今後はお互いCCに入れましょう。",
+          "targetText": "Going forward, let's always copy each other.",
+          "alternatives": [
+            "How about we check in before replying? |"
+          ],
+          "audioText": "Going forward, let's always copy each other.",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "coworker-conflict-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "work-school",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "coworker-conflict-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "work-school",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "coworker-conflict-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "work-school",
+            "repair"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "salary-review",
+      "title": "【職場・学校】評価面談で昇給を交渉する",
+      "category": "daily",
+      "level": "advanced",
+      "estimatedMinutes": 7,
+      "goal": "成果を具体的な数字で示し、希望の昇給を伝え、予算の制約に対して代替案を交渉する。",
+      "aiRole": {
+        "name": "Manager in a performance review",
+        "description": "上司。評価は良いが予算の制約を強調し、昇給額について慎重。",
+        "languageStyle": "neutral",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The learner exceeded targets: led 3 projects, reduced bug reports by 40 percent, trained 2 new hires.",
+        "Standard raise is 3 percent; the learner wants 8 percent. The manager can offer 5 percent plus a training budget, or review again in 6 months.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The manager asks what the market rate is for the role.",
+        "Twist 2: The manager offers a title change instead of more money."
+      ],
+      "successConditions": [
+        {
+          "id": "achievements",
+          "description": "成果を数字で示す",
+          "required": true
+        },
+        {
+          "id": "ask",
+          "description": "希望を伝える",
+          "required": true
+        },
+        {
+          "id": "negotiate",
+          "description": "代替案を交渉する",
+          "required": true
+        },
+        {
+          "id": "agree",
+          "description": "合意する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 24,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "昇給や条件に合意したら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "salary-review-01",
+          "intent": "achievements_year",
+          "sourceText": "今年は3つのプロジェクトを主導しました。",
+          "targetText": "This year, I led three projects.",
+          "alternatives": [
+            "I'd like to go over my achievements. |"
+          ],
+          "audioText": "This year, I led three projects.",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "salary-review-02",
+          "intent": "numbers",
+          "sourceText": "不具合の報告を40%減らしました。",
+          "targetText": "I reduced bug reports by forty percent.",
+          "alternatives": [
+            "I also trained two new hires. |"
+          ],
+          "audioText": "I reduced bug reports by forty percent.",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "salary-review-03",
+          "intent": "raise_request",
+          "sourceText": "8%の昇給を希望します。",
+          "targetText": "I'd like to ask for an eight percent raise.",
+          "alternatives": [
+            "I believe my contributions justify a raise. |"
+          ],
+          "audioText": "I'd like to ask for an eight percent raise.",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "salary-review-04",
+          "intent": "market_rate",
+          "sourceText": "同じ職種の市場相場はもう少し高いです。",
+          "targetText": "The market rate for this role is a bit higher.",
+          "alternatives": [
+            "I did some research. |"
+          ],
+          "audioText": "The market rate for this role is a bit higher.",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "salary-review-05",
+          "intent": "alternative_raise",
+          "sourceText": "6か月後に再評価していただけますか？",
+          "targetText": "Could we review it again in six months?",
+          "alternatives": [
+            "Could you add a training budget? |"
+          ],
+          "audioText": "Could we review it again in six months?",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "salary-review-06",
+          "intent": "accept_offer",
+          "sourceText": "それで合意します。",
+          "targetText": "I can accept that.",
+          "alternatives": [
+            "That sounds fair. |"
+          ],
+          "audioText": "I can accept that.",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "salary-review-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "work-school",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "salary-review-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "work-school",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "salary-review-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "work-school",
+            "repair"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "commute-carpool",
+      "title": "【職場・学校】同僚と車の相乗り通勤を相談する",
+      "category": "daily",
+      "level": "elementary",
+      "estimatedMinutes": 4,
+      "goal": "相乗りをお願いし、時間・場所・費用の分担・連絡方法を決める。",
+      "aiRole": {
+        "name": "Coworker who drives",
+        "description": "近所に住む同僚。相乗りの時間、ガソリン代の分担、遅れた時の連絡方法を決めようとする。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The coworker leaves home at 7:40 and returns at 6:00. Gas and parking cost about 80 dollars a month.",
+        "The learner lives 5 minutes away and usually takes the bus (50 minutes).",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The coworker sometimes works late on Thursdays.",
+        "Twist 2: The coworker asks if the learner minds podcasts in the car."
+      ],
+      "successConditions": [
+        {
+          "id": "ask",
+          "description": "相乗りを頼む",
+          "required": true
+        },
+        {
+          "id": "time_place",
+          "description": "時間と場所を決める",
+          "required": true
+        },
+        {
+          "id": "cost",
+          "description": "費用の分担を決める",
+          "required": true
+        },
+        {
+          "id": "contact",
+          "description": "遅れる時の連絡方法を決める",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 16,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "相乗りの条件が決まったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "commute-carpool-01",
+          "intent": "ride_with",
+          "sourceText": "一緒に乗せてもらってもいいですか？",
+          "targetText": "Would you mind if I rode with you?",
+          "alternatives": [
+            "Could we carpool? |"
+          ],
+          "audioText": "Would you mind if I rode with you?",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "commute-carpool-02",
+          "intent": "pick_up_corner",
+          "sourceText": "角のカフェで拾ってもらえますか？",
+          "targetText": "Could you pick me up at the café on the corner?",
+          "alternatives": [
+            "I can walk to your place. |"
+          ],
+          "audioText": "Could you pick me up at the café on the corner?",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "commute-carpool-03",
+          "intent": "split_gas",
+          "sourceText": "ガソリン代は半分払います。",
+          "targetText": "I'll pay half for gas.",
+          "alternatives": [
+            "How about I chip in forty a month?"
+          ],
+          "usageNote": "chip in は「お金を出し合う」。",
+          "audioText": "I'll pay half for gas.",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "commute-carpool-04",
+          "intent": "if_late",
+          "sourceText": "遅れる時はメッセージします。",
+          "targetText": "I'll text you if I'm running late.",
+          "alternatives": [
+            "What if you work late? |"
+          ],
+          "audioText": "I'll text you if I'm running late.",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "commute-carpool-05",
+          "intent": "podcasts_fine",
+          "sourceText": "ポッドキャストいいですね。",
+          "targetText": "Podcasts are fine with me.",
+          "alternatives": [
+            "I'm happy with music too. |"
+          ],
+          "audioText": "Podcasts are fine with me.",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "commute-carpool-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "work-school",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "commute-carpool-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "work-school",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "commute-carpool-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "work-school",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "commute-carpool-social1",
+          "intent": "ask_back",
+          "sourceText": "あなたはどうですか？",
+          "targetText": "How about you?",
+          "alternatives": [
+            "What about you?",
+            "And you?"
+          ],
+          "usageNote": "質問を返すと会話が続きます。",
+          "audioText": "How about you?",
+          "tags": [
+            "work-school",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "commute-carpool-social2",
+          "intent": "react_interest",
+          "sourceText": "へえ、それは面白いですね！",
+          "targetText": "Oh, that's interesting!",
+          "alternatives": [
+            "Really? Tell me more.",
+            "No way!"
+          ],
+          "usageNote": "相づちは感情を込めて短く。",
+          "audioText": "Oh, that's interesting!",
+          "tags": [
+            "work-school",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "commute-carpool-social3",
+          "intent": "buy_time",
+          "sourceText": "ええと、そうですね…",
+          "targetText": "Let me think...",
+          "alternatives": [
+            "Hmm, good question.",
+            "Well..."
+          ],
+          "usageNote": "考える間をつなぐ表現です。沈黙よりずっと自然です。",
+          "audioText": "Let me think...",
+          "tags": [
+            "work-school",
+            "social"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "exam-study-group",
+      "title": "【職場・学校】資格試験の勉強会で質問し合う",
+      "category": "daily",
+      "level": "intermediate",
+      "estimatedMinutes": 5,
+      "goal": "分からない問題を質問し、自分が分かる問題は説明し、次回の範囲と勉強方法を決める。",
+      "aiRole": {
+        "name": "Study group member",
+        "description": "同じ資格試験を目指す仲間。分からない問題を説明し合い、勉強計画を相談する。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "They are preparing for a project management certification exam in 6 weeks. The learner struggles with cost calculations.",
+        "The member is good at calculations but weak on risk management terms.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The member asks the learner to explain a concept in simple words.",
+        "Twist 2: The member suggests doing a timed practice test together."
+      ],
+      "successConditions": [
+        {
+          "id": "ask_help",
+          "description": "分からない点を質問する",
+          "required": true
+        },
+        {
+          "id": "explain",
+          "description": "相手に説明する",
+          "required": true
+        },
+        {
+          "id": "plan",
+          "description": "次回の範囲を決める",
+          "required": true
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "教え合いと次回の計画が決まったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "exam-study-group-01",
+          "intent": "stuck_on",
+          "sourceText": "この問題でつまずいています。",
+          "targetText": "I'm stuck on this question.",
+          "alternatives": [
+            "Can you walk me through this? |"
+          ],
+          "audioText": "I'm stuck on this question.",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "exam-study-group-02",
+          "intent": "explain_simple",
+          "sourceText": "簡単に言うと、リスクを前もって洗い出すことです。",
+          "targetText": "Simply put, it's about identifying risks in advance.",
+          "alternatives": [
+            "Let me try to explain. |"
+          ],
+          "audioText": "Simply put, it's about identifying risks in advance.",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "exam-study-group-03",
+          "intent": "makes_sense",
+          "sourceText": "なるほど、分かりました。",
+          "targetText": "Oh, that makes sense now.",
+          "alternatives": [
+            "Got it, thanks. |"
+          ],
+          "audioText": "Oh, that makes sense now.",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "exam-study-group-04",
+          "intent": "timed_test",
+          "sourceText": "時間を測って模擬試験をやりましょう。",
+          "targetText": "Let's do a timed practice test.",
+          "alternatives": [
+            "How about one chapter a week? |"
+          ],
+          "audioText": "Let's do a timed practice test.",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "exam-study-group-05",
+          "intent": "next_session",
+          "sourceText": "次はどこをやりますか？",
+          "targetText": "What should we cover next time?",
+          "alternatives": [
+            "Same time next week? |"
+          ],
+          "audioText": "What should we cover next time?",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "exam-study-group-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "work-school",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "exam-study-group-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "work-school",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "exam-study-group-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "work-school",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "exam-study-group-social1",
+          "intent": "ask_back",
+          "sourceText": "あなたはどうですか？",
+          "targetText": "How about you?",
+          "alternatives": [
+            "What about you?",
+            "And you?"
+          ],
+          "usageNote": "質問を返すと会話が続きます。",
+          "audioText": "How about you?",
+          "tags": [
+            "work-school",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "exam-study-group-social2",
+          "intent": "react_interest",
+          "sourceText": "へえ、それは面白いですね！",
+          "targetText": "Oh, that's interesting!",
+          "alternatives": [
+            "Really? Tell me more.",
+            "No way!"
+          ],
+          "usageNote": "相づちは感情を込めて短く。",
+          "audioText": "Oh, that's interesting!",
+          "tags": [
+            "work-school",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "exam-study-group-social3",
+          "intent": "buy_time",
+          "sourceText": "ええと、そうですね…",
+          "targetText": "Let me think...",
+          "alternatives": [
+            "Hmm, good question.",
+            "Well..."
+          ],
+          "usageNote": "考える間をつなぐ表現です。沈黙よりずっと自然です。",
+          "audioText": "Let me think...",
+          "tags": [
+            "work-school",
+            "social"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "office-small-request",
+      "title": "【職場・学校】同僚に小さな頼み事をする（会議室・コピー・席替え）",
+      "category": "daily",
+      "level": "beginner",
+      "estimatedMinutes": 3,
+      "goal": "同僚に丁寧に頼み事をし、相手の都合に合わせて調整する。",
+      "aiRole": {
+        "name": "Office coworker",
+        "description": "隣の席の同僚。頼み事には応じるが、ちょっとした条件や代案を出す。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Requests: swapping the meeting room booking (the learner needs it at 2 p.m.), borrowing a charger, watching the learner's desk during a delivery.",
+        "The coworker has the room until 2:30 but can finish early.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The coworker asks for a favor in return.",
+        "Twist 2: The coworker suggests a different room instead."
+      ],
+      "successConditions": [
+        {
+          "id": "request",
+          "description": "丁寧に頼む",
+          "required": true
+        },
+        {
+          "id": "adjust",
+          "description": "相手の都合に合わせて調整する",
+          "required": true
+        },
+        {
+          "id": "thanks",
+          "description": "お礼を言う",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 12,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "頼み事がまとまったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "office-small-request-01",
+          "intent": "favor_ask",
+          "sourceText": "ちょっとお願いしてもいいですか？",
+          "targetText": "Could I ask you a small favor?",
+          "alternatives": [
+            "Would you mind doing me a favor? |"
+          ],
+          "audioText": "Could I ask you a small favor?",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "office-small-request-02",
+          "intent": "room_swap",
+          "sourceText": "2時に会議室を使わせてもらえますか？",
+          "targetText": "Would it be possible to use the meeting room at two?",
+          "alternatives": [
+            "Could we swap rooms? |"
+          ],
+          "audioText": "Would it be possible to use the meeting room at two?",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "office-small-request-03",
+          "intent": "borrow_charger",
+          "sourceText": "充電器を貸してもらえますか？",
+          "targetText": "Could I borrow your charger?",
+          "alternatives": [
+            "Do you have a USB-C cable? |"
+          ],
+          "audioText": "Could I borrow your charger?",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "office-small-request-04",
+          "intent": "return_favor",
+          "sourceText": "もちろん、今度お返しします。",
+          "targetText": "Sure, happy to return the favor.",
+          "alternatives": [
+            "Anytime. |"
+          ],
+          "audioText": "Sure, happy to return the favor.",
+          "tags": [
+            "work-school",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "office-small-request-polite1",
+          "intent": "thanks_help",
+          "sourceText": "ご親切にありがとうございます。",
+          "targetText": "Thank you, that's very kind of you.",
+          "alternatives": [
+            "I really appreciate your help. |"
+          ],
+          "audioText": "Thank you, that's very kind of you.",
+          "tags": [
+            "work-school",
+            "polite"
+          ]
+        },
+        {
+          "phraseId": "office-small-request-polite2",
+          "intent": "excuse_me",
+          "sourceText": "すみません、ちょっとよろしいですか？",
+          "targetText": "Excuse me, do you have a moment?",
+          "alternatives": [
+            "Sorry to bother you, but..."
+          ],
+          "usageNote": "話しかけるときの前置きです。",
+          "audioText": "Excuse me, do you have a moment?",
+          "tags": [
+            "work-school",
+            "polite"
+          ]
+        },
+        {
+          "phraseId": "office-small-request-polite3",
+          "intent": "no_problem",
+          "sourceText": "大丈夫です、問題ありません。",
+          "targetText": "That's fine, no problem.",
+          "alternatives": [
+            "That works for me.",
+            "No worries. |"
+          ],
+          "audioText": "That's fine, no problem.",
+          "tags": [
+            "work-school",
+            "polite"
+          ]
+        }
+      ]
+    }
+  ]
+}

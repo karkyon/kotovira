@@ -1,0 +1,611 @@
+@pack daily-leisure
+@version 1.0.0
+@title 日常：趣味・余暇・イベント
+@desc 映画館、コンサート、スポーツクラブ、ヨガ教室、料理、読書会、ゲーム、旅行の計画、ハイキング、カラオケ、BBQ、誕生日会の計画、結婚式のゲスト、写真サークル、楽器のレッスン、美術教室、ボードゲーム、ワークショップ、キャンプ場の受付、ゴルフ、スキー場など。
+@category daily
+@prefix 趣味
+@tags leisure
+
+## movie-theater
+title: 映画館でチケットと席、売店を利用する
+level: beginner | 4
+role: Movie theater staff | casual | 映画館のスタッフ。上映時間、フォーマット（IMAX・3D）、座席指定、割引、売店のセットを案内する。
+goal: 見たい映画の上映時間と形式を選び、座席を指定してチケットを買い、売店で注文する。
+fact: Showtimes: 4:10 (standard), 6:45 (IMAX), 9:30 (standard). Tickets 15 dollars, IMAX 22, Tuesday discount 7.
+fact: Reserved seating. Combo: large popcorn and two drinks for 16 dollars; refills on large popcorn are free.
+twist: The 6:45 IMAX is almost sold out; only front-row seats are left.
+twist: The staff asks if the learner wants to join the free rewards program.
+cond: *showtime | 上映時間と形式を選ぶ
+cond: *seats | 座席を選ぶ
+cond: concession | 売店で注文する
+end: チケットと売店の注文が済んだら終了。
+libs: repair, pay
+p: two_for | 6時45分の回を2枚ください。 | Two tickets for the 6:45 show, please. | Two for the IMAX, please. |
+p: seats_middle | 真ん中あたりの席はありますか？ | Do you have seats in the middle? | Not too close to the screen, please. |
+p: front_row | 最前列は首が疲れそうですね。 | The front row might hurt my neck. | Is there anything for the 9:30 show? |
+p: popcorn_combo | ポップコーンのセットをください。 | The popcorn combo, please. | Can I get butter on it? |
+p: how_long_movie | 上映時間はどのくらいですか？ | How long is the movie? | Are there trailers first? |
+
+## concert-friends
+title: 友人とコンサートの計画を立てる
+level: elementary | 5
+role: Friend | casual | 音楽好きの友人。チケットの値段、席、行き方、待ち合わせ、会場のルールについて話す。
+goal: コンサートに行く計画を立て、チケット・待ち合わせ・会場までの行き方を決める。
+fact: An indie band concert on Saturday 8 p.m. at an outdoor venue. Lawn tickets 45 dollars, reserved seats 85. Doors open at 6:30.
+fact: No outside food; clear bags only. Parking is 30 dollars; a shuttle runs from the train station.
+twist: The tickets for reserved seats sell out while they talk.
+twist: The friend suggests eating dinner before the show.
+cond: *tickets | チケットの種類を決める
+cond: *meet | 待ち合わせを決める
+cond: *transport | 会場までの行き方を決める
+cond: rules | 会場のルールを確認する
+end: 計画がまとまったら終了。
+libs: repair, social
+p: want_go_concert | 土曜のコンサート、一緒に行かない？ | Do you want to go to the concert on Saturday? | Are you into this band? |
+p: lawn_or_seats | 芝生席と指定席、どっちにする？ | Should we get lawn tickets or seats? | Lawn is cheaper. |
+p: meet_station | 6時に駅で待ち合わせしよう。 | Let's meet at the station at six. | We can take the shuttle from there. |
+p: dinner_before | 先にご飯食べる？ | Want to grab dinner first? | There's a burger place near the venue. |
+p: clear_bag | 透明なバッグじゃないとだめなんだって。 | Apparently, only clear bags are allowed. | Don't bring food. |
+
+## join-sports-club
+title: 地域のスポーツクラブに入会を問い合わせる
+level: intermediate | 5
+role: Club organizer | casual | 社会人サッカー（またはテニス）クラブの世話役。レベル、練習日、会費、体験参加について説明する。
+goal: 自分の経験とレベルを伝え、練習日・会費・体験参加について確認して参加を決める。
+fact: Adult recreational soccer club: practices Tuesday 7-9 p.m., games on Sundays. Membership 120 dollars per season; first practice free.
+fact: Mixed levels; mostly 25-45 years old. Need shin guards and cleats.
+twist: The organizer asks what position the learner plays.
+twist: The team needs a goalkeeper; the organizer asks if the learner can try.
+cond: *experience | 経験とレベルを伝える
+cond: *details | 練習日と会費を確認する
+cond: *trial | 体験参加を決める
+end: 体験参加の予定が決まったら終了。
+libs: repair, social
+p: interested_club | クラブに入りたいのですが。 | I'm interested in joining the club. | Are you taking new members? |
+p: played_before | 学生時代にサッカーをしていました。 | I played soccer in high school. | I haven't played in years. |
+p: what_level | どのくらいのレベルですか？ | What's the level like? | Is it competitive? |
+p: try_first_practice | 最初の練習に参加してみてもいいですか？ | Can I come to a practice first? | Is the first one free? |
+p: position | ミッドフィルダーをやっていました。 | I used to play midfield. | I can play anywhere. |
+
+## yoga-class
+title: ヨガ教室で初参加の相談をする
+level: elementary | 4
+role: Yoga instructor | polite | ヨガのインストラクター。初心者への配慮、けがの確認、道具の貸し出し、クラスの選び方を説明する。
+goal: 初心者であることやけがを伝え、適したクラスと持ち物を確認して参加する。
+fact: Beginner flow on Monday and Wednesday 6 p.m.; hot yoga is advanced. Mats can be rented for 2 dollars. Drop-in 20 dollars; 10-class pass 160.
+fact: The instructor offers modifications for injuries.
+twist: The learner has a wrist injury; the instructor suggests using forearms.
+twist: The class is full; the instructor puts the learner on the waitlist.
+cond: *beginner | 初心者であることを伝える
+cond: *injury | けがや体の不安を伝える
+cond: logistics | 持ち物や料金を確認する
+end: 参加するクラスが決まったら終了。
+libs: repair, pay
+p: first_yoga | ヨガは初めてです。 | It's my first time doing yoga. | I'm a complete beginner. |
+p: which_class | どのクラスがおすすめですか？ | Which class would you recommend for me? | Is the hot yoga class hard? |
+p: wrist_injury | 手首を痛めています。 | I have a wrist injury. | Is that OK? |
+p: rent_mat | マットは借りられますか？ | Can I rent a mat? | Do I need to bring anything? |
+p: class_pass | 回数券はありますか？ | Do you have class passes? | How much is a drop-in? |
+
+## cooking-with-friend
+title: 友人と一緒に料理をする（手順の確認・分担）
+level: elementary | 5
+role: Friend cooking together | casual | 一緒に料理する友人。レシピを読みながら作業を分担し、味見をして調整する。
+goal: 料理の手順を確認し、作業を分担し、味見して意見を言う。
+fact: They are making curry and a salad. Steps: chop onions, carrots, potatoes; brown the meat; simmer 20 minutes; add curry roux.
+fact: The friend has never made Japanese curry; the learner explains.
+twist: The friend added too much water.
+twist: The friend asks how spicy it should be.
+cond: *divide | 作業を分担する
+cond: *explain_steps | 手順を説明・確認する
+cond: taste | 味見して意見を言う
+end: 料理が完成に近づいたら終了。
+libs: repair, social
+p: you_chop | 玉ねぎを切ってくれる？ | Could you chop the onions? | I'll handle the meat. |
+p: how_cut | 一口大に切ってね。 | Cut them into bite-sized pieces. | Not too small. |
+p: simmer | 20分煮込みます。 | Let it simmer for twenty minutes. | Turn the heat down. |
+p: taste_this | ちょっと味見して。 | Here, taste this. | What do you think? |
+p: needs_salt | もう少し塩が欲しいかな。 | It needs a bit more salt. | It's a little watery. |
+p: smells_good_cook | いい匂いになってきた！ | It's starting to smell good! | Almost done. |
+
+## book-club
+title: 読書会で本の感想を話し合う
+level: advanced | 6
+role: Book club member | casual | 読書会のメンバー。登場人物、結末、テーマについて意見を出し、他のメンバーの意見にも質問する。
+goal: 本の感想を理由とともに述べ、他の意見に反応し、次に読む本を提案する。
+fact: The book is a novel about a family running a small restaurant across three generations. Many members found the ending sad.
+fact: The host asks: favorite character, a scene that stood out, what the title means.
+twist: A member says they found the book boring.
+twist: The host asks the learner to suggest a Japanese novel in translation for next month.
+cond: *opinion | 感想を理由とともに述べる
+cond: *character | 好きな人物や場面について話す
+cond: *respond | 他の意見に反応する
+cond: suggest | 次の本を提案する
+end: 意見を交わし、次の本の話になったら終了。
+libs: repair, social
+p: overall_liked | 全体的にとても楽しめました。 | Overall, I really enjoyed it. | It was a bit slow at first. |
+p: favorite_character | 一番好きなのはおばあさんです。 | My favorite character was the grandmother. | I related to the youngest son. |
+p: scene_stood_out | 店が火事になる場面が印象的でした。 | The scene where the restaurant catches fire really stood out. | That part made me cry. |
+p: title_means | タイトルは家族の絆を表していると思います。 | I think the title is about family bonds. | What did you think it meant? |
+p: see_boring | 退屈だと感じたのはどの部分ですか？ | Which part did you find boring? | I can see that. |
+p: suggest_book | 次は村上春樹の小説はどうですか？ | How about a Haruki Murakami novel next time? | I'd recommend a Japanese novel. |
+
+## video-game-chat
+title: ゲーム好きの友人と好きなゲームについて話す
+level: elementary | 4
+role: Gamer friend | casual | ゲーム好きの友人。今遊んでいるゲーム、好きなジャンル、オンラインで一緒に遊ぶ予定を話す。
+goal: 好きなゲームについて話し、相手のおすすめを聞き、一緒に遊ぶ約束をする。
+fact: The friend is playing an open-world adventure game and a co-op survival game. They play online on Friday nights.
+fact: The friend loves Japanese RPGs.
+twist: The friend invites the learner to join their team online.
+twist: The friend asks how to say game terms in Japanese.
+cond: *favorite | 好きなゲームを話す
+cond: *recommend | おすすめを聞く
+cond: plan | 一緒に遊ぶ約束をする
+end: 遊ぶ約束ができたら終了。
+libs: social
+p: playing_now | 最近何のゲームしてる？ | What are you playing these days? | Any good games lately? |
+p: into_rpg | RPGが好きです。 | I'm really into RPGs. | I mostly play puzzle games. |
+p: co_op | 協力プレイできる？ | Can we play co-op? | What platform are you on? |
+p: join_friday | 金曜日に参加するよ。 | I'll join you on Friday. | Add me as a friend. |
+p: im_beginner_game | 初心者だけど大丈夫？ | I'm a beginner. Is that OK? | Go easy on me! |
+
+## trip-planning-friend
+title: 友人と週末旅行の計画を立てる
+level: intermediate | 6
+role: Travel buddy | casual | 旅行仲間。行き先、宿、予算、移動手段、やりたいことについて意見を出し合う。
+goal: 行き先・宿・移動手段・予算を相談し、お互いの希望を調整して計画を決める。
+fact: Options: a beach town 3 hours by car, or a mountain town with hot springs 2 hours by train. Budget 300 dollars each.
+fact: The friend wants to hike; the learner wants to relax and eat well. Hotel or cabin rental?
+twist: The friend can only leave on Saturday morning.
+twist: The cabin is cheaper but has no Wi-Fi.
+cond: *destination | 行き先を相談する
+cond: *lodging | 宿を決める
+cond: *budget | 予算を確認する
+cond: compromise | 希望を調整する
+end: 旅行の計画が決まったら終了。
+libs: repair, social
+p: weekend_getaway | 週末どこか行かない？ | How about a weekend getaway? | Let's get out of the city. |
+p: beach_or_mountains | 海と山、どっちがいい？ | Beach or mountains? | What are you in the mood for? |
+p: budget_each | 予算は1人300ドルくらいで。 | Let's keep it to about three hundred each. | What's your budget? |
+p: hot_spring | 温泉でのんびりしたいな。 | I'd love to relax in a hot spring. | Hiking in the morning, hot springs in the afternoon? |
+p: cabin_hotel | コテージとホテル、どっちにする？ | Should we get a cabin or a hotel? | The cabin has a kitchen. |
+p: lets_book | じゃあ予約しよう。 | Let's book it. | I'll make the reservation. |
+
+## hiking-friends
+title: 友人とハイキング中に会話する（休憩・道・体調）
+level: elementary | 5
+role: Hiking friend | casual | ハイキング仲間。ペース、休憩、道の分岐、景色、体調について話す。
+goal: ペースや休憩を相談し、道の分岐で確認し、景色について話す。
+fact: The trail is 10 km with a lake view at the top. They are halfway. The friend is fast.
+fact: A sign shows two routes: the steep route (1 km) or the easy route (2.5 km).
+twist: The learner's knee starts to hurt.
+twist: Clouds are coming in; the friend suggests turning back.
+cond: *pace | ペースや休憩を相談する
+cond: *route | 道を相談する
+cond: condition | 体調を伝える
+cond: enjoy | 景色について話す
+end: 頂上に着くか、引き返すことが決まったら終了。
+libs: social
+p: slow_down | ちょっとペースを落としてくれる？ | Could we slow down a bit? | You're so fast! |
+p: take_break | ちょっと休憩しよう。 | Let's take a quick break. | I need some water. |
+p: which_way | どっちの道にする？ | Which way should we go? | The steep one looks tough. |
+p: knee_hurts | 膝が少し痛くなってきた。 | My knee is starting to hurt. | I might need to go slow. |
+p: amazing_view | 景色すごいね！ | What an amazing view! | It was worth it. |
+p: turn_back | 天気が悪くなりそうだから戻ろう。 | Let's turn back before the weather gets worse. | Better safe than sorry. |
+
+## karaoke-night
+title: カラオケで友人と盛り上がる
+level: elementary | 4
+role: Friend at karaoke | casual | カラオケ好きの友人。曲を選び、順番を決め、デュエットを誘い、飲み物を注文する。
+goal: 歌う曲や順番を決め、デュエットに応じ、場を盛り上げる。
+fact: The karaoke box costs 8 dollars per person per hour; drinks ordered by phone in the room.
+fact: The friend likes 80s pop; the learner knows some English songs and J-pop.
+twist: The friend asks the learner to sing a Japanese song.
+twist: The friend wants to extend for one more hour.
+cond: *choose_song | 曲を選ぶ
+cond: *turns | 順番やデュエットを決める
+cond: order | 飲み物を注文する
+end: 楽しく数曲の計画が決まったら終了。
+libs: social
+p: what_sing | 何歌う？ | What are you going to sing? | Pick a song! |
+p: duet | 一緒に歌おうよ。 | Let's sing a duet. | Sing with me! |
+p: japanese_song | 日本の歌を歌うね。 | I'll sing a Japanese song. | You might know this one. |
+p: you_first | 先にどうぞ。 | You go first. | I need to warm up. |
+p: one_more_hour | もう1時間延長しよう。 | Let's stay another hour. | One more song! |
+
+## bbq-party
+title: BBQパーティーで手伝い・料理・会話をする
+level: elementary | 5
+role: BBQ host | casual | 庭でBBQを開いている友人。焼き加減、食べ物の好み、手伝い、他の客との会話を楽しむ。
+goal: 手伝いを申し出て、焼き加減や好みを伝え、他の客と会話する。
+fact: Burgers, hot dogs, grilled corn, veggie skewers. Drinks in the cooler. The host's neighbors and coworkers are there.
+fact: The learner brought a pasta salad.
+twist: The host asks the learner to watch the grill for a few minutes.
+twist: A guest asks if the learner has ever been to an American BBQ before.
+cond: *offer_help | 手伝いを申し出る
+cond: *preference | 好みを伝える
+cond: chat | 他の客と話す
+end: 手伝いと会話ができたら終了。
+libs: social
+p: brought_salad | パスタサラダを持ってきたよ。 | I brought a pasta salad. | Where should I put this? |
+p: need_help_bbq | 何か手伝おうか？ | Can I help with anything? | Need a hand? | Need a hand? は「手伝おうか？」。
+p: burger_done | ハンバーガーはよく焼きで。 | I'll have my burger well-done. | Medium is fine. |
+p: watch_grill | 焼き番してるよ。 | I'll keep an eye on the grill. | When should I flip them? |
+p: first_bbq | アメリカのBBQは初めてです。 | This is my first American barbecue. | Everything smells great. |
+
+## birthday-plan
+title: 友人のサプライズ誕生日会を計画する
+level: intermediate | 5
+role: Friend co-planning | casual | 一緒にサプライズを企画する友人。場所、日時、招待客、予算、秘密の守り方を相談する。
+goal: サプライズの日時・場所・役割分担・予算を決め、本人に気づかれない方法を相談する。
+fact: Friend Emma turns 30 next Saturday. Options: a restaurant private room (40 per person) or someone's apartment (cheaper, more work).
+fact: 12 guests. Someone needs to bring Emma without her knowing.
+twist: Emma almost finds out; they need a cover story.
+twist: The restaurant needs a deposit of 100 dollars by tomorrow.
+cond: *place_time | 場所と日時を決める
+cond: *roles | 役割を分担する
+cond: *secret | 秘密を守る方法を決める
+cond: budget | 予算を決める
+end: 計画と役割が決まったら終了。
+libs: repair, social
+p: surprise_party | エマにサプライズパーティーをしようよ。 | Let's throw Emma a surprise party. | Her 30th is next week. |
+p: where_have | どこでやる？ | Where should we have it? | My place could work. |
+p: bring_her | 誰がエマを連れてくる？ | Who's going to bring her? | Can you get her there by seven? |
+p: cover_story | 普通の夕食に行くって言おう。 | Let's tell her it's just a normal dinner. | We need a cover story. |
+p: cake_order | ケーキは私が注文するね。 | I'll order the cake. | I'll handle the decorations. |
+p: dont_tell | 絶対に言わないでね。 | Don't say a word to her. | Keep it a secret. |
+
+## wedding-guest
+title: 結婚式の披露宴で他のゲストと話す
+level: intermediate | 5
+role: Wedding guest at the same table | casual | 同じテーブルのゲスト。新郎新婦との関係、式の感想、遠方からの移動、ダンスについて話す。
+goal: 新郎新婦との関係を紹介し、式の感想を話し、テーブルの人と打ち解ける。
+fact: The wedding of the learner's coworker Ryan and his partner Sophie. The guest is Sophie's cousin from Canada.
+fact: The ceremony was outdoors; the speeches made people cry. Dancing starts after dinner.
+twist: The guest asks the learner to dance.
+twist: The guest asks about Japanese wedding customs (gifts of money).
+cond: *relation | 新郎新婦との関係を話す
+cond: *impression | 式の感想を話す
+cond: culture | 日本の結婚式について話す
+end: 和やかな会話ができたら終了。
+libs: social
+p: how_know_couple | 新郎新婦とはどういうご関係ですか？ | How do you know the couple? | Are you on the bride's side? |
+p: work_with_ryan | ライアンと同じ職場です。 | I work with Ryan. | We've been coworkers for three years. |
+p: beautiful_ceremony | 素敵な式でしたね。 | It was a beautiful ceremony. | The speeches were so moving. |
+p: japanese_wedding | 日本ではご祝儀としてお金を渡します。 | In Japan, guests give money in a special envelope. | It's a little different there. |
+p: dance_ok | 踊るのは苦手だけど、行きましょう！ | I'm not a great dancer, but let's go! | Maybe after one more drink. |
+
+## photo-club
+title: 写真サークルで作品について意見を交わす
+level: intermediate | 5
+role: Photo club member | casual | 写真サークルの仲間。作品の構図、光、編集について意見を言い、撮影会の計画を話す。
+goal: 自分の写真について説明し、他の作品に具体的な感想を伝え、次の撮影会を計画する。
+fact: The learner shares a night photo of a city street. Others comment on the composition and colors.
+fact: Next photo walk: the harbor at sunrise on Sunday.
+twist: A member suggests editing the photo to be less saturated.
+twist: A member asks what camera settings the learner used.
+cond: *describe_photo | 自分の写真を説明する
+cond: *feedback | 他の作品に感想を言う
+cond: plan | 撮影会を計画する
+end: 意見交換と次の予定が決まったら終了。
+libs: repair, social
+p: took_this | これは雨上がりの夜に撮りました。 | I took this on a rainy night. | I wanted to capture the reflections. |
+p: settings | シャッタースピードは1/30秒でした。 | The shutter speed was one-thirtieth of a second. | I used a tripod. |
+p: love_composition | 構図がいいですね。 | I love the composition. | The light is beautiful. |
+p: suggestion_photo | 少し明るくしてもいいかも。 | Maybe it could be a bit brighter. | Have you tried cropping it? |
+p: sunrise_walk | 日曜の朝、参加します。 | I'll join the sunrise walk on Sunday. | What time should we meet? |
+
+## music-lesson
+title: 楽器のレッスンで先生の指示を聞き、相談する
+level: intermediate | 5
+role: Guitar teacher | casual | ギターの先生。指の位置、リズム、練習方法を指示し、生徒の悩みを聞く。
+goal: 先生の指示を理解して演奏し、うまくいかない点を相談し、練習方法を確認する。
+fact: The learner is learning chord changes (G to C) and a strumming pattern. Fingertips hurt.
+fact: Teacher suggests practicing 15 minutes a day slowly with a metronome at 60 bpm.
+twist: The teacher asks the learner to play a song they like.
+twist: The teacher suggests changing the strings to lighter ones.
+cond: *follow | 指示を理解して演奏する
+cond: *problem | うまくいかない点を相談する
+cond: practice_plan | 練習方法を確認する
+end: 練習方法が決まったら終了。
+libs: repair
+p: chord_change | コードを素早く替えるのが難しいです。 | I'm having trouble changing chords quickly. | My fingers get stuck. |
+p: fingers_hurt | 指先が痛いです。 | My fingertips hurt. | Is that normal? |
+p: like_that | こんな感じですか？ | Like this? | Is my hand in the right position? |
+p: how_practice | 家ではどう練習すればいいですか？ | How should I practice at home? | How long each day? |
+p: want_play | この曲を弾けるようになりたいです。 | I want to be able to play this song. | Could we work on this one? |
+
+## art-class
+title: 美術教室で先生や仲間と作品について話す
+level: elementary | 4
+role: Art teacher | casual | 水彩画教室の先生。技法を教え、作品を褒めて助言する。
+goal: 技法について質問し、自分の作品について説明し、助言を受ける。
+fact: Today's subject: a still life with fruit. Technique: wet-on-wet for soft backgrounds; let layers dry before adding details.
+fact: The learner's colors are getting muddy.
+twist: The teacher asks the learner to describe what they want the painting to feel like.
+twist: A classmate asks the learner for advice.
+cond: *ask_technique | 技法を質問する
+cond: *describe | 自分の作品を説明する
+cond: accept_advice | 助言に反応する
+end: 助言を受けて作業を続けるところで終了。
+libs: repair, social
+p: colors_muddy | 色が濁ってしまいます。 | My colors keep getting muddy. | What am I doing wrong? |
+p: wait_dry | 乾くまで待つんですね。 | So I should wait until it dries? | How long does it take? |
+p: want_feel | 温かい雰囲気にしたいです。 | I want it to feel warm. | I'm going for a soft look. |
+p: thanks_advice | なるほど、やってみます。 | That makes sense. I'll try that. | Thanks for the tip. |
+
+## board-game-night
+title: ボードゲーム会でルールを確認しながら遊ぶ
+level: elementary | 4
+role: Board game host | casual | ボードゲーム会の主催者。ルールを説明し、手番や得点について確認に答える。
+goal: ルールを聞いて分からない点を確認し、手番で行動を伝え、ゲームを楽しむ。
+fact: The game is a trading and building game; each turn: roll dice, collect resources, trade, build. First to 10 points wins.
+fact: The host explains quickly; the learner needs clarification about trading.
+twist: Another player offers a trade to the learner.
+twist: The learner wins (or loses) and comments on the game.
+cond: *rules | ルールを確認する
+cond: *turn | 自分の手番で行動を伝える
+cond: trade | 交換の交渉をする
+end: ゲームの終わりにコメントしたら終了。
+libs: repair, social
+p: rules_again | もう一度ルールを説明してもらえますか？ | Could you explain the rules again? | So how do you get points? |
+p: my_turn | 私の番ですか？ | Is it my turn? | Who's next? |
+p: trade_offer | 木2つと羊1つを交換しない？ | I'll trade you two wood for one sheep. | Anyone have brick? |
+p: no_deal_game | うーん、それはやめておきます。 | Hmm, no deal. | Maybe next turn. |
+p: good_game | いい試合だった！ | Good game! | That was so much fun. |
+
+## camping-checkin
+title: キャンプ場の受付でルールと設備を確認する
+level: elementary | 5
+role: Campground host | casual | キャンプ場の管理人。区画、焚き火のルール、静かな時間、クマ対策、設備の場所を説明する。
+goal: 予約を確認して区画を受け取り、焚き火や静かな時間などのルールと設備の場所を確認する。
+fact: Site 24, near the lake. Quiet hours 10 p.m. to 7 a.m. Campfires only in fire rings; firewood 8 dollars a bundle (no outside wood).
+fact: Food must be stored in bear boxes. Showers are coin-operated (25 cents for 3 minutes). Check-out by noon.
+twist: There is a fire ban today due to dry weather.
+twist: The learner's site is flooded; the host offers another site.
+cond: *checkin | 予約を確認して受付する
+cond: *rules | 焚き火などのルールを確認する
+cond: facilities | 設備の場所を確認する
+end: 区画とルールを理解したら終了。
+libs: repair, pay
+p: reservation_camp | 2泊の予約をしているアリマです。 | Hi, we have a reservation for two nights under Arima. | Checking in for site 24. |
+p: campfire_ok | 焚き火はできますか？ | Are campfires allowed? | Where can we buy firewood? |
+p: bears_store | 食料はどこに保管すればいいですか？ | Where should we store our food? | Are there bears around here? |
+p: showers_where | シャワーはどこですか？ | Where are the showers? | Do we need coins? |
+p: quiet_hours | 静かにする時間は何時からですか？ | What are the quiet hours? | Can we play music? |
+
+## golf-course
+title: ゴルフ場でスタート時間を確認し、同伴者と話す
+level: intermediate | 5
+role: Golf course starter and playing partner | casual | ゴルフ場のスターター兼同伴プレーヤー。ティータイム、カートの使い方、コースの注意、スコアについて話す。
+goal: ティータイムとルールを確認し、同伴者と挨拶してラウンド中の会話をする。
+fact: Tee time 8:20; the learner is paired with two locals. Carts must stay on the path on hole 7. Pace of play: 4 hours 15 minutes.
+fact: Rental clubs 45 dollars. The course has water on the right of hole 3.
+twist: The group behind is faster; the partner suggests letting them play through.
+twist: The partner asks the learner's handicap.
+cond: *checkin | 受付とティータイムを確認する
+cond: *rules | コースのルールを確認する
+cond: chat | 同伴者と会話する
+end: ラウンドの準備と会話ができたら終了。
+libs: repair, social
+p: tee_time | 8時20分のティータイムです。 | We have an 8:20 tee time. | I'm checking in for 8:20. |
+p: rent_clubs | クラブを借りたいです。 | I'd like to rent clubs. | Do you have right-handed clubs? |
+p: handicap | ハンディは20くらいです。 | My handicap is around twenty. | I'm not very good! |
+p: nice_shot | ナイスショット！ | Nice shot! | Great putt! |
+p: play_through | 後ろの組を先に行かせましょうか。 | Should we let them play through? | They seem faster. |
+
+## ski-resort
+title: スキー場でリフト券とレンタル、レッスンを手配する
+level: intermediate | 6
+role: Ski resort rental and ticket staff | casual | スキー場の窓口係。リフト券の種類、レンタルのサイズ、レッスン、コースの難易度を案内する。
+goal: リフト券とレンタル用品を選び、サイズを伝え、レッスンやコースについて確認する。
+fact: Day lift ticket 119 dollars, afternoon 89. Ski rental package 55 (skis, boots, poles); helmet 15. Group lesson 2 hours 99, 10 a.m. and 1 p.m.
+fact: Rental needs height, weight, shoe size, and ability level. Green circle easy, blue square intermediate, black diamond difficult.
+twist: The morning lesson is full.
+twist: The staff asks about ability level to set the bindings.
+cond: *ticket | リフト券を選ぶ
+cond: *rental | レンタルとサイズを伝える
+cond: *lesson | レッスンを申し込むか決める
+cond: courses | コースについて確認する
+end: リフト券とレンタルの準備ができたら終了。
+libs: repair, pay
+p: lift_ticket | 1日券を1枚ください。 | One full-day lift ticket, please. | How much is a half day? |
+p: rent_package | スキーのレンタルセットをお願いします。 | I'd like to rent a ski package. | Do I need a helmet? |
+p: size_info | 身長170センチ、体重65キロ、靴は26センチです。 | I'm 170 centimeters, 65 kilos, and my shoe size is 26. | I'm not sure of my US size. |
+p: ability | 中級者です。 | I'm an intermediate skier. | I'm a beginner. |
+p: book_lesson | 午後のレッスンに申し込みたいです。 | I'd like to sign up for the afternoon lesson. | Is there space? |
+p: easy_runs | 初心者向けのコースはどこですか？ | Where are the easy runs? | Which lift should I take? |
+
+## workshop-pottery
+title: 陶芸のワークショップに参加する
+level: elementary | 4
+role: Pottery workshop instructor | casual | 陶芸教室の講師。ろくろの使い方を説明し、焼き上がりや受け取りについて案内する。
+goal: 講師の指示に従い、うまくいかないことを伝え、焼き上がりと受け取り方法を確認する。
+fact: 2-hour wheel-throwing class, 65 dollars. Pieces are fired and glazed; ready for pickup in 3 weeks. Shipping is possible for 15 dollars.
+fact: Keep hands wet; center the clay first.
+twist: The learner's bowl collapses; the instructor helps restart.
+twist: The learner is leaving the city in 2 weeks and asks about shipping.
+cond: *follow | 指示に従う
+cond: *problem | うまくいかないことを伝える
+cond: pickup | 受け取り方法を確認する
+end: 作品が形になり、受け取り方法が決まったら終了。
+libs: repair, polite
+p: collapsed | 形が崩れてしまいました。 | Oh no, it collapsed. | Can I start over? |
+p: more_water | 水をもっとつけるんですね。 | So I need more water? | Like this? |
+p: what_color | 色は選べますか？ | Can I choose the glaze color? | What colors are there? |
+p: ship_pottery | 送ってもらえますか？ | Could you ship it to me? | I won't be here in three weeks. |
+
+## podcast-chat
+title: おすすめのポッドキャストや動画について話す
+level: beginner | 3
+role: Friend | casual | 友人。最近聞いているポッドキャストや見ている動画チャンネルを紹介し合う。
+goal: 自分が聞いている物を紹介し、相手のおすすめを聞く。
+fact: The friend listens to a true-crime podcast and a comedy show during their commute.
+fact: The learner uses English podcasts for learning.
+twist: The friend asks which podcasts are good for English learners.
+twist: The friend recommends an episode.
+cond: *share | 自分の好きな物を紹介する
+cond: *ask | 相手のおすすめを聞く
+end: おすすめを交換したら終了。
+libs: social
+p: listen_commute | 通勤中にポッドキャストを聞いています。 | I listen to podcasts on my commute. | I've been watching a cooking channel. |
+p: for_learning | 英語の勉強用に聞いています。 | I listen to them to practice English. | I use them for listening practice. |
+p: what_recommend | 何かおすすめある？ | Do you have any recommendations? | What are you listening to? |
+p: send_link | リンク送って。 | Send me the link. | I'll check it out. |
+
+## charity-run
+title: チャリティーランの受付と当日の会話
+level: elementary | 4
+role: Race volunteer | casual | マラソン大会のボランティア。ゼッケンの受け取り、荷物預け、スタート位置、給水所を案内する。
+goal: ゼッケンを受け取り、荷物預けやスタート位置、コースの給水所を確認する。
+fact: 10K charity run. Bib pickup at the tent with ID; T-shirt sizes S-XL. Bag check is free. Start corrals by pace: under 50 minutes, 50-60, over 60.
+fact: Water stations at 3K, 6K, and 9K. Start at 8:00 sharp.
+twist: The learner's T-shirt size is out.
+twist: The volunteer asks the learner's expected finish time.
+cond: *bib | ゼッケンを受け取る
+cond: *bag | 荷物預けを確認する
+cond: start | スタート位置を確認する
+end: 準備が整ったら終了。
+libs: repair
+p: pick_up_bib | ゼッケンを受け取りに来ました。 | I'm here to pick up my bib. | Here's my ID. |
+p: tshirt_size | Tシャツはまだ取り換えられますか？ | Could I swap my T-shirt size? | Do you have a medium? |
+p: bag_check | 荷物はどこで預けますか？ | Where's the bag check? | Is it free? |
+p: which_corral | どこからスタートすればいいですか？ | Which corral should I start in? | I'll probably finish in about an hour. |
+
+## escape-room
+title: 脱出ゲームで仲間と協力して謎を解く
+level: intermediate | 5
+role: Teammate in an escape room | casual | 脱出ゲームの仲間。手がかりを共有し、アイデアを出し、残り時間を気にする。
+goal: 見つけた手がかりを説明し、アイデアを出し合い、ヒントを頼むか判断する。
+fact: 60-minute room themed as a detective's office. Clues: a locked drawer (4-digit code), a map with circled cities, a clock stopped at 3:15.
+fact: Teams can ask for 3 hints.
+twist: The team is stuck with 10 minutes left.
+twist: The learner finds a hidden key behind a painting.
+cond: *share_clue | 手がかりを説明する
+cond: *idea | アイデアを出す
+cond: hint | ヒントを頼むか判断する
+end: 謎が解けるか時間切れになったら終了。
+libs: social
+p: found_something | これ見つけた！ | Hey, I found something! | Look at this! |
+p: maybe_code | 時計の3時15分が暗証番号かも。 | Maybe the code is 0315 from the clock. | What if it's the numbers on the map? |
+p: try_it | 試してみよう。 | Let's try it. | Worth a shot. |
+p: ask_hint | ヒントを頼もうか。 | Should we ask for a hint? | We only have ten minutes left. |
+p: we_did_it | やった、開いた！ | Yes! It opened! | We did it! |
+
+## gardening-community
+title: 市民農園で隣の区画の人と話す
+level: elementary | 4
+role: Community garden member | casual | 市民農園の常連。育てている野菜、水やり、虫対策、収穫のおすそ分けを話す。
+goal: 育てている物について話し、育て方のアドバイスをもらい、収穫物の交換を楽しむ。
+fact: The member grows tomatoes, zucchini, and herbs. Water early in the morning; marigolds help keep pests away.
+fact: The learner is growing shiso and cucumbers for the first time.
+twist: The member offers extra zucchini.
+twist: The member asks what shiso is.
+cond: *share | 育てている物を話す
+cond: *advice | アドバイスをもらう
+cond: exchange | おすそ分けをする
+end: 会話とおすそ分けができたら終了。
+libs: social
+p: growing_what | 何を育てているんですか？ | What are you growing? | Your tomatoes look great. |
+p: first_time_garden | 野菜作りは初めてです。 | This is my first time growing vegetables. | Any tips? |
+p: bugs | 虫に食べられてしまいます。 | Bugs keep eating my leaves. | How do you deal with pests? |
+p: shiso_is | しそは日本のハーブです。 | Shiso is a Japanese herb. | It's great with sushi. |
+p: take_some | よかったら少しどうぞ。 | Would you like some? | Please take a few. |
+
+## dance-class
+title: ダンス教室で先生やパートナーと話す
+level: elementary | 4
+role: Salsa instructor | casual | サルサ教室の先生。ステップを教え、パートナーの交代を指示し、初心者を励ます。
+goal: ステップについて質問し、パートナーに挨拶して練習し、うまくいかない点を伝える。
+fact: Beginner salsa: basic step (1-2-3, 5-6-7), right turn. Partners rotate every 2 minutes.
+fact: Social dance after class; no partner needed.
+twist: The learner steps on the partner's foot and apologizes.
+twist: The instructor asks the learner to demonstrate.
+cond: *ask_step | ステップについて質問する
+cond: *partner | パートナーとやり取りする
+cond: feedback | うまくいかない点を伝える
+end: 練習を楽しめたら終了。
+libs: repair, social
+p: count_again | カウントをもう一度お願いします。 | Could you count it again? | Which foot do I start with? |
+p: nice_to_dance | よろしくお願いします。 | Hi, nice to dance with you. | I'm new, so be patient with me! |
+p: sorry_foot | ごめんなさい、足を踏んじゃいました！ | Sorry, I stepped on your foot! | Oops, my bad. |
+p: turn_confusing | ターンがよく分かりません。 | I'm confused about the turn. | Could you show me slowly? |
+
+## museum-member-event
+title: 美術館の会員向けイベントで他の参加者と話す
+level: advanced | 5
+role: Fellow museum member | casual | アート好きの参加者。展示の感想、好きな作家、他の美術館のおすすめについて話す。
+goal: 展示について具体的に感想を述べ、相手の意見に質問し、好きな作家や美術館について話す。
+fact: The event is a members' preview of a contemporary photography exhibition with wine.
+fact: The member loves abstract art and has visited museums in Tokyo.
+twist: The member asks which piece the learner would take home.
+twist: The member disagrees about one work.
+cond: *impression | 展示の感想を述べる
+cond: *ask | 相手に質問する
+cond: recommend | おすすめを話す
+end: 意見交換ができたら終了。
+libs: social
+p: what_think_show | 展示はどう思いますか？ | What do you think of the exhibition? | Have you seen the room upstairs? |
+p: struck_me | 光の使い方が印象的でした。 | The use of light really struck me. | That portrait stayed with me. |
+p: take_home | 持って帰るなら、あの海の写真です。 | If I could take one home, it'd be the ocean photo. | Tough choice! |
+p: tokyo_museum | 東京の森美術館はおすすめです。 | I'd recommend the Mori Art Museum in Tokyo. | Have you been to Naoshima? |
+
+## volunteer-animal-shelter
+title: 動物保護施設でボランティアの説明を受ける
+level: elementary | 4
+role: Shelter staff | casual | 保護施設のスタッフ。犬の散歩や猫の世話の手順、安全ルールを説明する。
+goal: 作業の手順と安全ルールを聞き取り、分からない点を質問する。
+fact: Volunteers walk dogs for 20 minutes each on the trail; use the color code on the kennel (green easy, red staff only). Wash hands between animals.
+fact: Cats: clean litter, refill water, socialize gently.
+twist: A dog pulls hard; the staff gives tips.
+twist: The staff asks if the learner wants to foster a kitten.
+cond: *understand | 手順を確認する
+cond: *safety | 安全ルールを確認する
+cond: question | 質問する
+end: 作業を始める準備ができたら終了。
+libs: repair
+p: what_do_first | 最初に何をすればいいですか？ | What should I do first? | Where do I start? |
+p: color_code | 赤い札の犬は散歩しなくていいんですね。 | So I shouldn't walk the dogs with red tags? | What does yellow mean? |
+p: pulls_hard | この犬、すごく引っ張ります。 | This dog pulls really hard. | Any tips? |
+p: foster | 一時預かりについて教えてください。 | Could you tell me more about fostering? | How long would it be? |
+
+## fishing-shop
+title: 釣具店で釣り許可証と道具、釣り場について聞く
+level: intermediate | 5
+role: Bait and tackle shop owner | casual | 釣具店の店主。釣り許可証、初心者向けの道具、エサ、釣れるポイントとルールを教える。
+goal: 釣りに必要な許可証と道具を確認し、釣れる場所やルールを聞いて準備する。
+fact: A fishing license is required: 1-day 18 dollars, 7-day 35 for non-residents. Beginner rod and reel set 45; rental 15 per day.
+fact: Bait: worms or minnows. Good spot: the pier at Willow Lake early morning. Size limit for bass: 30 cm; catch-and-release in the north pond.
+twist: The owner offers a free map of fishing spots.
+twist: The owner warns that the pier is closed for repairs this week.
+cond: *license | 許可証について確認する
+cond: *gear | 道具とエサを選ぶ
+cond: *spot_rules | 釣り場とルールを確認する
+end: 必要な物と釣り場が分かったら終了。
+libs: repair, pay
+p: need_license | 釣りの許可証は必要ですか？ | Do I need a fishing license? | Can I buy one here? |
+p: beginner_gear | 初心者用の道具を探しています。 | I'm looking for some beginner gear. | Can I rent a rod? |
+p: which_bait | どのエサがいいですか？ | Which bait would you recommend? | What are they biting on? | biting on は「（魚が）食いついている」。
+p: good_spot | どこがよく釣れますか？ | Where's a good spot to fish? | What time is best? |
+p: size_limit | 持ち帰れる大きさの決まりはありますか？ | Is there a size limit? | Do I have to release them? |
+
+## potluck-dinner
+title: 持ち寄りパーティーで料理を説明し、他の料理について話す
+level: elementary | 4
+role: Potluck guest | casual | 持ち寄りパーティーの参加者。各自の料理について聞き、材料や作り方、アレルギーを確認する。
+goal: 自分の持ってきた料理を説明し、他の人の料理について質問し、材料を確認する。
+fact: The learner brought chicken teriyaki. Other dishes: a lentil salad (vegan), mac and cheese, brownies with walnuts.
+fact: The guest has a nut allergy and is curious about teriyaki sauce.
+twist: The guest asks for the teriyaki recipe.
+twist: Someone asks the learner to label the dish with ingredients.
+cond: *explain_dish | 自分の料理を説明する
+cond: *ask_others | 他の料理について質問する
+cond: ingredients | 材料やアレルギーを確認する
+end: 料理について話が弾んだら終了。
+libs: social
+p: i_made | 照り焼きチキンを作ってきました。 | I made chicken teriyaki. | It's a Japanese dish. |
+p: teriyaki_sauce | 醤油とみりんと砂糖で作ったタレです。 | The sauce is soy sauce, mirin, and sugar. | It's sweet and salty. |
+p: who_made | このサラダは誰が作ったの？ | Who made this salad? | This is delicious! |
+p: has_nuts | これにナッツは入っていますか？ | Does this have nuts in it? | Is this vegan? |
+p: share_recipe | レシピを送りますね。 | I'll send you the recipe. | It's really easy. |
