@@ -59,3 +59,10 @@ echo "  AI:         ${AI}（bedrock = Amazon Nova + Amazon Transcribe / stub = �
 echo "  サーバー:   $(aws ec2 describe-instances --instance-ids "$INSTANCE" --query 'Reservations[0].Instances[0].InstanceType' --output text)"
 echo "  稼働時間:   毎日 ${START_HOUR:-6}:00〜${STOP_HOUR:-20}:00 JST（時間外は自動停止）"
 echo "  バックアップ: 毎日 19:30 JST"
+
+# 稼働時間外に更新した場合は、終わったら止める（次の自動起動まで課金しない）
+H=$(TZ=Asia/Tokyo date +%-H)
+if [ "$H" -lt "${START_HOUR:-6}" ] || [ "$H" -ge "${STOP_HOUR:-20}" ]; then
+  aws ec2 stop-instances --instance-ids "$INSTANCE" >/dev/null
+  echo "  ※ 稼働時間外のためサーバーを停止しました。次は ${START_HOUR:-6}:00 に自動で起動します"
+fi
