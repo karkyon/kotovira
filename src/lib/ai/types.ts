@@ -17,6 +17,8 @@ export type MemoryCtx = { type: string; content: string; example?: string | null
 export type ConverseInput = {
   scenario: ScenarioCtx; state: SlotState; variant: Variant; memories: MemoryCtx[];
   history: Turn[]; userUtterance: string; kind: "start" | "answer" | "repeat"; slow: boolean;
+  /** 学習者のレベル（設定画面）。話し方の難しさを変える */
+  level?: string;
 };
 export type ConverseOutput = {
   replyText: string; replyTranslation: string; statePatch: Partial<SlotState>; intent: string;
@@ -35,10 +37,23 @@ export type ReviewOutput = {
   nextPractice: string[];
 };
 
+/** 言い回しの多様化：同じ意図の別表現 */
+export type Variation = { text: string; nuance: string; note: string };
+export type ParaphraseInput = { english: string; japanese: string; known: string[]; scene: string };
+/** 英→日（中級・上級）：学習者の日本語訳の採点 */
+export type JudgeInput = { english: string; reference: string; answer: string };
+export type JudgeOutput = { score: number; verdict: "perfect" | "understood" | "retry"; comment: string };
+/** 単語タップ：文脈での意味 */
+export type ExplainInput = { word: string; sentence: string };
+export type ExplainOutput = { meaning: string; note: string };
+
 export interface LlmProvider {
   readonly name: string;
   converse(input: ConverseInput): Promise<{ output: ConverseOutput; usage: Usage }>;
   review(input: ReviewInput): Promise<{ output: ReviewOutput; usage: Usage }>;
+  paraphrase(input: ParaphraseInput): Promise<{ output: Variation[]; usage: Usage }>;
+  judgeTranslation(input: JudgeInput): Promise<{ output: JudgeOutput; usage: Usage }>;
+  explainWord(input: ExplainInput): Promise<{ output: ExplainOutput; usage: Usage }>;
 }
 
 export interface SttProvider {

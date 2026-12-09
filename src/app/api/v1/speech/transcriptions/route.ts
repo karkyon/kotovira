@@ -9,7 +9,7 @@ const MAX_SEC = 30;
 export const POST = authed(async (req, { user, requestId }) => {
   const fd = await req.formData();
   const file = fd.get("audio");
-  const language = String(fd.get("language") ?? "en-US");
+  const language = ["en-US", "en-GB", "en-AU", "ja-JP"].includes(String(fd.get("language"))) ? String(fd.get("language")) : "en-US";
   const durationSec = Number(fd.get("durationSec") ?? 0);
   const expectedText = fd.get("expectedText") ? String(fd.get("expectedText")).slice(0, 300) : undefined;
   if (!(file instanceof Blob)) throw new ApiError("VALIDATION_ERROR", "音声がありません。");

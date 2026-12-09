@@ -135,6 +135,7 @@ model Phrase {
   tags         String[]
   scenario     Scenario @relation(fields: [scenarioId], references: [id], onDelete: Cascade)
   attempts     PhraseAttempt[]
+  variation    PhraseVariation?
 
   @@index([scenarioId, intent])
   @@map("phrases")
@@ -276,4 +277,15 @@ model AuditEvent {
 
   @@index([userId, createdAt])
   @@map("audit_events")
+}
+
+/// 言い回しの多様化：AIが作った別表現（フレーズごとに1回だけ生成して全ユーザーで共有）
+model PhraseVariation {
+  phraseId   String   @id @map("phrase_id") @db.Uuid
+  variations Json     @default("[]")
+  model      String
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz
+  phrase     Phrase   @relation(fields: [phraseId], references: [id], onDelete: Cascade)
+
+  @@map("phrase_variations")
 }

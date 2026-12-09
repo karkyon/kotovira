@@ -58,7 +58,7 @@ aws iam put-role-policy --role-name "$ROLE" --policy-name ${NAME}-app --policy-d
    {\"Effect\":\"Allow\",\"Action\":[\"s3:PutObject\",\"s3:GetObject\",\"s3:ListBucket\"],\"Resource\":[\"arn:aws:s3:::${BUCKET}\",\"arn:aws:s3:::${BUCKET}/*\"]},
    {\"Effect\":\"Allow\",\"Action\":[\"ssm:GetParameter\",\"ssm:GetParameters\"],\"Resource\":\"arn:aws:ssm:${REGION}:${ACCOUNT}:parameter/kotovira/*\"},
    {\"Effect\":\"Allow\",\"Action\":[\"bedrock:InvokeModel\",\"bedrock:InvokeModelWithResponseStream\"],\"Resource\":[\"arn:aws:bedrock:*::foundation-model/amazon.nova-*\",\"arn:aws:bedrock:*:${ACCOUNT}:inference-profile/*amazon.nova-*\"]},
-   {\"Effect\":\"Allow\",\"Action\":[\"transcribe:StartStreamTranscription\"],\"Resource\":\"*\"}]}"
+   {\"Effect\":\"Allow\",\"Action\":[\"transcribe:StartStreamTranscription\",\"polly:SynthesizeSpeech\"],\"Resource\":\"*\"}]}"
 if ! aws iam get-instance-profile --instance-profile-name "$ROLE" >/dev/null 2>&1; then
   aws iam create-instance-profile --instance-profile-name "$ROLE" >/dev/null
   aws iam add-role-to-instance-profile --instance-profile-name "$ROLE" --role-name "$ROLE"

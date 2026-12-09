@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { api } from "@/lib/client";
+import { api, configureVoice } from "@/lib/client";
 import { ErrorBox, Icon, Loading, Sheet, Switch } from "@/components/ui";
 
 type Prefs = { targetLanguage: string; supportLanguage: string; level: string; dailyMinutes: number; voiceEnabled: boolean; showTranslation: boolean; slowSpeech: boolean; accent: string; feedbackMode: string; storeAudio: boolean; memoryEnabled: boolean; historyRetention: string; dailyLimitJpy: number; monthlyLimitJpy: number; sessionMinutes: number };
@@ -53,7 +53,7 @@ export default function Settings() {
         <div className="list">
           <Select icon="globe" label="学習する言語" value={p.targetLanguage} options={[["en-US", "英語"]]} onChange={(v) => set("targetLanguage", v)} />
           <Select icon="tr" label="補助言語" value={p.supportLanguage} options={[["ja-JP", "日本語"]]} onChange={(v) => set("supportLanguage", v)} />
-          <Select icon="meter" label="レベル" value={p.level} options={[["beginner", "初級"], ["elementary", "初中級"], ["intermediate", "中級"], ["advanced", "上級"]]} onChange={(v) => set("level", v)} />
+          <Select icon="meter" label="レベル" value={p.level === "elementary" ? "beginner" : p.level} options={[["beginner", "初級"], ["intermediate", "中級"], ["advanced", "上級"]]} onChange={(v) => { set("level", v); configureVoice({ level: v }); }} />
           <Select icon="clock" label="1日の目標" value={p.dailyMinutes} options={[[3, "3分"], [5, "5分"], [10, "10分"], [15, "15分"]]} onChange={(v) => set("dailyMinutes", v)} />
         </div>
         <p className="small muted" style={{ margin: "6px 4px 0" }}>英語以外の言語は今後追加予定です。</p>
@@ -62,7 +62,7 @@ export default function Settings() {
           {tog("vol", "AIの音声", "オフにすると字幕だけで会話", "voiceEnabled")}
           {tog("tr", "字幕に日本語訳", "会話中に訳を表示", "showTranslation")}
           {tog("slow", "ゆっくり話す", "AIの話す速さを少し落とす", "slowSpeech")}
-          <Select icon="globe" label="アクセント" value={p.accent} options={[["en-US", "アメリカ英語"], ["en-GB", "イギリス英語"], ["en-AU", "オーストラリア英語"]]} onChange={(v) => set("accent", v)} />
+          <Select icon="globe" label="アクセント" value={p.accent} options={[["en-US", "アメリカ英語"], ["en-GB", "イギリス英語"], ["en-AU", "オーストラリア英語"]]} onChange={(v) => { set("accent", v); configureVoice({ accent: v }); }} />
           <Select icon="bulb" label="訂正のタイミング" value={p.feedbackMode} options={[["after_session", "会話後にまとめて"], ["after_turn_if_asked", "求めたときだけ"]]} onChange={(v) => set("feedbackMode", v)} />
         </div>
         <div className="sec"><h3>記憶とシーン</h3></div>

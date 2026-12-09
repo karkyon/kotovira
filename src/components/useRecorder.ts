@@ -107,11 +107,11 @@ export function useRecorder() {
   return { state, sec, start, stop, cancel, setState };
 }
 
-export async function transcribe(blob: Blob, durationSec: number, expectedText?: string) {
+export async function transcribe(blob: Blob, durationSec: number, expectedText?: string, language = "en-US") {
   const { api } = await import("@/lib/client");
   const fd = new FormData();
   fd.append("audio", blob, "speech.wav");
-  fd.append("language", "en-US");
+  fd.append("language", language);
   fd.append("durationSec", String(Math.round(durationSec * 10) / 10));
   if (expectedText) fd.append("expectedText", expectedText);
   return api<{ text: string; confidence: number; lowConfidence: boolean }>("/speech/transcriptions", { method: "POST", body: fd });

@@ -17,6 +17,8 @@ const nextConfig: NextConfig = {
   output: "standalone",
   poweredByHeader: false,
   serverExternalPackages: ["@node-rs/argon2"],
+  // 単語タップ辞書のデータ（data/ejdict.tsv.gz）を standalone 出力に含める
+  outputFileTracingIncludes: { "/api/**/*": ["./data/ejdict.tsv.gz"] },
   async headers() {
     return [
       {

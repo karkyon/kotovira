@@ -14,10 +14,10 @@ Bedrock 利用確認 → S3バックアップ → IAMロール → セキュリ�
 ```bash
 curl -fsSL https://raw.githubusercontent.com/karkyon/kotovira/feature/app-mvp/deploy/aws/update.sh -o update.sh && bash update.sh
 ```
-IAM権限・AI設定・自動起動停止を最新にし、サーバー上で最新コードを取得して再ビルド・再起動、最後にインスタンスタイプを `TARGET_TYPE`（既定 t4g.micro）に変更します。データ（DB）はそのままです。
+IAM権限・AI設定・自動起動停止を最新にし、サーバー上で最新コードを取得して再ビルド・再起動・シーンライブラリ（300シーン）の取り込み、最後にインスタンスタイプを `TARGET_TYPE`（既定 t4g.micro）に変更します。データ（DB）はそのままです。
 
 ### AI（Amazon Bedrock）
-- 既定は `AI_PROVIDER=bedrock`：会話・レビューは Amazon Nova Lite（`amazon.nova-lite-v1:0`、東京リージョン内で処理）、文字起こしは Amazon Transcribe（ストリーミング）。
+- 既定は `AI_PROVIDER=bedrock`：会話・レビューは Amazon Nova Lite（`amazon.nova-lite-v1:0`、東京リージョン内で処理）、文字起こしは Amazon Transcribe（ストリーミング）、読み上げは Amazon Polly（ニューラル音声）。詳しくは [levels.md](levels.md)。
 - 認証は EC2 の IAM ロール（APIキー不要）。コンテナから認証情報を取れるよう IMDSv2 のホップ数を 2 にしています。
 - 他社モデル（Claude など）は AWS Marketplace 経由の課金で、プロモーションクレジットや無料プランの対象外になり得るため使いません。
 - 料金の目安（単価は env `BEDROCK_PRICE_IN_PER_M` / `BEDROCK_PRICE_OUT_PER_M` / `TRANSCRIBE_PRICE_PER_MIN` で調整）: Nova Lite は1会話あたり 0.1円未満。Transcribe は 1回の録音ごとに最低15秒分（約 USD 0.006）かかり、AI費用の大半を占めます。

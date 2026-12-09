@@ -1,4 +1,6 @@
-import type { ConverseInput, ConverseOutput, LlmProvider, ReviewInput, ReviewOutput, SttProvider, Usage, Variant, ScenarioCtx } from "./types";
+import type { ConverseInput, ConverseOutput, ExplainInput, JudgeInput, LlmProvider, ParaphraseInput, ReviewInput, ReviewOutput, SttProvider, Usage, Variant, ScenarioCtx } from "./types";
+import { judgeJapanese, paraphraseRules } from "../language-rules";
+import { lookup } from "../dictionary";
 import { GREETINGS, KB, SCENE_GREETINGS, TWISTS, parseNumber, type SlotKb } from "./stub-kb";
 
 const usage = (operation: string, i: number, o: number): Usage => ({ provider: "stub", model: "stub-1", operation, inputUnits: i, outputUnits: o, costUsd: 0.0002 });
@@ -142,6 +144,16 @@ export class StubLlm implements LlmProvider {
     return { replyText: t[0], replyTranslation: t[1], statePatch: state, intent, shouldEnd: end, hints, suggestion, feedbackFlags: flags };
   }
 
+  async paraphrase(input: ParaphraseInput) {
+    return { output: paraphraseRules(input.english, input.known), usage: usage("paraphrase", input.english.length, 0) };
+  }
+  async judgeTranslation(input: JudgeInput) {
+    return { output: judgeJapanese(input.reference, input.answer), usage: usage("judge", input.answer.length, 0) };
+  }
+  async explainWord(input: ExplainInput) {
+    const e = lookup(input.word)[0];
+    return { output: { meaning: e?.senses[0] ?? "（辞書に見つかりませんでした）", note: "スタブAIのため辞書の最初の意味を表示しています。" }, usage: usage("explain", input.word.length, 0) };
+  }
   async review(input: ReviewInput): Promise<{ output: ReviewOutput; usage: Usage }> {
     const { scenario, state, turns } = input;
     const userTurns = turns.filter((t) => t.speaker === "user").map((t) => t.text);

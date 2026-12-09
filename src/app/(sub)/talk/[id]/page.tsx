@@ -1,7 +1,8 @@
 "use client";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useRef, useState } from "react";
-import { api, ClientError, speak, stopSpeak, uid } from "@/lib/client";
+import { api, baseRate, ClientError, configureVoice, speak, stopSpeak, uid } from "@/lib/client";
+import { PronSheet, TapText, WordSheet } from "@/components/LangTools";
 import { ErrorBox, Icon, Loading, Sheet, Wave } from "@/components/ui";
 import { transcribe, useRecorder } from "@/components/useRecorder";
 
@@ -13,7 +14,10 @@ type Conv = {
   hints: string[]; suggestion: string | null; shouldEnd: boolean; remainingSec: number; hintCount: number;
 };
 type St = "idle" | "ai" | "rec" | "stt" | "confirm" | "sending" | "text" | "error";
-const LV: Record<string, string> = { beginner: "初級", elementary: "初中級", intermediate: "中級", advanced: "上級" };
+const LV: Record<string, string> = { beginner: "初級", elementary: "初級", intermediate: "中級", advanced: "上級" };
+const STOP = new Set("i you he she it we they a an the to of for and or but in on at by with from is are am was were be been do does did have has had can could would will shall should may might must please my your me us our this that there here what how so just".split(" "));
+/** 上級のヒント：例文そのものではなく、中身の単語だけ */
+const keywords = (s: string) => [...new Set(s.toLowerCase().replace(/[^a-z' ]/g, " ").split(/\s+/).filter((w) => w.length > 2 && !STOP.has(w)))].slice(0, 4);
 
 function Talk() {
   const { id } = useParams<{ id: string }>();
@@ -31,6 +35,10 @@ function Talk() {
   const [slow, setSlow] = useState(false);
   const [voice, setVoice] = useState(true);
   const [sheet, setSheet] = useState<null | "end" | "mic">(null);
+  const [level, setLevel] = useState("beginner");
+  const [word, setWord] = useState<{ w: string; s: string } | null>(null);
+  const [pron, setPron] = useState<string | null>(null);
+  const [revealed, setRevealed] = useState<Set<number>>(new Set());
   const [remain, setRemain] = useState(0);
   const [netErr, setNetErr] = useState<string | null>(null);
   const pending = useRef<{ text: string; kind: "answer" | "repeat"; key: string; confidence?: number; inputSeconds?: number } | null>(null);
@@ -42,15 +50,19 @@ function Talk() {
   const say = useCallback((text: string, rate?: number) => {
     if (!voice) return;
     setSt((s) => (s === "text" ? s : "ai"));
-    const ok = speak(text, { rate: rate ?? (slow ? 0.75 : 1), onEnd: () => setSt((s) => (s === "ai" ? (textMode ? "text" : "idle") : s)) });
+    const ok = speak(text, { rate: rate ?? (slow ? 0.75 : baseRate()), onEnd: () => setSt((s) => (s === "ai" ? (textMode ? "text" : "idle") : s)) });
     if (!ok) setSt((s) => (s === "ai" ? (textMode ? "text" : "idle") : s));
   }, [voice, slow, textMode]);
 
   useEffect(() => {
-    Promise.all([api<Conv>(`/conversations/${id}`), api<{ preferences: { voiceEnabled: boolean; showTranslation: boolean; slowSpeech: boolean } }>("/me")])
+    Promise.all([api<Conv>(`/conversations/${id}`), api<{ preferences: { voiceEnabled: boolean; showTranslation: boolean; slowSpeech: boolean; level: string; accent: string } }>("/me")])
       .then(([conv, me]) => {
         if (conv.status !== "active") { router.replace(`/review/${id}`); return; }
-        setC(conv); setRemain(conv.remainingSec); setTr(me.preferences.showTranslation); setSlow(me.preferences.slowSpeech); setVoice(me.preferences.voiceEnabled);
+        configureVoice(me.preferences);
+        const lv = me.preferences.level === "elementary" ? "beginner" : me.preferences.level;
+        setLevel(lv);
+        // 和訳：初級は常に表示、中級・上級はタップで表示
+        setC(conv); setRemain(conv.remainingSec); setTr(me.preferences.showTranslation && lv === "beginner"); setSlow(me.preferences.slowSpeech); setVoice(me.preferences.voiceEnabled);
       }).catch((e) => setErr(e.message));
     return () => stopSpeak();
   }, [id, router]);
@@ -155,8 +167,8 @@ function Talk() {
       </div>
       <div className="log" ref={logRef} aria-live="polite">
         {c.turns.map((t, k) => t.speaker === "ai" ? (
-          <div className="msg ai" key={t.seq}><div className="who">{c.scenario.aiRoleName}</div><div className="bub"><div className="en">{t.text}</div>{tr && t.translation && <div className="ja">{t.translation}</div>}
-            {k === c.turns.length - 1 && !done && <div className="acts"><button onClick={() => say(t.text)}><Icon n="replay" c="s" />もう一度</button><button onClick={() => say(t.text, 0.7)}><Icon n="slow" c="s" />ゆっくり</button></div>}</div></div>
+          <div className="msg ai" key={t.seq}><div className="who">{c.scenario.aiRoleName}</div><div className="bub"><div className="en"><TapText text={t.text} onWord={(w) => setWord({ w, s: t.text })} /></div>{t.translation && (tr || revealed.has(t.seq) ? <div className="ja">{t.translation}</div> : <button className="reveal" onClick={() => setRevealed(new Set(revealed).add(t.seq))}>訳を見る</button>)}
+            {k === c.turns.length - 1 && !done && <div className="acts"><button onClick={() => say(t.text)}><Icon n="replay" c="s" />もう一度</button><button onClick={() => say(t.text, 0.7)}><Icon n="slow" c="s" />ゆっくり</button><button onClick={() => setPron(t.text)}><Icon n="vol" c="s" />発音</button></div>}</div></div>
         ) : (
           <div className="msg me" key={t.seq}><div className="bub"><div className="en">{t.text}</div></div>{t.confidence != null && <div className="meta">認識の確かさ：{t.confidence >= 0.8 ? "高" : t.confidence >= 0.6 ? "中" : "低"}</div>}</div>
         ))}
@@ -166,9 +178,15 @@ function Talk() {
         {!done && remain === 0 && <div className="banner warn"><Icon n="clock" c="s" /><div>時間になりました。<button className="link" onClick={() => finish()}>終了してレビューを見る</button></div></div>}
         {err && <div className="banner err"><Icon n="alert" c="s" /><div>{err}</div></div>}
       </div>
-      {hint && !done && <div className="hint" data-testid="hint"><b>ヒント</b>（使ったことは記録されます）{c.hints.length > 0 && <div style={{ marginTop: 6 }}>{c.hints.join(" / ")}</div>}{c.suggestion && <div className="en" style={{ marginTop: 4 }}>例：{c.suggestion}</div>}</div>}
+      {hint && !done && <div className="hint" data-testid="hint"><b>ヒント</b>（使ったことは記録されます）
+        {level !== "advanced" && c.hints.length > 0 && <div style={{ marginTop: 6 }}>{c.hints.join(" / ")}</div>}
+        {level === "beginner" && c.suggestion && <div className="en" style={{ marginTop: 4 }}>例：<TapText text={c.suggestion} onWord={(w) => setWord({ w, s: c.suggestion! })} /></div>}
+        {level === "advanced" && c.suggestion && <div className="en" style={{ marginTop: 6 }}>キーワード：{keywords(c.suggestion).join(" / ")}</div>}
+        {level === "advanced" && !c.suggestion && c.hints.length > 0 && <div style={{ marginTop: 6 }}>{c.hints[0]}</div>}</div>}
       <div className="ctl">{ctl}</div>
       {sheet === "end" && <Sheet onClose={() => setSheet(null)}><h3>会話を終了しますか？</h3><p>ここまでの内容でレビューを作ります。ゴール {c.conditions.filter((x) => x.achieved).length}/{c.conditions.length} 達成済みです。</p><div style={{ display: "grid", gap: 8 }}><button className="btn p" onClick={() => finish()}>終了してレビューを見る</button><button className="btn g" onClick={() => setSheet(null)}>会話を続ける</button><button className="btn d" onClick={() => finish(true)}>記録せずに終了</button></div></Sheet>}
+      {word && <WordSheet word={word.w} sentence={word.s} onClose={() => setWord(null)} onShowPron={() => { setPron(word.s); setWord(null); }} />}
+      {pron && <PronSheet sentence={pron} onClose={() => setPron(null)} />}
       {sheet === "mic" && <Sheet onClose={() => setSheet(null)}><h3>マイクを許可する方法</h3><p>iPhoneの「設定」→「Safari」→「マイク」で「確認」または「許可」を選び、このページを再読み込みしてください。ホーム画面から開いている場合も同じ設定が使われます。</p><button className="btn p" onClick={() => setSheet(null)}>わかりました</button></Sheet>}
     </>
   );

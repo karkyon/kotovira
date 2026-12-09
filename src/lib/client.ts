@@ -25,14 +25,16 @@ export async function api<T = unknown>(path: string, opts: { method?: string; js
 }
 
 let voices: SpeechSynthesisVoice[] = [];
-export function speak(text: string, opts: { rate?: number; lang?: string; onEnd?: () => void } = {}) {
+/** 端末の読み上げ（サーバー音声が使えないときの予備）。iOS では高品質音声（Premium/Enhanced）を優先 */
+function browserSpeak(text: string, opts: SpeakOpts) {
   try {
     if (!("speechSynthesis" in window)) { opts.onEnd?.(); return false; }
     const u = new SpeechSynthesisUtterance(text);
-    u.lang = opts.lang ?? "en-US";
-    u.rate = opts.rate ?? 1;
+    u.lang = opts.lang ?? voicePrefs.accent ?? "en-US";
+    u.rate = opts.rate ?? voicePrefs.baseRate;
     if (!voices.length) voices = speechSynthesis.getVoices();
-    const v = voices.find((x) => x.lang === u.lang) ?? voices.find((x) => x.lang.startsWith(u.lang.slice(0, 2)));
+    const same = voices.filter((x) => x.lang === u.lang);
+    const v = same.find((x) => /premium|enhanced|natural|neural/i.test(x.name)) ?? same.find((x) => /samantha|daniel|karen|google/i.test(x.name)) ?? same[0] ?? voices.find((x) => x.lang.startsWith(u.lang.slice(0, 2)));
     if (v) u.voice = v;
     u.onend = () => opts.onEnd?.();
     u.onerror = () => opts.onEnd?.();
@@ -41,7 +43,91 @@ export function speak(text: string, opts: { rate?: number; lang?: string; onEnd?
     return true;
   } catch { opts.onEnd?.(); return false; }
 }
-export const stopSpeak = () => { try { speechSynthesis.cancel(); } catch { /* noop */ } };
+
+export type SpeakOpts = { rate?: number; lang?: string; onEnd?: () => void };
+/** 読み上げの既定値（設定画面のレベル・アクセントから）。LEVEL_RATE はレベル別の速さ */
+export const LEVEL_RATE: Record<string, number> = { beginner: 0.85, elementary: 0.85, intermediate: 1, advanced: 1.05 };
+const voicePrefs: { accent?: string; baseRate: number; loaded: boolean } = { baseRate: 1, loaded: false };
+export function configureVoice(p: { accent?: string; level?: string }) {
+  if (p.accent) voicePrefs.accent = p.accent;
+  if (p.level) voicePrefs.baseRate = LEVEL_RATE[p.level] ?? 1;
+  voicePrefs.loaded = true;
+}
+export const baseRate = () => voicePrefs.baseRate;
+
+// サーバー音声（Amazon Polly）。iOS は「ユーザー操作中に一度再生した audio 要素」なら後から自動再生できるので、1つの要素を使い回す
+let serverTts: boolean | null = null;
+let audioEl: HTMLAudioElement | null = null;
+let unlocked = false;
+let seq = 0;
+const urlCache = new Map<string, string>();
+function el() {
+  if (!audioEl && typeof window !== "undefined") { audioEl = new Audio(); audioEl.preload = "auto"; }
+  return audioEl;
+}
+function silentUrl() {
+  const n = 800, b = new ArrayBuffer(44 + n * 2), v = new DataView(b);
+  const w = (o: number, t: string) => { for (let i = 0; i < t.length; i++) v.setUint8(o + i, t.charCodeAt(i)); };
+  w(0, "RIFF"); v.setUint32(4, 36 + n * 2, true); w(8, "WAVE"); w(12, "fmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, 8000, true); v.setUint32(28, 16000, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, "data"); v.setUint32(40, n * 2, true);
+  return URL.createObjectURL(new Blob([b], { type: "audio/wav" }));
+}
+/** 最初のタップで audio 要素を有効化する（画面のどこを触っても1回だけ） */
+export function installAudioUnlock() {
+  if (typeof window === "undefined" || unlocked) return;
+  const go = () => {
+    const a = el();
+    if (!a || unlocked) return;
+    unlocked = true;
+    if (!a.src || a.paused) { a.src = silentUrl(); a.play().catch(() => { unlocked = false; }); }
+  };
+  window.addEventListener("pointerdown", go, { capture: true, passive: true });
+  window.addEventListener("touchend", go, { capture: true, passive: true });
+}
+async function loadPrefs() {
+  if (voicePrefs.loaded) return;
+  try { const me = await api<{ preferences: { accent?: string; level?: string } }>("/me"); configureVoice(me.preferences); } catch { voicePrefs.loaded = true; }
+}
+async function ttsUrl(text: string, rate: number) {
+  const key = `${voicePrefs.accent ?? ""}|${rate}|${text}`;
+  const hit = urlCache.get(key);
+  if (hit) return hit;
+  const res = await fetch("/api/v1/speech/synthesis", { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json", "x-csrf-token": decodeURIComponent(csrf()) }, body: JSON.stringify({ text: text.slice(0, 600), rate, accent: voicePrefs.accent }) });
+  if (res.status === 501) { serverTts = false; throw new Error("disabled"); }
+  if (!res.ok) throw new Error("tts " + res.status);
+  serverTts = true;
+  const url = URL.createObjectURL(await res.blob());
+  urlCache.set(key, url);
+  if (urlCache.size > 60) { const [k, u] = urlCache.entries().next().value!; URL.revokeObjectURL(u); urlCache.delete(k); }
+  return url;
+}
+
+/** 英文を読み上げる。サーバーの自然な音声を使い、失敗したら端末の読み上げに切り替える。戻り値 false は「音声を出せない」 */
+export function speak(text: string, opts: SpeakOpts = {}) {
+  if (typeof window === "undefined") return false;
+  if (opts.lang && !opts.lang.startsWith("en")) return browserSpeak(text, opts);
+  if (serverTts === false) return browserSpeak(text, opts);
+  const my = ++seq;
+  try { speechSynthesis.cancel(); } catch { /* noop */ }
+  el()?.pause();
+  (async () => {
+    await loadPrefs();
+    const rate = Math.round(Math.min(1.2, Math.max(0.7, opts.rate ?? voicePrefs.baseRate)) * 20) / 20;
+    const url = await ttsUrl(text, rate);
+    if (my !== seq) return;
+    const a = el()!;
+    a.onended = () => { if (my === seq) opts.onEnd?.(); };
+    a.onerror = () => { if (my === seq) browserSpeak(text, opts); };
+    a.src = url;
+    await a.play();
+  })().catch(() => { if (my === seq) browserSpeak(text, opts); });
+  return true;
+}
+export const stopSpeak = () => {
+  seq++;
+  try { audioEl?.pause(); } catch { /* noop */ }
+  try { speechSynthesis.cancel(); } catch { /* noop */ }
+};
 
 export const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2) + Date.now().toString(36));
 

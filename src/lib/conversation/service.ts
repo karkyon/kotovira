@@ -48,7 +48,7 @@ export async function startConversation(userId: string, requestId: string, input
   const variant: Variant = makeVariant(ctx, input.seed);
   const memories = await selectMemories(userId, sc.pack.language, sc.sceneKey, sc.category);
   const { llm } = providers();
-  const { output, usage } = await llm.converse({ scenario: ctx, state: { achieved: {} }, variant, memories: memories.map((m) => ({ type: m.memoryType, content: m.content, example: m.example })), history: [], userUtterance: "", kind: "start", slow: !!pref?.slowSpeech });
+  const { output, usage } = await llm.converse({ scenario: ctx, state: { achieved: {} }, variant, memories: memories.map((m) => ({ type: m.memoryType, content: m.content, example: m.example })), history: [], userUtterance: "", kind: "start", slow: !!pref?.slowSpeech, level: pref?.level });
   const state: StoredState = { ...(output.statePatch as SlotState), achieved: output.statePatch.achieved ?? {}, ui: { hints: output.hints, suggestion: output.suggestion } };
   const session = await prisma.$transaction(async (tx) => {
     const s = await tx.conversationSession.create({
@@ -88,7 +88,7 @@ export async function takeTurn(userId: string, requestId: string, id: string, in
     scenario: toCtx(s.scenario), state: st, variant: s.variant as Variant,
     memories: memories.map((m) => ({ type: m.memoryType, content: m.content, example: m.example })),
     history: s.turns.slice(-12).map((t: ConversationTurn) => ({ speaker: t.speaker as "ai" | "user", text: t.text })),
-    userUtterance: text, kind: input.kind, slow: !!pref?.slowSpeech,
+    userUtterance: text, kind: input.kind, slow: !!pref?.slowSpeech, level: pref?.level,
   });
   const achieved = { ...(st.achieved ?? {}), ...((output.statePatch as SlotState).achieved ?? {}) };
   const next: StoredState = { ...st, ...(output.statePatch as SlotState), achieved, ui: { hints: output.hints, suggestion: output.suggestion }, shouldEnd: output.shouldEnd };

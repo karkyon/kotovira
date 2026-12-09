@@ -283,3 +283,18 @@ textarea.inp{resize:vertical;font-family:inherit}
 .logo .mk{width:44px;height:44px;border-radius:14px;background:var(--pri);display:grid;place-items:center}
 .or{display:flex;align-items:center;gap:10px;color:var(--faint);font-size:13px;margin:16px 0}
 .or::before,.or::after{content:"";height:1px;background:var(--line);flex:1}
+
+/* 単語タップ辞書・発音ポイント */
+.tw{cursor:pointer;border-radius:4px;-webkit-tap-highlight-color:transparent}
+.tw:active{background:var(--pri2)}
+.tw.pm{text-decoration:underline dotted var(--pri);text-underline-offset:3px;text-decoration-thickness:1.5px}
+.senses{margin:4px 0 0;padding-left:20px;font-size:14px;line-height:1.5}
+.senses li{margin:2px 0}
+.pron{padding:9px 0;border-bottom:1px solid var(--line)}
+.pron:last-child{border-bottom:0}
+.play.sm{width:30px;height:30px;min-height:30px}
+.play.sm svg{width:14px;height:14px}
+.vari{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.vari:last-child{border-bottom:0}
+.vari .tx{flex:1}
+.reveal{background:none;border:0;padding:4px 0 0;color:var(--pri);font-size:13px;font-weight:600;min-height:auto;cursor:pointer}

@@ -91,7 +91,7 @@ export class TranscribeStt implements SttProvider {
     async function* audioStream(): AsyncGenerator<AudioStream> {
       for (let i = 0; i < pcm.length; i += CHUNK) yield { AudioEvent: { AudioChunk: pcm.subarray(i, i + CHUNK) } };
     }
-    const language = (["en-US", "en-GB", "en-AU", "en-IN"].includes(input.language) ? input.language : "en-US") as LanguageCode;
+    const language = (["en-US", "en-GB", "en-AU", "en-IN", "ja-JP"].includes(input.language) ? input.language : "en-US") as LanguageCode;
     try {
       const r = await tc().send(
         new StartStreamTranscriptionCommand({ LanguageCode: language, MediaEncoding: "pcm", MediaSampleRateHertz: sampleRate, AudioStream: audioStream() }),

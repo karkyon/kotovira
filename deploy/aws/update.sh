@@ -25,7 +25,7 @@ bash /tmp/kotovira-deploy.sh
 # 2) アプリ更新
 say "アプリを更新します（再ビルドに 5〜20分）"
 CMD=$(aws ssm send-command --instance-ids "$INSTANCE" --document-name AWS-RunShellScript --timeout-seconds 600 \
-  --parameters "executionTimeout=3600,commands=[\"set -e\",\"cd /opt/kotovira\",\"git fetch --depth 1 origin ${BRANCH}\",\"git reset --hard FETCH_HEAD\",\"deploy/scripts/refresh-env.sh ${REGION}\",\"deploy/scripts/server-setup.sh ${BUCKET}\",\"docker compose build\",\"docker compose up -d\",\"docker image prune -f >/dev/null\",\"git log -1 --format=%h\"]" \
+  --parameters "executionTimeout=3600,commands=[\"set -e\",\"cd /opt/kotovira\",\"git fetch --depth 1 origin ${BRANCH}\",\"git reset --hard FETCH_HEAD\",\"deploy/scripts/refresh-env.sh ${REGION}\",\"deploy/scripts/server-setup.sh ${BUCKET}\",\"docker compose build\",\"docker compose up -d\",\"docker compose run --rm -T -v /opt/kotovira/content/scene-packs/packs:/packs:ro -v /opt/kotovira/scripts/import-packs.ts:/app/scripts/import-packs.ts:ro migrate npx tsx scripts/import-packs.ts /packs | tail -n 3\",\"docker image prune -f >/dev/null\",\"git log -1 --format=%h\"]" \
   --query Command.CommandId --output text)
 for i in $(seq 1 180); do
   ST=$(aws ssm get-command-invocation --command-id "$CMD" --instance-id "$INSTANCE" --query Status --output text 2>/dev/null || echo Pending)
