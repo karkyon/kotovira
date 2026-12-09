@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://speakeakabo.local/schemas/scene-pack-v1.schema.json",
+  "title": "Speakeakabo Scene Pack v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "packId", "version", "language", "supportLanguage", "title", "scenarios"],
+  "properties": {
+    "schemaVersion": {"const": "1.0"},
+    "packId": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{2,63}$"},
+    "version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+    "language": {"type": "string", "minLength": 2, "maxLength": 16, "description": "BCP-47 target language, e.g. en-US"},
+    "supportLanguage": {"type": "string", "minLength": 2, "maxLength": 16},
+    "title": {"type": "string", "minLength": 1, "maxLength": 120},
+    "description": {"type": "string", "maxLength": 1000},
+    "author": {"type": "string", "maxLength": 120},
+    "createdAt": {"type": "string", "format": "date-time"},
+    "scenarios": {
+      "type": "array", "minItems": 1, "maxItems": 100,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["scenarioId", "title", "category", "level", "estimatedMinutes", "goal", "aiRole", "successConditions", "phrases"],
+        "properties": {
+          "scenarioId": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{2,63}$"},
+          "title": {"type": "string", "minLength": 1, "maxLength": 120},
+          "category": {"type": "string", "enum": ["daily", "travel", "business", "academic", "custom"]},
+          "level": {"type": "string", "enum": ["beginner", "elementary", "intermediate", "advanced"]},
+          "estimatedMinutes": {"type": "integer", "minimum": 2, "maximum": 30},
+          "goal": {"type": "string", "minLength": 1, "maxLength": 500},
+          "aiRole": {"type": "object", "additionalProperties": false, "required": ["name", "description", "languageStyle"], "properties": {
+            "name": {"type": "string", "maxLength": 80},
+            "description": {"type": "string", "maxLength": 500},
+            "languageStyle": {"type": "string", "enum": ["casual", "neutral", "polite", "formal"]},
+            "accent": {"type": "string", "maxLength": 40}
+          }},
+          "facts": {"type": "array", "items": {"type": "string", "maxLength": 300}, "maxItems": 20},
+          "successConditions": {"type": "array", "minItems": 1, "maxItems": 20, "items": {
+            "type": "object", "additionalProperties": false, "required": ["id", "description", "required"], "properties": {
+              "id": {"type": "string", "pattern": "^[a-z][a-z0-9_]{1,63}$"},
+              "description": {"type": "string", "maxLength": 300},
+              "required": {"type": "boolean"}
+            }
+          }},
+          "conversationRules": {"type": "object", "additionalProperties": false, "properties": {
+            "varyWording": {"type": "boolean", "default": true},
+            "adaptToUserAnswer": {"type": "boolean", "default": true},
+            "maxTurns": {"type": "integer", "minimum": 4, "maximum": 30, "default": 16},
+            "correctionTiming": {"type": "string", "enum": ["after_turn_if_asked", "after_session", "gentle_inline"]},
+            "allowHints": {"type": "boolean", "default": true},
+            "endCondition": {"type": "string", "maxLength": 500}
+          }},
+          "phrases": {"type": "array", "minItems": 1, "maxItems": 200, "items": {
+            "type": "object", "additionalProperties": false, "required": ["phraseId", "intent", "sourceText", "targetText"], "properties": {
+              "phraseId": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{2,63}$"},
+              "intent": {"type": "string", "maxLength": 80},
+              "sourceText": {"type": "string", "minLength": 1, "maxLength": 300},
+              "targetText": {"type": "string", "minLength": 1, "maxLength": 300},
+              "alternatives": {"type": "array", "maxItems": 10, "items": {"type": "string", "maxLength": 300}},
+              "usageNote": {"type": "string", "maxLength": 500},
+              "audioText": {"type": "string", "maxLength": 300},
+              "tags": {"type": "array", "maxItems": 20, "items": {"type": "string", "maxLength": 40}}
+            }
+          }}
+        }
+      }
+    }
+  }
+}

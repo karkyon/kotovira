@@ -1,0 +1,87 @@
+{
+  "schemaVersion": "1.0",
+  "packId": "daily-smalltalk",
+  "version": "1.0.0",
+  "language": "en-US",
+  "supportLanguage": "ja-JP",
+  "title": "日常会話",
+  "description": "同僚との雑談の練習です。",
+  "author": "Kotovira Starter Pack",
+  "createdAt": "2026-12-09T00:00:00Z",
+  "scenarios": [
+    {
+      "scenarioId": "smalltalk-weekend",
+      "title": "同僚と週末の予定を話す",
+      "category": "daily",
+      "level": "elementary",
+      "estimatedMinutes": 3,
+      "goal": "自分の週末の予定を話し、相手にも聞き返す。",
+      "aiRole": {
+        "name": "Coworker",
+        "description": "フレンドリーな同僚。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "It is Friday afternoon."
+      ],
+      "successConditions": [
+        {
+          "id": "weekend_plan",
+          "description": "自分の予定を話す",
+          "required": true
+        },
+        {
+          "id": "ask_back",
+          "description": "相手に聞き返す",
+          "required": true
+        },
+        {
+          "id": "smalltalk_done",
+          "description": "挨拶して終える",
+          "required": true
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 10,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "お互いの予定を話したら終了する。"
+      },
+      "phrases": [
+        {
+          "phraseId": "smalltalk-plan",
+          "intent": "talk_plan",
+          "sourceText": "両親に会いに行く予定です。",
+          "targetText": "I'm going to visit my parents.",
+          "alternatives": [
+            "I'm planning to see my parents."
+          ],
+          "usageNote": "be going to で予定を話します。",
+          "audioText": "I'm going to visit my parents.",
+          "tags": [
+            "daily",
+            "plan"
+          ]
+        },
+        {
+          "phraseId": "smalltalk-how-about",
+          "intent": "ask_back",
+          "sourceText": "あなたは？",
+          "targetText": "How about you?",
+          "alternatives": [
+            "What about you?"
+          ],
+          "usageNote": "会話を続ける便利な聞き返しです。",
+          "audioText": "How about you?",
+          "tags": [
+            "daily",
+            "question"
+          ]
+        }
+      ]
+    }
+  ]
+}

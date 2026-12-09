@@ -1,0 +1,41 @@
+name: CI
+on:
+  push: { branches: [main] }
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env: { POSTGRES_USER: kotovira, POSTGRES_PASSWORD: kotovira, POSTGRES_DB: kotovira }
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U kotovira" --health-interval 5s --health-retries 20
+    env:
+      DATABASE_URL: postgresql://kotovira:kotovira@localhost:5432/kotovira
+      E2E_PG_URL: postgresql://kotovira:kotovira@localhost:5432
+      AI_PROVIDER: stub
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - run: cp -r public .next/standalone/ && cp -r .next/static .next/standalone/.next/
+      - run: npx playwright install --with-deps chromium
+      - run: sudo apt-get install -y postgresql-client
+      - run: npm run test:e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with: { name: playwright-results, path: test-results, retention-days: 7 }
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build --target web -t kotovira-web .
+      - run: docker build --target migrate -t kotovira-migrate .

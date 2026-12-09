@@ -1,0 +1,103 @@
+{
+  "schemaVersion": "1.0",
+  "packId": "business-basics",
+  "version": "1.0.0",
+  "language": "en-US",
+  "supportLanguage": "ja-JP",
+  "title": "ビジネス基礎",
+  "description": "打ち合わせの日程変更をお願いする練習です。",
+  "author": "Kotovira Starter Pack",
+  "createdAt": "2026-12-09T00:00:00Z",
+  "scenarios": [
+    {
+      "scenarioId": "meeting-reschedule",
+      "title": "打ち合わせの日程を変更する",
+      "category": "business",
+      "level": "intermediate",
+      "estimatedMinutes": 10,
+      "goal": "理由を伝えて、打ち合わせを別の日に変更してもらう。",
+      "aiRole": {
+        "name": "Client",
+        "description": "取引先の担当者。丁寧で協力的。",
+        "languageStyle": "formal",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The meeting is currently on Tuesday at 10am.",
+        "The client is free on Thursday afternoon."
+      ],
+      "successConditions": [
+        {
+          "id": "reason",
+          "description": "変更の理由を伝える",
+          "required": true
+        },
+        {
+          "id": "new_date",
+          "description": "新しい候補日を伝える",
+          "required": true
+        },
+        {
+          "id": "business_done",
+          "description": "新しい日程を確定する",
+          "required": true
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 14,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "新しい日程が確定したら終了する。"
+      },
+      "phrases": [
+        {
+          "phraseId": "biz-reschedule",
+          "intent": "request",
+          "sourceText": "火曜日の打ち合わせを変更していただけますか？",
+          "targetText": "Would it be possible to reschedule Tuesday's meeting?",
+          "alternatives": [
+            "Could we move Tuesday's meeting?"
+          ],
+          "usageNote": "Would it be possible to ～ はとても丁寧な依頼です。",
+          "audioText": "Would it be possible to reschedule Tuesday's meeting?",
+          "tags": [
+            "business",
+            "request"
+          ]
+        },
+        {
+          "phraseId": "biz-something-came-up",
+          "intent": "reason",
+          "sourceText": "急な用事が入ってしまいました。",
+          "targetText": "Something came up, I'm afraid.",
+          "alternatives": [
+            "I have a conflict."
+          ],
+          "usageNote": "理由をぼかして伝える定番表現です。",
+          "audioText": "Something came up, I'm afraid.",
+          "tags": [
+            "business",
+            "reason"
+          ]
+        },
+        {
+          "phraseId": "biz-thursday",
+          "intent": "propose",
+          "sourceText": "木曜日の午後はいかがですか？",
+          "targetText": "Would Thursday afternoon work for you?",
+          "alternatives": [
+            "How about Thursday afternoon?"
+          ],
+          "usageNote": "work for you で都合を尋ねます。",
+          "audioText": "Would Thursday afternoon work for you?",
+          "tags": [
+            "business",
+            "schedule"
+          ]
+        }
+      ]
+    }
+  ]
+}

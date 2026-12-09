@@ -1,0 +1,107 @@
+{
+  "schemaVersion": "1.0",
+  "packId": "travel-restaurant",
+  "version": "1.0.0",
+  "language": "en-US",
+  "supportLanguage": "ja-JP",
+  "title": "レストラン",
+  "description": "料理と飲み物を注文する練習です。",
+  "author": "Kotovira Starter Pack",
+  "createdAt": "2026-12-09T00:00:00Z",
+  "scenarios": [
+    {
+      "scenarioId": "restaurant-order",
+      "title": "レストランで料理を注文する",
+      "category": "travel",
+      "level": "beginner",
+      "estimatedMinutes": 3,
+      "goal": "料理と飲み物を注文し、注文を確定する。",
+      "aiRole": {
+        "name": "Server",
+        "description": "カジュアルなレストランの店員。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Today's special is grilled salmon.",
+        "The user does not want alcohol."
+      ],
+      "successConditions": [
+        {
+          "id": "order_main",
+          "description": "料理を注文する",
+          "required": true
+        },
+        {
+          "id": "drink",
+          "description": "飲み物を頼むか断る",
+          "required": true
+        },
+        {
+          "id": "bill",
+          "description": "注文を確定する",
+          "required": true
+        },
+        {
+          "id": "restaurant_done",
+          "description": "会話を終える",
+          "required": true
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 10,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "料理と飲み物の注文が確定したら終了する。"
+      },
+      "phrases": [
+        {
+          "phraseId": "restaurant-order",
+          "intent": "order",
+          "sourceText": "サーモンをお願いします。",
+          "targetText": "I'd like the salmon, please.",
+          "alternatives": [
+            "Could I get the salmon?"
+          ],
+          "usageNote": "I'd like + 料理 で丁寧に注文します。",
+          "audioText": "I'd like the salmon, please.",
+          "tags": [
+            "restaurant",
+            "order"
+          ]
+        },
+        {
+          "phraseId": "restaurant-water",
+          "intent": "drink",
+          "sourceText": "水だけで大丈夫です。",
+          "targetText": "Just water, please.",
+          "alternatives": [
+            "Water is fine, thanks."
+          ],
+          "usageNote": "Just ～ で「～だけ」。",
+          "audioText": "Just water, please.",
+          "tags": [
+            "restaurant",
+            "drink"
+          ]
+        },
+        {
+          "phraseId": "restaurant-thats-all",
+          "intent": "confirm",
+          "sourceText": "以上です。",
+          "targetText": "That's all, thank you.",
+          "alternatives": [
+            "That's it for now."
+          ],
+          "usageNote": "注文を締める一言です。",
+          "audioText": "That's all, thank you.",
+          "tags": [
+            "restaurant"
+          ]
+        }
+      ]
+    }
+  ]
+}

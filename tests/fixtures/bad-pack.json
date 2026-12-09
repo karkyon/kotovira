@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "1.0",
+  "packId": "Hotel Pack",
+  "version": "1.0",
+  "language": "en-US",
+  "supportLanguage": "ja-JP",
+  "title": "ホテル",
+  "scenarios": [
+    {
+      "scenarioId": "hotel-1",
+      "title": "チェックイン",
+      "category": "hotel",
+      "level": "beginner",
+      "estimatedMinutes": 45,
+      "goal": "チェックインする",
+      "aiRole": {
+        "name": "Staff",
+        "description": "フロント係"
+      },
+      "successConditions": [
+        {
+          "id": "name",
+          "description": "予約名",
+          "required": true
+        }
+      ],
+      "phrases": [
+        {
+          "phraseId": "p-001",
+          "intent": "start",
+          "sourceText": "チェックインをお願いします。"
+        }
+      ],
+      "voice": "female"
+    }
+  ]
+}

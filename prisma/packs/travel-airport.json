@@ -1,0 +1,103 @@
+{
+  "schemaVersion": "1.0",
+  "packId": "travel-airport",
+  "version": "1.0.0",
+  "language": "en-US",
+  "supportLanguage": "ja-JP",
+  "title": "空港",
+  "description": "乗り継ぎや搭乗口を尋ねる練習です。",
+  "author": "Kotovira Starter Pack",
+  "createdAt": "2026-12-09T00:00:00Z",
+  "scenarios": [
+    {
+      "scenarioId": "airport-transfer",
+      "title": "空港で乗り継ぎ便のゲートを尋ねる",
+      "category": "travel",
+      "level": "beginner",
+      "estimatedMinutes": 5,
+      "goal": "乗り継ぎ便のゲートと搭乗時刻を確認する。",
+      "aiRole": {
+        "name": "Airport staff",
+        "description": "空港の案内係。親切だが少し早口。",
+        "languageStyle": "neutral",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The user is connecting to flight NH 12 to Tokyo.",
+        "The flight leaves from gate 52 in Terminal C."
+      ],
+      "successConditions": [
+        {
+          "id": "gate",
+          "description": "乗り継ぎ便を伝えてゲートを知る",
+          "required": true
+        },
+        {
+          "id": "boarding_time",
+          "description": "搭乗時刻を確認する",
+          "required": true
+        },
+        {
+          "id": "airport_done",
+          "description": "お礼を言って会話を終える",
+          "required": true
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 12,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "ゲートと搭乗時刻が確認できたら終了する。"
+      },
+      "phrases": [
+        {
+          "phraseId": "airport-connecting",
+          "intent": "say_connection",
+          "sourceText": "東京行きのNH12便に乗り継ぎます。",
+          "targetText": "I'm connecting to flight NH 12 to Tokyo.",
+          "alternatives": [
+            "I have a connecting flight to Tokyo."
+          ],
+          "usageNote": "connect to + 便名 で乗り継ぎを伝えます。",
+          "audioText": "I'm connecting to flight NH 12 to Tokyo.",
+          "tags": [
+            "airport",
+            "transfer"
+          ]
+        },
+        {
+          "phraseId": "airport-which-gate",
+          "intent": "ask_gate",
+          "sourceText": "どのゲートに行けばいいですか？",
+          "targetText": "Which gate should I go to?",
+          "alternatives": [
+            "Where is my gate?"
+          ],
+          "usageNote": "ゲートを尋ねる基本形です。",
+          "audioText": "Which gate should I go to?",
+          "tags": [
+            "airport",
+            "gate"
+          ]
+        },
+        {
+          "phraseId": "airport-boarding",
+          "intent": "ask_boarding_time",
+          "sourceText": "搭乗は何時からですか？",
+          "targetText": "What time does boarding start?",
+          "alternatives": [
+            "When does boarding begin?"
+          ],
+          "usageNote": "boarding start で搭乗開始時刻を尋ねます。",
+          "audioText": "What time does boarding start?",
+          "tags": [
+            "airport",
+            "time"
+          ]
+        }
+      ]
+    }
+  ]
+}

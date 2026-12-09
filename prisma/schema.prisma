@@ -1,0 +1,279 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(uuid()) @db.Uuid
+  authIssuer   String   @map("auth_issuer")
+  authSubject  String   @map("auth_subject")
+  email        String?
+  displayName  String   @default("") @map("display_name")
+  passwordHash String?  @map("password_hash")
+  uiLocale     String   @default("ja-JP") @map("ui_locale")
+  timezone     String   @default("Asia/Tokyo")
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt    DateTime @updatedAt @map("updated_at") @db.Timestamptz
+
+  preferences    UserPreference?
+  sessions       AuthSession[]
+  attempts       PhraseAttempt[]
+  conversations  ConversationSession[]
+  memories       LearningMemory[]
+  packImports    PackImport[]
+  apiUsage       ApiUsage[]
+  auditEvents    AuditEvent[]
+  loginFailures  LoginFailure[]
+
+  @@unique([authIssuer, authSubject])
+  @@map("users")
+}
+
+model AuthSession {
+  id         String   @id
+  userId     String   @map("user_id") @db.Uuid
+  csrfToken  String   @map("csrf_token")
+  expiresAt  DateTime @map("expires_at") @db.Timestamptz
+  revokedAt  DateTime? @map("revoked_at") @db.Timestamptz
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("auth_sessions")
+}
+
+model LoginFailure {
+  id        String   @id @default(uuid()) @db.Uuid
+  email     String
+  userId    String?  @map("user_id") @db.Uuid
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
+  user      User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([email, createdAt])
+  @@map("login_failures")
+}
+
+model UserPreference {
+  userId           String  @id @map("user_id") @db.Uuid
+  targetLanguage   String  @default("en-US") @map("target_language")
+  supportLanguage  String  @default("ja-JP") @map("support_language")
+  level            String  @default("beginner")
+  dailyMinutes     Int     @default(5) @map("daily_minutes")
+  voiceEnabled     Boolean @default(true) @map("voice_enabled")
+  showTranslation  Boolean @default(true) @map("show_translation")
+  slowSpeech       Boolean @default(false) @map("slow_speech")
+  accent           String  @default("en-US")
+  feedbackMode     String  @default("after_session") @map("feedback_mode")
+  storeAudio       Boolean @default(false) @map("store_audio")
+  memoryEnabled    Boolean @default(true) @map("memory_enabled")
+  historyRetention String  @default("90d") @map("history_retention")
+  dailyLimitJpy    Int     @default(120) @map("daily_limit_jpy")
+  monthlyLimitJpy  Int     @default(2000) @map("monthly_limit_jpy")
+  sessionMinutes   Int     @default(5) @map("session_minutes")
+  user             User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("user_preferences")
+}
+
+model ScenarioPack {
+  id              String   @id @default(uuid()) @db.Uuid
+  packKey         String   @map("pack_key")
+  version         String
+  language        String
+  supportLanguage String   @map("support_language")
+  title           String
+  description     String?
+  source          String   @default("import")
+  status          String   @default("active")
+  checksum        String
+  schemaVersion   String   @map("schema_version")
+  createdBy       String?  @map("created_by") @db.Uuid
+  createdAt       DateTime @default(now()) @map("created_at") @db.Timestamptz
+  scenarios       Scenario[]
+
+  @@unique([packKey, version])
+  @@index([status])
+  @@map("scenario_packs")
+}
+
+model Scenario {
+  id                String   @id @default(uuid()) @db.Uuid
+  packId            String   @map("pack_id") @db.Uuid
+  sceneKey          String   @map("scene_key")
+  title             String
+  category          String
+  level             String
+  estimatedMinutes  Int      @map("estimated_minutes")
+  goal              String
+  aiRole            Json     @map("ai_role")
+  facts             Json     @default("[]")
+  successConditions Json     @map("success_conditions")
+  rules             Json     @default("{}")
+  pack              ScenarioPack @relation(fields: [packId], references: [id], onDelete: Cascade)
+  phrases           Phrase[]
+  conversations     ConversationSession[]
+
+  @@unique([packId, sceneKey])
+  @@map("scenarios")
+}
+
+model Phrase {
+  id           String   @id @default(uuid()) @db.Uuid
+  scenarioId   String   @map("scenario_id") @db.Uuid
+  phraseKey    String   @map("phrase_key")
+  sortOrder    Int      @default(0) @map("sort_order")
+  intent       String
+  sourceText   String   @map("source_text")
+  targetText   String   @map("target_text")
+  alternatives Json     @default("[]")
+  notes        String?
+  audioText    String?  @map("audio_text")
+  tags         String[]
+  scenario     Scenario @relation(fields: [scenarioId], references: [id], onDelete: Cascade)
+  attempts     PhraseAttempt[]
+
+  @@index([scenarioId, intent])
+  @@map("phrases")
+}
+
+model PhraseAttempt {
+  id                String   @id @default(uuid()) @db.Uuid
+  userId            String   @map("user_id") @db.Uuid
+  phraseId          String   @map("phrase_id") @db.Uuid
+  direction         String
+  recognizedText    String?  @map("recognized_text")
+  correctedText     String?  @map("corrected_text")
+  correctness       Float?
+  selfRating        String?  @map("self_rating")
+  pronunciationJson Json?    @map("pronunciation_json")
+  hintUsed          Boolean  @default(false) @map("hint_used")
+  latencyMs         Int?     @map("latency_ms")
+  attemptedAt       DateTime @default(now()) @map("attempted_at") @db.Timestamptz
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  phrase            Phrase   @relation(fields: [phraseId], references: [id], onDelete: Cascade)
+
+  @@index([userId, attemptedAt(sort: Desc)])
+  @@map("phrase_attempts")
+}
+
+model ConversationSession {
+  id           String    @id @default(uuid()) @db.Uuid
+  userId       String    @map("user_id") @db.Uuid
+  scenarioId   String    @map("scenario_id") @db.Uuid
+  packVersion  String    @map("pack_version")
+  mode         String
+  status       String    @default("active")
+  durationMin  Int       @default(5) @map("duration_min")
+  state        Json      @default("{}")
+  variant      Json      @default("{}")
+  memoryIds    String[]  @map("memory_ids")
+  hintCount    Int       @default(0) @map("hint_count")
+  repeatCount  Int       @default(0) @map("repeat_count")
+  startedAt    DateTime  @default(now()) @map("started_at") @db.Timestamptz
+  endedAt      DateTime? @map("ended_at") @db.Timestamptz
+  outcome      String?
+  summary      String?
+  feedbackJson Json?     @map("feedback_json")
+  costEstimate Float     @default(0) @map("cost_estimate")
+  inputSeconds Float     @default(0) @map("input_seconds")
+  outputChars  Int       @default(0) @map("output_chars")
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  scenario     Scenario  @relation(fields: [scenarioId], references: [id], onDelete: Cascade)
+  turns        ConversationTurn[]
+
+  @@index([userId, startedAt(sort: Desc)])
+  @@index([status])
+  @@map("conversation_sessions")
+}
+
+model ConversationTurn {
+  id                String   @id @default(uuid()) @db.Uuid
+  sessionId         String   @map("session_id") @db.Uuid
+  sequenceNo        Int      @map("sequence_no")
+  speaker           String
+  text              String
+  translation       String?
+  correctedText     String?  @map("corrected_text")
+  idempotencyKey    String?  @map("idempotency_key")
+  sttConfidence     Float?   @map("stt_confidence")
+  pronunciationJson Json?    @map("pronunciation_json")
+  createdAt         DateTime @default(now()) @map("created_at") @db.Timestamptz
+  session           ConversationSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  @@unique([sessionId, sequenceNo])
+  @@unique([sessionId, idempotencyKey])
+  @@map("conversation_turns")
+}
+
+model LearningMemory {
+  id                String    @id @default(uuid()) @db.Uuid
+  userId            String    @map("user_id") @db.Uuid
+  memoryType        String    @map("memory_type")
+  language          String
+  content           String
+  example           String?
+  tags              String[]
+  evidenceSessionId String?   @map("evidence_session_id") @db.Uuid
+  confidence        Float     @default(0.7)
+  importance        Int       @default(2)
+  useCount          Int       @default(0) @map("use_count")
+  lastUsedAt        DateTime? @map("last_used_at") @db.Timestamptz
+  expiresAt         DateTime? @map("expires_at") @db.Timestamptz
+  createdAt         DateTime  @default(now()) @map("created_at") @db.Timestamptz
+  user              User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, language, memoryType])
+  @@map("learning_memories")
+}
+
+model PackImport {
+  id               String   @id @default(uuid()) @db.Uuid
+  userId           String   @map("user_id") @db.Uuid
+  filename         String
+  packKey          String?  @map("pack_key")
+  version          String?
+  checksum         String
+  status           String
+  validationReport Json     @map("validation_report")
+  importedAt       DateTime @default(now()) @map("imported_at") @db.Timestamptz
+  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, importedAt(sort: Desc)])
+  @@map("pack_imports")
+}
+
+model ApiUsage {
+  id          String   @id @default(uuid()) @db.Uuid
+  userId      String   @map("user_id") @db.Uuid
+  provider    String
+  operation   String
+  model       String
+  inputUnits  Float    @map("input_units")
+  outputUnits Float    @map("output_units")
+  costUsd     Float    @map("cost_usd")
+  requestId   String   @map("request_id")
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, requestId, operation])
+  @@index([userId, createdAt(sort: Desc)])
+  @@map("api_usage")
+}
+
+model AuditEvent {
+  id         String   @id @default(uuid()) @db.Uuid
+  userId     String?  @map("user_id") @db.Uuid
+  action     String
+  entityType String   @map("entity_type")
+  entityId   String?  @map("entity_id")
+  metadata   Json     @default("{}")
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz
+  user       User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([userId, createdAt])
+  @@map("audit_events")
+}
