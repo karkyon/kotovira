@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2B45F5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Kotovira UIモックアップ</title>
+<meta name="claude:search" content="英会話トレーニングアプリKotoviraの操作できるUIモックアップ。ログイン、今日の練習、シーン一覧、フレーズ練習、AI会話、会話レビュー、履歴、学習記憶、シーンパック取込、設定の全11画面をiPhoneサイズで操作できる。画面一覧から各画面と録音中・文字起こし確認・マイク拒否・通信エラーなどの状態へ直接移動できる。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: 通勤中に片手で使う、静かで迷わない学習アプリ
+   IDEA 旅先で手に持つ会話カード。場面＝チケット、会話＝字幕付きの対話、達成＝スタンプ
+   PICTURE iPhone実寸の動くアプリそのもの。左に画面と状態の目次
+   COLOUR 白地・墨文字、主役ウルトラマリン、録音はコーラル、達成は緑、部分達成は琥珀
+   TYPE Noto Sans JP（日本語）+ Inter（英文・数字）
+   LAYOUT PC: 目次 | 390×844端末 ／ スマホ: アプリ全画面＋右下の「画面一覧」 */
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#0f1117);--bg2:light-dark(#f4f5f8,#181b24);--card:light-dark(#fff,#1d2130);--line:light-dark(#e3e6ee,#2b3040);
+--ink:light-dark(#14161c,#eef0f6);--sub:light-dark(#5b6170,#a3a9b8);--faint:light-dark(#8a90a0,#737a8c);
+--pri:light-dark(#2b45f5,#6d82ff);--pri2:light-dark(#e9edff,#22284a);--onpri:#fff;
+--rec:light-dark(#f2462e,#ff6a52);--rec2:light-dark(#ffece8,#3a1f1b);
+--ok:light-dark(#11895a,#3ccf8e);--ok2:light-dark(#e3f6ed,#15352a);
+--mid:light-dark(#b87400,#ffb938);--mid2:light-dark(#fff3dc,#3a2d12);
+--stage:light-dark(#2b45f5,#11163a);--stageInk:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--stage);color:var(--ink);font:16px/1.55 "Noto Sans JP","Hiragino Sans",system-ui,sans-serif;overflow-x:clip}
+.en,.num{font-family:Inter,"Noto Sans JP",system-ui,sans-serif}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--pri) 60%,transparent);outline-offset:2px;border-radius:10px}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+svg.i.s{width:18px;height:18px}svg.i.l{width:28px;height:28px}
+
+/* stage */
+.stage{min-height:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,4vw,64px);align-items:center;max-width:1240px;margin:0 auto;padding:32px max(4vw,16px)}
+.guide{color:var(--stageInk);align-self:start;padding-top:24px}
+.guide h1{font-size:clamp(32px,3.4vw,46px);line-height:1.08;letter-spacing:-.02em;margin:0 0 12px;font-weight:900;text-wrap:balance}
+.guide p{margin:0 0 20px;opacity:.86;max-width:46ch}
+.toc{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.toc .g{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 12px}
+.toc .g.on{background:#fff;color:#14161c}
+.toc .g>button{display:flex;gap:8px;align-items:baseline;width:100%;text-align:left;font-weight:700;min-height:32px}
+.toc .g>button small{font:600 12px Inter;opacity:.7;width:60px;flex:none;white-space:nowrap}
+.toc .st{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.toc .st button{font-size:12.5px;padding:4px 9px;border-radius:99px;background:rgba(255,255,255,.14);min-height:28px}
+.toc .g.on .st button{background:#eef0f6}
+.toc .st button.on{background:#ffd84a!important;color:#14161c}
+.note{font-size:13px;opacity:.75;margin-top:16px}
+.device{width:414px;height:868px;border-radius:58px;background:#0b0c10;padding:12px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5),inset 0 0 0 2px #2a2d36}
+.screen{position:relative;width:390px;height:844px;border-radius:46px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column}
+.sb{height:50px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:6px 30px 0 34px;font:600 16px Inter}
+.sb .dyn{position:absolute;left:50%;top:11px;width:122px;height:35px;border-radius:20px;background:#000;transform:translateX(-50%)}
+.sb .ic{display:flex;gap:6px;align-items:center}
+.homebar{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:var(--ink);opacity:.85;z-index:30}
+.fab{display:none}
+@media(max-width:980px){.stage{grid-template-columns:1fr;justify-items:center}.guide{max-width:640px}}
+@media(max-width:600px){
+ body{background:var(--bg)}
+ .stage{display:block;padding:0}
+ .guide{display:none}
+ .device{width:100%;height:100%;height:100dvh;border-radius:0;padding:0;background:none;box-shadow:none}
+ .screen{width:100%;height:100%;border-radius:0}
+ .sb,.homebar{display:none}
+ .screen{padding-top:env(safe-area-inset-top)}
+ .fab{display:flex;position:fixed;right:0;top:42%;z-index:60;background:rgba(20,22,28,.78);color:#fff;border-radius:12px 0 0 12px;padding:10px 6px;font-size:12px;font-weight:700;gap:4px;flex-direction:column;align-items:center;writing-mode:vertical-rl;min-width:30px;min-height:96px;justify-content:center}
+ .fab svg{display:none}
+ .drawer{position:fixed;inset:0;z-index:70;background:var(--stage);color:#fff;overflow:auto;padding:calc(16px + env(safe-area-inset-top)) 16px 32px}
+ .drawer .guide{display:block;padding:0}
+}
+.drawer[hidden]{display:none}
+
+/* app shell */
+.top{flex:none;display:flex;align-items:center;gap:8px;padding:6px 16px 10px;min-height:52px}
+.top h2{font-size:17px;margin:0;font-weight:700;flex:1;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .ib{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;color:var(--ink)}
+.top .ib:active{background:var(--bg2)}
+.lt{font-size:30px;font-weight:900;letter-spacing:-.02em;line-height:1.15;margin:4px 0 0}
+.body{flex:1;overflow-y:auto;overflow-x:hidden;padding:0 16px 24px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.body::-webkit-scrollbar{display:none}
+.tab{flex:none;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);padding:6px 8px calc(26px + env(safe-area-inset-bottom,0px))}
+.tab button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:600;color:var(--faint);min-height:48px;justify-content:center}
+.tab button.on{color:var(--pri)}
+
+/* parts */
+.sec{margin:22px 0 10px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.sec h3{font-size:17px;margin:0;font-weight:700}
+.sec a,.link{color:var(--pri);font-size:14px;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.soft{background:var(--bg2);border-radius:16px;padding:14px 16px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:16px;font-weight:700;font-size:16px;padding:0 18px;width:100%}
+.btn.p{background:var(--pri);color:var(--onpri)}
+.btn.p:active{filter:brightness(.92)}
+.btn.g{background:var(--bg2);color:var(--ink)}
+.btn.o{border:1.5px solid var(--line);color:var(--ink)}
+.btn.d{color:var(--rec);background:var(--rec2)}
+.btn.sm{min-height:44px;font-size:14px;border-radius:12px;width:auto;padding:0 14px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:38px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tag{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;padding:3px 8px;border-radius:7px;background:var(--bg2);color:var(--sub);white-space:nowrap}
+.tag.ok{background:var(--ok2);color:var(--ok)}.tag.mid{background:var(--mid2);color:var(--mid)}.tag.rec{background:var(--rec2);color:var(--rec)}.tag.pri{background:var(--pri2);color:var(--pri)}
+.muted{color:var(--sub)}.small{font-size:13px}.b{font-weight:700}
+.list{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card)}
+.li{display:flex;align-items:center;gap:12px;padding:12px 14px;min-height:56px;border-bottom:1px solid var(--line);width:100%;text-align:left}
+.li:last-child{border-bottom:0}
+.li .tx{flex:1}
+.li .tx b{display:block;font-weight:600;font-size:15.5px;line-height:1.35}
+.li .tx span{font-size:13px;color:var(--sub)}
+.sw{width:51px;height:31px;border-radius:99px;background:var(--line);position:relative;flex:none;transition:background .2s}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.2);transition:transform .2s}
+.sw.on{background:var(--ok)}.sw.on::after{transform:translateX(20px)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--bg2);border-radius:12px;padding:3px;gap:3px}
+.seg button{min-height:40px;border-radius:9px;font-size:14px;font-weight:600;color:var(--sub)}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.field{display:block;margin-bottom:12px}
+.field span{display:block;font-size:13px;font-weight:600;color:var(--sub);margin-bottom:6px}
+.inp{width:100%;min-height:50px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);padding:12px 14px;font-size:16px}
+.inp:focus{border-color:var(--pri);outline:none}
+.meter{height:8px;border-radius:99px;background:var(--bg2);overflow:hidden}
+.meter i{display:block;height:100%;border-radius:99px;background:var(--pri)}
+.banner{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:14px;font-size:14px;line-height:1.5}
+.banner.warn{background:var(--mid2);color:light-dark(#6b4500,#ffd58a)}
+.banner.err{background:var(--rec2);color:light-dark(#9a2412,#ffb1a3)}
+.banner.info{background:var(--pri2);color:light-dark(#1d2f9e,#c3ccff)}
+.banner.okb{background:var(--ok2);color:light-dark(#0b5e3d,#a6efcb)}
+.thumb{width:52px;height:52px;border-radius:14px;flex:none;display:grid;place-items:center}
+.thumb svg{width:30px;height:30px}
+
+/* home */
+.hello{display:flex;justify-content:space-between;align-items:center;margin-top:2px}
+.ava{width:40px;height:40px;border-radius:50%;background:var(--pri2);color:var(--pri);display:grid;place-items:center;font:700 15px Inter}
+.cont{position:relative;overflow:hidden;background:var(--pri);color:#fff;border-radius:24px;padding:18px;margin-top:16px}
+.cont .scene{position:absolute;right:-14px;bottom:-8px;width:150px;opacity:.95}
+.cont h4{margin:6px 0 2px;font-size:21px;line-height:1.25;max-width:72%}
+.cont p{margin:0 0 14px;font-size:13.5px;opacity:.88;max-width:60%}
+.cont .btn{background:#fff;color:var(--pri);width:auto;display:inline-flex;min-height:46px;border-radius:14px;position:relative}
+.mins{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mins button{border:1.5px solid var(--line);border-radius:18px;padding:12px 10px;text-align:left;min-height:88px;background:var(--card)}
+.mins button.on{border-color:var(--pri);background:var(--pri2)}
+.mins b{font:800 26px/1 Inter;display:block}
+.mins b small{font-size:13px;font-weight:700;margin-left:2px}
+.mins span{font-size:12px;color:var(--sub);display:block;margin-top:6px;line-height:1.35}
+.fix{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.fix:last-child{border-bottom:0;padding-bottom:0}
+.fix .n{width:26px;height:26px;border-radius:8px;background:var(--mid2);color:var(--mid);font:800 13px Inter;display:grid;place-items:center;flex:none}
+.fix .en{font-weight:600;font-size:15px;line-height:1.4}
+.stamps{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px}
+.stamps div{aspect-ratio:1;border-radius:10px;background:var(--bg2);display:grid;place-items:center;font:600 11px Inter;color:var(--faint)}
+.stamps div.d{background:var(--ok);color:#fff}
+.stamps div.t{outline:2px solid var(--pri);outline-offset:-2px;color:var(--pri)}
+
+/* scene detail */
+.hero{margin:0 -16px;height:200px;position:relative;overflow:hidden}
+.hero svg{width:100%;height:100%;display:block}
+.slots{display:grid;gap:8px}
+.slot{display:flex;align-items:center;gap:10px;font-size:14.5px}
+.slot i{width:24px;height:24px;border-radius:50%;border:2px dashed var(--line);flex:none;display:grid;place-items:center}
+.ph{display:flex;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.ph:last-child{border-bottom:0}
+.ph .tx{flex:1}.ph .en{font-weight:600;font-size:15.5px;line-height:1.35}.ph .ja{font-size:13px;color:var(--sub)}
+.play{width:44px;height:44px;border-radius:50%;background:var(--pri2);color:var(--pri);display:grid;place-items:center;flex:none}
+.play svg{fill:currentColor;stroke:none;width:18px;height:18px}
+.modes{display:grid;gap:8px}
+.mode{display:flex;gap:12px;align-items:center;border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;text-align:left;min-height:64px}
+.mode.on{border-color:var(--pri);background:var(--pri2)}
+.mode .tx b{display:block;font-size:15px}.mode .tx span{font-size:12.5px;color:var(--sub)}
+.radio{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);flex:none;margin-left:auto}
+.mode.on .radio{border:7px solid var(--pri)}
+.dock{flex:none;padding:12px 16px calc(28px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--bg);display:grid;gap:8px}
+
+/* phrase */
+.prog{display:flex;gap:4px;flex:1}
+.prog i{height:5px;flex:1;border-radius:9px;background:var(--line)}
+.prog i.d{background:var(--ok)}.prog i.c{background:var(--pri)}
+.qcard{border-radius:24px;background:var(--bg2);padding:22px 18px;margin-top:12px;text-align:center}
+.qcard .q{font-size:24px;font-weight:700;line-height:1.4;margin:10px 0 6px;text-wrap:balance}
+.qcard .q.en{font-size:23px}
+.diff{font:600 18px/1.6 Inter;text-align:left}
+.diff ins{text-decoration:none;background:var(--mid2);color:var(--mid);border-radius:6px;padding:0 4px;border-bottom:2px dashed var(--mid)}
+.choice{display:grid;gap:8px;margin-top:14px}
+.choice button{min-height:54px;border-radius:14px;border:1.5px solid var(--line);text-align:left;padding:10px 14px;font-size:15px;background:var(--card)}
+.choice button.ok{border-color:var(--ok);background:var(--ok2)}
+.choice button.ng{border-color:var(--rec);background:var(--rec2)}
+.self{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.self button{min-height:48px;border-radius:12px;border:1.5px solid var(--line);font-size:14px;font-weight:600}
+.self button.on{border-color:var(--pri);background:var(--pri2);color:var(--pri)}
+
+/* mic */
+.micwrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.mic{width:84px;height:84px;border-radius:50%;background:var(--pri);color:#fff;display:grid;place-items:center;position:relative;box-shadow:0 8px 20px -6px color-mix(in srgb,var(--pri) 70%,transparent);flex:none}
+.mic svg{width:34px;height:34px}
+.mic.rec{background:var(--rec);box-shadow:0 0 0 8px color-mix(in srgb,var(--rec) 22%,transparent)}
+.mic.rec::before{content:"";position:absolute;inset:-8px;border-radius:50%;border:3px solid var(--rec);animation:pulse 1.4s ease-out infinite}
+@keyframes pulse{from{transform:scale(1);opacity:.7}to{transform:scale(1.35);opacity:0}}
+@media(prefers-reduced-motion:reduce){.mic.rec::before{animation:none}.wave i{animation:none!important}.spin{animation:none!important}}
+.mic.dis{background:var(--line);color:var(--faint);box-shadow:none}
+.side{width:56px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:600;color:var(--sub);min-height:56px;justify-content:center}
+.side .c{width:44px;height:44px;border-radius:50%;background:var(--bg2);display:grid;place-items:center;color:var(--ink)}
+.miclabel{text-align:center;font-size:13px;color:var(--sub);font-weight:600;margin-top:8px}
+.recbar{display:flex;align-items:center;gap:8px;justify-content:center;color:var(--rec);font:700 14px Inter}
+.recbar .dot{width:9px;height:9px;border-radius:50%;background:var(--rec)}
+.wave{display:flex;align-items:center;gap:3px;height:28px}
+.wave i{width:3px;border-radius:3px;background:currentColor;animation:wv 0.9s ease-in-out infinite alternate}
+@keyframes wv{from{height:5px}to{height:26px}}
+.spin{width:20px;height:20px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--pri);animation:sp 0.8s linear infinite;flex:none}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* talk */
+.tk-top{flex:none;padding:4px 12px 8px;border-bottom:1px solid var(--line)}
+.tk-row{display:flex;align-items:center;gap:6px}
+.tk-row .t{flex:1;text-align:center}
+.tk-row .t b{display:block;font-size:15px;line-height:1.25}
+.tk-row .t span{font-size:12px;color:var(--sub)}
+.end{min-height:44px;padding:0 12px;border-radius:12px;background:var(--bg2);font-size:14px;font-weight:700}
+.timer{min-height:44px;padding:0 10px;display:flex;align-items:center;gap:4px;font:700 14px Inter;color:var(--sub);white-space:nowrap}
+.slotbar{display:flex;gap:6px;margin-top:8px;overflow-x:auto;scrollbar-width:none}
+.slotbar::-webkit-scrollbar{display:none}
+.sl{flex:none;display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;padding:5px 9px;border-radius:99px;background:var(--bg2);color:var(--faint)}
+.sl.ok{background:var(--ok2);color:var(--ok)}
+.sl.ok::before{content:"✓"}
+.sl.now{background:var(--pri2);color:var(--pri)}
+.sl.now::before{content:"…"}
+.log{flex:1;overflow-y:auto;padding:14px 14px 8px;display:flex;flex-direction:column;gap:12px;scrollbar-width:none}
+.log::-webkit-scrollbar{display:none}
+.msg{max-width:88%}
+.msg.ai{align-self:flex-start}
+.msg.me{align-self:flex-end}
+.msg .who{font-size:11.5px;font-weight:700;color:var(--faint);margin:0 4px 3px}
+.msg.me .who{text-align:right}
+.bub{border-radius:20px;padding:12px 14px}
+.ai .bub{background:var(--bg2);border-top-left-radius:6px}
+.me .bub{background:var(--pri);color:#fff;border-top-right-radius:6px}
+.bub .en{font-size:17px;line-height:1.45;font-weight:500}
+.bub .ja{font-size:13px;color:var(--sub);margin-top:6px;padding-top:6px;border-top:1px solid var(--line)}
+.bub .acts{display:flex;gap:6px;margin-top:8px}
+.bub .acts button{min-height:34px;padding:0 10px;border-radius:99px;background:var(--card);font-size:12.5px;font-weight:700;display:inline-flex;gap:4px;align-items:center;border:1px solid var(--line)}
+.me .meta{font-size:11.5px;color:var(--faint);text-align:right;margin:4px 4px 0;display:flex;gap:8px;justify-content:flex-end;align-items:center}
+.me .meta button{color:var(--pri);font-weight:700;min-height:30px}
+.typing{display:flex;gap:4px;padding:4px 2px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--faint);animation:wv2 1s infinite alternate}
+.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes wv2{to{opacity:.2}}
+.ctl{flex:none;border-top:1px solid var(--line);padding:10px 14px calc(28px + env(safe-area-inset-bottom,0px));background:var(--bg)}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
+.quick button{min-height:44px;border-radius:12px;background:var(--bg2);font-size:12.5px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.2;padding:4px 2px}
+.quick button svg{width:18px;height:18px}
+.quick button.on{background:var(--mid2);color:var(--mid)}
+.hint{margin:0 14px 10px;border-radius:16px;border:1.5px dashed var(--mid);background:var(--mid2);padding:12px 14px;font-size:14px}
+.confirm{border-radius:18px;border:1.5px solid var(--line);padding:12px;margin-bottom:10px;background:var(--card)}
+.confirm textarea{width:100%;border:0;background:var(--bg2);border-radius:12px;padding:10px 12px;font:500 17px/1.4 Inter;resize:none;min-height:56px}
+.low{background:var(--mid2);color:var(--mid);border-radius:4px;padding:0 3px}
+.textin{display:flex;gap:8px;align-items:flex-end}
+.textin textarea{flex:1;min-height:48px;max-height:120px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);padding:12px 14px;font:16px/1.4 Inter,"Noto Sans JP";resize:none}
+.send{width:48px;height:48px;border-radius:50%;background:var(--pri);color:#fff;display:grid;place-items:center;flex:none}
+.donecard{margin:4px 0;border-radius:20px;background:var(--ok2);color:light-dark(#0b5e3d,#a6efcb);padding:16px;text-align:center}
+
+/* review */
+.verdict{border-radius:24px;padding:20px 18px;background:var(--ok);color:#fff;position:relative;overflow:hidden;margin-top:6px}
+.verdict h3{margin:4px 0 4px;font-size:26px;line-height:1.2;letter-spacing:-.01em}
+.verdict .stamp{position:absolute;right:14px;top:14px;width:84px;height:84px;border-radius:50%;border:3px solid rgba(255,255,255,.7);display:grid;place-items:center;transform:rotate(-12deg);font:800 13px/1.2 Inter;text-align:center}
+.vstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.vstats div{background:rgba(255,255,255,.16);border-radius:12px;padding:8px 10px}
+.vstats b{font:800 20px Inter;display:block}
+.vstats span{font-size:11.5px;opacity:.9}
+.pair{padding:12px 0;border-bottom:1px solid var(--line)}
+.pair:last-child{border-bottom:0}
+.pair .you{font:500 14.5px Inter;color:var(--sub);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--rec) 60%,transparent)}
+.pair .bet{font:600 16.5px/1.4 Inter;margin-top:4px;display:flex;gap:8px;align-items:flex-start}
+.pair .why{font-size:13px;color:var(--sub);margin-top:4px}
+.save{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line);width:100%;text-align:left}
+.save:last-child{border-bottom:0}
+.cb{width:24px;height:24px;border-radius:7px;border:2px solid var(--line);flex:none;display:grid;place-items:center;margin-top:2px}
+.cb.on{background:var(--pri);border-color:var(--pri);color:#fff}
+
+/* history */
+.day{font-size:13px;font-weight:700;color:var(--sub);margin:18px 2px 8px}
+.hcard{display:flex;gap:12px;align-items:flex-start;padding:14px;border:1px solid var(--line);border-radius:18px;margin-bottom:8px;width:100%;text-align:left;background:var(--card)}
+.hcard .tx{flex:1}
+.hcard b{display:block;font-size:15.5px}
+.hcard p{margin:4px 0 6px;font-size:13.5px;color:var(--sub);line-height:1.5}
+.trans{display:grid;gap:10px}
+.trans .r{display:grid;grid-template-columns:44px 1fr;gap:8px;font-size:15px}
+.trans .r .w{font:700 12px Inter;color:var(--faint);padding-top:3px}
+.trans .r.me .w{color:var(--pri)}
+.trans .en{font-family:Inter;line-height:1.45}
+.trans .fixd{display:block;font-size:12.5px;color:var(--ok);margin-top:2px}
+
+/* sheets */
+.ov{position:absolute;inset:0;background:rgba(10,12,20,.45);z-index:40;display:flex;align-items:flex-end}
+.sheet{width:100%;background:var(--bg);border-radius:26px 26px 0 0;padding:10px 18px calc(30px + env(safe-area-inset-bottom,0px));max-height:88%;overflow:auto}
+.sheet .grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 12px}
+.sheet h3{margin:4px 0 8px;font-size:21px;line-height:1.3}
+.sheet p{margin:0 0 14px;color:var(--sub);font-size:14.5px}
+.offline{flex:none;background:#14161c;color:#fff;font-size:13px;padding:8px 16px;display:flex;gap:8px;align-items:center}
+
+/* pack */
+.drop{border:2px dashed var(--line);border-radius:20px;padding:24px 16px;text-align:center;display:block;cursor:pointer}
+.drop:hover{border-color:var(--pri)}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.errl{display:grid;gap:8px;margin-top:8px}
+.errl div{border-radius:12px;background:var(--bg2);padding:10px 12px;font-size:13.5px}
+.errl code{font:600 12.5px Inter;color:var(--rec);overflow-wrap:anywhere;display:block}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px}
+.kv dt{color:var(--sub)}.kv dd{margin:0;text-align:right;font-family:Inter;overflow-wrap:anywhere}
+.dif{font-size:14px;display:grid;gap:6px}
+.dif div{display:flex;gap:8px;align-items:center}
+.dif .p{color:var(--ok);font:800 14px Inter;width:24px}.dif .m{color:var(--mid);font:800 14px Inter;width:24px}
+
+/* login */
+.login{flex:1;display:flex;flex-direction:column;padding:0 22px}
+.logo{display:flex;align-items:center;gap:10px;font:800 24px Inter;letter-spacing:-.02em}
+.logo .mk{width:44px;height:44px;border-radius:14px;background:var(--pri);display:grid;place-items:center}
+.or{display:flex;align-items:center;gap:10px;color:var(--faint);font-size:13px;margin:16px 0}
+.or::before,.or::after{content:"";height:1px;background:var(--line);flex:1}
+</style>
+</head>
+<body>
+<div class="stage">
+ <aside class="guide" id="guide">
+  <h1>Kotovira<br>全画面UIモックアップ</h1>
+  <p>iPhone（390×844）基準の操作できる試作です。ボタンを押すと実際の流れどおりに画面が進みます。下の目次から各画面と、録音中・マイク拒否・通信エラーなどの状態へ直接移動できます。</p>
+  <div class="toc" id="toc"></div>
+  <p class="note">表示内容はすべてサンプルです。音声認識とAI応答は擬似動作で、お手本音声のみ端末の読み上げ機能を使います。</p>
+ </aside>
+ <div class="device"><div class="screen" id="app"></div></div>
+</div>
+<button class="fab" id="fab" type="button" aria-label="画面一覧を開く"><svg class="i s" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>画面一覧</button>
+<div class="drawer" id="drawer" hidden>
+ <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><b style="font-size:20px">画面一覧</b><button type="button" id="dclose" style="color:#fff;min-height:44px;min-width:44px;font-weight:700">閉じる</button></div>
+ <div class="guide"><div class="toc" id="toc2"></div></div>
+</div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const P={home:'M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',book:'M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5zM5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3M9 7h6',clock:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2',gear:'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z',mic:'M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM19 11a7 7 0 0 1-14 0M12 18v3',replay:'M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5',bulb:'M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z',x:'M6 6l12 12M18 6 6 18',left:'M15 5l-7 7 7 7',right:'M9 5l7 7-7 7',search:'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4',check:'M5 12.5 10 17 19 7',edit:'M4 20h4L19 9l-4-4L4 16zM14 6l4 4',trash:'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13',upload:'M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3',alert:'M12 3 2 20h20zM12 10v4M12 17v.5',wifioff:'M3 3l18 18M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 5-2.8M19 13a10 10 0 0 0-2.3-1.7M2 8.8a15 15 0 0 1 4.2-2.6M22 8.8A15 15 0 0 0 11 5M12 20h.01',kb:'M3 6h18v12H3zM7 10h.01M11 10h.01M15 10h.01M7 14h10',ask:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17h.01',slow:'M4 15a8 8 0 1 1 16 0M12 15l-3.5-4',brain:'M12 5a3 3 0 0 0-5.6 1.5A3 3 0 0 0 4.5 11a3 3 0 0 0 1.3 5A3 3 0 0 0 12 18.5zM12 5a3 3 0 0 1 5.6 1.5A3 3 0 0 1 19.5 11a3 3 0 0 1-1.3 5A3 3 0 0 1 12 18.5M12 5v14',pack:'M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10',globe:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c2.5 2.5 3.5 6 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-6-3.5-9s1-6.5 3.5-9z',shield:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z',logout:'M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10',vol:'M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12',filter:'M4 6h16M7 12h10M10 18h4',plus:'M12 5v14M5 12h14',send:'M5 12h14M13 6l6 6-6 6',tr:'M4 5h8M8 3v2M6 5c0 4 3 7 6 8M10 5c-1 4-4 7-6 8M13 21l4-9 4 9M14.5 18h5',lock:'M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4',meter:'M4 15a8 8 0 1 1 16 0M12 15l4-4',train:'M7 3h10a2 2 0 0 1 2 2v9a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V5a2 2 0 0 1 2-2zM5 10h14M8 21l2-4M16 21l-2-4M9 14h.01M15 14h.01',stop:'M7 7h10v10H7z',pause:'M8 5v14M16 5v14'};
+const ic=(n,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]}"/></svg>`;
+const playI=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>`;
+const wave=n=>`<span class="wave">${Array.from({length:n},(_,i)=>`<i style="animation-delay:${(i*137%900)/1000}s"></i>`).join('')}</span>`;
+
+/* ---------- sample data ---------- */
+const LV={beginner:'初級',elementary:'初中級',intermediate:'中級',advanced:'上級'};
+const CAT={travel:['旅行','#2b45f5','#e9edff'],daily:['日常','#11895a','#e3f6ed'],business:['ビジネス','#5a3fd6','#eee9ff'],academic:['学術','#b87400','#fff3dc'],custom:['カスタム','#c2185b','#fde7ef']};
+const MOT={hotel:'M5 18h14M6 18v-2a6 6 0 0 1 12 0v2M12 8V6M10 6h4',plane:'M3 13l7-2 4-7h2l-2 7 5 1 2-2h1l-1 4 1 4h-1l-2-2-5 1 2 7h-2l-4-7-7-2z',fork:'M7 3v7a2 2 0 0 0 4 0V3M9 10v11M16 3c-2 2-2 6 0 8v10',talk:'M4 5h16v10H9l-5 4zM8 9h8M8 12h5',bag:'M4 8h16v11H4zM9 8V5h6v3M4 13h16',book:'M4 5h7v14H4zM13 5h7v14h-7',star:'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z'};
+const thumb=(cat,m)=>`<span class="thumb" style="background:${CAT[cat][2]};color:${CAT[cat][1]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${MOT[m]}"/></svg></span>`;
+const SCENES=[
+ {id:'hotel',t:'予約したホテルにチェックインする',cat:'travel',m:'hotel',lv:'beginner',min:5,pack:'ホテルのチェックイン v1.0.0',last:'2日前・部分達成',rec:true},
+ {id:'airport',t:'空港で乗り継ぎ便のゲートを尋ねる',cat:'travel',m:'plane',lv:'beginner',min:5,pack:'空港 v1.0.0',last:'5日前・達成',rec:true},
+ {id:'rest',t:'レストランで料理を注文する',cat:'travel',m:'fork',lv:'beginner',min:3,pack:'レストラン v1.0.0',last:'未実施'},
+ {id:'allergy',t:'食物アレルギーを伝えて確認する',cat:'travel',m:'fork',lv:'intermediate',min:5,pack:'レストラン v1.0.0',last:'未実施'},
+ {id:'weekend',t:'同僚と週末の予定を話す',cat:'daily',m:'talk',lv:'elementary',min:3,pack:'日常会話 v1.0.0',last:'1週間前・達成',rec:true},
+ {id:'resched',t:'打ち合わせの日程を変更する',cat:'business',m:'bag',lv:'intermediate',min:10,pack:'ビジネス基礎 v0.9.0',last:'未実施'},
+ {id:'room',t:'部屋の不具合をフロントに伝える',cat:'travel',m:'hotel',lv:'intermediate',min:5,pack:'ホテルのチェックイン v1.0.0',last:'未実施'},
+ {id:'q',t:'授業のあとに先生へ質問する',cat:'academic',m:'book',lv:'advanced',min:10,pack:'学術 v1.0.0',last:'未実施'}
+];
+const PHRASES=[
+ {ja:'チェックインをお願いします。',en:"I'd like to check in, please.",note:'フロントで最初に伝える丁寧な表現です。',alt:"I'm here to check in."},
+ {ja:'Arimaの名前で予約しています。',en:'I have a reservation under the name Arima.',note:'under the name + 名前 で予約名を伝えます。',alt:'The reservation is under Arima.'},
+ {ja:'2名で2泊です。',en:"It's for two guests for two nights.",note:'人数と泊数をまとめて伝える表現です。',alt:"There are two of us, and we're staying for two nights."},
+ {ja:'もう一度ゆっくり言っていただけますか？',en:'Could you say that again more slowly, please?',note:'聞き取れないときに会話を止めずに確認できます。',alt:'Sorry, could you repeat that?'}
+];
+const LOG0=[
+ {w:'ai',en:'Good evening, and welcome to the Harbor View Hotel. How can I help you tonight?',ja:'こんばんは、ハーバービューホテルへようこそ。本日はどうなさいましたか？'},
+ {w:'me',en:"I'd like to check in, please.",c:'高'},
+ {w:'ai',en:'Of course. Could I have the name the booking is under?',ja:'かしこまりました。ご予約はどなたのお名前でしょうか？'},
+ {w:'me',en:'I have a reservation under the name Arima.',c:'高'},
+ {w:'ai',en:"Thank you. I've found it, a twin room for two guests. And how many nights will you be staying with us?",ja:'ありがとうございます。お二人様ツインのご予約ですね。何泊のご滞在でしょうか？'}
+];
+const TURNS=[
+ {say:"It's for two night.",fix:"It's for two nights.",low:'night',ai:{en:"Two nights, perfect. We have a room on a higher floor that's a little quieter. Would you like that?",ja:'2泊ですね。少し静かな上の階のお部屋がございますが、いかがですか？'},slot:'nights'},
+ {say:'Yes, a quiet room please.',fix:'Yes, a quiet room, please.',ai:{en:"Here's your key. You're in room 1204 on the twelfth floor. Breakfast is from 7 to 10. Enjoy your stay!",ja:'こちらが鍵です。12階の1204号室です。朝食は7時から10時です。ごゆっくりどうぞ。'},slot:'done',end:true}
+];
+const SLOTS=[['name','予約名'],['guests','人数'],['nights','泊数'],['done','手続き完了']];
+const HIST=[
+ {d:'今日 12月9日（火）',items:[{s:'hotel',t:'ホテルのチェックイン',o:'達成',k:'ok',sum:'予約名・人数・泊数を伝え、静かな部屋を依頼。泊数の複数形に改善点あり。',meta:'5分12秒・8ターン・ヒント1回'}]},
+ {d:'12月7日（日）',items:[{s:'hotel',t:'ホテルのチェックイン',o:'部分達成',k:'mid',sum:'予約名を伝えられず、スペルを2回聞き返された。人数は伝達できた。',meta:'4分40秒・9ターン・ヒント2回'},{s:'rest',t:'フレーズ練習：レストラン',o:'6/8 言えた',k:'pri',sum:'注文・追加・会計の8フレーズ。“Could I get…”が安定。',meta:'3分05秒'}]},
+ {d:'12月4日（木）',items:[{s:'airport',t:'空港で乗り継ぎを尋ねる',o:'達成',k:'ok',sum:'乗り継ぎゲートと搭乗時刻を確認。聞き返し表現を自然に使えた。',meta:'5分30秒・10ターン・ヒント0回'}]}
+];
+let MEM=[
+ {id:1,type:'struggle',c:'予約名を伝える “under the name ～”',ev:'12月7日 ホテル',imp:'高',used:'今日の会話で使用'},
+ {id:2,type:'struggle',c:'名詞の複数形 “two nights / two guests”',ev:'今日 ホテル',imp:'中',used:'未使用'},
+ {id:3,type:'mastered',c:'聞き返し “Could you say that again?”',ev:'12月4日 空港',imp:'低',used:'3回成功'},
+ {id:4,type:'preference',c:'AIには少しゆっくり話してほしい',ev:'設定から登録',imp:'中',used:'毎回適用'},
+ {id:5,type:'personal_fact',c:'仕事でシンガポール出張が多い（本人が保存）',ev:'12月1日 承認済み',imp:'中',used:'ビジネス場面で使用'}
+];
+const MT={struggle:['苦手表現','mid'],mastered:['習得済み','ok'],preference:['好み','pri'],personal_fact:['本人の事実','']};
+let PACKS=[
+ {t:'ホテルのチェックイン',id:'travel-hotel-checkin',v:'1.0.0',n:'2シーン・8フレーズ',on:true},
+ {t:'空港',id:'travel-airport',v:'1.0.0',n:'3シーン・14フレーズ',on:true},
+ {t:'レストラン',id:'travel-restaurant',v:'1.0.0',n:'2シーン・12フレーズ',on:true},
+ {t:'日常会話',id:'daily-smalltalk',v:'1.0.0',n:'4シーン・20フレーズ',on:true},
+ {t:'ビジネス基礎',id:'business-basics',v:'0.9.0',n:'2シーン・10フレーズ',on:false}
+];
+
+/* ---------- state ---------- */
+const S={scr:'home',mins:5,cat:'all',q:'',scene:'hotel',mode:'voice',lv:'beginner',dur:5,
+ ph:{i:1,dir:'je',st:'ask',self:'',pick:-1,t:0},
+ tk:{st:'idle',log:LOG0.slice(),turn:0,slots:{name:1,guests:1},hint:false,tr:true,text:'',t:0,err:0,done:false,sec:192,slow:false},
+ rv:{save:[true,true,false]},
+ hi:{open:-1},mem:{on:true,edit:null},pack:{st:'empty',rep:null},set:{},sheet:null,offline:false,login:'idle'};
+const SET={audio:false,keep:'90日',voice:true,sub:true,slow:false,acc:'アメリカ英語',dl:'¥120',ml:'¥2,000',fb:'会話後にまとめて'};
+
+/* ---------- screens ---------- */
+const NAVOF={home:'home',library:'library',scene:'library',phrase:'library',history:'history',log:'history',memory:'config',packs:'config',config:'config'};
+const SCR=[
+ ['login','SCR-001','ログイン',[['idle','通常'],['error','認証エラー'],['out','ログアウト後']]],
+ ['home','SCR-002','今日の練習',[['n','通常'],['off','オフライン'],['limit','利用上限']]],
+ ['library','SCR-003','シーンライブラリ',[['n','通常'],['empty','検索0件']]],
+ ['scene','SCR-004','シーン詳細',[['n','通常']]],
+ ['phrase','SCR-005','フレーズ練習',[['ask','出題'],['rec','録音中'],['result','判定'],['ej','英→日']]],
+ ['talk','SCR-006','会話',[['idle','待機'],['ai','AI発話中'],['rec','録音中'],['stt','文字起こし'],['confirm','認識確認'],['hint','ヒント'],['text','マイク拒否'],['error','通信エラー'],['done','完了']]],
+ ['review','SCR-007','会話レビュー',[['n','通常']]],
+ ['history','SCR-008','会話履歴',[['n','一覧'],['open','逐語録']]],
+ ['memory','SCR-009','学習記憶',[['n','通常'],['edit','編集'],['off','記憶オフ']]],
+ ['packs','SCR-010','シーンパック管理',[['empty','選択前'],['valid','検証OK'],['error','検証エラー'],['done','取込完了']]],
+ ['config','SCR-011','設定',[['n','通常'],['del','アカウント削除']]]
+];
+let curState={};
+
+const top=(title,back,right='')=>`<div class="top">${back?`<button class="ib" data-go="${back}" aria-label="戻る">${ic('left')}</button>`:'<span style="width:44px"></span>'}<h2>${title}</h2>${right||'<span style="width:44px"></span>'}</div>`;
+const tabbar=on=>`<nav class="tab" aria-label="メインナビ">${[['home','ホーム','home'],['library','練習','book'],['history','履歴','clock'],['config','設定','gear']].map(([k,l,i])=>`<button data-go="${k}" class="${on===k?'on':''}" aria-current="${on===k?'page':'false'}">${ic(i)}${l}</button>`).join('')}</nav>`;
+
+const R={};
+R.login=()=>`<div class="login">
+ <div style="flex:1;display:flex;flex-direction:column;justify-content:center">
+  <div class="logo"><span class="mk"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h11v8H9l-5 4zM15 9h5v8l-3-2h-5"/></svg></span>Kotovira</div>
+  <p class="lt" style="font-size:28px;margin-top:22px">使いたい場面から、<br>話せる英語へ。</p>
+  <p class="muted" style="margin:10px 0 0;font-size:15px">通勤の5分で、AIを相手に本番の会話を練習します。</p>
+ </div>
+ ${S.login==='error'?`<div class="banner err" role="alert" style="margin-bottom:12px">${ic('alert','s')}<div><b>ログインできませんでした</b><br>メールアドレスかパスワードが違います。5回失敗すると15分間ロックされます。</div></div>`:''}
+ ${S.login==='out'?`<div class="banner okb" style="margin-bottom:12px">${ic('check','s')}<div>ログアウトしました。この端末のセッションは無効になっています。</div></div>`:''}
+ <button class="btn p" data-act="sso">${ic('shield')}共通アカウントでログイン</button>
+ <div class="or">またはメールで</div>
+ <label class="field"><span>メールアドレス</span><input class="inp en" id="lmail" type="email" autocomplete="username" value="${S.login==='error'?'arima@example.com':''}" placeholder="name@example.com"></label>
+ <label class="field"><span>パスワード</span><input class="inp" id="lpass" type="password" autocomplete="current-password" ${S.login==='error'?'value="xxxxxxxx" style="border-color:var(--rec)"':''}></label>
+ <button class="btn g" data-act="mail">メールでログイン</button>
+ <p class="small muted" style="text-align:center;margin:14px 0 calc(34px + env(safe-area-inset-bottom,0px))">ログイン状態はこの端末に安全に保存されます</p>
+</div>`;
+
+R.home=st=>{
+ const used=st==='limit'?120:46;
+ return `${st==='off'?`<div class="offline">${ic('wifioff','s')}オフラインです。保存済みのフレーズだけ練習できます</div>`:''}
+<div class="body">
+ <div class="hello"><div><p class="muted small" style="margin:8px 0 0">12月9日（火）</p><p class="lt">今日の練習</p></div><span class="ava">KA</span></div>
+ <div class="cont">
+  <svg class="scene" viewBox="0 0 170 120" aria-hidden="true"><rect x="10" y="78" width="160" height="42" rx="6" fill="#fff" opacity=".16"/><rect x="10" y="74" width="160" height="10" rx="3" fill="#fff" opacity=".3"/><circle cx="62" cy="64" r="11" fill="#ffd84a"/><rect x="51" y="62" width="22" height="3" rx="1.5" fill="#fff" opacity=".8"/><circle cx="118" cy="34" r="13" fill="#fff" opacity=".9"/><path d="M98 74c0-14 9-24 20-24s20 10 20 24z" fill="#fff" opacity=".9"/><rect x="138" y="20" width="26" height="40" rx="4" fill="#fff" opacity=".18"/><path d="M146 30h10M146 38h10M146 46h6" stroke="#fff" stroke-width="2" opacity=".5"/></svg>
+  <span class="tag" style="background:rgba(255,255,255,.2);color:#fff">続きから</span>
+  <h4>ホテルのチェックイン</h4>
+  <p>前回は部分達成。今回は予約名の伝え方を会話の中で使います。</p>
+  <button class="btn" data-act="start-talk" ${st==='limit'?'data-limit="1"':''}>${ic('mic','s')}会話を再開　5分</button>
+ </div>
+ <div class="sec"><h3>今日はどれくらい？</h3></div>
+ <div class="mins">${[[3,'フレーズだけ<br>サッと復習'],[5,'フレーズ＋<br>短い会話'],[10,'会話を<br>じっくり']].map(([m,t])=>`<button data-act="mins" data-v="${m}" class="${S.mins===m?'on':''}" aria-pressed="${S.mins===m}"><b>${m}<small>分</small></b><span>${t}</span></button>`).join('')}</div>
+ <button class="btn p" style="margin-top:10px" data-act="quick" ${st==='limit'?'data-limit="1"':''}>${S.mins}分のおすすめを始める</button>
+ <div class="sec"><h3>前回の改善点</h3><a data-go="memory">学習記憶</a></div>
+ <div class="card" style="padding:4px 16px 14px">
+  ${[['予約名は “under the name ～”','I have a reservation under the name Arima.'],['複数形の s を落とさない','It’s for two nights.'],['聞き返しに使える','Could you say that again more slowly?']].map(([a,b],i)=>`<div class="fix"><span class="n">${i+1}</span><div><div class="small muted">${a}</div><div class="en">${b}</div></div></div>`).join('')}
+ </div>
+ <div class="sec"><h3>今週の記録</h3><span class="small muted">前回より1つ多く言えました</span></div>
+ <div class="card">
+  <div class="stamps">${['月','火','水','木','金','土','日'].map((d,i)=>`<div class="${[0,3,6].includes(i)?'d':''}${i===1?' t':''}">${d}</div>`).join('')}</div>
+  <div class="row2" style="margin-top:14px">
+   <div><div class="small muted">会話の達成</div><div class="num b" style="font-size:22px">4<span class="small muted"> / 5回</span></div></div>
+   <div><div class="small muted">言えたフレーズ</div><div class="num b" style="font-size:22px">27<span class="small muted"> 個</span></div></div>
+  </div>
+ </div>
+ <div class="sec"><h3>今日のAI利用</h3><a data-go="config">上限を変更</a></div>
+ <div class="card">
+  <div style="display:flex;justify-content:space-between;font-size:14px"><span>日次上限 ¥120 のうち</span><b class="num">¥${used}</b></div>
+  <div class="meter" style="margin-top:8px"><i style="width:${used/120*100}%;${used>=120?'background:var(--rec)':''}"></i></div>
+  <div class="small muted" style="margin-top:8px">${used>=120?'上限に達しました。テキスト練習とお手本再生は引き続き使えます。':'残り約8分の音声会話ができます（目安）'}</div>
+ </div>
+ <div class="sec"><h3>おすすめの場面</h3><a data-go="library">すべて</a></div>
+ <div class="list">${SCENES.slice(1,4).map(sceneLi).join('')}</div>
+</div>${tabbar('home')}`;};
+
+const sceneLi=s=>`<button class="li" data-act="open-scene" data-v="${s.id}">${thumb(s.cat,s.m)}<span class="tx"><b>${s.t}</b><span>${CAT[s.cat][0]}・${LV[s.lv]}・${s.min}分　${s.last}</span></span>${ic('right','s')}</button>`;
+
+R.library=st=>{
+ let list=SCENES.filter(s=>(S.cat==='all'||s.cat===S.cat)&&(!S.q||s.t.includes(S.q)));
+ if(st==='empty'){list=[];}
+ const recent=SCENES.filter(s=>s.rec);
+ return `<div class="body">
+ <p class="lt" style="margin-top:8px">練習する場面</p>
+ <label style="position:relative;display:block;margin:14px 0 12px">${'<span style="position:absolute;left:14px;top:14px;color:var(--faint)">'+ic('search','s')+'</span>'}<input class="inp" id="q" style="padding-left:42px;background:var(--bg2);border-color:transparent" placeholder="場面やフレーズで検索" value="${st==='empty'?'税関':esc(S.q)}" aria-label="場面を検索"></label>
+ <div class="chips">${[['all','すべて'],...Object.entries(CAT).map(([k,v])=>[k,v[0]])].map(([k,l])=>`<button class="chip ${S.cat===k?'on':''}" data-act="cat" data-v="${k}">${l}</button>`).join('')}</div>
+ <div class="chips" style="margin-top:8px"><span class="chip" style="border-style:dashed">${ic('filter','s')}難易度：すべて</span><span class="chip" style="border-style:dashed">所要：10分以内</span><span class="chip" style="border-style:dashed">学習言語：英語</span></div>
+ ${S.cat==='all'&&!S.q&&st!=='empty'?`<div class="sec"><h3>最近の練習</h3></div><div class="chips">${recent.map(s=>`<button class="card" data-act="open-scene" data-v="${s.id}" style="flex:none;width:200px;text-align:left;padding:12px">${thumb(s.cat,s.m)}<b style="display:block;font-size:14.5px;margin-top:8px;line-height:1.35">${s.t}</b><span class="small muted">${s.last}</span></button>`).join('')}</div>`:''}
+ <div class="sec"><h3>${list.length?`${list.length}件の場面`:'見つかりませんでした'}</h3></div>
+ ${list.length?`<div class="list">${list.map(sceneLi).join('')}</div>`:`<div class="soft" style="text-align:center;padding:28px 16px"><b>「税関」の場面はまだありません</b><p class="small muted" style="margin:6px 0 14px">シーンパック（JSON）を取り込むと、自分で場面を追加できます。</p><button class="btn p sm" data-go="packs" style="margin:0 auto">${ic('upload','s')}シーンパックを追加</button></div>`}
+ <button class="btn o" style="margin-top:14px" data-go="packs">${ic('pack','s')}シーンパックを管理</button>
+</div>${tabbar('library')}`;};
+
+const heroSvg=`<svg viewBox="0 0 390 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+ <defs><linearGradient id="hw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3550ff"/><stop offset="1" stop-color="#2238d6"/></linearGradient></defs>
+ <rect width="390" height="200" fill="url(#hw)"/>
+ <g fill="#fff" opacity=".08">${[0,1,2,3,4,5].map(i=>`<rect x="${20+i*64}" y="20" width="44" height="64" rx="4"/>`).join('')}</g>
+ <rect x="236" y="30" width="110" height="26" rx="6" fill="#fff" opacity=".16"/><text x="291" y="48" text-anchor="middle" font-family="Inter" font-weight="700" font-size="12" fill="#fff" opacity=".85">RECEPTION</text>
+ <circle cx="278" cy="98" r="20" fill="#ffd9b8"/><path d="M258 92c2-16 38-18 40 0-6-6-30-6-40 0z" fill="#1c1f2b"/>
+ <path d="M244 150c0-22 15-34 34-34s34 12 34 34z" fill="#14161c"/><path d="M270 118l8 14 8-14z" fill="#fff"/>
+ <rect x="0" y="140" width="390" height="60" fill="#121a5e"/><rect x="0" y="134" width="390" height="12" fill="#ffffff" opacity=".22"/>
+ <g transform="translate(118 118)"><path d="M0 20a18 18 0 0 1 36 0z" fill="#ffd84a"/><rect x="-4" y="19" width="44" height="5" rx="2.5" fill="#e0b52c"/><circle cx="18" cy="0" r="3" fill="#ffd84a"/></g>
+ <g transform="translate(60 124) rotate(-8)"><rect width="38" height="22" rx="4" fill="#fff"/><text x="19" y="15" text-anchor="middle" font-family="Inter" font-weight="800" font-size="10" fill="#2238d6">1204</text></g>
+</svg>`;
+
+R.scene=()=>{
+ const s=SCENES.find(x=>x.id===S.scene)||SCENES[0];
+ return `${top('',`library`,`<button class="ib" aria-label="お手本をまとめて再生" data-act="say" data-v="${esc(PHRASES.map(p=>p.en).join(' '))}">${ic('vol')}</button>`)}
+<div class="body">
+ ${s.id==='hotel'?`<div class="hero">${heroSvg}</div>`:`<div class="hero" style="background:${CAT[s.cat][2]};display:grid;place-items:center;color:${CAT[s.cat][1]}"><svg viewBox="0 0 24 24" width="90" height="90" fill="none" stroke="currentColor" stroke-width="1.4"><path d="${MOT[s.m]}"/></svg></div>`}
+ <div style="display:flex;gap:6px;margin-top:14px;flex-wrap:wrap"><span class="tag pri">${CAT[s.cat][0]}</span><span class="tag">${LV[s.lv]}</span><span class="tag">約${s.min}分</span><span class="tag">${esc(s.pack)}</span></div>
+ <p class="lt" style="font-size:25px;margin-top:8px">${s.t}</p>
+ <p style="margin:8px 0 0;font-size:15px">予約名と宿泊人数・日数を伝え、チェックインを完了する。</p>
+ <div class="soft" style="margin-top:14px;display:flex;gap:12px;align-items:center"><span class="ava" style="background:#14161c;color:#fff">FD</span><div><b style="font-size:15px">相手：フロント係</b><div class="small muted">丁寧・アメリカ英語。毎回、質問の順番と言い方が変わります</div></div></div>
+ <div class="sec"><h3>この会話のゴール</h3></div>
+ <div class="slots">${['予約者名を伝える','宿泊人数（2名）を伝える','泊数（2泊）を伝える','チェックイン手続きを完了する'].map(t=>`<div class="slot"><i></i>${t}</div>`).join('')}</div>
+ <div class="banner info" style="margin-top:14px">${ic('brain','s')}<div>前回うまく言えなかった <b class="en">under the name</b> を、今回の会話で自然に使えるようにします。</div></div>
+ <div class="sec"><h3>定番フレーズ</h3><a data-act="phrase-start">練習する</a></div>
+ <div class="card" style="padding:2px 14px">${PHRASES.map(p=>`<div class="ph"><button class="play" data-act="say" data-v="${esc(p.en)}" aria-label="お手本を再生">${playI}</button><div class="tx"><div class="en">${esc(p.en)}</div><div class="ja">${p.ja}</div></div></div>`).join('')}</div>
+ <div class="sec"><h3>話し方</h3></div>
+ <div class="modes">${[['voice','mic','声を出せる','押して話す・音声と字幕'],['quiet','kb','声を出しにくい','聞き取り＋タップ選択・文字入力'],['review','vol','静かな復習','短い音声とフレーズの反復']].map(([k,i,t,d])=>`<button class="mode ${S.mode===k?'on':''}" data-act="mode" data-v="${k}">${ic(i)}<span class="tx"><b>${t}</b><span>${d}</span></span><span class="radio"></span></button>`).join('')}</div>
+ <div class="sec"><h3>難易度と時間</h3></div>
+ <div class="seg" role="group" aria-label="難易度">${Object.entries(LV).map(([k,v])=>`<button class="${S.lv===k?'on':''}" data-act="lv" data-v="${k}">${v}</button>`).join('')}</div>
+ <div class="seg" style="margin-top:8px" role="group" aria-label="時間">${[3,5,10].map(m=>`<button class="${S.dur===m?'on':''}" data-act="dur" data-v="${m}">${m}分</button>`).join('')}</div>
+ <p class="small muted" style="margin:10px 2px 0">最大20ターン。会話中の訂正は控えめにし、終了後にまとめて振り返ります。</p>
+</div>
+<div class="dock"><div class="row2"><button class="btn g" data-act="phrase-start">${ic('book','s')}フレーズ練習</button><button class="btn p" data-act="start-talk">${ic('mic','s')}会話を始める</button></div></div>`;};
+
+R.phrase=st=>{
+ const p=S.ph; if(st==='ej'){p.dir='ej';p.st='ask';} else if(st&&st!=='n'){p.st=st;if(p.dir==='ej'&&st!=='ask')p.dir='je';}
+ const ph=PHRASES[p.i];
+ const prog=`<div class="prog">${PHRASES.map((_,i)=>`<i class="${i<p.i?'d':i===p.i?'c':''}"></i>`).join('')}</div>`;
+ const head=`<div class="top"><button class="ib" data-go="scene" aria-label="閉じる">${ic('x')}</button>${prog}<span class="num small muted" style="width:44px;text-align:right">${p.i+1}/4</span></div>`;
+ const dirSeg=`<div class="seg" role="group" aria-label="出題方向"><button class="${p.dir==='je'?'on':''}" data-act="dir" data-v="je">日本語 → 英語</button><button class="${p.dir==='ej'?'on':''}" data-act="dir" data-v="ej">英語 → 日本語</button></div>`;
+ if(p.dir==='ej'){
+  const opts=['2名で2泊です。','2泊の部屋を2つお願いします。','2時に2名で到着します。'];
+  return `${head}<div class="body">${dirSeg}
+  <div class="qcard"><span class="small muted b">聞いて、意味を選んでください</span>
+   <button class="play" style="width:72px;height:72px;margin:14px auto 6px" data-act="say" data-v="${esc(PHRASES[2].en)}" aria-label="音声を再生"><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg></button>
+   <div class="small muted">字幕は答えたあとに表示</div>
+   ${p.pick>=0?`<div class="q en" style="margin-top:10px">${esc(PHRASES[2].en)}</div>`:''}
+  </div>
+  <div class="choice">${opts.map((o,i)=>`<button data-act="pick" data-v="${i}" class="${p.pick>=0?(i===0?'ok':i===p.pick?'ng':''):''}">${o}</button>`).join('')}</div>
+  ${p.pick>=0?`<div class="banner ${p.pick===0?'okb':'warn'}" style="margin-top:12px">${ic(p.pick===0?'check':'alert','s')}<div>${p.pick===0?'正解です。':'惜しい。'}<b class="en">two guests for two nights</b> は「2名・2泊」。人数と泊数をまとめて言う型です。</div></div>`:''}
+  </div><div class="dock"><button class="btn p" data-act="ph-next" ${p.pick<0?'disabled style="opacity:.4"':''}>次へ</button></div>`;
+ }
+ let main='',dock='';
+ if(p.st==='ask'){
+  main=`<div class="qcard"><span class="small muted b">英語で言ってみましょう</span><div class="q">${ph.ja}</div><div class="small muted">ヒント：<span class="en">I have a reservation …</span></div></div>
+  <div class="row2" style="margin-top:12px"><button class="btn g sm" style="width:100%" data-act="ph-show">${ic('bulb','s')}答えを見る</button><button class="btn g sm" style="width:100%" data-act="ph-text">${ic('kb','s')}文字で答える</button></div>`;
+  dock=`<div class="micwrap"><span class="side"></span><button class="mic" data-act="ph-rec" aria-label="録音を開始">${ic('mic')}</button><span class="side"></span></div><div class="miclabel">タップして話す（最大30秒）</div>`;
+ }else if(p.st==='rec'){
+  main=`<div class="qcard"><span class="small muted b">英語で言ってみましょう</span><div class="q">${ph.ja}</div></div>
+  <div style="display:grid;place-items:center;margin-top:28px;color:var(--rec)">${wave(22)}<div class="recbar" style="margin-top:10px"><span class="dot"></span>録音中 <span class="num" id="rt">0:0${p.t}</span> / 0:30</div></div>`;
+  dock=`<div class="micwrap"><button class="side" data-act="ph-cancel"><span class="c">${ic('x','s')}</span>やめる</button><button class="mic rec" data-act="ph-stop" aria-label="録音を終了">${ic('stop')}</button><span class="side"></span></div><div class="miclabel" style="color:var(--rec)">もう一度タップで終了</div>`;
+ }else{
+  main=`<div class="qcard" style="text-align:left;padding:16px"><span class="small muted b">${ph.ja}</span>
+   <div class="small muted" style="margin-top:12px">あなたの発話（認識結果）</div>
+   <div class="diff">${p.i===1?'I have a reservation under Arima.':esc(ph.en)}</div>
+   <div class="small muted" style="margin-top:12px">お手本</div>
+   <div class="diff" style="display:flex;gap:8px;align-items:flex-start"><span style="flex:1">${p.i===1?'I have a reservation under <ins>the name</ins> Arima.':esc(ph.en)}</span><button class="play" data-act="say" data-v="${esc(ph.en)}" aria-label="お手本を再生">${playI}</button></div>
+  </div>
+  <div class="banner okb" style="margin-top:12px">${ic('check','s')}<div><b>${p.i===1?'伝わります。':'お手本どおり言えました。'}</b> ${p.i===1?'<span class="en">the name</span> を入れると、名前だとすぐ分かり、より自然です。':ph.note}</div></div>
+  <div class="card" style="margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:12px">
+   <div><div class="small muted">文字起こしの一致</div><div class="num b" style="font-size:22px">${p.i===1?86:97}%</div><div class="small muted">発音の点数ではありません</div></div>
+   <div><div class="small muted">発音評価</div><div class="b" style="font-size:15px;margin-top:4px">次段階で追加</div><div class="small muted">音素ごとの評価（P1）</div></div>
+  </div>
+  <div class="small muted b" style="margin:16px 2px 8px">自分ではどうでしたか？（復習の間隔に使います）</div>
+  <div class="self">${['言えた','もう少し','言えなかった'].map(t=>`<button class="${p.self===t?'on':''}" data-act="self" data-v="${t}">${t}</button>`).join('')}</div>
+  <div class="small muted" style="margin:14px 2px 0">言い換え：<span class="en">${esc(ph.alt)}</span><br>${ph.note}</div>`;
+  dock=`<div class="row2"><button class="btn g" data-act="ph-retry">${ic('replay','s')}もう一度</button><button class="btn p" data-act="ph-next">次へ</button></div>`;
+ }
+ return `${head}<div class="body">${dirSeg}${main}</div><div class="dock">${dock}</div>`;
+};
+
+R.talk=st=>{
+ const t=S.tk;
+ if(st&&st!=='n'){ if(st==='hint'){t.st='idle';t.hint=true;} else if(st==='done'){finishTalk(true);} else {t.st=st;t.hint=false;} }
+ const mm=Math.floor(t.sec/60),ss=String(t.sec%60).padStart(2,'0');
+ const slotHtml=SLOTS.map(([k,l])=>`<span class="sl ${t.slots[k]?'ok':(!t.done&&k===(t.slots.nights?'done':'nights'))?'now':''}">${l}</span>`).join('');
+ const msgs=t.log.map((m,i)=>m.w==='ai'?`<div class="msg ai"><div class="who">フロント係</div><div class="bub"><div class="en">${esc(m.en)}</div>${t.tr?`<div class="ja">${m.ja}</div>`:''}${i===t.log.length-1&&!t.done?`<div class="acts"><button data-act="say" data-v="${esc(m.en)}">${ic('replay','s')}もう一度</button><button data-act="say-slow" data-v="${esc(m.en)}">${ic('slow','s')}ゆっくり</button></div>`:''}</div></div>`
+  :`<div class="msg me"><div class="bub"><div class="en">${esc(m.en)}</div></div><div class="meta">認識の確かさ：${m.c||'中'}</div></div>`).join('');
+ const aiTyping=t.st==='ai'?`<div class="msg ai"><div class="who">フロント係 ・ 再生中</div><div class="bub" style="display:flex;align-items:center;gap:10px;color:var(--pri)">${wave(14)}<button class="btn sm g" data-act="tk-stopai" style="min-height:34px">${ic('pause','s')}停止</button></div></div>`:'';
+ const doneCard=t.done?`<div class="donecard"><b style="font-size:17px">チェックイン完了</b><div class="small" style="margin:4px 0 12px">4つのゴールをすべて達成しました</div><button class="btn p" data-go="review">レビューを見る</button></div>`:'';
+ let ctl='';
+ const quick=`<div class="quick">${[['again','replay','もう一度'],['slow','slow','ゆっくり'],['ask','ask','聞き返す'],['hint','bulb','ヒント']].map(([k,i,l])=>`<button data-act="q-${k}" class="${(k==='hint'&&t.hint)||(k==='slow'&&t.slow)?'on':''}" ${t.st==='rec'||t.st==='stt'?'disabled style="opacity:.4"':''}>${ic(i)}${l}</button>`).join('')}</div>`;
+ if(t.done){ctl=`<div class="row2"><button class="btn g" data-act="tk-reset">もう一度会話</button><button class="btn p" data-go="review">レビューへ</button></div>`;}
+ else if(t.st==='text'){
+  ctl=`<div class="banner warn" style="margin-bottom:10px;font-size:13px">${ic('mic','s')}<div>マイクが許可されていません。文字入力で続けられます。<br><a class="link" style="min-height:auto" data-act="mic-help">マイクを許可する方法</a></div></div>${quick}<div class="textin"><textarea id="tin" rows="1" aria-label="英語で返答" placeholder="英語で返事を入力">${esc(t.text)}</textarea><button class="send" data-act="tk-sendtext" aria-label="送信">${ic('send')}</button></div>`;
+ }else if(t.st==='confirm'){
+  const tr=TURNS[t.turn];
+  ctl=`<div class="confirm"><div class="small muted b" style="margin-bottom:6px;display:flex;justify-content:space-between"><span>この内容で送りますか？</span><span style="color:var(--mid)">確かさ：低</span></div><textarea id="cf" rows="2" aria-label="認識結果を修正">${esc(tr.say)}</textarea><div class="small muted" style="margin-top:6px">タップして修正できます。<span class="low en">${tr.low||''}</span>${tr.low?' の聞き取りが不確かです':''}</div></div>
+  <div class="row2"><button class="btn g" data-act="tk-rerec">${ic('mic','s')}録り直す</button><button class="btn p" data-act="tk-send">送信</button></div>`;
+ }else if(t.st==='stt'){
+  ctl=`${quick}<div style="display:flex;align-items:center;gap:12px;justify-content:center;min-height:84px"><span class="spin"></span><b>文字起こし中…</b><button class="btn sm g" data-act="tk-cancel">キャンセル</button></div><div class="miclabel">短い録音を送信しています（3.2秒）</div>`;
+ }else if(t.st==='error'){
+  ctl=`<div class="banner err" role="alert" style="margin-bottom:10px">${ic('wifioff','s')}<div><b>送信できませんでした</b><br>電波が弱いようです。録音は端末に残っています。</div></div><div class="row2"><button class="btn g" data-act="tk-totext">${ic('kb','s')}文字で続ける</button><button class="btn p" data-act="tk-retry">${ic('replay','s')}再送信</button></div>`;
+ }else{
+  const rec=t.st==='rec';
+  ctl=`${quick}<div class="micwrap"><button class="side" data-act="tk-totext"><span class="c">${ic('kb','s')}</span>文字入力</button>
+   <button class="mic ${rec?'rec':''} ${t.st==='ai'?'dis':''}" data-act="${rec?'tk-stop':'tk-rec'}" aria-label="${rec?'録音を終了':'録音を開始'}">${ic(rec?'stop':'mic')}</button>
+   <button class="side" data-act="tr"><span class="c">${ic('tr','s')}</span>訳 ${t.tr?'ON':'OFF'}</button></div>
+   <div class="miclabel" ${rec?'style="color:var(--rec)"':''}>${rec?`<span class="recbar"><span class="dot"></span>録音中 <span class="num" id="trt">0:0${t.t}</span> / 0:30　タップで終了</span>`:t.st==='ai'?'相手が話しています':'タップして話す'}</div>`;
+ }
+ return `<div class="tk-top"><div class="tk-row"><button class="end" data-act="tk-end">終了</button><div class="t"><b>ホテルのチェックイン</b><span>相手：フロント係・${LV[S.lv]}</span></div><span class="timer">${ic('clock','s')}残り ${mm}:${ss}</span></div><div class="slotbar" aria-label="会話のゴール">${slotHtml}</div></div>
+<div class="log" id="log">${msgs}${aiTyping}${doneCard}</div>
+${t.hint&&!t.done?`<div class="hint"><b>ヒント</b>（使ったことは記録されます）<div style="margin-top:6px">キーワード：<span class="en b">${t.turn===0?'two nights':'quiet room'}</span></div><div class="en" style="margin-top:4px">例：${t.turn===0?"It's for two nights.":'Yes, a quiet room would be great.'}</div></div>`:''}
+<div class="ctl">${ctl}</div>`;
+};
+
+R.review=()=>`${top('会話レビュー','talk',`<button class="ib" data-go="home" aria-label="閉じる">${ic('x')}</button>`)}
+<div class="body">
+ <div class="verdict"><span class="small b" style="opacity:.9">ホテルのチェックイン・今日 19:42</span><h3>チェックイン<br>完了</h3><div class="stamp">GOAL<br>4/4</div>
+  <div class="vstats"><div><b class="num">5:12</b><span>会話時間</span></div><div><b class="num">8</b><span>あなたの発話</span></div><div><b class="num">1</b><span>ヒント</span></div></div></div>
+ <div class="sec"><h3>伝わったこと</h3></div>
+ <div class="list">${[['予約名','“under the name Arima” で一度で伝わった','ok','達成'],['人数','相手の確認に “Yes, two.” と即答','ok','達成'],['泊数','“two night” でも意味は伝わった','mid','部分'],['手続き完了','静かな部屋の依頼まで完了','ok','達成']].map(([a,b,k,l])=>`<div class="li"><span class="tx"><b>${a}</b><span>${b}</span></span><span class="tag ${k}">${l}</span></div>`).join('')}</div>
+ <div class="sec"><h3>より自然な言い方</h3><span class="small muted">3つだけ</span></div>
+ <div class="card" style="padding:2px 16px">${[["It's for two night.","It's for two nights.",'2以上は複数形。night の s が抜けやすいので要注意。'],['Yes, a quiet room please.','Yes, a quiet room would be great, thanks.','提案に乗るときは “would be great” が柔らかい。'],['Sorry, again?','Sorry, could you say that again?','短すぎると少しぶっきらぼうに聞こえます。']].map(([a,b,c])=>`<div class="pair"><div class="you">${esc(a)}</div><div class="bet"><span style="flex:1">${esc(b)}</span><button class="play" style="width:36px;height:36px" data-act="say" data-v="${esc(b)}" aria-label="再生">${playI}</button></div><div class="why">${c}</div></div>`).join('')}</div>
+ <div class="sec"><h3>聞き取り・発音</h3></div>
+ <div class="card"><div style="display:flex;gap:10px;align-items:flex-start">${ic('vol')}<div><b>聞き返し 1回</b><div class="small muted" style="margin-top:2px"><span class="en">“how many nights will you be <u>staying</u>”</span> の後半が速くて聞き取りにくかったようです。</div></div></div>
+  <button class="btn g sm" style="margin-top:12px;width:100%" data-act="say-slow" data-v="And how many nights will you be staying with us?">${ic('slow','s')}ゆっくり聞き直す</button></div>
+ <div class="sec"><h3>次回に持ち越す</h3><span class="small muted">学習記憶に保存</span></div>
+ <div class="card" style="padding:2px 16px">${[['複数形 “two nights”','苦手表現・次のホテル/レストランで使う'],['提案に乗る “would be great”','苦手表現'],['「仕事で出張が多い」と話した','本人の事実・保存には承認が必要']].map(([a,b],i)=>`<button class="save" data-act="rv-save" data-v="${i}"><span class="cb ${S.rv.save[i]?'on':''}">${S.rv.save[i]?ic('check','s'):''}</span><span><b style="display:block;font-size:15px">${a}</b><span class="small muted">${b}</span></span></button>`).join('')}</div>
+ <p class="small muted" style="margin:10px 2px 0">AIの評価は練習の目安です。資格試験の判定ではありません。</p>
+ <div style="display:grid;gap:8px;margin-top:16px"><button class="btn p" data-act="tk-reset">${ic('replay','s')}別の展開でもう一度</button><button class="btn g" data-go="history">履歴で逐語録を見る</button></div>
+</div>`;
+
+R.history=st=>{
+ if(st==='open')S.hi.open=0;
+ if(S.hi.open>=0)return R.log();
+ return `<div class="body"><p class="lt" style="margin-top:8px">会話履歴</p>
+ <div class="chips" style="margin-top:12px"><span class="chip on">すべて</span><span class="chip">会話</span><span class="chip">フレーズ</span><span class="chip">ホテル</span></div>
+ ${HIST.map(g=>`<div class="day">${g.d}</div>${g.items.map(h=>{const s=SCENES.find(x=>x.id===h.s);return `<button class="hcard" data-act="h-open">${thumb(s.cat,s.m)}<span class="tx"><b>${h.t}</b><p>${h.sum}</p><span style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><span class="tag ${h.k}">${h.o}</span><span class="small muted num">${h.meta}</span></span></span></button>`}).join('')}`).join('')}
+ <p class="small muted" style="text-align:center;margin-top:16px">履歴は90日間保存されます（設定で変更）</p>
+</div>${tabbar('history')}`;};
+
+R.log=()=>`${top('会話の記録',null,`<button class="ib" data-act="h-del" aria-label="この会話を削除">${ic('trash')}</button>`).replace('<span style="width:44px"></span>',`<button class="ib" data-act="h-close" aria-label="戻る">${ic('left')}</button>`)}
+<div class="body">
+ <div style="display:flex;gap:12px;align-items:center;margin-top:4px">${thumb('travel','hotel')}<div><b style="font-size:17px">ホテルのチェックイン</b><div class="small muted">今日 19:42・5分12秒・パック v1.0.0</div></div></div>
+ <div class="soft" style="margin-top:14px"><div class="small b muted">要約</div><div style="font-size:14.5px;margin-top:4px">予約名・人数・泊数を伝えて手続きを完了し、静かな部屋を受け入れた。泊数で複数形の s が抜けた。聞き返しは1回。</div></div>
+ <div class="sec"><h3>逐語録</h3><button class="link" data-act="say" data-v="${esc(LOG0.map(m=>m.en).join(' '))}">${ic('vol','s')}全体を再生</button></div>
+ <div class="trans">${[...LOG0,{w:'me',en:"It's for two night.",fx:"It's for two nights."},{w:'ai',en:TURNS[0].ai.en},{w:'me',en:'Yes, a quiet room please.'},{w:'ai',en:TURNS[1].ai.en}].map(m=>`<div class="r ${m.w}"><span class="w">${m.w==='ai'?'AI':'あなた'}</span><span class="en">${esc(m.en)}${m.fx?`<span class="fixd">→ ${esc(m.fx)}</span>`:''}</span></div>`).join('')}</div>
+ <div style="display:grid;gap:8px;margin-top:20px"><button class="btn p" data-act="tk-reset">${ic('replay','s')}この場面に再挑戦</button><button class="btn g" data-go="review">レビューを見る</button></div>
+</div>${tabbar('history')}`;
+
+R.memory=st=>{
+ if(st==='off')S.mem.on=false; else if(st==='n')S.mem.on=true;
+ if(st==='edit')S.mem.edit=1;
+ return `${top('学習記憶','config')}
+<div class="body">
+ <p class="muted" style="font-size:14.5px;margin:0 0 14px">会話のたびに全履歴を送らず、ここにある記憶から関連する<b>最大3件</b>だけをAIに渡します。</p>
+ <div class="list"><button class="li" data-act="mem-toggle"><span class="tx"><b>記憶を会話に使う</b><span>${S.mem.on?'オン：苦手表現を次の会話で再登場させます':'オフ：過去の記録を会話に使いません'}</span></span><span class="sw ${S.mem.on?'on':''}" role="switch" aria-checked="${S.mem.on}"></span></button></div>
+ ${S.mem.on?'':`<div class="banner warn" style="margin-top:10px">${ic('alert','s')}<div>記憶は削除されずに残っています。オンに戻すとまた使われます。</div></div>`}
+ <div class="chips" style="margin-top:14px"><span class="chip on">すべて ${MEM.length}</span>${Object.entries(MT).map(([k,v])=>`<span class="chip">${v[0]} ${MEM.filter(m=>m.type===k).length}</span>`).join('')}</div>
+ <div style="margin-top:10px;${S.mem.on?'':'opacity:.5'}">${MEM.map(m=>`<div class="card" style="margin-bottom:8px;padding:14px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="tag ${MT[m.type][1]}">${MT[m.type][0]}</span><span class="small muted">重要度 ${m.imp}</span></div><div style="font-size:15.5px;font-weight:600;margin:8px 0 4px">${esc(m.c)}</div><div class="small muted">根拠：${m.ev}・${m.used}</div><div style="display:flex;gap:8px;margin-top:10px"><button class="btn g sm" data-act="mem-edit" data-v="${m.id}">${ic('edit','s')}編集</button><button class="btn d sm" data-act="mem-del" data-v="${m.id}">${ic('trash','s')}削除</button></div></div>`).join('')}</div>
+ <p class="small muted">「本人の事実」は、あなたが承認したものだけ保存されます。推測で保存することはありません。</p>
+ <button class="btn d" style="margin-top:8px" data-act="mem-all">記憶をすべて削除</button>
+</div>`;};
+
+/* simple schema validation following 02_scene-pack.schema.json v1 */
+const RX=/^[a-z0-9][a-z0-9._-]{2,63}$/;
+function validate(o){const E=[];const W=[];
+ const req=(obj,keys,p)=>keys.forEach(k=>{if(obj[k]===undefined)E.push([p+k,'必須項目がありません'])});
+ const extra=(obj,keys,p)=>Object.keys(obj).forEach(k=>{if(!keys.includes(k))E.push([p+k,'定義されていない項目です'])});
+ const str=(v,p,max,min=0)=>{if(v===undefined)return;if(typeof v!=='string')E.push([p,'文字列ではありません']);else if(v.length<min||v.length>max)E.push([p,`長さは${min}〜${max}文字です`]);};
+ if(!o||typeof o!=='object'||Array.isArray(o))return {E:[['$','JSONオブジェクトではありません']],W};
+ const TOP=['schemaVersion','packId','version','language','supportLanguage','title','description','author','createdAt','scenarios'];
+ req(o,['schemaVersion','packId','version','language','supportLanguage','title','scenarios'],'');extra(o,TOP,'');
+ if(o.schemaVersion!==undefined&&o.schemaVersion!=='1.0')E.push(['schemaVersion','"1.0" のみ対応しています']);
+ if(o.packId!==undefined&&!RX.test(o.packId))E.push(['packId','英小文字・数字・._- で3〜64文字']);
+ if(o.version!==undefined&&!/^[0-9]+\.[0-9]+\.[0-9]+$/.test(o.version))E.push(['version','1.2.3 の形式で指定してください']);
+ str(o.language,'language',16,2);str(o.supportLanguage,'supportLanguage',16,2);str(o.title,'title',120,1);str(o.description,'description',1000);
+ if(o.scenarios!==undefined){if(!Array.isArray(o.scenarios)||!o.scenarios.length)E.push(['scenarios','1件以上の配列が必要です']);else o.scenarios.forEach((s,i)=>{const p=`scenarios[${i}].`;
+  if(!s||typeof s!=='object'){E.push([p.slice(0,-1),'オブジェクトではありません']);return;}
+  req(s,['scenarioId','title','category','level','estimatedMinutes','goal','aiRole','successConditions','phrases'],p);
+  extra(s,['scenarioId','title','category','level','estimatedMinutes','goal','aiRole','facts','successConditions','conversationRules','phrases'],p);
+  if(s.scenarioId!==undefined&&!RX.test(s.scenarioId))E.push([p+'scenarioId','形式が正しくありません']);
+  if(s.category!==undefined&&!CAT[s.category])E.push([p+'category','daily / travel / business / academic / custom のいずれか']);
+  if(s.level!==undefined&&!LV[s.level])E.push([p+'level','beginner / elementary / intermediate / advanced のいずれか']);
+  if(s.estimatedMinutes!==undefined&&!(Number.isInteger(s.estimatedMinutes)&&s.estimatedMinutes>=2&&s.estimatedMinutes<=30))E.push([p+'estimatedMinutes','2〜30の整数です']);
+  if(s.aiRole&&typeof s.aiRole==='object'){req(s.aiRole,['name','description','languageStyle'],p+'aiRole.');if(s.aiRole.languageStyle&&!['casual','neutral','polite','formal'].includes(s.aiRole.languageStyle))E.push([p+'aiRole.languageStyle','casual / neutral / polite / formal のいずれか']);}
+  if(Array.isArray(s.successConditions))s.successConditions.forEach((c,j)=>{req(c,['id','description','required'],`${p}successConditions[${j}].`);if(c.id&&!/^[a-z][a-z0-9_]{1,63}$/.test(c.id))E.push([`${p}successConditions[${j}].id`,'英小文字で始まる英数字と _']);});
+  if(Array.isArray(s.phrases))s.phrases.forEach((f,j)=>{const q=`${p}phrases[${j}].`;req(f,['phraseId','intent','sourceText','targetText'],q);str(f.sourceText,q+'sourceText',300,1);str(f.targetText,q+'targetText',300,1);if(!f.audioText)W.push([q+'audioText','未指定のため targetText を読み上げます']);});
+  else if(s.phrases!==undefined)E.push([p+'phrases','配列が必要です']);
+  if(!s.conversationRules)W.push([p+'conversationRules','未指定のため既定値（16ターン・終了後に訂正）を使います']);
+ });}
+ return {E,W};}
+const SAMPLE={schemaVersion:'1.0',packId:'travel-hotel-checkin',version:'1.1.0',language:'en-US',supportLanguage:'ja-JP',title:'ホテルのチェックイン',scenarios:[{scenarioId:'hotel-checkin-standard',title:'予約したホテルにチェックインする',category:'travel',level:'beginner',estimatedMinutes:5,goal:'予約名と宿泊人数・日数を伝え、チェックインを完了する。',aiRole:{name:'Front desk staff',description:'ホテルのフロント係',languageStyle:'polite'},successConditions:[{id:'reservation_name',description:'予約者名を伝える',required:true}],conversationRules:{maxTurns:16,correctionTiming:'after_session'},phrases:[{phraseId:'hotel-checkin-start',intent:'request_checkin',sourceText:'チェックインをお願いします。',targetText:"I'd like to check in, please.",audioText:"I'd like to check in, please."},{phraseId:'hotel-late-checkout',intent:'ask_late_checkout',sourceText:'レイトチェックアウトはできますか？',targetText:'Is late checkout available?',audioText:'Is late checkout available?'}]}]};
+const BAD={schemaVersion:'1.0',packId:'Hotel Pack',version:'1.0',language:'en-US',supportLanguage:'ja-JP',title:'ホテル',scenarios:[{scenarioId:'hotel-1',title:'チェックイン',category:'hotel',level:'beginner',estimatedMinutes:45,goal:'チェックインする',aiRole:{name:'Staff',description:'フロント係'},successConditions:[{id:'name',description:'予約名',required:true}],phrases:[{phraseId:'p-001',intent:'start',sourceText:'チェックインをお願いします。'}],voice:'female'}]};
+function runCheck(obj,name,size){
+ if(size>1048576){S.pack={st:'error',rep:{name,E:[['(file)','ファイルが1MBを超えています']],W:[]}};return;}
+ const {E,W}=validate(obj);
+ const dup=!E.length&&PACKS.some(p=>p.id===obj.packId&&p.v===obj.version);
+ if(dup)E.push(['version',`${obj.packId} の ${obj.version} はすでに取り込み済みです。version を上げてください`]);
+ S.pack={st:E.length?'error':'valid',rep:{name,E,W,o:obj}};
+}
+
+R.packs=st=>{
+ if(st==='valid')runCheck(SAMPLE,'hotel-checkin-v1.1.0.json',2840);
+ if(st==='error')runCheck(BAD,'hotel-pack.json',1210);
+ if(st==='empty')S.pack={st:'empty',rep:null};
+ if(st==='done'){S.pack={st:'done',rep:{name:'hotel-checkin-v1.1.0.json',o:SAMPLE}};}
+ const k=S.pack, r=k.rep;
+ let main='';
+ if(k.st==='empty'){
+  main=`<label class="drop">${ic('upload','l')}<b style="display:block;margin-top:8px">JSONファイルを選択</b><span class="small muted">シーンパック形式 v1.0・1MBまで</span><input type="file" id="pfile" accept="application/json,.json"></label>
+  <div class="row2" style="margin-top:10px"><button class="btn g sm" style="width:100%" data-act="p-sample">正しいサンプルで試す</button><button class="btn g sm" style="width:100%" data-act="p-bad">誤りのある例で試す</button></div>
+  <p class="small muted" style="margin:10px 2px 0">取り込みの流れ：選択 → 形式チェック → 内容チェック → 差分確認 → プレビュー → 確認して取り込み。途中で失敗した場合、一部だけ取り込むことはありません。</p>`;
+ }else if(k.st==='error'){
+  main=`<div class="banner err" role="alert">${ic('alert','s')}<div><b>${r.E.length}件の問題が見つかりました</b><br><span class="en">${esc(r.name)}</span> は取り込まれていません。</div></div>
+  <div class="errl">${r.E.map(([p,m])=>`<div><code>${esc(p)}</code>${esc(m)}</div>`).join('')}</div>
+  <button class="btn g" style="margin-top:14px" data-act="p-reset">別のファイルを選ぶ</button>`;
+ }else if(k.st==='valid'){
+  const o=r.o,s0=o.scenarios[0];
+  const old=PACKS.find(p=>p.id===o.packId);
+  main=`<div class="banner okb">${ic('check','s')}<div><b>形式チェックを通過しました</b><br>まだ有効になっていません。内容を確認して取り込んでください。</div></div>
+  <div class="card" style="margin-top:12px"><b style="font-size:17px">${esc(o.title)}</b><dl class="kv" style="margin:10px 0 0"><dt>パックID</dt><dd>${esc(o.packId)}</dd><dt>バージョン</dt><dd>${old?esc(old.v)+' → ':''}${esc(o.version)}</dd><dt>言語</dt><dd>${esc(o.language)} / ${esc(o.supportLanguage)}</dd><dt>場面数</dt><dd>${o.scenarios.length}</dd><dt>フレーズ数</dt><dd>${o.scenarios.reduce((a,s)=>a+(s.phrases||[]).length,0)}</dd><dt>チェックサム</dt><dd>sha256:9f2c…41ab</dd></dl></div>
+  ${old?`<div class="sec"><h3>前のバージョンとの差分</h3></div><div class="card dif"><div><span class="p">+1</span>フレーズ追加：<span class="en">Is late checkout available?</span></div><div><span class="m">~1</span>成功条件の説明を変更</div><div class="small muted">過去の会話は v${esc(old.v)} のまま記録されます</div></div>`:''}
+  <div class="sec"><h3>プレビュー</h3></div>
+  <div class="card"><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="tag pri">${CAT[s0.category][0]}</span><span class="tag">${LV[s0.level]}</span><span class="tag">約${s0.estimatedMinutes}分</span></div><b style="display:block;margin-top:6px">${esc(s0.title)}</b><div class="small muted">${esc(s0.goal)}</div>
+  ${(s0.phrases||[]).map(f=>`<div class="ph"><div class="tx"><div class="en">${esc(f.targetText)}</div><div class="ja">${esc(f.sourceText)}</div></div></div>`).join('')}</div>
+  ${r.W.length?`<div class="banner warn" style="margin-top:12px">${ic('alert','s')}<div>${r.W.map(([p,m])=>`<span class="en small">${esc(p)}</span>：${esc(m)}`).join('<br>')}</div></div>`:''}`;
+ }else{
+  main=`<div class="banner okb">${ic('check','s')}<div><b>取り込みました</b><br><span class="en">${esc(r.o.packId)} v${esc(r.o.version)}</span> は次の会話から使われます。</div></div>`;
+ }
+ const dock=k.st==='valid'?`<div class="dock"><div class="row2"><button class="btn g" data-act="p-reset">キャンセル</button><button class="btn p" data-act="p-import">確認して取り込む</button></div></div>`:'';
+ return `${top('シーンパック','config')}<div class="body">${main}
+ <div class="sec"><h3>取り込み済み</h3><span class="small muted">${PACKS.length}件</span></div>
+ <div class="list">${PACKS.map((p,i)=>`<button class="li" data-act="p-toggle" data-v="${i}">${ic('pack')}<span class="tx"><b>${esc(p.t)} <span class="num small muted">v${esc(p.v)}</span></b><span>${p.n}・${p.on?'有効':'無効'}</span></span><span class="sw ${p.on?'on':''}" role="switch" aria-checked="${p.on}"></span></button>`).join('')}</div>
+ <p class="small muted">無効にしたパックの場面は一覧に出ませんが、過去の履歴は残ります。</p>
+</div>${dock}`;};
+
+R.config=st=>{
+ if(st==='del')S.sheet='del';
+ const row=(i,t,v,act='')=>`<button class="li" ${act?`data-act="${act}"`:''}>${ic(i)}<span class="tx"><b>${t}</b></span><span class="small muted" style="white-space:nowrap">${v}</span>${ic('right','s')}</button>`;
+ const tog=(i,t,d,k)=>`<button class="li" data-act="set" data-v="${k}">${ic(i)}<span class="tx"><b>${t}</b><span>${d}</span></span><span class="sw ${SET[k]?'on':''}" role="switch" aria-checked="${!!SET[k]}"></span></button>`;
+ return `<div class="body"><p class="lt" style="margin-top:8px">設定</p>
+ <div class="card" style="display:flex;gap:12px;align-items:center;margin-top:14px"><span class="ava">KA</span><div style="flex:1"><b>Khaithac</b><div class="small muted">共通アカウントでログイン中</div></div></div>
+ <div class="sec"><h3>学習</h3></div>
+ <div class="list">${row('globe','学習する言語','英語')}${row('tr','補助言語','日本語')}${row('meter','レベル','初級')}${row('clock','1日の目標','5分')}</div>
+ <p class="small muted" style="margin:6px 4px 0">英語以外の言語は今後追加予定です。</p>
+ <div class="sec"><h3>音声と会話</h3></div>
+ <div class="list">${tog('vol','AIの音声','オフにすると字幕だけで会話','voice')}${tog('tr','字幕に日本語訳','会話中に訳を表示','sub')}${tog('slow','ゆっくり話す','AIの話す速さを少し落とす','slow')}${row('globe','アクセント',SET.acc)}${row('bulb','訂正のタイミング',SET.fb)}</div>
+ <div class="sec"><h3>記憶とシーン</h3></div>
+ <div class="list"><button class="li" data-go="memory">${ic('brain')}<span class="tx"><b>学習記憶</b><span>苦手表現・好み・本人の事実</span></span><span class="small muted">5件</span>${ic('right','s')}</button><button class="li" data-go="packs">${ic('pack')}<span class="tx"><b>シーンパック管理</b><span>JSONの取り込み・有効/無効</span></span><span class="small muted">5件</span>${ic('right','s')}</button></div>
+ <div class="sec"><h3>プライバシー</h3></div>
+ <div class="list">${tog('mic','録音した音声を保存','オフ：文字起こし後すぐに破棄','audio')}${row('clock','会話履歴の保存期間',SET.keep)}</div>
+ <div class="sec"><h3>AI利用の上限</h3></div>
+ <div class="card"><div style="display:flex;justify-content:space-between;font-size:14px"><span>今日</span><b class="num">¥46 / ${SET.dl}</b></div><div class="meter" style="margin:6px 0 12px"><i style="width:38%"></i></div><div style="display:flex;justify-content:space-between;font-size:14px"><span>今月</span><b class="num">¥684 / ${SET.ml}</b></div><div class="meter" style="margin-top:6px"><i style="width:34%"></i></div>
+ <div class="row2" style="margin-top:12px"><label class="field" style="margin:0"><span>1日の上限</span><select class="inp num" id="dl" data-act="lim"><option>¥60</option><option selected>¥120</option><option>¥300</option></select></label><label class="field" style="margin:0"><span>1回の会話</span><select class="inp num"><option>5分・20ターン</option><option>10分・20ターン</option></select></label></div>
+ <p class="small muted" style="margin:10px 0 0">上限に達すると有料のAIは呼び出さず、テキスト練習とお手本再生に切り替えます。</p></div>
+ <div class="sec"><h3>アカウント</h3></div>
+ <div class="list"><button class="li" data-act="logout">${ic('logout')}<span class="tx"><b>ログアウト</b></span></button><button class="li" data-act="del" style="color:var(--rec)">${ic('trash')}<span class="tx"><b>アカウントとデータを削除</b></span></button></div>
+ <p class="small muted" style="text-align:center;margin-top:16px">Kotovira 0.1.0（モックアップ）</p>
+</div>${tabbar('config')}`;};
+
+/* ---------- sheets ---------- */
+const SHEETS={
+ limit:()=>`<h3>今日のAI利用上限に達しました</h3><p>追加の料金がかかる会話AIは呼び出しません。次の方法で練習を続けられます。</p><div style="display:grid;gap:8px"><button class="btn p" data-act="go-phrase">${ic('kb','s')}テキストでフレーズ練習</button><button class="btn g" data-act="sheet-close" data-go="scene">${ic('vol','s')}お手本音声を聞く</button><button class="btn o" data-act="sheet-close">明日 0:00 に再開</button></div><p class="small" style="margin-top:12px">上限は設定から変更できます。</p>`,
+ end:()=>`<h3>会話を終了しますか？</h3><p>ここまでの内容でレビューを作ります。ゴール 3/4 達成済みです。</p><div style="display:grid;gap:8px"><button class="btn p" data-act="end-review">終了してレビューを見る</button><button class="btn g" data-act="sheet-close">会話を続ける</button><button class="btn d" data-act="end-discard">記録せずに終了</button></div>`,
+ del:()=>`<h3>アカウントを削除しますか？</h3><p>会話履歴・学習記憶・練習記録・設定がすべて削除されます。元に戻せません。バックアップからは最長14日で消去されます。</p><label class="field"><span>確認のため「削除」と入力</span><input class="inp" id="delc" placeholder="削除"></label><div style="display:grid;gap:8px"><button class="btn d" data-act="del-go">完全に削除する</button><button class="btn g" data-act="sheet-close">キャンセル</button></div>`,
+ hdel:()=>`<h3>この会話を削除しますか？</h3><p>逐語録・要約・レビューが削除されます。この会話から作られた学習記憶は残ります（学習記憶から個別に削除できます）。</p><div style="display:grid;gap:8px"><button class="btn d" data-act="hdel-go">削除する</button><button class="btn g" data-act="sheet-close">キャンセル</button></div>`,
+ memedit:()=>{const m=MEM.find(x=>x.id===S.mem.edit)||MEM[0];return `<h3>記憶を編集</h3><label class="field"><span>内容</span><textarea class="inp" id="memc" rows="3">${esc(m.c)}</textarea></label><label class="field"><span>重要度</span><div class="seg">${['低','中','高'].map(v=>`<button class="${m.imp===v?'on':''}" data-act="mem-imp" data-v="${v}">${v}</button>`).join('')}</div></label><div style="display:grid;gap:8px"><button class="btn p" data-act="mem-save">保存</button><button class="btn g" data-act="sheet-close">キャンセル</button></div>`},
+ memall:()=>`<h3>記憶をすべて削除しますか？</h3><p>苦手表現・好み・本人の事実がすべて消えます。会話履歴は残ります。</p><div style="display:grid;gap:8px"><button class="btn d" data-act="memall-go">すべて削除</button><button class="btn g" data-act="sheet-close">キャンセル</button></div>`,
+ mic:()=>`<h3>マイクを許可する方法</h3><p>iPhoneの「設定」→「Safari」→「マイク」で「確認」または「許可」を選び、このページを再読み込みしてください。ホーム画面から開いている場合も同じ設定が使われます。</p><button class="btn p" data-act="sheet-close">わかりました</button>`,
+ sso:()=>`<h3>共通アカウントへ移動します</h3><p>お使いのアプリ共通のログイン画面で認証し、このアプリに戻ります。パスワードはこのアプリに渡りません。</p><div style="display:grid;gap:8px"><button class="btn p" data-act="login-ok">続ける</button><button class="btn g" data-act="sheet-close">キャンセル</button></div>`
+};
+
+/* ---------- render ---------- */
+const app=$('#app');
+let timer=null;
+function render(st){
+ const r=R[S.scr]; let html='';
+ html+=`<div class="sb"><span>9:41</span><span class="dyn"></span><span class="ic"><svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="16" height="8" rx="1.5" fill="currentColor"/></svg></span></div>`;
+ html+=r(st);
+ if(S.sheet)html+=`<div class="ov" data-act="ov"><div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div>${SHEETS[S.sheet]()}</div></div>`;
+ html+='<span class="homebar"></span>';
+ app.innerHTML=html;
+ const lg=$('#log');if(lg)lg.scrollTop=lg.scrollHeight;
+ drawToc();
+}
+function go(scr,st){clearInterval(timer);S.sheet=null;S.scr=scr;curState={scr,st:st||''};
+ if(location.hash!=='#'+scr){try{history.replaceState(null,'','#'+scr)}catch(e){}}
+ render(st);const b=app.querySelector('.body');if(b)b.scrollTop=0;}
+function drawToc(){
+ const h=SCR.map(([k,id,t,sts])=>`<div class="g ${S.scr===k||(S.scr==='history'&&k==='history')?'on':''}"><button data-toc="${k}"><small>${id}</small>${t}</button>${sts.length>1?`<div class="st">${sts.map(([s,l])=>`<button data-toc="${k}" data-st="${s}" class="${curState.scr===k&&curState.st===s?'on':''}">${l}</button>`).join('')}</div>`:''}</div>`).join('');
+ $('#toc').innerHTML=h;$('#toc2').innerHTML=h;
+}
+const say=(t,rate)=>{try{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=rate||(SET.slow?0.85:1);speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}};
+
+function finishTalk(force){const t=S.tk;if(force){t.log=LOG0.slice();TURNS.forEach(x=>{t.log.push({w:'me',en:x.fix,c:'高'});t.log.push({w:'ai',...x.ai})});t.slots={name:1,guests:1,nights:1,done:1};t.turn=2;}
+ t.done=true;t.st='idle';t.hint=false;}
+function resetTalk(){S.tk={st:'idle',log:LOG0.slice(),turn:0,slots:{name:1,guests:1},hint:false,tr:true,text:'',t:0,err:0,done:false,sec:192,slow:false};}
+function talkSend(text){const t=S.tk,tr=TURNS[t.turn];t.log.push({w:'me',en:text,c:text===tr.say?'中':'高'});t.st='ai';t.hint=false;render();
+ setTimeout(()=>{if(S.scr!=='talk')return;t.log.push({w:'ai',...tr.ai});t.slots[tr.slot]=1;t.turn++;t.sec-=38;t.st='idle';if(tr.end)t.done=true;render();say(tr.ai.en);},1400);}
+
+document.addEventListener('click',e=>{
+ const tc=e.target.closest('[data-toc]');
+ if(tc){const k=tc.dataset.toc,st=tc.dataset.st;$('#drawer').hidden=true;
+  if(k==='talk'&&(!st||st!=='done'))resetTalk();
+  if(k==='phrase')S.ph={i:1,dir:'je',st:'ask',self:'',pick:-1,t:0};
+  if(k==='history')S.hi.open=-1;
+  if(k==='login')S.login=st||'idle';
+  S.offline=false;
+  go(k,st&&st!=='n'?st:'');
+  if(k==='home'&&st==='limit'){S.sheet='limit';render('limit');}
+  if(k==='memory'&&st==='edit'){S.sheet='memedit';render();}
+  return;}
+ const el=e.target.closest('[data-act],[data-go]');if(!el)return;
+ const a=el.dataset.act,v=el.dataset.v;
+ if(a==='ov'&&e.target!==el)return;
+ if(el.dataset.go&&!a){go(el.dataset.go);return;}
+ const t=S.tk,p=S.ph;
+ switch(a){
+  case 'ov':case 'sheet-close':S.sheet=null;if(el.dataset.go){go(el.dataset.go);return;}break;
+  case 'sso':S.sheet='sso';break;
+  case 'login-ok':case 'mail':S.login='idle';go('home');return;
+  case 'mins':S.mins=+v;break;
+  case 'quick':case 'start-talk':if(el.dataset.limit){S.sheet='limit';break;}if(a==='quick'&&S.mins===3){S.ph={i:0,dir:'je',st:'ask',self:'',pick:-1,t:0};go('phrase');return;}resetTalk();go('talk');return;
+  case 'go-phrase':S.ph={i:0,dir:'je',st:'ask',self:'',pick:-1,t:0};go('phrase');return;
+  case 'open-scene':S.scene=v;go('scene');return;
+  case 'cat':S.cat=v;break;
+  case 'mode':S.mode=v;break;case 'lv':S.lv=v;break;case 'dur':S.dur=+v;break;
+  case 'say':say(v);return;case 'say-slow':say(v,0.7);return;
+  case 'phrase-start':S.ph={i:0,dir:S.mode==='quiet'?'ej':'je',st:'ask',self:'',pick:-1,t:0};go('phrase');return;
+  case 'dir':p.dir=v;p.st='ask';p.pick=-1;break;
+  case 'pick':if(p.pick<0)p.pick=+v;break;
+  case 'ph-rec':p.st='rec';p.t=0;render();clearInterval(timer);timer=setInterval(()=>{p.t++;const x=$('#rt');if(x)x.textContent='0:0'+Math.min(p.t,9);if(p.t>=5){clearInterval(timer);}},1000);return;
+  case 'ph-stop':clearInterval(timer);p.st='result';break;
+  case 'ph-cancel':clearInterval(timer);p.st='ask';break;
+  case 'ph-show':case 'ph-text':p.st='result';break;
+  case 'ph-retry':p.st='ask';p.self='';break;
+  case 'self':p.self=v;break;
+  case 'ph-next':if(p.dir==='ej'){p.pick=-1;resetTalk();go('talk');return;}if(p.i<3){p.i++;p.st='ask';p.self='';}else{resetTalk();go('talk');return;}break;
+  case 'tk-rec':if(t.st==='ai')return;t.st='rec';t.t=0;t.hint=false;render();clearInterval(timer);timer=setInterval(()=>{t.t++;const x=$('#trt');if(x)x.textContent='0:0'+Math.min(t.t,9);},1000);return;
+  case 'tk-stop':clearInterval(timer);t.st='stt';render();setTimeout(()=>{if(S.scr==='talk'&&t.st==='stt'){t.st=t.turn===0?'confirm':'confirm';render();}},1300);return;
+  case 'tk-cancel':t.st='idle';break;
+  case 'tk-rerec':t.st='idle';break;
+  case 'tk-send':{const x=$('#cf');talkSend((x&&x.value.trim())||TURNS[t.turn].say);return;}
+  case 'tk-totext':t.st='text';break;
+  case 'tk-sendtext':{const x=$('#tin');const val=(x&&x.value.trim())||TURNS[t.turn].fix;t.text='';talkSend(val);return;}
+  case 'tk-retry':t.st='stt';render();setTimeout(()=>{if(S.scr==='talk'){t.st='confirm';render();}},1000);return;
+  case 'tk-stopai':speechSynthesis&&speechSynthesis.cancel();return;
+    case 'tk-end':S.sheet='end';break;
+  case 'end-review':S.sheet=null;go('review');return;
+  case 'end-discard':S.sheet=null;go('home');return;
+  case 'tk-reset':resetTalk();go('talk');return;
+  case 'tr':t.tr=!t.tr;break;
+  case 'q-again':{const l=[...t.log].reverse().find(m=>m.w==='ai');if(l)say(l.en);return;}
+  case 'q-slow':{t.slow=!t.slow;const l=[...t.log].reverse().find(m=>m.w==='ai');if(l&&t.slow)say(l.en,0.7);break;}
+  case 'q-ask':if(t.done||t.st==='ai')return;t.log.push({w:'me',en:'Sorry, could you say that again?',c:'高'});t.st='ai';render();setTimeout(()=>{if(S.scr!=='talk')return;const l=[...t.log].reverse().find(m=>m.w==='ai');t.log.push({w:'ai',en:'Sure. '+(t.turn===0?'How many nights are you staying?':'Would you like a quieter room on a higher floor?'),ja:t.turn===0?'もちろんです。何泊されますか？':'上の階の静かなお部屋はいかがですか？'});t.st='idle';render();},1100);return;
+  case 'q-hint':t.hint=!t.hint;break;
+  case 'mic-help':S.sheet='mic';break;
+  case 'rv-save':S.rv.save[+v]=!S.rv.save[+v];break;
+  case 'h-open':S.hi.open=0;break;case 'h-close':S.hi.open=-1;break;
+  case 'h-del':S.sheet='hdel';break;
+  case 'hdel-go':S.sheet=null;S.hi.open=-1;break;
+  case 'mem-toggle':S.mem.on=!S.mem.on;break;
+  case 'mem-edit':S.mem.edit=+v;S.sheet='memedit';break;
+  case 'mem-imp':{const m=MEM.find(x=>x.id===S.mem.edit);if(m)m.imp=v;break;}
+  case 'mem-save':{const m=MEM.find(x=>x.id===S.mem.edit),x=$('#memc');if(m&&x)m.c=x.value;S.sheet=null;break;}
+  case 'mem-del':MEM=MEM.filter(m=>m.id!==+v);break;
+  case 'mem-all':S.sheet='memall';break;
+  case 'memall-go':MEM=[];S.sheet=null;break;
+  case 'p-sample':runCheck(SAMPLE,'hotel-checkin-v1.1.0.json',2840);break;
+  case 'p-bad':runCheck(BAD,'hotel-pack.json',1210);break;
+  case 'p-reset':S.pack={st:'empty',rep:null};break;
+  case 'p-import':{const o=S.pack.rep.o;const old=PACKS.find(x=>x.id===o.packId);if(old){old.v=o.version;old.n='2シーン・9フレーズ';}else PACKS.push({t:o.title,id:o.packId,v:o.version,n:`${o.scenarios.length}シーン`,on:true});S.pack={st:'done',rep:{o}};curState.st='done';break;}
+  case 'p-toggle':PACKS[+v].on=!PACKS[+v].on;break;
+  case 'set':SET[v]=!SET[v];break;
+  case 'logout':S.login='out';go('login','out');return;
+  case 'del':S.sheet='del';break;
+  case 'del-go':{const x=$('#delc');if(!x||x.value.trim()!=='削除'){x&&(x.style.borderColor='var(--rec)');return;}S.sheet=null;S.login='idle';go('login');return;}
+  default:if(el.dataset.go){go(el.dataset.go);return;}
+ }
+ render();
+});
+document.addEventListener('input',e=>{if(e.target.id==='q'){S.q=e.target.value;const pos=e.target.selectionStart;render();const q=$('#q');if(q){q.focus();try{q.setSelectionRange(pos,pos)}catch(x){}}}if(e.target.id==='tin')S.tk.text=e.target.value;});
+document.addEventListener('change',e=>{if(e.target.id==='pfile'&&e.target.files[0]){const f=e.target.files[0];const rd=new FileReader();rd.onload=()=>{let o;try{o=JSON.parse(rd.result);}catch(x){S.pack={st:'error',rep:{name:f.name,E:[['(file)','JSONとして読み込めません：'+x.message]],W:[]}};render();return;}runCheck(o,f.name,f.size);render();};rd.readAsText(f);}});
+$('#fab').onclick=()=>{$('#drawer').hidden=false;};
+$('#dclose').onclick=()=>{$('#drawer').hidden=true;};
+const fromHash=()=>{const h=location.hash.slice(1);if(R[h]&&h!=='log')go(h);else go('home');};
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h!==S.scr&&R[h])go(h);});
+fromHash();
+}
+</script>
+</body>
+</html>
