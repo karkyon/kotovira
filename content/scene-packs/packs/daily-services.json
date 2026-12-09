@@ -1,0 +1,4444 @@
+{
+  "schemaVersion": "1.0",
+  "packId": "daily-services",
+  "version": "1.0.0",
+  "language": "en-US",
+  "supportLanguage": "ja-JP",
+  "title": "日常：手続き・窓口・電話サービス",
+  "description": "銀行口座の開設と送金、郵便局、インターネット障害のサポート電話、電気ガスの開通、部屋の内見と契約交渉、大家への修理依頼、引っ越し業者、役所、図書館、ジム入会、サブスク解約、車の修理、再配達、請求の問い合わせ、予約の電話など。",
+  "author": "Kotovira Scene Library",
+  "createdAt": "2026-12-09T00:00:00Z",
+  "scenarios": [
+    {
+      "scenarioId": "bank-open-account",
+      "title": "【手続き】銀行で口座を開設する（必要書類・手数料・カード）",
+      "category": "daily",
+      "level": "intermediate",
+      "estimatedMinutes": 7,
+      "goal": "口座の種類を比較して選び、必要書類と手数料の条件を確認し、カードの受け取りやアプリの設定を理解する。",
+      "aiRole": {
+        "name": "Bank account representative",
+        "description": "銀行の窓口担当。口座の種類、必要書類、月額手数料と免除条件、デビットカード、オンラインバンキングを説明する。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Checking account: 12 dollars monthly fee, waived with a 1,500 minimum balance or direct deposit. Savings: 0.5 percent interest, 5 dollar fee waived with 300 balance.",
+        "Required: passport, visa or residence permit, proof of address (lease or utility bill), Social Security number or ITIN if available.",
+        "Debit card arrives by mail in 7-10 business days; a temporary card can be printed today.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The learner does not have proof of address yet; the rep accepts a letter from the employer.",
+        "Twist 2: The rep offers a 200 dollar bonus for setting up direct deposit within 60 days."
+      ],
+      "successConditions": [
+        {
+          "id": "purpose",
+          "description": "口座開設の目的と状況を伝える",
+          "required": true
+        },
+        {
+          "id": "compare",
+          "description": "口座の種類を比較する",
+          "required": true
+        },
+        {
+          "id": "documents",
+          "description": "必要書類を確認・提示する",
+          "required": true
+        },
+        {
+          "id": "fees",
+          "description": "手数料と免除条件を確認する",
+          "required": true
+        },
+        {
+          "id": "card_app",
+          "description": "カードやアプリについて確認する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "口座開設の手続きが進み、カードの受け取り方法を確認したら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "bank-open-account-01",
+          "intent": "open_account",
+          "sourceText": "口座を開設したいのですが。",
+          "targetText": "I'd like to open a bank account.",
+          "alternatives": [
+            "I just moved here and need an account. |"
+          ],
+          "audioText": "I'd like to open a bank account.",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "bank-open-account-02",
+          "intent": "checking_savings",
+          "sourceText": "普通預金と貯蓄口座の違いは何ですか？",
+          "targetText": "What's the difference between checking and savings?",
+          "alternatives": [
+            "Which account would you recommend?"
+          ],
+          "usageNote": "checking は日常の決済用口座。",
+          "audioText": "What's the difference between checking and savings?",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "bank-open-account-03",
+          "intent": "monthly_fee",
+          "sourceText": "月額手数料はかかりますか？",
+          "targetText": "Is there a monthly fee?",
+          "alternatives": [
+            "How can I avoid the fee? |"
+          ],
+          "audioText": "Is there a monthly fee?",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "bank-open-account-04",
+          "intent": "what_documents_bank",
+          "sourceText": "何の書類が必要ですか？",
+          "targetText": "What documents do I need?",
+          "alternatives": [
+            "Is my passport enough? |"
+          ],
+          "audioText": "What documents do I need?",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "bank-open-account-05",
+          "intent": "no_proof_address",
+          "sourceText": "住所の証明がまだありません。",
+          "targetText": "I don't have proof of address yet.",
+          "alternatives": [
+            "Would a letter from my employer work? |"
+          ],
+          "audioText": "I don't have proof of address yet.",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "bank-open-account-06",
+          "intent": "direct_deposit",
+          "sourceText": "給与振込にします。",
+          "targetText": "I'll set up direct deposit.",
+          "alternatives": [
+            "My salary will be paid into this account. |"
+          ],
+          "audioText": "I'll set up direct deposit.",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "bank-open-account-07",
+          "intent": "debit_card_when",
+          "sourceText": "デビットカードはいつ届きますか？",
+          "targetText": "When will I get my debit card?",
+          "alternatives": [
+            "Can I get a temporary card today? |"
+          ],
+          "audioText": "When will I get my debit card?",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "bank-open-account-08",
+          "intent": "online_banking",
+          "sourceText": "アプリの設定を手伝ってもらえますか？",
+          "targetText": "Could you help me set up the app?",
+          "alternatives": [
+            "Is online banking free? |"
+          ],
+          "audioText": "Could you help me set up the app?",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "bank-open-account-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "services",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "bank-open-account-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "services",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "bank-open-account-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "services",
+            "repair"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "bank-wire-transfer",
+      "title": "【手続き】銀行で海外送金をする（手数料・レート・日数）",
+      "category": "daily",
+      "level": "advanced",
+      "estimatedMinutes": 6,
+      "goal": "日本の口座へ送金するために必要な情報を伝え、手数料・レート・着金日数を比較して手続きする。",
+      "aiRole": {
+        "name": "Bank teller",
+        "description": "銀行の窓口係。送金先情報、手数料、為替レート、着金日数、上限を説明する。",
+        "languageStyle": "neutral",
+        "accent": "en-US"
+      },
+      "facts": [
+        "International wire fee 45 dollars; the receiving bank may charge 2,500 yen. Rate today: 1 dollar = 149.2 yen (bank rate includes a margin).",
+        "Required: recipient name, bank name, SWIFT code, account number, branch, address, purpose of transfer.",
+        "Arrives in 2-4 business days. Online transfers cost 35 dollars.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The teller suggests a cheaper online transfer service, but the learner asks about safety.",
+        "Twist 2: The SWIFT code the learner has is wrong; the teller asks to double-check."
+      ],
+      "successConditions": [
+        {
+          "id": "purpose",
+          "description": "送金の目的と金額を伝える",
+          "required": true
+        },
+        {
+          "id": "details",
+          "description": "送金先情報を伝える",
+          "required": true
+        },
+        {
+          "id": "fees_rate",
+          "description": "手数料とレートを確認する",
+          "required": true
+        },
+        {
+          "id": "timing",
+          "description": "着金日数を確認する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 24,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "送金の手続きが完了したら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "bank-wire-transfer-01",
+          "intent": "send_money_japan",
+          "sourceText": "日本の口座に送金したいです。",
+          "targetText": "I'd like to send money to an account in Japan.",
+          "alternatives": [
+            "I need to make an international wire transfer. |"
+          ],
+          "audioText": "I'd like to send money to an account in Japan.",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "bank-wire-transfer-02",
+          "intent": "amount_send",
+          "sourceText": "2,000ドル送りたいです。",
+          "targetText": "I want to send two thousand dollars.",
+          "alternatives": [
+            "How much can I send at once? |"
+          ],
+          "audioText": "I want to send two thousand dollars.",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "bank-wire-transfer-03",
+          "intent": "swift_code",
+          "sourceText": "SWIFTコードはこれです。",
+          "targetText": "Here's the SWIFT code.",
+          "alternatives": [
+            "Let me double-check the code. |"
+          ],
+          "audioText": "Here's the SWIFT code.",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "bank-wire-transfer-04",
+          "intent": "fees_total",
+          "sourceText": "手数料は全部でいくらですか？",
+          "targetText": "What are the total fees?",
+          "alternatives": [
+            "Will the receiving bank charge too? |"
+          ],
+          "audioText": "What are the total fees?",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "bank-wire-transfer-05",
+          "intent": "exchange_rate_bank",
+          "sourceText": "レートはいくらですか？",
+          "targetText": "What rate are you giving today?",
+          "alternatives": [
+            "Is there a better rate online? |"
+          ],
+          "audioText": "What rate are you giving today?",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "bank-wire-transfer-06",
+          "intent": "how_long_arrive",
+          "sourceText": "何日で着きますか？",
+          "targetText": "How long will it take to arrive?",
+          "alternatives": [
+            "Will it get there by Friday? |"
+          ],
+          "audioText": "How long will it take to arrive?",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "bank-wire-transfer-07",
+          "intent": "purpose_family",
+          "sourceText": "家族への仕送りです。",
+          "targetText": "It's to support my family.",
+          "alternatives": [
+            "It's for my savings. |"
+          ],
+          "audioText": "It's to support my family.",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "bank-wire-transfer-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "services",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "bank-wire-transfer-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "services",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "bank-wire-transfer-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "services",
+            "repair"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "post-office-package",
+      "title": "【手続き】郵便局で荷物を送る（サイズ・速さ・保険・税関）",
+      "category": "daily",
+      "level": "elementary",
+      "estimatedMinutes": 5,
+      "goal": "荷物の送り先と中身を伝え、配送方法を比較して選び、必要な書類を記入して送る。",
+      "aiRole": {
+        "name": "Post office clerk",
+        "description": "郵便局員。送り先、中身、重さ、配送の速さと料金、保険、税関の書類を確認する。",
+        "languageStyle": "neutral",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Package 3 kg to Japan: Priority Mail International (6-10 days) 92 dollars; Priority Express (3-5 days) 130; First-Class only up to 2 kg.",
+        "Customs form requires contents and value. Lithium batteries cannot be sent. Insurance up to 200 dollars is included with Priority.",
+        "Tracking number on the receipt.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The box is not taped properly; the clerk asks to retape it (tape sold for 3 dollars).",
+        "Twist 2: The learner wants to send a phone with a battery; the clerk says it is not allowed."
+      ],
+      "successConditions": [
+        {
+          "id": "destination",
+          "description": "送り先と中身を伝える",
+          "required": true
+        },
+        {
+          "id": "choose_service",
+          "description": "配送方法を選ぶ",
+          "required": true
+        },
+        {
+          "id": "customs",
+          "description": "税関書類に対応する",
+          "required": true
+        },
+        {
+          "id": "tracking",
+          "description": "追跡番号や保険を確認する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 16,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "荷物の発送が完了したら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "post-office-package-01",
+          "intent": "mail_package",
+          "sourceText": "この荷物を日本に送りたいです。",
+          "targetText": "I'd like to mail this package to Japan.",
+          "alternatives": [
+            "I need to send this overseas. |"
+          ],
+          "audioText": "I'd like to mail this package to Japan.",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "post-office-package-02",
+          "intent": "whats_inside_post",
+          "sourceText": "中身は本と服です。",
+          "targetText": "It's books and clothes.",
+          "alternatives": [
+            "Just some gifts. |"
+          ],
+          "audioText": "It's books and clothes.",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "post-office-package-03",
+          "intent": "cheapest_way",
+          "sourceText": "一番安い方法は何ですか？",
+          "targetText": "What's the cheapest way to send it?",
+          "alternatives": [
+            "How long does Priority take? |"
+          ],
+          "audioText": "What's the cheapest way to send it?",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "post-office-package-04",
+          "intent": "fill_form",
+          "sourceText": "この用紙はどう書けばいいですか？",
+          "targetText": "How should I fill out this form?",
+          "alternatives": [
+            "Do I need to list every item? |"
+          ],
+          "audioText": "How should I fill out this form?",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "post-office-package-05",
+          "intent": "buy_stamps",
+          "sourceText": "切手も10枚ください。",
+          "targetText": "I'd also like ten stamps, please.",
+          "alternatives": [
+            "Do you sell envelopes? |"
+          ],
+          "audioText": "I'd also like ten stamps, please.",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "post-office-package-06",
+          "intent": "tracking_post",
+          "sourceText": "追跡はできますか？",
+          "targetText": "Does it come with tracking?",
+          "alternatives": [
+            "Is it insured? |"
+          ],
+          "audioText": "Does it come with tracking?",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "post-office-package-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "services",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "post-office-package-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "services",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "post-office-package-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "services",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "post-office-package-pay1",
+          "intent": "pay_card",
+          "sourceText": "カードで払えますか？",
+          "targetText": "Can I pay by card?",
+          "alternatives": [
+            "Do you take credit cards?",
+            "Is contactless OK?"
+          ],
+          "usageNote": "contactless はタッチ決済のことです。",
+          "audioText": "Can I pay by card?",
+          "tags": [
+            "services",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "post-office-package-pay2",
+          "intent": "ask_total",
+          "sourceText": "合計でいくらですか？",
+          "targetText": "How much is it altogether?",
+          "alternatives": [
+            "What's the total?",
+            "What do I owe you? |"
+          ],
+          "audioText": "How much is it altogether?",
+          "tags": [
+            "services",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "post-office-package-pay3",
+          "intent": "ask_tax",
+          "sourceText": "税込みですか？",
+          "targetText": "Does that include tax?",
+          "alternatives": [
+            "Is tax included?"
+          ],
+          "usageNote": "アメリカでは表示価格に税が含まれないことが多いです。",
+          "audioText": "Does that include tax?",
+          "tags": [
+            "services",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "post-office-package-pay4",
+          "intent": "ask_receipt",
+          "sourceText": "領収書をいただけますか？",
+          "targetText": "Could I get a receipt, please?",
+          "alternatives": [
+            "Can I have a receipt? |"
+          ],
+          "audioText": "Could I get a receipt, please?",
+          "tags": [
+            "services",
+            "pay"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "internet-outage-support",
+      "title": "【手続き】インターネットが繋がらず、プロバイダのサポートに電話する",
+      "category": "daily",
+      "level": "intermediate",
+      "estimatedMinutes": 7,
+      "goal": "症状を説明し、指示に従って確認を行い、直らない場合は訪問修理の日時を決め、料金の扱いを確認する。",
+      "aiRole": {
+        "name": "Internet provider tech support",
+        "description": "技術サポート担当。本人確認後、ルーターの状態を聞き、再起動などの手順を順に指示し、直らなければ技術者の訪問を手配する。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Account under Arima at 22 Elm Street. The router's light is blinking orange; the internet has been down since this morning.",
+        "Troubleshooting: unplug the router for 30 seconds, check cables, check the light color. A local outage may be affecting the area.",
+        "A technician visit is free if the problem is on the provider's side; next slots: tomorrow 8-12 or Friday 1-5. Credits for outages over 24 hours.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: There is a known outage in the area; estimated fix in 4 hours.",
+        "Twist 2: The rep asks the learner to read the serial number on the back of the router."
+      ],
+      "successConditions": [
+        {
+          "id": "account",
+          "description": "本人確認に答える",
+          "required": true
+        },
+        {
+          "id": "symptoms",
+          "description": "症状を説明する",
+          "required": true
+        },
+        {
+          "id": "troubleshoot",
+          "description": "指示に従って確認し結果を伝える",
+          "required": true
+        },
+        {
+          "id": "visit",
+          "description": "訪問修理の日時を決める",
+          "required": false
+        },
+        {
+          "id": "credit",
+          "description": "料金の減額などを求める",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "原因が分かるか、修理の予定が決まったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "internet-outage-support-01",
+          "intent": "internet_down",
+          "sourceText": "今朝からインターネットが繋がりません。",
+          "targetText": "My internet has been down since this morning.",
+          "alternatives": [
+            "I can't connect to the internet. |"
+          ],
+          "audioText": "My internet has been down since this morning.",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "internet-outage-support-02",
+          "intent": "light_orange",
+          "sourceText": "ルーターのランプがオレンジ色に点滅しています。",
+          "targetText": "The light on the router is blinking orange.",
+          "alternatives": [
+            "All the lights are off. |"
+          ],
+          "audioText": "The light on the router is blinking orange.",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "internet-outage-support-03",
+          "intent": "already_restarted",
+          "sourceText": "もう再起動してみました。",
+          "targetText": "I've already restarted it.",
+          "alternatives": [
+            "I unplugged it and plugged it back in. |"
+          ],
+          "audioText": "I've already restarted it.",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "internet-outage-support-04",
+          "intent": "done_step",
+          "sourceText": "今やりました。まだ繋がりません。",
+          "targetText": "OK, I did that. It's still not working.",
+          "alternatives": [
+            "Now it's green. |"
+          ],
+          "audioText": "OK, I did that. It's still not working.",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "internet-outage-support-05",
+          "intent": "serial_number",
+          "sourceText": "シリアル番号を読み上げます。",
+          "targetText": "Let me read you the serial number.",
+          "alternatives": [
+            "Where do I find the serial number? |"
+          ],
+          "audioText": "Let me read you the serial number.",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "internet-outage-support-06",
+          "intent": "technician",
+          "sourceText": "技術者に来てもらえますか？",
+          "targetText": "Could you send a technician?",
+          "alternatives": [
+            "When's the earliest appointment? |"
+          ],
+          "audioText": "Could you send a technician?",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "internet-outage-support-07",
+          "intent": "credit_bill",
+          "sourceText": "使えなかった分は返金されますか？",
+          "targetText": "Will I get a credit for the downtime?",
+          "alternatives": [
+            "I work from home, so this is a big problem. |"
+          ],
+          "audioText": "Will I get a credit for the downtime?",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "internet-outage-support-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "services",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "internet-outage-support-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "services",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "internet-outage-support-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "services",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "internet-outage-support-phone1",
+          "intent": "phone_open",
+          "sourceText": "もしもし、～の件でお電話しました。",
+          "targetText": "Hi, I'm calling about a reservation.",
+          "alternatives": [
+            "Hello, I'm calling to ask about something."
+          ],
+          "usageNote": "電話は最初に用件を言うと伝わりやすいです。",
+          "audioText": "Hi, I'm calling about a reservation.",
+          "tags": [
+            "services",
+            "phone"
+          ]
+        },
+        {
+          "phraseId": "internet-outage-support-phone2",
+          "intent": "spell_name",
+          "sourceText": "名前のスペルを言います。A-R-I-M-Aです。",
+          "targetText": "Let me spell my name. It's A-R-I-M-A.",
+          "alternatives": [
+            "That's A as in apple, R as in Robert..."
+          ],
+          "usageNote": "電話ではスペルの確認がよく求められます。",
+          "audioText": "Let me spell my name. It's A-R-I-M-A.",
+          "tags": [
+            "services",
+            "phone"
+          ]
+        },
+        {
+          "phraseId": "internet-outage-support-phone3",
+          "intent": "phone_hold",
+          "sourceText": "少々お待ちください。",
+          "targetText": "Just a moment, please.",
+          "alternatives": [
+            "Hold on a second. |"
+          ],
+          "audioText": "Just a moment, please.",
+          "tags": [
+            "services",
+            "phone"
+          ]
+        },
+        {
+          "phraseId": "internet-outage-support-phone4",
+          "intent": "phone_close",
+          "sourceText": "ありがとうございました。失礼します。",
+          "targetText": "Thank you for your help. Goodbye.",
+          "alternatives": [
+            "Thanks so much. Bye. |"
+          ],
+          "audioText": "Thank you for your help. Goodbye.",
+          "tags": [
+            "services",
+            "phone"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "utilities-setup",
+      "title": "【手続き】電気・ガスの開通を電話で申し込む",
+      "category": "daily",
+      "level": "intermediate",
+      "estimatedMinutes": 5,
+      "goal": "新居の住所と開始日を伝えてサービスを申し込み、デポジットや支払い方法を確認する。",
+      "aiRole": {
+        "name": "Utility company customer service",
+        "description": "電力・ガス会社の担当者。住所、開始日、本人確認、デポジット、支払い方法を確認する。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Start service fee 25 dollars. New customers without credit history pay a 150 dollar deposit, refunded after 12 months of on-time payments.",
+        "Service can start the next business day if requested before 5 p.m. Autopay gives a 2 dollar monthly discount.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The previous tenant has not closed their account; the start date may be delayed.",
+        "Twist 2: The learner can avoid the deposit by providing a letter of credit from a previous utility."
+      ],
+      "successConditions": [
+        {
+          "id": "address_date",
+          "description": "住所と開始日を伝える",
+          "required": true
+        },
+        {
+          "id": "identity",
+          "description": "本人確認に答える",
+          "required": true
+        },
+        {
+          "id": "deposit",
+          "description": "デポジットについて確認する",
+          "required": true
+        },
+        {
+          "id": "payment",
+          "description": "支払い方法を決める",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "開通日と支払い方法が決まったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "utilities-setup-01",
+          "intent": "start_service",
+          "sourceText": "新しい住所で電気の使用を開始したいです。",
+          "targetText": "I'd like to start electricity service at my new address.",
+          "alternatives": [
+            "I'm moving in next week. |"
+          ],
+          "audioText": "I'd like to start electricity service at my new address.",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "utilities-setup-02",
+          "intent": "start_date",
+          "sourceText": "3月1日から使いたいです。",
+          "targetText": "I'd like it to start on March 1st.",
+          "alternatives": [
+            "Can it start tomorrow? |"
+          ],
+          "audioText": "I'd like it to start on March 1st.",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "utilities-setup-03",
+          "intent": "why_deposit",
+          "sourceText": "なぜデポジットが必要なんですか？",
+          "targetText": "Why do I need to pay a deposit?",
+          "alternatives": [
+            "Is there any way to avoid it? |"
+          ],
+          "audioText": "Why do I need to pay a deposit?",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "utilities-setup-04",
+          "intent": "no_credit_history",
+          "sourceText": "この国でのクレジット履歴がありません。",
+          "targetText": "I don't have a credit history here.",
+          "alternatives": [
+            "I just moved from Japan. |"
+          ],
+          "audioText": "I don't have a credit history here.",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "utilities-setup-05",
+          "intent": "autopay",
+          "sourceText": "自動引き落としにします。",
+          "targetText": "I'll sign up for autopay.",
+          "alternatives": [
+            "Can I pay online? |"
+          ],
+          "audioText": "I'll sign up for autopay.",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "utilities-setup-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "services",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "utilities-setup-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "services",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "utilities-setup-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "services",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "utilities-setup-phone1",
+          "intent": "phone_open",
+          "sourceText": "もしもし、～の件でお電話しました。",
+          "targetText": "Hi, I'm calling about a reservation.",
+          "alternatives": [
+            "Hello, I'm calling to ask about something."
+          ],
+          "usageNote": "電話は最初に用件を言うと伝わりやすいです。",
+          "audioText": "Hi, I'm calling about a reservation.",
+          "tags": [
+            "services",
+            "phone"
+          ]
+        },
+        {
+          "phraseId": "utilities-setup-phone2",
+          "intent": "spell_name",
+          "sourceText": "名前のスペルを言います。A-R-I-M-Aです。",
+          "targetText": "Let me spell my name. It's A-R-I-M-A.",
+          "alternatives": [
+            "That's A as in apple, R as in Robert..."
+          ],
+          "usageNote": "電話ではスペルの確認がよく求められます。",
+          "audioText": "Let me spell my name. It's A-R-I-M-A.",
+          "tags": [
+            "services",
+            "phone"
+          ]
+        },
+        {
+          "phraseId": "utilities-setup-phone3",
+          "intent": "phone_hold",
+          "sourceText": "少々お待ちください。",
+          "targetText": "Just a moment, please.",
+          "alternatives": [
+            "Hold on a second. |"
+          ],
+          "audioText": "Just a moment, please.",
+          "tags": [
+            "services",
+            "phone"
+          ]
+        },
+        {
+          "phraseId": "utilities-setup-phone4",
+          "intent": "phone_close",
+          "sourceText": "ありがとうございました。失礼します。",
+          "targetText": "Thank you for your help. Goodbye.",
+          "alternatives": [
+            "Thanks so much. Bye. |"
+          ],
+          "audioText": "Thank you for your help. Goodbye.",
+          "tags": [
+            "services",
+            "phone"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "apartment-viewing",
+      "title": "【手続き】アパートの内見で条件を質問する",
+      "category": "daily",
+      "level": "intermediate",
+      "estimatedMinutes": 7,
+      "goal": "内見で部屋の状態を確認し、家賃に含まれるもの、契約条件、入居までの手続きを質問する。",
+      "aiRole": {
+        "name": "Leasing agent",
+        "description": "不動産の賃貸担当。部屋を案内し、家賃、光熱費、契約期間、ペット、駐車場、入居審査を説明する。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "1-bedroom, 2nd floor, 1,850 dollars a month, water and trash included; electricity and internet are separate.",
+        "Lease 12 months; security deposit equal to one month; application fee 50. Pets: cats allowed (300 deposit), no dogs.",
+        "Laundry in the basement; one parking spot 100 dollars a month. Available from the 1st of next month.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: Another applicant is interested; the agent says applying today is a good idea.",
+        "Twist 2: The learner notices water damage on the ceiling and asks about it."
+      ],
+      "successConditions": [
+        {
+          "id": "rent_included",
+          "description": "家賃と含まれるものを確認する",
+          "required": true
+        },
+        {
+          "id": "lease_terms",
+          "description": "契約期間や敷金を確認する",
+          "required": true
+        },
+        {
+          "id": "inspect",
+          "description": "部屋の状態を確認・質問する",
+          "required": true
+        },
+        {
+          "id": "rules",
+          "description": "ペットや駐車場などのルールを確認する",
+          "required": false
+        },
+        {
+          "id": "next_step",
+          "description": "申し込み手続きを確認する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "条件を理解し、申し込むかどうか決めたら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "apartment-viewing-01",
+          "intent": "rent_include",
+          "sourceText": "家賃には何が含まれていますか？",
+          "targetText": "What's included in the rent?",
+          "alternatives": [
+            "Are utilities included? |"
+          ],
+          "audioText": "What's included in the rent?",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "apartment-viewing-02",
+          "intent": "lease_length",
+          "sourceText": "契約期間はどのくらいですか？",
+          "targetText": "How long is the lease?",
+          "alternatives": [
+            "Is a six-month lease possible? |"
+          ],
+          "audioText": "How long is the lease?",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "apartment-viewing-03",
+          "intent": "deposit_apartment",
+          "sourceText": "敷金はいくらですか？",
+          "targetText": "How much is the security deposit?",
+          "alternatives": [
+            "Is it refundable? |"
+          ],
+          "audioText": "How much is the security deposit?",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "apartment-viewing-04",
+          "intent": "water_stain",
+          "sourceText": "天井のシミは何ですか？",
+          "targetText": "What's this stain on the ceiling?",
+          "alternatives": [
+            "Has there been a leak? |"
+          ],
+          "audioText": "What's this stain on the ceiling?",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "apartment-viewing-05",
+          "intent": "pets_allowed",
+          "sourceText": "猫を飼っても大丈夫ですか？",
+          "targetText": "Are cats allowed?",
+          "alternatives": [
+            "Is there a pet fee? |"
+          ],
+          "audioText": "Are cats allowed?",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "apartment-viewing-06",
+          "intent": "quiet_building",
+          "sourceText": "静かな建物ですか？",
+          "targetText": "Is the building quiet?",
+          "alternatives": [
+            "What are the neighbors like? |"
+          ],
+          "audioText": "Is the building quiet?",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "apartment-viewing-07",
+          "intent": "how_apply",
+          "sourceText": "申し込むには何が必要ですか？",
+          "targetText": "What do I need to apply?",
+          "alternatives": [
+            "How long does approval take? |"
+          ],
+          "audioText": "What do I need to apply?",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "apartment-viewing-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "services",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "apartment-viewing-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "services",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "apartment-viewing-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "services",
+            "repair"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "lease-negotiation",
+      "title": "【手続き】家賃や契約条件を交渉する",
+      "category": "daily",
+      "level": "advanced",
+      "estimatedMinutes": 6,
+      "goal": "家賃の値下げ、契約期間、入居日、修理などの条件を根拠を示して交渉し、合意する。",
+      "aiRole": {
+        "name": "Landlord",
+        "description": "個人の大家。条件にはある程度柔軟だが、安定して家賃を払える入居者かを気にしている。",
+        "languageStyle": "neutral",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Asking rent 1,850. The unit has been empty for 6 weeks. Similar units nearby rent for 1,750.",
+        "The landlord prefers an 18-month lease and can lower rent to 1,775 for that, or include a parking spot.",
+        "The learner has a stable job and can pay 2 months upfront.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The landlord asks for a guarantor because the learner has no local credit history.",
+        "Twist 2: The landlord agrees to repaint the bedroom before move-in."
+      ],
+      "successConditions": [
+        {
+          "id": "ask_discount",
+          "description": "値下げを交渉する",
+          "required": true
+        },
+        {
+          "id": "reason",
+          "description": "根拠を示す",
+          "required": true
+        },
+        {
+          "id": "offer",
+          "description": "条件を提案する",
+          "required": true
+        },
+        {
+          "id": "agree",
+          "description": "合意する",
+          "required": true
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 24,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "家賃や条件に合意したら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "lease-negotiation-01",
+          "intent": "flexible_rent",
+          "sourceText": "家賃は交渉の余地がありますか？",
+          "targetText": "Is there any flexibility on the rent?",
+          "alternatives": [
+            "Would you consider a lower rent? |"
+          ],
+          "audioText": "Is there any flexibility on the rent?",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "lease-negotiation-02",
+          "intent": "similar_units",
+          "sourceText": "近くの似た部屋は1,750ドルでした。",
+          "targetText": "Similar apartments nearby are about 1,750.",
+          "alternatives": [
+            "I've seen a few places around here. |"
+          ],
+          "audioText": "Similar apartments nearby are about 1,750.",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "lease-negotiation-03",
+          "intent": "longer_lease",
+          "sourceText": "18か月契約なら下げてもらえますか？",
+          "targetText": "Would you lower it if I signed an 18-month lease?",
+          "alternatives": [
+            "I'm happy to stay longer. |"
+          ],
+          "audioText": "Would you lower it if I signed an 18-month lease?",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "lease-negotiation-04",
+          "intent": "pay_upfront",
+          "sourceText": "2か月分前払いできます。",
+          "targetText": "I can pay two months upfront.",
+          "alternatives": [
+            "I have a stable job. |"
+          ],
+          "audioText": "I can pay two months upfront.",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "lease-negotiation-05",
+          "intent": "guarantor",
+          "sourceText": "保証人の代わりになるものはありますか？",
+          "targetText": "Is there an alternative to a guarantor?",
+          "alternatives": [
+            "Could I pay a larger deposit instead? |"
+          ],
+          "audioText": "Is there an alternative to a guarantor?",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "lease-negotiation-06",
+          "intent": "repaint",
+          "sourceText": "入居前に塗り直してもらえますか？",
+          "targetText": "Could the bedroom be repainted before I move in?",
+          "alternatives": [
+            "Could you fix the window first? |"
+          ],
+          "audioText": "Could the bedroom be repainted before I move in?",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "lease-negotiation-07",
+          "intent": "deal_lease",
+          "sourceText": "それなら契約します。",
+          "targetText": "If you can do that, I'll sign.",
+          "alternatives": [
+            "That sounds fair. |"
+          ],
+          "audioText": "If you can do that, I'll sign.",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "lease-negotiation-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "services",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "lease-negotiation-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "services",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "lease-negotiation-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "services",
+            "repair"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "landlord-repair-request",
+      "title": "【手続き】大家・管理会社に修理を依頼する",
+      "category": "daily",
+      "level": "intermediate",
+      "estimatedMinutes": 5,
+      "goal": "故障の内容と状況を説明し、修理業者の訪問日時と立ち会いについて決める。",
+      "aiRole": {
+        "name": "Property manager",
+        "description": "管理会社の担当者。故障の内容、いつから、緊急性を聞き、業者の訪問日時と立ち入りの許可を確認する。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The heater stopped working (it is 2 degrees outside), or the kitchen sink is leaking under the cabinet, or the fridge is not cooling.",
+        "Emergency repairs (no heat, major leaks) within 24 hours; others within 3-5 days. The maintenance worker can enter with permission if the tenant is not home.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The manager offers a space heater until the repair.",
+        "Twist 2: The manager asks the learner to send photos and a video."
+      ],
+      "successConditions": [
+        {
+          "id": "describe",
+          "description": "故障の内容を説明する",
+          "required": true
+        },
+        {
+          "id": "since_when",
+          "description": "いつからか伝える",
+          "required": true
+        },
+        {
+          "id": "urgency",
+          "description": "緊急性を伝える",
+          "required": true
+        },
+        {
+          "id": "access",
+          "description": "訪問日時と立ち入りについて決める",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "修理の日時が決まったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "landlord-repair-request-01",
+          "intent": "heater_broken",
+          "sourceText": "暖房が動かなくなりました。",
+          "targetText": "The heater stopped working.",
+          "alternatives": [
+            "There's no heat in my apartment. |"
+          ],
+          "audioText": "The heater stopped working.",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "landlord-repair-request-02",
+          "intent": "sink_leaking",
+          "sourceText": "キッチンのシンクの下から水が漏れています。",
+          "targetText": "The kitchen sink is leaking under the cabinet.",
+          "alternatives": [
+            "There's water on the floor. |"
+          ],
+          "audioText": "The kitchen sink is leaking under the cabinet.",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "landlord-repair-request-03",
+          "intent": "since_yesterday",
+          "sourceText": "昨日の夜からです。",
+          "targetText": "It started last night.",
+          "alternatives": [
+            "It's been like this for two days. |"
+          ],
+          "audioText": "It started last night.",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "landlord-repair-request-04",
+          "intent": "very_cold",
+          "sourceText": "とても寒くて困っています。",
+          "targetText": "It's really cold, so it's urgent.",
+          "alternatives": [
+            "I have a small child at home. |"
+          ],
+          "audioText": "It's really cold, so it's urgent.",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "landlord-repair-request-05",
+          "intent": "send_photos",
+          "sourceText": "写真を送りましょうか？",
+          "targetText": "Should I send you some photos?",
+          "alternatives": [
+            "I can send a video. |"
+          ],
+          "audioText": "Should I send you some photos?",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "landlord-repair-request-06",
+          "intent": "let_them_in",
+          "sourceText": "不在の時に入ってもらっても大丈夫です。",
+          "targetText": "It's OK if they come in while I'm out.",
+          "alternatives": [
+            "I'd prefer to be home. |"
+          ],
+          "audioText": "It's OK if they come in while I'm out.",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "landlord-repair-request-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "services",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "landlord-repair-request-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "services",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "landlord-repair-request-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "services",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "landlord-repair-request-phone1",
+          "intent": "phone_open",
+          "sourceText": "もしもし、～の件でお電話しました。",
+          "targetText": "Hi, I'm calling about a reservation.",
+          "alternatives": [
+            "Hello, I'm calling to ask about something."
+          ],
+          "usageNote": "電話は最初に用件を言うと伝わりやすいです。",
+          "audioText": "Hi, I'm calling about a reservation.",
+          "tags": [
+            "services",
+            "phone"
+          ]
+        },
+        {
+          "phraseId": "landlord-repair-request-phone2",
+          "intent": "spell_name",
+          "sourceText": "名前のスペルを言います。A-R-I-M-Aです。",
+          "targetText": "Let me spell my name. It's A-R-I-M-A.",
+          "alternatives": [
+            "That's A as in apple, R as in Robert..."
+          ],
+          "usageNote": "電話ではスペルの確認がよく求められます。",
+          "audioText": "Let me spell my name. It's A-R-I-M-A.",
+          "tags": [
+            "services",
+            "phone"
+          ]
+        },
+        {
+          "phraseId": "landlord-repair-request-phone3",
+          "intent": "phone_hold",
+          "sourceText": "少々お待ちください。",
+          "targetText": "Just a moment, please.",
+          "alternatives": [
+            "Hold on a second. |"
+          ],
+          "audioText": "Just a moment, please.",
+          "tags": [
+            "services",
+            "phone"
+          ]
+        },
+        {
+          "phraseId": "landlord-repair-request-phone4",
+          "intent": "phone_close",
+          "sourceText": "ありがとうございました。失礼します。",
+          "targetText": "Thank you for your help. Goodbye.",
+          "alternatives": [
+            "Thanks so much. Bye. |"
+          ],
+          "audioText": "Thank you for your help. Goodbye.",
+          "tags": [
+            "services",
+            "phone"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "moving-company",
+      "title": "【手続き】引っ越し業者に見積もりを依頼する",
+      "category": "daily",
+      "level": "intermediate",
+      "estimatedMinutes": 6,
+      "goal": "引っ越しの日程と荷物の量、建物の条件を伝えて見積もりを取り、サービス内容と保険を比較する。",
+      "aiRole": {
+        "name": "Moving company estimator",
+        "description": "引っ越し業者の見積もり担当。荷物の量、建物の条件、日程、梱包サービス、保険を確認して見積もる。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Move from a 1-bedroom apartment (3rd floor, no elevator) to a house 15 km away. Estimate: 3 movers, 5 hours at 150 dollars per hour.",
+        "Packing service +300; boxes 3 dollars each. Basic insurance covers 60 cents per pound; full value protection costs 120.",
+        "Weekend and end-of-month dates cost 15 percent more.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The learner has a piano; it requires a specialist (250 extra).",
+        "Twist 2: The only available date at the end of the month is the 31st, at a premium."
+      ],
+      "successConditions": [
+        {
+          "id": "date_size",
+          "description": "日程と荷物の量を伝える",
+          "required": true
+        },
+        {
+          "id": "access",
+          "description": "建物の条件を伝える",
+          "required": true
+        },
+        {
+          "id": "estimate",
+          "description": "見積もりと内訳を確認する",
+          "required": true
+        },
+        {
+          "id": "options",
+          "description": "梱包や保険について判断する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "見積もり内容を理解して予約するか判断したら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "moving-company-01",
+          "intent": "moving_quote",
+          "sourceText": "引っ越しの見積もりをお願いしたいです。",
+          "targetText": "I'd like to get a quote for a move.",
+          "alternatives": [
+            "How much would it cost to move a one-bedroom? |"
+          ],
+          "audioText": "I'd like to get a quote for a move.",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "moving-company-02",
+          "intent": "third_floor",
+          "sourceText": "エレベーターのない3階からです。",
+          "targetText": "It's from a third-floor apartment with no elevator.",
+          "alternatives": [
+            "There's parking right outside. |"
+          ],
+          "audioText": "It's from a third-floor apartment with no elevator.",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "moving-company-03",
+          "intent": "piano",
+          "sourceText": "ピアノがあります。",
+          "targetText": "I have a piano.",
+          "alternatives": [
+            "There's a big bookcase too. |"
+          ],
+          "audioText": "I have a piano.",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "moving-company-04",
+          "intent": "packing_service",
+          "sourceText": "梱包もお願いできますか？",
+          "targetText": "Do you offer packing services?",
+          "alternatives": [
+            "Can I pack myself to save money? |"
+          ],
+          "audioText": "Do you offer packing services?",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "moving-company-05",
+          "intent": "whats_insured",
+          "sourceText": "壊れたら補償されますか？",
+          "targetText": "What happens if something gets damaged?",
+          "alternatives": [
+            "What does the insurance cover? |"
+          ],
+          "audioText": "What happens if something gets damaged?",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "moving-company-06",
+          "intent": "cheaper_day",
+          "sourceText": "安くなる日はありますか？",
+          "targetText": "Which days are cheaper?",
+          "alternatives": [
+            "Is a weekday cheaper? |"
+          ],
+          "audioText": "Which days are cheaper?",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "moving-company-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "services",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "moving-company-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "services",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "moving-company-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "services",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "moving-company-pay1",
+          "intent": "pay_card",
+          "sourceText": "カードで払えますか？",
+          "targetText": "Can I pay by card?",
+          "alternatives": [
+            "Do you take credit cards?",
+            "Is contactless OK?"
+          ],
+          "usageNote": "contactless はタッチ決済のことです。",
+          "audioText": "Can I pay by card?",
+          "tags": [
+            "services",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "moving-company-pay2",
+          "intent": "ask_total",
+          "sourceText": "合計でいくらですか？",
+          "targetText": "How much is it altogether?",
+          "alternatives": [
+            "What's the total?",
+            "What do I owe you? |"
+          ],
+          "audioText": "How much is it altogether?",
+          "tags": [
+            "services",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "moving-company-pay3",
+          "intent": "ask_tax",
+          "sourceText": "税込みですか？",
+          "targetText": "Does that include tax?",
+          "alternatives": [
+            "Is tax included?"
+          ],
+          "usageNote": "アメリカでは表示価格に税が含まれないことが多いです。",
+          "audioText": "Does that include tax?",
+          "tags": [
+            "services",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "moving-company-pay4",
+          "intent": "ask_receipt",
+          "sourceText": "領収書をいただけますか？",
+          "targetText": "Could I get a receipt, please?",
+          "alternatives": [
+            "Can I have a receipt? |"
+          ],
+          "audioText": "Could I get a receipt, please?",
+          "tags": [
+            "services",
+            "pay"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "city-hall-registration",
+      "title": "【手続き】役所で住民登録や書類の手続きをする",
+      "category": "daily",
+      "level": "intermediate",
+      "estimatedMinutes": 6,
+      "goal": "必要な手続きと書類を確認し、記入の分からない箇所を質問して手続きを完了する。",
+      "aiRole": {
+        "name": "City hall clerk",
+        "description": "役所の窓口係。必要書類、記入方法、番号札、処理日数、手数料を説明する。",
+        "languageStyle": "formal",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The learner needs to register their address (or apply for a residence certificate, or a parking permit). Required: passport, residence card, lease agreement.",
+        "Processing takes 5-7 business days; a temporary receipt is issued. Fee: 12 dollars for the certificate.",
+        "Take a number and wait; the wait is about 40 minutes.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The learner forgot the lease agreement; the clerk asks to come back or email a copy.",
+        "Twist 2: The clerk points out a mistake in the form (date format)."
+      ],
+      "successConditions": [
+        {
+          "id": "purpose",
+          "description": "手続きの目的を伝える",
+          "required": true
+        },
+        {
+          "id": "documents",
+          "description": "必要書類を確認する",
+          "required": true
+        },
+        {
+          "id": "form_help",
+          "description": "記入方法を質問する",
+          "required": true
+        },
+        {
+          "id": "timeline",
+          "description": "処理日数や受け取り方法を確認する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "手続きが完了するか、次回の手順が分かったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "city-hall-registration-01",
+          "intent": "register_address",
+          "sourceText": "住所の登録をしたいのですが。",
+          "targetText": "I'd like to register my address.",
+          "alternatives": [
+            "I need to apply for a residence certificate. |"
+          ],
+          "audioText": "I'd like to register my address.",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "city-hall-registration-02",
+          "intent": "right_window",
+          "sourceText": "ここの窓口で合っていますか？",
+          "targetText": "Is this the right window?",
+          "alternatives": [
+            "Where should I go for this? |"
+          ],
+          "audioText": "Is this the right window?",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "city-hall-registration-03",
+          "intent": "how_fill",
+          "sourceText": "この欄には何を書けばいいですか？",
+          "targetText": "What should I write in this box?",
+          "alternatives": [
+            "Do I put my family name first? |"
+          ],
+          "audioText": "What should I write in this box?",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "city-hall-registration-04",
+          "intent": "forgot_document",
+          "sourceText": "賃貸契約書を忘れてしまいました。",
+          "targetText": "I forgot to bring my lease.",
+          "alternatives": [
+            "Can I email it to you? |"
+          ],
+          "audioText": "I forgot to bring my lease.",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "city-hall-registration-05",
+          "intent": "date_format",
+          "sourceText": "日付は月、日、年の順ですか？",
+          "targetText": "Is the date month, day, year?",
+          "alternatives": [
+            "Sorry, let me correct that. |"
+          ],
+          "audioText": "Is the date month, day, year?",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "city-hall-registration-06",
+          "intent": "when_ready_cert",
+          "sourceText": "いつ受け取れますか？",
+          "targetText": "When will it be ready?",
+          "alternatives": [
+            "Will it be mailed to me? |"
+          ],
+          "audioText": "When will it be ready?",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "city-hall-registration-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "services",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "city-hall-registration-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "services",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "city-hall-registration-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "services",
+            "repair"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "library-card",
+      "title": "【手続き】図書館で利用カードを作り、本やサービスについて聞く",
+      "category": "daily",
+      "level": "beginner",
+      "estimatedMinutes": 4,
+      "goal": "図書館カードを作り、貸出のルールや便利なサービスを確認する。",
+      "aiRole": {
+        "name": "Librarian",
+        "description": "図書館司書。カードの作り方、貸出冊数と期間、予約、電子書籍、英会話サークルを案内する。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Card is free for residents with photo ID and proof of address. Borrow up to 30 items for 3 weeks; renew twice online.",
+        "E-books and audiobooks are available on an app. Free English conversation group on Wednesdays at 6 p.m.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The learner does not have proof of address; the librarian gives a temporary card with a 2-item limit.",
+        "Twist 2: The librarian recommends easy readers for English learners."
+      ],
+      "successConditions": [
+        {
+          "id": "get_card",
+          "description": "カードを作る",
+          "required": true
+        },
+        {
+          "id": "rules",
+          "description": "貸出のルールを確認する",
+          "required": true
+        },
+        {
+          "id": "services",
+          "description": "電子書籍やイベントについて聞く",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 12,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "カードを作ってルールを理解したら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "library-card-01",
+          "intent": "library_card",
+          "sourceText": "図書館カードを作りたいです。",
+          "targetText": "I'd like to get a library card.",
+          "alternatives": [
+            "How do I sign up for a card? |"
+          ],
+          "audioText": "I'd like to get a library card.",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "library-card-02",
+          "intent": "how_many_books",
+          "sourceText": "何冊まで借りられますか？",
+          "targetText": "How many books can I borrow?",
+          "alternatives": [
+            "How long can I keep them? |"
+          ],
+          "audioText": "How many books can I borrow?",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "library-card-03",
+          "intent": "renew",
+          "sourceText": "延長できますか？",
+          "targetText": "Can I renew them online?",
+          "alternatives": [
+            "What if I return them late? |"
+          ],
+          "audioText": "Can I renew them online?",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "library-card-04",
+          "intent": "ebooks",
+          "sourceText": "電子書籍もありますか？",
+          "targetText": "Do you have e-books?",
+          "alternatives": [
+            "Is there an app? |"
+          ],
+          "audioText": "Do you have e-books?",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "library-card-05",
+          "intent": "conversation_group",
+          "sourceText": "英会話の集まりはありますか？",
+          "targetText": "Is there an English conversation group?",
+          "alternatives": [
+            "Do you have events for learners? |"
+          ],
+          "audioText": "Is there an English conversation group?",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "library-card-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "services",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "library-card-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "services",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "library-card-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "services",
+            "repair"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "gym-membership",
+      "title": "【手続き】ジムに入会する（料金・契約・解約条件）",
+      "category": "daily",
+      "level": "intermediate",
+      "estimatedMinutes": 5,
+      "goal": "プランと料金を比較し、契約期間や解約条件を確認して、自分に合う形で入会する。",
+      "aiRole": {
+        "name": "Gym membership consultant",
+        "description": "ジムの入会担当。プランを比較し、入会金や長期契約を勧め、解約条件は聞かれると説明する。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Month-to-month 59 dollars with 99 joining fee; 12-month contract 45 per month with no joining fee. Cancellation of a contract costs 150 or 30 days' notice for month-to-month.",
+        "Classes included; personal training 70 per session. Free 3-day pass available.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The consultant offers to waive the joining fee if the learner signs today.",
+        "Twist 2: The learner asks to freeze the membership while traveling; it costs 10 per month."
+      ],
+      "successConditions": [
+        {
+          "id": "compare",
+          "description": "プランを比較する",
+          "required": true
+        },
+        {
+          "id": "cancel_terms",
+          "description": "解約条件を確認する",
+          "required": true
+        },
+        {
+          "id": "decide",
+          "description": "入会を決めるか、体験を選ぶ",
+          "required": true
+        },
+        {
+          "id": "extras",
+          "description": "クラスや休会について確認する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "入会方法が決まったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "gym-membership-01",
+          "intent": "membership_options",
+          "sourceText": "どんなプランがありますか？",
+          "targetText": "What membership options do you have?",
+          "alternatives": [
+            "How much is a monthly membership? |"
+          ],
+          "audioText": "What membership options do you have?",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "gym-membership-02",
+          "intent": "joining_fee",
+          "sourceText": "入会金はかかりますか？",
+          "targetText": "Is there a joining fee?",
+          "alternatives": [
+            "Can you waive the fee? |"
+          ],
+          "audioText": "Is there a joining fee?",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "gym-membership-03",
+          "intent": "how_cancel",
+          "sourceText": "解約するにはどうすればいいですか？",
+          "targetText": "How do I cancel if I need to?",
+          "alternatives": [
+            "Is there a cancellation fee? |"
+          ],
+          "audioText": "How do I cancel if I need to?",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "gym-membership-04",
+          "intent": "freeze",
+          "sourceText": "旅行中は休会できますか？",
+          "targetText": "Can I freeze my membership while I travel?",
+          "alternatives": [
+            "Is there a pause option? |"
+          ],
+          "audioText": "Can I freeze my membership while I travel?",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "gym-membership-05",
+          "intent": "free_trial",
+          "sourceText": "無料体験はありますか？",
+          "targetText": "Do you have a free trial?",
+          "alternatives": [
+            "Can I try it first? |"
+          ],
+          "audioText": "Do you have a free trial?",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "gym-membership-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "services",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "gym-membership-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "services",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "gym-membership-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "services",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "gym-membership-pay1",
+          "intent": "pay_card",
+          "sourceText": "カードで払えますか？",
+          "targetText": "Can I pay by card?",
+          "alternatives": [
+            "Do you take credit cards?",
+            "Is contactless OK?"
+          ],
+          "usageNote": "contactless はタッチ決済のことです。",
+          "audioText": "Can I pay by card?",
+          "tags": [
+            "services",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "gym-membership-pay2",
+          "intent": "ask_total",
+          "sourceText": "合計でいくらですか？",
+          "targetText": "How much is it altogether?",
+          "alternatives": [
+            "What's the total?",
+            "What do I owe you? |"
+          ],
+          "audioText": "How much is it altogether?",
+          "tags": [
+            "services",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "gym-membership-pay3",
+          "intent": "ask_tax",
+          "sourceText": "税込みですか？",
+          "targetText": "Does that include tax?",
+          "alternatives": [
+            "Is tax included?"
+          ],
+          "usageNote": "アメリカでは表示価格に税が含まれないことが多いです。",
+          "audioText": "Does that include tax?",
+          "tags": [
+            "services",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "gym-membership-pay4",
+          "intent": "ask_receipt",
+          "sourceText": "領収書をいただけますか？",
+          "targetText": "Could I get a receipt, please?",
+          "alternatives": [
+            "Can I have a receipt? |"
+          ],
+          "audioText": "Could I get a receipt, please?",
+          "tags": [
+            "services",
+            "pay"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "cancel-subscription",
+      "title": "【手続き】サブスクリプションの解約を電話でする（引き止めに対応）",
+      "category": "daily",
+      "level": "advanced",
+      "estimatedMinutes": 5,
+      "goal": "解約の意思をはっきり伝え、引き止めの提案を丁寧に断り、解約日と最終請求を確認する。",
+      "aiRole": {
+        "name": "Retention specialist",
+        "description": "解約を引き止める担当者。割引や一時停止を何度か提案してくる。最終的には解約に応じる。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Streaming and magazine bundle, 24.99 per month, renews on the 15th. The learner wants to cancel today.",
+        "Offers: 3 months at half price, or pausing for up to 3 months. Cancellation takes effect at the end of the billing cycle.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The specialist offers a better deal (free for 2 months).",
+        "Twist 2: The specialist says cancellation must be done online; the learner insists on doing it now."
+      ],
+      "successConditions": [
+        {
+          "id": "state_intent",
+          "description": "解約の意思を伝える",
+          "required": true
+        },
+        {
+          "id": "decline_offers",
+          "description": "引き止めを丁寧に断る",
+          "required": true
+        },
+        {
+          "id": "confirm",
+          "description": "解約日と最終請求を確認する",
+          "required": true
+        },
+        {
+          "id": "confirmation_email",
+          "description": "解約の確認メールを求める",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 24,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "解約が確定し、確認方法が分かったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "cancel-subscription-01",
+          "intent": "cancel_sub",
+          "sourceText": "サブスクリプションを解約したいです。",
+          "targetText": "I'd like to cancel my subscription.",
+          "alternatives": [
+            "I'm calling to cancel. |"
+          ],
+          "audioText": "I'd like to cancel my subscription.",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "cancel-subscription-02",
+          "intent": "not_using",
+          "sourceText": "もうあまり使っていないので。",
+          "targetText": "I'm not using it much anymore.",
+          "alternatives": [
+            "I need to cut back on expenses. |"
+          ],
+          "audioText": "I'm not using it much anymore.",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "cancel-subscription-03",
+          "intent": "no_thanks_offer",
+          "sourceText": "ありがたいですが、解約でお願いします。",
+          "targetText": "I appreciate the offer, but I'd still like to cancel.",
+          "alternatives": [
+            "Thanks, but my mind is made up."
+          ],
+          "usageNote": "my mind is made up は「決心している」。",
+          "audioText": "I appreciate the offer, but I'd still like to cancel.",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "cancel-subscription-04",
+          "intent": "cancel_today",
+          "sourceText": "今日手続きできますか？",
+          "targetText": "Can you process it today?",
+          "alternatives": [
+            "I'd rather do it now on the phone. |"
+          ],
+          "audioText": "Can you process it today?",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "cancel-subscription-05",
+          "intent": "final_charge",
+          "sourceText": "最後の請求はいつですか？",
+          "targetText": "When's the last charge?",
+          "alternatives": [
+            "Will I be charged again? |"
+          ],
+          "audioText": "When's the last charge?",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "cancel-subscription-06",
+          "intent": "email_confirm",
+          "sourceText": "確認メールを送ってもらえますか？",
+          "targetText": "Could you send me a confirmation email?",
+          "alternatives": [
+            "Can I get a confirmation number? |"
+          ],
+          "audioText": "Could you send me a confirmation email?",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "cancel-subscription-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "services",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "cancel-subscription-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "services",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "cancel-subscription-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "services",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "cancel-subscription-phone1",
+          "intent": "phone_open",
+          "sourceText": "もしもし、～の件でお電話しました。",
+          "targetText": "Hi, I'm calling about a reservation.",
+          "alternatives": [
+            "Hello, I'm calling to ask about something."
+          ],
+          "usageNote": "電話は最初に用件を言うと伝わりやすいです。",
+          "audioText": "Hi, I'm calling about a reservation.",
+          "tags": [
+            "services",
+            "phone"
+          ]
+        },
+        {
+          "phraseId": "cancel-subscription-phone2",
+          "intent": "spell_name",
+          "sourceText": "名前のスペルを言います。A-R-I-M-Aです。",
+          "targetText": "Let me spell my name. It's A-R-I-M-A.",
+          "alternatives": [
+            "That's A as in apple, R as in Robert..."
+          ],
+          "usageNote": "電話ではスペルの確認がよく求められます。",
+          "audioText": "Let me spell my name. It's A-R-I-M-A.",
+          "tags": [
+            "services",
+            "phone"
+          ]
+        },
+        {
+          "phraseId": "cancel-subscription-phone3",
+          "intent": "phone_hold",
+          "sourceText": "少々お待ちください。",
+          "targetText": "Just a moment, please.",
+          "alternatives": [
+            "Hold on a second. |"
+          ],
+          "audioText": "Just a moment, please.",
+          "tags": [
+            "services",
+            "phone"
+          ]
+        },
+        {
+          "phraseId": "cancel-subscription-phone4",
+          "intent": "phone_close",
+          "sourceText": "ありがとうございました。失礼します。",
+          "targetText": "Thank you for your help. Goodbye.",
+          "alternatives": [
+            "Thanks so much. Bye. |"
+          ],
+          "audioText": "Thank you for your help. Goodbye.",
+          "tags": [
+            "services",
+            "phone"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "car-repair-shop",
+      "title": "【手続き】自動車修理工場で故障を説明し、見積もりを確認する",
+      "category": "daily",
+      "level": "intermediate",
+      "estimatedMinutes": 6,
+      "goal": "車の症状を説明し、修理の内容と見積もりを確認して、修理するかどうか決める。",
+      "aiRole": {
+        "name": "Auto mechanic",
+        "description": "修理工場の整備士。症状を聞き、点検して原因と修理内容、見積もり、日数を説明する。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Symptoms: a squeaking noise when braking, and the check engine light is on.",
+        "Diagnosis: worn brake pads (front) 280 dollars, and a loose gas cap (free fix). Rotors may need replacing (+220).",
+        "Ready by 5 p.m. today if approved now. A loaner car is not available; a shuttle can take the learner home.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The mechanic recommends an oil change too (60 dollars).",
+        "Twist 2: The parts will take 2 days to arrive."
+      ],
+      "successConditions": [
+        {
+          "id": "symptoms",
+          "description": "症状を説明する",
+          "required": true
+        },
+        {
+          "id": "estimate",
+          "description": "見積もりを確認する",
+          "required": true
+        },
+        {
+          "id": "approve",
+          "description": "修理内容を承認・調整する",
+          "required": true
+        },
+        {
+          "id": "pickup",
+          "description": "仕上がり時間と帰り方を確認する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "修理内容と受け取り時間が決まったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "car-repair-shop-01",
+          "intent": "noise_braking",
+          "sourceText": "ブレーキをかけるとキーキー音がします。",
+          "targetText": "It makes a squeaking noise when I brake.",
+          "alternatives": [
+            "There's a strange noise from the front. |"
+          ],
+          "audioText": "It makes a squeaking noise when I brake.",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "car-repair-shop-02",
+          "intent": "engine_light",
+          "sourceText": "エンジン警告灯がついています。",
+          "targetText": "The check engine light is on.",
+          "alternatives": [
+            "A warning light came on yesterday. |"
+          ],
+          "audioText": "The check engine light is on.",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "car-repair-shop-03",
+          "intent": "estimate_repair",
+          "sourceText": "見積もりをもらえますか？",
+          "targetText": "Could you give me an estimate?",
+          "alternatives": [
+            "How much will it cost? |"
+          ],
+          "audioText": "Could you give me an estimate?",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "car-repair-shop-04",
+          "intent": "necessary",
+          "sourceText": "それは今すぐ必要ですか？",
+          "targetText": "Is that really necessary right now?",
+          "alternatives": [
+            "Can it wait until next month? |"
+          ],
+          "audioText": "Is that really necessary right now?",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "car-repair-shop-05",
+          "intent": "only_brakes",
+          "sourceText": "ブレーキだけお願いします。",
+          "targetText": "Just the brakes for now, please.",
+          "alternatives": [
+            "Go ahead with that. |"
+          ],
+          "audioText": "Just the brakes for now, please.",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "car-repair-shop-06",
+          "intent": "when_ready_car",
+          "sourceText": "何時に取りに来られますか？",
+          "targetText": "When can I pick it up?",
+          "alternatives": [
+            "Could you call me when it's done? |"
+          ],
+          "audioText": "When can I pick it up?",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "car-repair-shop-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "services",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "car-repair-shop-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "services",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "car-repair-shop-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "services",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "car-repair-shop-pay1",
+          "intent": "pay_card",
+          "sourceText": "カードで払えますか？",
+          "targetText": "Can I pay by card?",
+          "alternatives": [
+            "Do you take credit cards?",
+            "Is contactless OK?"
+          ],
+          "usageNote": "contactless はタッチ決済のことです。",
+          "audioText": "Can I pay by card?",
+          "tags": [
+            "services",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "car-repair-shop-pay2",
+          "intent": "ask_total",
+          "sourceText": "合計でいくらですか？",
+          "targetText": "How much is it altogether?",
+          "alternatives": [
+            "What's the total?",
+            "What do I owe you? |"
+          ],
+          "audioText": "How much is it altogether?",
+          "tags": [
+            "services",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "car-repair-shop-pay3",
+          "intent": "ask_tax",
+          "sourceText": "税込みですか？",
+          "targetText": "Does that include tax?",
+          "alternatives": [
+            "Is tax included?"
+          ],
+          "usageNote": "アメリカでは表示価格に税が含まれないことが多いです。",
+          "audioText": "Does that include tax?",
+          "tags": [
+            "services",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "car-repair-shop-pay4",
+          "intent": "ask_receipt",
+          "sourceText": "領収書をいただけますか？",
+          "targetText": "Could I get a receipt, please?",
+          "alternatives": [
+            "Can I have a receipt? |"
+          ],
+          "audioText": "Could I get a receipt, please?",
+          "tags": [
+            "services",
+            "pay"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "package-redelivery",
+      "title": "【手続き】不在票を見て再配達を依頼する",
+      "category": "daily",
+      "level": "elementary",
+      "estimatedMinutes": 4,
+      "goal": "不在票の番号を伝えて再配達の日時を決めるか、別の受け取り方法を選ぶ。",
+      "aiRole": {
+        "name": "Delivery company customer service",
+        "description": "配送会社の担当者。追跡番号、住所、再配達の日時、置き配や営業所での受け取りを案内する。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Tracking number 1Z 98A 230 4471. A signature is required. Redelivery possible tomorrow 9-12 or 2-6.",
+        "Alternatively pick up at the local depot (open until 7 p.m.) with ID, or authorize release without signature.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The package requires an adult signature (alcohol), so it cannot be left at the door.",
+        "Twist 2: The agent suggests delivering to a nearby store pickup point."
+      ],
+      "successConditions": [
+        {
+          "id": "tracking",
+          "description": "追跡番号を伝える",
+          "required": true
+        },
+        {
+          "id": "option",
+          "description": "受け取り方法を選ぶ",
+          "required": true
+        },
+        {
+          "id": "time",
+          "description": "日時を決める",
+          "required": true
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 16,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "受け取りの方法と日時が決まったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "package-redelivery-01",
+          "intent": "missed_delivery",
+          "sourceText": "不在票が入っていました。",
+          "targetText": "I missed a delivery and got a notice.",
+          "alternatives": [
+            "I wasn't home when you came. |"
+          ],
+          "audioText": "I missed a delivery and got a notice.",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "package-redelivery-02",
+          "intent": "tracking_number",
+          "sourceText": "追跡番号は1Z98Aの2304471です。",
+          "targetText": "The tracking number is 1Z 98A 230 4471.",
+          "alternatives": [
+            "Let me read the number. |"
+          ],
+          "audioText": "The tracking number is 1Z 98A 230 4471.",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "package-redelivery-03",
+          "intent": "redeliver",
+          "sourceText": "明日の午前に再配達をお願いします。",
+          "targetText": "Could you redeliver it tomorrow morning?",
+          "alternatives": [
+            "Between nine and twelve, please. |"
+          ],
+          "audioText": "Could you redeliver it tomorrow morning?",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "package-redelivery-04",
+          "intent": "leave_door",
+          "sourceText": "玄関に置いてもらえますか？",
+          "targetText": "Can you leave it at the door?",
+          "alternatives": [
+            "No signature needed. |"
+          ],
+          "audioText": "Can you leave it at the door?",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "package-redelivery-05",
+          "intent": "pick_up_depot",
+          "sourceText": "営業所に取りに行けますか？",
+          "targetText": "Can I pick it up at the depot?",
+          "alternatives": [
+            "What do I need to bring? |"
+          ],
+          "audioText": "Can I pick it up at the depot?",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "package-redelivery-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "services",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "package-redelivery-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "services",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "package-redelivery-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "services",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "package-redelivery-phone1",
+          "intent": "phone_open",
+          "sourceText": "もしもし、～の件でお電話しました。",
+          "targetText": "Hi, I'm calling about a reservation.",
+          "alternatives": [
+            "Hello, I'm calling to ask about something."
+          ],
+          "usageNote": "電話は最初に用件を言うと伝わりやすいです。",
+          "audioText": "Hi, I'm calling about a reservation.",
+          "tags": [
+            "services",
+            "phone"
+          ]
+        },
+        {
+          "phraseId": "package-redelivery-phone2",
+          "intent": "spell_name",
+          "sourceText": "名前のスペルを言います。A-R-I-M-Aです。",
+          "targetText": "Let me spell my name. It's A-R-I-M-A.",
+          "alternatives": [
+            "That's A as in apple, R as in Robert..."
+          ],
+          "usageNote": "電話ではスペルの確認がよく求められます。",
+          "audioText": "Let me spell my name. It's A-R-I-M-A.",
+          "tags": [
+            "services",
+            "phone"
+          ]
+        },
+        {
+          "phraseId": "package-redelivery-phone3",
+          "intent": "phone_hold",
+          "sourceText": "少々お待ちください。",
+          "targetText": "Just a moment, please.",
+          "alternatives": [
+            "Hold on a second. |"
+          ],
+          "audioText": "Just a moment, please.",
+          "tags": [
+            "services",
+            "phone"
+          ]
+        },
+        {
+          "phraseId": "package-redelivery-phone4",
+          "intent": "phone_close",
+          "sourceText": "ありがとうございました。失礼します。",
+          "targetText": "Thank you for your help. Goodbye.",
+          "alternatives": [
+            "Thanks so much. Bye. |"
+          ],
+          "audioText": "Thank you for your help. Goodbye.",
+          "tags": [
+            "services",
+            "phone"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "billing-complaint",
+      "title": "【手続き】請求額に誤りがあり、問い合わせる",
+      "category": "daily",
+      "level": "advanced",
+      "estimatedMinutes": 6,
+      "goal": "請求額のどこがおかしいかを具体的に伝え、理由を確認して訂正・返金を求める。",
+      "aiRole": {
+        "name": "Billing department representative",
+        "description": "請求担当。明細を確認し、誤請求の理由を調べて調整し、返金方法を説明する。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The learner's phone bill is 142 dollars instead of the usual 65. It includes international roaming charges of 60 and a late fee of 17.",
+        "The learner had bought a travel pass that should have covered roaming; the payment was on time but posted a day late due to a bank holiday.",
+        "The rep can apply credits; refunds appear on the next bill.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The rep removes the late fee but says the roaming charge is valid because the pass expired.",
+        "Twist 2: The rep offers a one-time courtesy credit of 30 dollars."
+      ],
+      "successConditions": [
+        {
+          "id": "point_out",
+          "description": "おかしな請求を具体的に伝える",
+          "required": true
+        },
+        {
+          "id": "evidence",
+          "description": "根拠を示す",
+          "required": true
+        },
+        {
+          "id": "request",
+          "description": "訂正や返金を求める",
+          "required": true
+        },
+        {
+          "id": "resolution",
+          "description": "解決方法に合意する",
+          "required": true
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 24,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "請求の調整内容に合意したら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "billing-complaint-01",
+          "intent": "bill_higher",
+          "sourceText": "今月の請求がいつもよりずっと高いです。",
+          "targetText": "My bill is much higher than usual this month.",
+          "alternatives": [
+            "I think I've been overcharged. |"
+          ],
+          "audioText": "My bill is much higher than usual this month.",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "billing-complaint-02",
+          "intent": "roaming_charge",
+          "sourceText": "ローミング料金は旅行パスに含まれているはずです。",
+          "targetText": "The roaming charges should be covered by my travel pass.",
+          "alternatives": [
+            "I bought a travel pass before my trip. |"
+          ],
+          "audioText": "The roaming charges should be covered by my travel pass.",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "billing-complaint-03",
+          "intent": "paid_on_time",
+          "sourceText": "支払いは期限内にしました。",
+          "targetText": "I paid on time.",
+          "alternatives": [
+            "The payment was made on the 14th. |"
+          ],
+          "audioText": "I paid on time.",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "billing-complaint-04",
+          "intent": "remove_fee",
+          "sourceText": "延滞料を取り消してもらえますか？",
+          "targetText": "Could you remove the late fee?",
+          "alternatives": [
+            "Could you reverse that charge? |"
+          ],
+          "audioText": "Could you remove the late fee?",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "billing-complaint-05",
+          "intent": "courtesy_credit",
+          "sourceText": "調整していただけるとありがたいです。",
+          "targetText": "I'd appreciate it if you could adjust the bill.",
+          "alternatives": [
+            "Is there anything you can do? |"
+          ],
+          "audioText": "I'd appreciate it if you could adjust the bill.",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "billing-complaint-06",
+          "intent": "when_refund",
+          "sourceText": "いつ反映されますか？",
+          "targetText": "When will the credit appear?",
+          "alternatives": [
+            "Will it be on my next bill? |"
+          ],
+          "audioText": "When will the credit appear?",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "billing-complaint-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "services",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "billing-complaint-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "services",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "billing-complaint-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "services",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "billing-complaint-phone1",
+          "intent": "phone_open",
+          "sourceText": "もしもし、～の件でお電話しました。",
+          "targetText": "Hi, I'm calling about a reservation.",
+          "alternatives": [
+            "Hello, I'm calling to ask about something."
+          ],
+          "usageNote": "電話は最初に用件を言うと伝わりやすいです。",
+          "audioText": "Hi, I'm calling about a reservation.",
+          "tags": [
+            "services",
+            "phone"
+          ]
+        },
+        {
+          "phraseId": "billing-complaint-phone2",
+          "intent": "spell_name",
+          "sourceText": "名前のスペルを言います。A-R-I-M-Aです。",
+          "targetText": "Let me spell my name. It's A-R-I-M-A.",
+          "alternatives": [
+            "That's A as in apple, R as in Robert..."
+          ],
+          "usageNote": "電話ではスペルの確認がよく求められます。",
+          "audioText": "Let me spell my name. It's A-R-I-M-A.",
+          "tags": [
+            "services",
+            "phone"
+          ]
+        },
+        {
+          "phraseId": "billing-complaint-phone3",
+          "intent": "phone_hold",
+          "sourceText": "少々お待ちください。",
+          "targetText": "Just a moment, please.",
+          "alternatives": [
+            "Hold on a second. |"
+          ],
+          "audioText": "Just a moment, please.",
+          "tags": [
+            "services",
+            "phone"
+          ]
+        },
+        {
+          "phraseId": "billing-complaint-phone4",
+          "intent": "phone_close",
+          "sourceText": "ありがとうございました。失礼します。",
+          "targetText": "Thank you for your help. Goodbye.",
+          "alternatives": [
+            "Thanks so much. Bye. |"
+          ],
+          "audioText": "Thank you for your help. Goodbye.",
+          "tags": [
+            "services",
+            "phone"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "make-appointment-phone",
+      "title": "【手続き】電話で予約を取る・変更する（歯医者・美容院など）",
+      "category": "daily",
+      "level": "elementary",
+      "estimatedMinutes": 4,
+      "goal": "電話で希望の日時を伝えて予約し、都合が悪くなった予約の変更もする。",
+      "aiRole": {
+        "name": "Receptionist",
+        "description": "医院やサロンの受付。空き日時を提案し、名前と連絡先を聞き、キャンセル規定を伝える。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Openings: Tuesday 10:30, Wednesday 4:15, Friday 9:00. Cancellation within 24 hours costs 25 dollars.",
+        "New patients/clients should arrive 10 minutes early.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The learner needs to reschedule an existing appointment.",
+        "Twist 2: Only early morning slots are open; the learner asks to be put on a cancellation list."
+      ],
+      "successConditions": [
+        {
+          "id": "request",
+          "description": "予約したい内容を伝える",
+          "required": true
+        },
+        {
+          "id": "choose_time",
+          "description": "日時を決める",
+          "required": true
+        },
+        {
+          "id": "details",
+          "description": "名前と連絡先を伝える",
+          "required": true
+        },
+        {
+          "id": "reschedule",
+          "description": "変更やキャンセル待ちを依頼する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 16,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "予約の日時が確定したら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "make-appointment-phone-01",
+          "intent": "make_appointment",
+          "sourceText": "予約を取りたいのですが。",
+          "targetText": "I'd like to make an appointment.",
+          "alternatives": [
+            "Do you have any openings this week? |"
+          ],
+          "audioText": "I'd like to make an appointment.",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "make-appointment-phone-02",
+          "intent": "after_work",
+          "sourceText": "仕事の後の時間は空いていますか？",
+          "targetText": "Do you have anything after five?",
+          "alternatives": [
+            "Is there anything in the evening? |"
+          ],
+          "audioText": "Do you have anything after five?",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "make-appointment-phone-03",
+          "intent": "works_for_me",
+          "sourceText": "水曜の4時15分で大丈夫です。",
+          "targetText": "Wednesday at 4:15 works for me.",
+          "alternatives": [
+            "I'll take Friday at nine. |"
+          ],
+          "audioText": "Wednesday at 4:15 works for me.",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "make-appointment-phone-04",
+          "intent": "reschedule_appt",
+          "sourceText": "予約を変更したいです。",
+          "targetText": "I need to reschedule my appointment.",
+          "alternatives": [
+            "Something came up. |"
+          ],
+          "audioText": "I need to reschedule my appointment.",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "make-appointment-phone-05",
+          "intent": "cancellation_list",
+          "sourceText": "キャンセルが出たら連絡もらえますか？",
+          "targetText": "Could you put me on the cancellation list?",
+          "alternatives": [
+            "Please call me if something opens up. |"
+          ],
+          "audioText": "Could you put me on the cancellation list?",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "make-appointment-phone-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "services",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "make-appointment-phone-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "services",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "make-appointment-phone-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "services",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "make-appointment-phone-phone1",
+          "intent": "phone_open",
+          "sourceText": "もしもし、～の件でお電話しました。",
+          "targetText": "Hi, I'm calling about a reservation.",
+          "alternatives": [
+            "Hello, I'm calling to ask about something."
+          ],
+          "usageNote": "電話は最初に用件を言うと伝わりやすいです。",
+          "audioText": "Hi, I'm calling about a reservation.",
+          "tags": [
+            "services",
+            "phone"
+          ]
+        },
+        {
+          "phraseId": "make-appointment-phone-phone2",
+          "intent": "spell_name",
+          "sourceText": "名前のスペルを言います。A-R-I-M-Aです。",
+          "targetText": "Let me spell my name. It's A-R-I-M-A.",
+          "alternatives": [
+            "That's A as in apple, R as in Robert..."
+          ],
+          "usageNote": "電話ではスペルの確認がよく求められます。",
+          "audioText": "Let me spell my name. It's A-R-I-M-A.",
+          "tags": [
+            "services",
+            "phone"
+          ]
+        },
+        {
+          "phraseId": "make-appointment-phone-phone3",
+          "intent": "phone_hold",
+          "sourceText": "少々お待ちください。",
+          "targetText": "Just a moment, please.",
+          "alternatives": [
+            "Hold on a second. |"
+          ],
+          "audioText": "Just a moment, please.",
+          "tags": [
+            "services",
+            "phone"
+          ]
+        },
+        {
+          "phraseId": "make-appointment-phone-phone4",
+          "intent": "phone_close",
+          "sourceText": "ありがとうございました。失礼します。",
+          "targetText": "Thank you for your help. Goodbye.",
+          "alternatives": [
+            "Thanks so much. Bye. |"
+          ],
+          "audioText": "Thank you for your help. Goodbye.",
+          "tags": [
+            "services",
+            "phone"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "insurance-call",
+      "title": "【手続き】保険会社に電話して補償内容を確認する",
+      "category": "daily",
+      "level": "advanced",
+      "estimatedMinutes": 6,
+      "goal": "自分の契約で補償されるか確認し、自己負担額と請求の手順を理解する。",
+      "aiRole": {
+        "name": "Insurance customer service",
+        "description": "保険会社の担当者。契約内容、補償範囲、免責金額、請求方法を説明する。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Renter's insurance policy: covers theft and water damage to belongings up to 20,000 dollars, deductible 500. Does not cover flooding from outside.",
+        "The learner's laptop (1,400 dollars) was damaged when a pipe burst in the upstairs apartment.",
+        "Claims need photos, receipts or proof of value, and the landlord's repair report. Payment in 2-3 weeks.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The agent says the upstairs neighbor's insurance may pay instead.",
+        "Twist 2: The learner does not have the receipt; the agent accepts a bank statement."
+      ],
+      "successConditions": [
+        {
+          "id": "explain",
+          "description": "何が起きたかを説明する",
+          "required": true
+        },
+        {
+          "id": "coverage",
+          "description": "補償されるか確認する",
+          "required": true
+        },
+        {
+          "id": "deductible",
+          "description": "自己負担額を確認する",
+          "required": true
+        },
+        {
+          "id": "process",
+          "description": "請求の手順を確認する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 24,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "請求の手順と自己負担を理解したら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "insurance-call-01",
+          "intent": "water_damage",
+          "sourceText": "上の階の水漏れでノートパソコンが壊れました。",
+          "targetText": "My laptop was damaged by a leak from the apartment upstairs.",
+          "alternatives": [
+            "A pipe burst upstairs. |"
+          ],
+          "audioText": "My laptop was damaged by a leak from the apartment upstairs.",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "insurance-call-02",
+          "intent": "covered_policy",
+          "sourceText": "私の保険で補償されますか？",
+          "targetText": "Is this covered by my policy?",
+          "alternatives": [
+            "Am I covered for water damage? |"
+          ],
+          "audioText": "Is this covered by my policy?",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "insurance-call-03",
+          "intent": "deductible_how",
+          "sourceText": "自己負担額はいくらですか？",
+          "targetText": "What's my deductible?",
+          "alternatives": [
+            "How much would I have to pay? |"
+          ],
+          "audioText": "What's my deductible?",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "insurance-call-04",
+          "intent": "proof_value",
+          "sourceText": "レシートがない場合は？",
+          "targetText": "What if I don't have the receipt?",
+          "alternatives": [
+            "Would a bank statement work? |"
+          ],
+          "audioText": "What if I don't have the receipt?",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "insurance-call-05",
+          "intent": "claim_steps",
+          "sourceText": "請求の手順を教えてください。",
+          "targetText": "Could you walk me through the claim process?",
+          "alternatives": [
+            "What should I do first?"
+          ],
+          "usageNote": "walk me through は「順を追って説明する」。",
+          "audioText": "Could you walk me through the claim process?",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "insurance-call-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "services",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "insurance-call-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "services",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "insurance-call-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "services",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "insurance-call-phone1",
+          "intent": "phone_open",
+          "sourceText": "もしもし、～の件でお電話しました。",
+          "targetText": "Hi, I'm calling about a reservation.",
+          "alternatives": [
+            "Hello, I'm calling to ask about something."
+          ],
+          "usageNote": "電話は最初に用件を言うと伝わりやすいです。",
+          "audioText": "Hi, I'm calling about a reservation.",
+          "tags": [
+            "services",
+            "phone"
+          ]
+        },
+        {
+          "phraseId": "insurance-call-phone2",
+          "intent": "spell_name",
+          "sourceText": "名前のスペルを言います。A-R-I-M-Aです。",
+          "targetText": "Let me spell my name. It's A-R-I-M-A.",
+          "alternatives": [
+            "That's A as in apple, R as in Robert..."
+          ],
+          "usageNote": "電話ではスペルの確認がよく求められます。",
+          "audioText": "Let me spell my name. It's A-R-I-M-A.",
+          "tags": [
+            "services",
+            "phone"
+          ]
+        },
+        {
+          "phraseId": "insurance-call-phone3",
+          "intent": "phone_hold",
+          "sourceText": "少々お待ちください。",
+          "targetText": "Just a moment, please.",
+          "alternatives": [
+            "Hold on a second. |"
+          ],
+          "audioText": "Just a moment, please.",
+          "tags": [
+            "services",
+            "phone"
+          ]
+        },
+        {
+          "phraseId": "insurance-call-phone4",
+          "intent": "phone_close",
+          "sourceText": "ありがとうございました。失礼します。",
+          "targetText": "Thank you for your help. Goodbye.",
+          "alternatives": [
+            "Thanks so much. Bye. |"
+          ],
+          "audioText": "Thank you for your help. Goodbye.",
+          "tags": [
+            "services",
+            "phone"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "tax-office-question",
+      "title": "【手続き】税務署・税理士に年末の手続きを相談する",
+      "category": "daily",
+      "level": "advanced",
+      "estimatedMinutes": 6,
+      "goal": "自分の状況を説明して税金の申告が必要か確認し、必要書類と期限、費用を理解する。",
+      "aiRole": {
+        "name": "Tax advisor",
+        "description": "税理士事務所の担当者。居住状況、収入の種類、必要書類、期限を確認し、専門用語をかみ砕いて説明する。",
+        "languageStyle": "neutral",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The learner moved to the U.S. in March, works for a local company, and has a small savings account in Japan.",
+        "Filing deadline April 15. Documents: W-2 from the employer, 1099 forms for interest, passport and visa. Foreign bank accounts over 10,000 dollars must be reported.",
+        "Fee for a basic return: 250 dollars. The advisor may ask about the tax treaty between the U.S. and Japan.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The advisor asks if the learner has any income in Japan this year.",
+        "Twist 2: The advisor says an extension is possible but taxes owed are still due by April 15."
+      ],
+      "successConditions": [
+        {
+          "id": "situation",
+          "description": "自分の状況を説明する",
+          "required": true
+        },
+        {
+          "id": "requirements",
+          "description": "申告が必要か・必要書類を確認する",
+          "required": true
+        },
+        {
+          "id": "deadline",
+          "description": "期限を確認する",
+          "required": true
+        },
+        {
+          "id": "clarify_terms",
+          "description": "分からない用語を確認する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 24,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "必要書類と期限を理解したら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "tax-office-question-01",
+          "intent": "need_to_file",
+          "sourceText": "私は確定申告が必要ですか？",
+          "targetText": "Do I need to file a tax return?",
+          "alternatives": [
+            "I'm not sure what I need to do. |"
+          ],
+          "audioText": "Do I need to file a tax return?",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "tax-office-question-02",
+          "intent": "moved_in_march",
+          "sourceText": "3月にアメリカに引っ越してきました。",
+          "targetText": "I moved to the U.S. in March.",
+          "alternatives": [
+            "This is my first year here. |"
+          ],
+          "audioText": "I moved to the U.S. in March.",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "tax-office-question-03",
+          "intent": "japan_account",
+          "sourceText": "日本に銀行口座があります。",
+          "targetText": "I have a bank account in Japan.",
+          "alternatives": [
+            "It has about ten thousand dollars. |"
+          ],
+          "audioText": "I have a bank account in Japan.",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "tax-office-question-04",
+          "intent": "what_mean_term",
+          "sourceText": "「W-2」とは何ですか？",
+          "targetText": "What's a W-2?",
+          "alternatives": [
+            "Sorry, what does that mean? |"
+          ],
+          "audioText": "What's a W-2?",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "tax-office-question-05",
+          "intent": "deadline_tax",
+          "sourceText": "期限はいつですか？",
+          "targetText": "When's the deadline?",
+          "alternatives": [
+            "Can I get an extension? |"
+          ],
+          "audioText": "When's the deadline?",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "tax-office-question-06",
+          "intent": "fee_tax",
+          "sourceText": "依頼するといくらかかりますか？",
+          "targetText": "How much would you charge?",
+          "alternatives": [
+            "What's included in the fee? |"
+          ],
+          "audioText": "How much would you charge?",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "tax-office-question-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "services",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "tax-office-question-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "services",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "tax-office-question-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "services",
+            "repair"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "dmv-license",
+      "title": "【手続き】運転免許の切り替え手続きをする",
+      "category": "daily",
+      "level": "intermediate",
+      "estimatedMinutes": 6,
+      "goal": "免許の切り替えに必要な書類と試験を確認し、手続きを進める。",
+      "aiRole": {
+        "name": "DMV clerk",
+        "description": "運転免許センターの係員。事務的に、必要書類、筆記・実技試験、写真、手数料を説明する。",
+        "languageStyle": "formal",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Japanese license holders must pass a written test (36 questions, 83 percent to pass) and a road test in this state. Fee 39 dollars.",
+        "Required: passport, visa, proof of address (2 documents), Social Security card or letter of ineligibility.",
+        "Road tests are booked 3-4 weeks out. A temporary paper license is valid for 60 days.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The learner has only one proof of address; the clerk says a bank statement can be the second.",
+        "Twist 2: The written test is available in Japanese."
+      ],
+      "successConditions": [
+        {
+          "id": "purpose",
+          "description": "目的を伝える",
+          "required": true
+        },
+        {
+          "id": "documents",
+          "description": "必要書類を確認する",
+          "required": true
+        },
+        {
+          "id": "tests",
+          "description": "試験について確認する",
+          "required": true
+        },
+        {
+          "id": "booking",
+          "description": "試験の予約や手数料を確認する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "手続きの流れと次にやることが分かったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "dmv-license-01",
+          "intent": "transfer_license",
+          "sourceText": "日本の免許を切り替えたいです。",
+          "targetText": "I'd like to transfer my Japanese driver's license.",
+          "alternatives": [
+            "I have a license from Japan. |"
+          ],
+          "audioText": "I'd like to transfer my Japanese driver's license.",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "dmv-license-02",
+          "intent": "need_test",
+          "sourceText": "試験を受ける必要がありますか？",
+          "targetText": "Do I need to take a test?",
+          "alternatives": [
+            "Is there a road test? |"
+          ],
+          "audioText": "Do I need to take a test?",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "dmv-license-03",
+          "intent": "japanese_test",
+          "sourceText": "筆記試験は日本語でも受けられますか？",
+          "targetText": "Is the written test available in Japanese?",
+          "alternatives": [
+            "Can I take it in Japanese? |"
+          ],
+          "audioText": "Is the written test available in Japanese?",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "dmv-license-04",
+          "intent": "two_proofs",
+          "sourceText": "住所の証明は2つ必要ですか？",
+          "targetText": "Do I need two proofs of address?",
+          "alternatives": [
+            "Would a bank statement count? |"
+          ],
+          "audioText": "Do I need two proofs of address?",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "dmv-license-05",
+          "intent": "book_road_test",
+          "sourceText": "実技試験の予約をしたいです。",
+          "targetText": "I'd like to book a road test.",
+          "alternatives": [
+            "When's the next available date? |"
+          ],
+          "audioText": "I'd like to book a road test.",
+          "tags": [
+            "services",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "dmv-license-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "services",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "dmv-license-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "services",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "dmv-license-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "services",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "dmv-license-pay1",
+          "intent": "pay_card",
+          "sourceText": "カードで払えますか？",
+          "targetText": "Can I pay by card?",
+          "alternatives": [
+            "Do you take credit cards?",
+            "Is contactless OK?"
+          ],
+          "usageNote": "contactless はタッチ決済のことです。",
+          "audioText": "Can I pay by card?",
+          "tags": [
+            "services",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "dmv-license-pay2",
+          "intent": "ask_total",
+          "sourceText": "合計でいくらですか？",
+          "targetText": "How much is it altogether?",
+          "alternatives": [
+            "What's the total?",
+            "What do I owe you? |"
+          ],
+          "audioText": "How much is it altogether?",
+          "tags": [
+            "services",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "dmv-license-pay3",
+          "intent": "ask_tax",
+          "sourceText": "税込みですか？",
+          "targetText": "Does that include tax?",
+          "alternatives": [
+            "Is tax included?"
+          ],
+          "usageNote": "アメリカでは表示価格に税が含まれないことが多いです。",
+          "audioText": "Does that include tax?",
+          "tags": [
+            "services",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "dmv-license-pay4",
+          "intent": "ask_receipt",
+          "sourceText": "領収書をいただけますか？",
+          "targetText": "Could I get a receipt, please?",
+          "alternatives": [
+            "Can I have a receipt? |"
+          ],
+          "audioText": "Could I get a receipt, please?",
+          "tags": [
+            "services",
+            "pay"
+          ]
+        }
+      ]
+    }
+  ]
+}

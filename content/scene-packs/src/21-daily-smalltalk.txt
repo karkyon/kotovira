@@ -1,0 +1,506 @@
+@pack daily-smalltalk
+@version 2.0.0
+@title 日常：雑談・人間関係
+@desc 週末の予定、自己紹介、天気、趣味、映画、食べ物、誘う・断る、褒める、お祝い・お悔やみ、近況報告、家族や仕事の話、日本文化の説明、相談、謝罪、言語交換まで。v1.0.0の週末の雑談を拡充しました。
+@category daily
+@prefix 雑談
+@tags smalltalk
+
+## smalltalk-weekend
+title: 同僚と週末の予定を話す（詳しく話す・聞き返す）
+level: beginner | 6
+role: Friendly coworker | casual | 気さくな同僚。金曜の午後に週末の予定を聞き、詳しく質問したり、自分の予定も話したりする。
+goal: 自分の週末の予定を具体的に話し、相手にも質問を返して会話を続け、気持ちよく会話を終える。
+fact: It is Friday afternoon.
+fact: The coworker is going camping by a lake with their family and is worried about rain.
+fact: The coworker is curious about Japanese weekend habits.
+fact: The learner may talk about visiting parents, watching a movie, cleaning, or a hobby.
+twist: The coworker invites the learner to a barbecue on Sunday.
+twist: The coworker says they have to work on Saturday and complains a little.
+twist: The coworker asks for a recommendation (a movie, a restaurant).
+cond: *weekend_plan | 自分の予定を話す
+cond: detail | 予定について詳しく説明する（誰と・どこで・なぜ）
+cond: *ask_back | 相手に聞き返す
+cond: react | 相手の話に相づちや感想を返す
+cond: *smalltalk_done | 挨拶して終える
+end: お互いの予定を話したら終了する。
+libs: repair, social
+p: visit_parents | 両親に会いに行く予定です。 | I'm going to visit my parents. | I'm planning to see my parents. |
+p: how_about_you | あなたは？ | How about you? | What are you up to this weekend? | up to は「〜をする予定」。
+p: any_plans | 週末は何か予定ある？ | Got any plans for the weekend? | Doing anything fun this weekend? |
+p: nothing_special | 特に予定はなくて、のんびりするつもり。 | Nothing special. I'm just going to relax. | I'm going to take it easy. |
+p: sounds_fun | 楽しそうですね！ | That sounds like fun! | Sounds great. / Oh, nice! |
+p: hope_weather | 天気がいいといいですね。 | I hope the weather holds up. | Fingers crossed for good weather. | Fingers crossed は「うまくいきますように」。
+p: invite_bbq | ぜひ行きたいです。何か持っていきましょうか？ | I'd love to come. Should I bring anything? | Thanks for the invite! |
+p: have_good_weekend | いい週末を！ | Have a great weekend! | Enjoy your weekend! / See you Monday. |
+
+## self-intro-party
+title: パーティーで初対面の人に自己紹介する
+level: beginner | 5
+role: Guest at a house party | casual | ホームパーティーの参加者。主催者の友人。出身や仕事、パーティーの主催者との関係を聞き、共通点を探す。
+goal: 名前・出身・仕事を紹介し、相手との共通点を見つけて会話を広げる。
+fact: The host is Emma, the learner's coworker. The guest is Jake, Emma's college friend, a nurse who loves hiking and cooking.
+fact: Jake visited Osaka five years ago.
+twist: Jake mishears the learner's name; the learner explains how to say it.
+twist: Jake introduces another friend who joins the conversation.
+cond: *introduce | 名前と自己紹介をする
+cond: *connection | 主催者との関係を話す
+cond: *common | 共通点を見つける
+cond: ask_back | 相手に質問する
+end: 共通の話題で数往復話したら終了。
+libs: repair, social
+p: hi_im | はじめまして、ケンです。 | Hi, I'm Ken. Nice to meet you. | Hi, I don't think we've met. I'm Ken. |
+p: how_know_emma | エマとはどういう知り合いですか？ | How do you know Emma? | Are you a friend of Emma's? |
+p: work_with | エマとは同じ職場です。 | Emma and I work together. | We're coworkers. |
+p: from_japan | 日本の名古屋出身です。 | I'm from Nagoya, in Japan. | I grew up near Tokyo. |
+p: what_do | お仕事は何をされているんですか？ | What do you do? | What line of work are you in? |
+p: name_pronounce | 「ケン」です。Kenと同じ発音です。 | It's Ken, like the name Ken. | You can call me Ken. |
+p: me_too_hiking | 私もハイキングが好きです！ | Oh, I love hiking too! | No way, me too! |
+
+## meet-neighbor
+title: 引っ越し先で隣人に挨拶する
+level: beginner | 5
+role: Next-door neighbor | casual | 長く住んでいる隣人。近所のこと（ゴミの日、おすすめの店、注意点）を親切に教える。
+goal: 引っ越してきたことを伝えて挨拶し、近所の情報を教えてもらう。
+fact: The neighbor, Linda, has lived there for 12 years and has a dog named Max.
+fact: Trash day is Thursday; recycling every other week. The good bakery is on the corner; parking on the street is restricted on Tuesday mornings.
+twist: Linda offers her phone number in case of emergencies.
+twist: Linda mentions that the previous tenant was noisy, and hopes the learner is quiet.
+cond: *greet | 引っ越してきたと挨拶する
+cond: *ask_area | 近所について質問する
+cond: exchange | 連絡先などを交換する
+end: 挨拶と情報交換ができたら終了。
+libs: repair, social
+p: just_moved | 隣に引っ越してきたアリマです。 | Hi, I just moved in next door. I'm Arima. | I'm your new neighbor. |
+p: how_long_here | ここには長く住んでいるんですか？ | Have you lived here long? | How long have you been here? |
+p: trash_day | ゴミの日はいつですか？ | When's trash day? | How does recycling work here? |
+p: good_shops | 近くにいいお店はありますか？ | Are there any good shops nearby? | Where do you buy groceries? |
+p: let_me_know | 何かあったら言ってください。 | Let me know if there's anything I can do. | Feel free to knock anytime. |
+p: cute_dog | かわいい犬ですね。名前は何ですか？ | What a cute dog! What's his name? | How old is he? |
+
+## weather-chat
+title: 天気の話から会話を始める
+level: beginner | 3
+role: Person at the bus stop | casual | バス停で一緒に待つ人。天気、週末の予報、季節の話をする。
+goal: 天気について自然に話しかけ、季節の話題に広げて短い会話を楽しむ。
+fact: It is unusually cold for April and it is raining. Tomorrow is forecast to be sunny and warm.
+fact: The person loves spring and cherry blossoms in the local park.
+twist: The person asks what the weather is like in Japan at this time of year.
+twist: The bus is late and the person jokes about it.
+cond: *start | 天気について話しかける
+cond: *respond | 相手の話に応じる
+cond: expand | 季節や日本の天気の話に広げる
+end: 数往復の会話ができたら終了。
+libs: repair, social
+p: cold_today | 今日は寒いですね。 | It's freezing today, isn't it? | Pretty cold today, huh? |
+p: crazy_weather | 4月なのに変な天気ですね。 | Crazy weather for April. | It feels more like winter. |
+p: forecast | 明日は晴れるらしいですよ。 | I heard it's supposed to be sunny tomorrow. | The forecast says it'll warm up. | be supposed to は「〜らしい、〜のはず」。
+p: japan_spring | 日本では今ごろ桜が満開です。 | In Japan, the cherry blossoms are in full bloom now. | It's usually warm in Japan this time of year. |
+p: bus_late | バス、遅いですね。 | The bus is running late again. | Typical, right? |
+
+## hobby-talk
+title: 趣味について詳しく話す
+level: elementary | 5
+role: New friend at a cafe | casual | 最近知り合った友人。趣味について興味津々で、始めたきっかけや頻度、おすすめを聞く。
+goal: 自分の趣味を始めたきっかけや楽しさを説明し、相手の趣味にも興味を示す。
+fact: The friend plays guitar in a small band and recently started rock climbing.
+fact: The friend asks follow-up questions: How did you get into it? How often? Would you recommend it?
+twist: The friend invites the learner to try climbing together.
+twist: The friend has never heard of the learner's hobby and asks for an explanation.
+cond: *my_hobby | 自分の趣味を話す
+cond: *reason | 始めたきっかけや魅力を説明する
+cond: *ask_back | 相手の趣味について質問する
+cond: plan | 一緒にやる約束などに応じる
+end: お互いの趣味について話したら終了。
+libs: repair, social
+p: into_photography | 最近写真にはまっています。 | I've been really into photography lately. | My hobby is photography. | be into は「はまっている」。
+p: got_into | 友達の影響で始めました。 | I got into it because of a friend. | I started about two years ago. |
+p: how_often | 週末によく撮りに行きます。 | I usually go out shooting on weekends. | I try to do it once a week. |
+p: what_like | 一番楽しいのは、普段見逃すものに気づけることです。 | The best part is noticing things I'd normally miss. | It helps me relax. |
+p: how_get_into | どうやって始めたんですか？ | How did you get into climbing? | Is it hard to start? |
+p: love_to_try | ぜひやってみたいです。 | I'd love to give it a try. | Count me in! |
+
+## movie-talk
+title: 最近見た映画やドラマについて話す
+level: elementary | 5
+role: Friend | casual | 映画好きの友人。最近見た作品の感想を聞き、ネタバレを避けつつ意見を交わす。
+goal: 最近見た作品のあらすじと感想を説明し、相手のおすすめも聞く。
+fact: The friend just watched a sci-fi movie and loved the ending but thought it was too long.
+fact: The friend has been binge-watching a crime drama series.
+twist: The friend asks the learner not to give spoilers.
+twist: The friend disagrees with the learner's opinion, politely.
+cond: *describe | 見た作品を説明する
+cond: *opinion | 感想を述べる
+cond: *ask_recommend | おすすめを聞く
+cond: agree_disagree | 賛成・反対を伝える
+end: 作品について意見交換したら終了。
+libs: repair, social
+p: watched_recently | 最近、いい映画を見ました。 | I watched a great movie recently. | Have you seen anything good lately? |
+p: its_about | 宇宙飛行士が家に帰ろうとする話です。 | It's about an astronaut trying to get home. | It's a thriller set in Tokyo. |
+p: no_spoilers | ネタバレしないでね！ | No spoilers, please! | Don't tell me the ending! |
+p: a_bit_long | ちょっと長すぎたかな。 | It was a bit too long, I thought. | The ending was amazing, though. |
+p: binge_watch | 週末に一気見しました。 | I binge-watched it over the weekend. | I couldn't stop watching. | binge-watch は「一気見する」。
+p: disagree_politely | そうかな、私は好きだったけど。 | Really? I actually liked it. | I see your point, but I thought it was great. |
+
+## food-preference-talk
+title: 好きな食べ物・苦手な食べ物について話す
+level: beginner | 4
+role: Coworker at lunch | casual | 一緒にランチを食べる同僚。好き嫌いや日本食について聞き、料理するかどうかも話す。
+goal: 好きな物と苦手な物を理由とともに話し、相手の好みや料理の話に広げる。
+fact: The coworker loves spicy food, hates cilantro, and is learning to make sushi at home.
+fact: The coworker asks if Japanese people really eat raw egg.
+twist: The coworker offers the learner a taste of their homemade kimchi.
+twist: The coworker asks for an easy Japanese recipe.
+cond: *likes | 好きな物を話す
+cond: *dislikes | 苦手な物を理由とともに話す
+cond: ask_back | 相手に質問する
+cond: explain_japan | 日本の食べ物について説明する
+end: 食べ物の話で数往復したら終了。
+libs: repair, social
+p: love_spicy | 辛い物が大好きです。 | I love spicy food. | I'm a big fan of Thai food. |
+p: cant_stand | パクチーはどうしても苦手です。 | I can't stand cilantro. | I'm not a big fan of olives. |
+p: raw_egg | 日本では卵かけご飯として生卵を食べます。 | In Japan, we eat raw egg on rice. It's called tamago kake gohan. | Yes, but the eggs are very fresh. |
+p: easy_recipe | 簡単な料理なら親子丼がおすすめです。 | For an easy dish, I'd recommend oyakodon. | It's chicken and egg on rice. |
+p: try_some | 少し食べてみてもいい？ | Can I try a little? | Mind if I have a taste? |
+
+## invite-dinner
+title: 友人を食事に誘い、日時と場所を決める
+level: elementary | 5
+role: Friend | casual | 友人。誘いに興味を示すが、予定が合わない日があり、場所の好みも言う。
+goal: 友人を食事に誘い、お互いの都合を調整して日時と店を決める。
+fact: The friend is busy on Thursday and Friday; free on Saturday evening or Sunday lunch.
+fact: The friend is trying to eat less meat this month.
+twist: The friend suggests inviting another friend.
+twist: The friend has to cancel the plan the day before (the learner reschedules).
+cond: *invite | 食事に誘う
+cond: *schedule | 日時を調整する
+cond: *place | 店を決める
+cond: confirm | 待ち合わせを確認する
+end: 日時・場所・待ち合わせが決まったら終了。
+libs: repair, social
+p: want_dinner | 今度ご飯でもどう？ | Do you want to grab dinner sometime? | Are you free for dinner this week? | grab dinner は気軽に「ご飯を食べる」。
+p: when_free | いつが空いてる？ | When are you free? | What day works for you? |
+p: saturday_ok | 土曜の夜はどう？ | How about Saturday evening? | Does Saturday work? |
+p: veggie_place | 野菜料理のおいしい店を知ってるよ。 | I know a great place with lots of vegetarian dishes. | Do you like Indian food? |
+p: invite_sam | サムも誘おうか？ | Should we invite Sam too? | The more, the merrier. |
+p: meet_where | 7時に駅の前で待ち合わせよう。 | Let's meet in front of the station at seven. | I'll see you there. |
+
+## decline-invitation
+title: 誘いを丁寧に断る・別の案を出す
+level: intermediate | 4
+role: Coworker | casual | 同僚。飲み会や週末のイベントに誘ってくる。断られても気にしないが、理由や代わりの予定を聞いてくる。
+goal: 誘いを角を立てずに断り、理由を添えて、別の機会を提案する。
+fact: The coworker invites the learner to drinks after work tonight, a karaoke party on Saturday, or a 10 km charity run.
+fact: The learner has to study for an exam or has family plans.
+twist: The coworker insists a little ("Just one drink!").
+twist: The coworker suggests next week instead.
+cond: *decline | 丁寧に断る
+cond: *reason | 理由を伝える
+cond: *alternative | 別の機会を提案する
+end: 断ったうえで次の機会について話がまとまったら終了。
+libs: repair, social
+p: wish_could | 行きたいんだけど、今日は無理なんだ。 | I wish I could, but I can't make it tonight. | I'd love to, but I already have plans. |
+p: studying | 試験勉強をしないといけなくて。 | I have to study for an exam. | I've got family stuff this weekend. |
+p: rain_check | また今度誘ってくれる？ | Can I take a rain check? | Maybe next time? | take a rain check は「また今度にする」。
+p: one_drink | じゃあ1杯だけね。 | OK, maybe just one drink. | I really can't tonight, sorry. |
+p: next_week | 来週ならどう？ | How about next week instead? | I'm free next Friday. |
+
+## compliment-talk
+title: 相手を褒める・褒められて返す
+level: elementary | 3
+role: Friend or coworker | casual | 友人。新しい髪型や服、仕事の成果を褒め合い、少し謙遜もする。
+goal: 相手を具体的に褒め、褒められた時は自然にお礼を言って会話を続ける。
+fact: The friend got a new haircut and finished a big project. The learner's presentation last week was praised by the boss.
+fact: In English, saying thank you to compliments is more natural than strongly denying them.
+twist: The friend asks where the learner bought their jacket.
+twist: The friend compliments the learner's English.
+cond: *give_compliment | 相手を褒める
+cond: *receive | 褒め言葉に自然に返す
+cond: follow_up | 質問して会話を続ける
+end: 褒め合いから会話が少し広がったら終了。
+libs: social
+p: love_haircut | 髪型いいね！ | I love your new haircut! | Your hair looks great. |
+p: great_job | プロジェクト、おつかれさま。すごかったね。 | Great job on the project. That was impressive. | You did an amazing job. |
+p: thanks_compliment | ありがとう、うれしい！ | Thanks, that's really nice of you to say. | Aw, thank you! | 英語では謙遜しすぎず素直にお礼を言うのが自然です。
+p: english_good | まだまだですが、ありがとうございます。 | Thank you. I'm still working on it. | Thanks, I'm practicing every day. |
+p: where_buy | それどこで買ったの？ | Where did you get it? | It suits you. |
+
+## congratulate
+title: 昇進・結婚・出産などをお祝いする
+level: elementary | 4
+role: Friend | casual | 嬉しいニュースを伝えてくる友人。詳細を話したがっている。
+goal: 嬉しいニュースにお祝いを伝え、詳細を質問して一緒に喜ぶ。
+fact: The friend got promoted to manager (or got engaged, or is expecting a baby in June).
+fact: The friend wants to celebrate with a small dinner next week.
+twist: The friend shares a funny story about how it happened.
+twist: The friend asks the learner to keep it secret for now.
+cond: *congratulate | お祝いを伝える
+cond: *ask_details | 詳細を質問する
+cond: offer | お祝いの申し出をする
+end: お祝いの気持ちを伝えて詳細を聞いたら終了。
+libs: repair, social
+p: congrats | おめでとう！ | Congratulations! That's wonderful news! | Congrats! I'm so happy for you. |
+p: tell_me_everything | 全部教えて！ | Tell me everything! | How did it happen? |
+p: when_wedding | 結婚式はいつ？ | When's the wedding? | When are you due? | due は出産予定。
+p: deserve_it | 当然だよ、頑張ってたもん。 | You totally deserve it. | All your hard work paid off. |
+p: celebrate | お祝いしよう！ | We should celebrate! | Let me buy you a drink. |
+p: my_lips_sealed | 誰にも言わないよ。 | My lips are sealed. | I won't tell anyone. |
+
+## condolence
+title: お悔やみ・励ましの言葉をかける
+level: intermediate | 4
+role: Coworker | neutral | 家族を亡くしたり、ペットを亡くしたり、つらいことがあった同僚。気丈に振る舞っているが少し落ち込んでいる。
+goal: 相手を気遣う言葉をかけ、話を聞き、無理のない形で手助けを申し出る。
+fact: The coworker's grandmother passed away last week (or their dog died, or they did not get the job they wanted).
+fact: The coworker took a few days off and just came back.
+twist: The coworker starts to share memories.
+twist: The coworker says they would rather not talk about it.
+cond: *sympathy | お悔やみや気遣いを伝える
+cond: *listen | 話を聞いて共感を示す
+cond: offer_help | 手助けを申し出る
+end: 気遣いを伝えて、相手の様子に合わせて会話を終えたら終了。
+libs: repair
+p: so_sorry | お悔やみ申し上げます。 | I'm so sorry for your loss. | I was sorry to hear about your grandmother. |
+p: how_holding | 大丈夫？ | How are you holding up? | How are you doing? | holding up は「持ちこたえている」。
+p: here_for_you | 何かあったら言ってね。 | I'm here if you need anything. | Let me know if there's anything I can do. |
+p: sounds_wonderful | 素敵な方だったんですね。 | She sounds like a wonderful person. | That's a lovely memory. |
+p: no_need_talk | 無理に話さなくていいよ。 | You don't have to talk about it. | Take your time. |
+p: cover_work | 仕事は手伝うから。 | I can cover some of your work. | Don't worry about the meeting. |
+
+## catch-up-old-friend
+title: 久しぶりに会った友人と近況を話す
+level: elementary | 6
+role: Old friend from a study-abroad program | casual | 5年ぶりに会った留学時代の友人。仕事・住まい・恋人などの近況を話し、昔の思い出も話す。
+goal: 久しぶりの再会を喜び、お互いの近況を詳しく話し、思い出話をする。
+fact: The friend, Chris, moved to Denver, changed jobs to a game company, and got a cat.
+fact: They met at a language school in Vancouver 5 years ago and often went to a ramen shop together.
+twist: Chris asks if the learner still keeps in touch with other classmates.
+twist: Chris suggests planning a reunion trip.
+cond: *greet | 再会を喜ぶ
+cond: *update | 自分の近況を話す
+cond: *ask_back | 相手の近況を質問する
+cond: memory | 思い出話をする
+end: 近況と思い出を話して、また会う約束をしたら終了。
+libs: repair, social
+p: long_time | 久しぶり！ | Long time no see! | It's been ages! | It's been ages は「すごく久しぶり」。
+p: havent_changed | 全然変わってないね。 | You haven't changed a bit. | You look great. |
+p: whats_new | 最近どう？ | What's new with you? | What have you been up to? |
+p: changed_jobs | 去年転職したんだ。 | I changed jobs last year. | I moved to a new apartment. |
+p: remember_ramen | あのラーメン屋、覚えてる？ | Do you remember that ramen place? | We used to go there every Friday. | used to で「よく〜したものだ」。
+p: keep_in_touch | 他のクラスメイトとまだ連絡取ってる？ | Do you still keep in touch with anyone from class? | Have you heard from Maria? |
+p: lets_meet_again | また集まろうよ。 | We should get everyone together again. | Let's not wait another five years. |
+
+## talk-family
+title: 家族について話す
+level: beginner | 4
+role: New friend | casual | 新しい友人。家族構成やきょうだい、実家について聞き、自分の家族の話もする。
+goal: 家族構成や家族のことを紹介し、相手の家族についても質問する。
+fact: The friend has two older sisters and a younger brother; their parents live on a farm in Iowa.
+fact: The friend is curious about Japanese family life.
+twist: The friend asks if the learner lives with their parents.
+twist: The friend shows a family photo on their phone.
+cond: *family_members | 家族構成を話す
+cond: *describe | 家族の誰かについて詳しく話す
+cond: ask_back | 相手の家族について質問する
+end: お互いの家族について話したら終了。
+libs: repair, social
+p: family_of_four | 4人家族です。 | There are four people in my family. | I have a younger brother. |
+p: only_child | 一人っ子です。 | I'm an only child. | I'm the oldest. |
+p: parents_live | 両親は静岡に住んでいます。 | My parents live in Shizuoka. | I live on my own. |
+p: get_along | 兄とは仲がいいです。 | I get along well with my brother. | We're very close. | get along with は「仲が良い」。
+p: any_siblings | きょうだいはいますか？ | Do you have any brothers or sisters? | Are you the youngest? |
+p: look_alike | お姉さんと似てますね。 | You look like your sister. | Is this your mom? |
+
+## talk-job
+title: 自分の仕事について説明する
+level: intermediate | 5
+role: Person at a networking event | neutral | 交流会で知り合った人。仕事内容、職場、やりがい、大変なことを聞く。
+goal: 自分の仕事内容を分かりやすく説明し、好きな点や大変な点を話し、相手の仕事にも質問する。
+fact: The person works in marketing for a sports brand and is curious about working culture in Japan.
+fact: The learner works as a system engineer at a manufacturing company (or another job they choose).
+twist: The person asks about overtime and work-life balance in Japan.
+twist: The person asks what the learner wants to do in the future.
+cond: *explain_job | 仕事内容を説明する
+cond: *pros_cons | やりがいや大変な点を話す
+cond: *ask_back | 相手の仕事について質問する
+cond: culture | 日本の働き方について話す
+end: 仕事について数往復話したら終了。
+libs: repair, social
+p: work_as | 製造業の会社でシステムエンジニアをしています。 | I work as a systems engineer at a manufacturing company. | I'm in IT. |
+p: responsible_for | 工場の生産管理システムを担当しています。 | I'm responsible for the factory's production system. | I mainly work on internal software. |
+p: like_about | 問題を解決できた時にやりがいを感じます。 | I find it rewarding when I solve a tricky problem. | I like working with my team. |
+p: challenging | 締め切り前は大変です。 | It can be stressful before deadlines. | The hardest part is the long meetings. |
+p: overtime | 日本では残業が多いですが、変わってきています。 | Overtime is common in Japan, but it's changing. | More companies allow remote work now. |
+p: future_goal | 将来は海外のチームと働きたいです。 | In the future, I'd like to work with overseas teams. | That's why I'm learning English. |
+
+## explain-japan-culture
+title: 日本の文化や習慣について説明する
+level: intermediate | 6
+role: Curious friend | casual | 日本に興味津々の友人。お辞儀、靴を脱ぐ、チップがない、お正月などについて質問してくる。
+goal: 日本の習慣を理由も添えて分かりやすく説明し、相手の国との違いについて話す。
+fact: The friend is planning a trip to Japan next spring and has heard many rumors.
+fact: Questions may include: Why do people take off shoes at home? Is tipping rude? Why are trains so punctual? What do people do at New Year?
+twist: The friend asks about something the learner finds hard to explain (e.g. why people wear masks).
+twist: The friend compares it with their own country's custom.
+cond: *explain | 習慣を説明する
+cond: *reason | 理由を添える
+cond: compare | 相手の国と比較する
+cond: advice | 旅行のアドバイスをする
+end: 2つ以上の習慣について説明したら終了。
+libs: repair, social
+p: take_off_shoes | 日本では家に入る時に靴を脱ぎます。 | In Japan, we take our shoes off when we go into a house. | It keeps the floors clean. |
+p: no_tipping | 日本ではチップは必要ありません。 | You don't need to tip in Japan. | Sometimes it can even be confusing for staff. |
+p: new_year | お正月には家族で集まって特別な料理を食べます。 | At New Year's, families get together and eat special food. | Many people visit shrines. |
+p: its_because | それは〜だからだと思います。 | I think it's because people value cleanliness. | Part of the reason is that... |
+p: hard_to_explain | 説明が難しいんですが… | That's a little hard to explain, but... | Let me think how to put it. |
+p: tip_for_trip | 交通系ICカードを買うと便利ですよ。 | I'd recommend getting a transit card. | Try visiting in early April. |
+p: whats_it_like | あなたの国ではどうですか？ | What's it like in your country? | Is it different there? |
+
+## ask-advice
+title: 友人に悩みを相談する・アドバイスをもらう
+level: intermediate | 5
+role: Supportive friend | casual | 親身な友人。質問しながら状況を整理し、自分の経験を話してアドバイスする。
+goal: 悩みを分かりやすく説明し、アドバイスを聞いて意見を返し、自分の考えをまとめる。
+fact: The learner is deciding whether to take a job offer in another city, or whether to study abroad, or how to deal with a difficult coworker.
+fact: The friend once moved cities for a job and has mixed feelings about it.
+twist: The friend asks a tough question: What would you regret more?
+twist: The friend gives advice the learner disagrees with.
+cond: *explain_problem | 悩みを説明する
+cond: *respond_advice | アドバイスに意見を返す
+cond: decision | 自分の考えをまとめる
+end: 相談を通して考えがまとまり、お礼を言ったら終了。
+libs: repair, social
+p: need_advice | ちょっと相談に乗ってくれる？ | Can I ask your advice about something? | Do you have a minute? I need some advice. |
+p: cant_decide | 転職するか迷っています。 | I can't decide whether to take the new job. | I'm torn between two options. | be torn between は「どちらにするか迷う」。
+p: pros_cons_talk | 給料はいいけど、家族と離れることになるんです。 | The pay is better, but I'd be far from my family. | There are pros and cons. |
+p: what_would_you | あなたならどうする？ | What would you do in my shoes? | What do you think I should do? |
+p: good_point | それは確かに一理あるね。 | That's a good point. | I hadn't thought of that. |
+p: not_sure_agree | うーん、それはどうかな。 | Hmm, I'm not sure about that. | I see what you mean, but... |
+p: thanks_listening | 聞いてくれてありがとう。 | Thanks for listening. It really helped. | I feel better now. |
+
+## apologize-late
+title: 待ち合わせに遅れて謝る
+level: elementary | 3
+role: Friend waiting | casual | 20分待っていた友人。少し不満そうだが、ちゃんと謝れば許してくれる。
+goal: 遅れたことを謝り、理由を説明し、埋め合わせを申し出る。
+fact: The learner is 20 minutes late for a movie or lunch. The train was delayed, or the learner overslept.
+fact: The movie starts in 5 minutes; or the restaurant held the table.
+twist: The friend is annoyed because the learner did not send a message.
+twist: The friend jokes that the learner owes them coffee.
+cond: *apologize | 謝る
+cond: *reason | 理由を説明する
+cond: make_up | 埋め合わせを申し出る
+end: 友人が許して次の行動に移ったら終了。
+libs: social
+p: so_sorry_late | 遅れて本当にごめん！ | I'm so sorry I'm late! | Sorry to keep you waiting. |
+p: train_delayed | 電車が遅れちゃって。 | The train was delayed. | I got stuck in traffic. |
+p: should_have_texted | 連絡すればよかった。 | I should have texted you. | My phone died. |
+p: coffee_on_me | コーヒーおごるよ。 | Coffee's on me. | Let me make it up to you. | make it up to you で「埋め合わせする」。
+p: lets_go | 急ごう！ | Let's hurry! | We can still make it. |
+
+## gym-smalltalk
+title: ジムで顔見知りと軽く話す
+level: elementary | 3
+role: Regular gym member | casual | 同じジムによく来る人。トレーニングの内容、器具の順番待ち、目標について気軽に話す。
+goal: 器具の空き具合を聞いたり、トレーニングについて雑談したりして顔見知りと自然に話す。
+fact: The member is training for a half marathon and comes every morning at 6.
+fact: The squat rack is busy; the member has 2 more sets.
+twist: The member offers to spot the learner on the bench press.
+twist: The member recommends a stretching class.
+cond: *ask_equipment | 器具が空いているか尋ねる
+cond: *chat | トレーニングについて雑談する
+cond: goal | 目標について話す
+end: 数往復の雑談ができたら終了。
+libs: social
+p: using_this | これ使っていますか？ | Are you using this? | Mind if I work in? | work in は器具を交代で使うこと。
+p: how_many_sets | あと何セットですか？ | How many sets do you have left? | I'll wait, no rush. |
+p: training_for | 何かに向けてトレーニングしているんですか？ | Are you training for something? | You're here every morning! |
+p: my_goal | 体力をつけたくて始めました。 | I started because I want to get in shape. | I'm trying to build some strength. |
+p: spot_me | 補助をお願いできますか？ | Could you spot me? | Would you mind spotting me? | spot は筋トレの補助。
+
+## language-exchange
+title: 言語交換パートナーと初めて話す
+level: intermediate | 6
+role: Language exchange partner | casual | 日本語を学ぶアメリカ人。英語と日本語を半分ずつ使うルールを提案し、学習方法や目標について話す。
+goal: 言語交換の進め方（時間配分・訂正の仕方）を決め、お互いの学習目標や苦手な点を話す。
+fact: The partner, Olivia, studies Japanese for work and wants to pass JLPT N3. She struggles with kanji and keigo.
+fact: They meet online for one hour; Olivia suggests 30 minutes in each language.
+fact: Olivia asks how the learner wants to be corrected.
+twist: Olivia asks the learner to explain a difficult Japanese grammar point in English.
+twist: Olivia suggests meeting in person at a café next time.
+cond: *rules | 進め方を決める
+cond: *goals | 自分の目標と苦手を話す
+cond: *correction | 訂正の仕方を伝える
+cond: ask_back | 相手の学習について質問する
+end: 進め方と次回の予定が決まったら終了。
+libs: repair, social
+p: half_half | 30分ずつにしましょう。 | Let's do thirty minutes each. | Shall we split the time evenly? |
+p: correct_me | 間違えたら遠慮なく直してください。 | Please correct me whenever I make a mistake. | Could you correct me at the end instead? |
+p: my_goal_english | 仕事で英語の会議に出られるようになりたいです。 | I want to be able to join meetings in English. | My goal is to speak more naturally. |
+p: weak_point | 聞き取りが一番苦手です。 | Listening is my weakest point. | I struggle with phrasal verbs. |
+p: why_japanese | なぜ日本語を勉強しているんですか？ | Why are you learning Japanese? | How long have you been studying? |
+p: explain_grammar | 「は」と「が」の違いは説明が難しいですね。 | The difference between wa and ga is tricky to explain. | Let me give you an example. |
+
+## video-call-friend
+title: 海外の友人とビデオ通話する（接続トラブルも）
+level: elementary | 5
+role: Friend overseas | casual | 時差のある国に住む友人。最近の出来事を話すが、時々音声が途切れる。
+goal: 接続の問題に対処しながら、近況を話し、次の通話の時間を時差を考えて決める。
+fact: The friend lives in London (8 or 9 hours behind Japan). It is morning there and evening in Japan.
+fact: The friend started a new job and is planning to visit Japan in autumn.
+twist: The connection freezes; the learner asks the friend to repeat.
+twist: The friend's audio is not working; they switch to chat for a moment.
+cond: *connection | 接続の問題に対処する
+cond: *catch_up | 近況を話す
+cond: schedule | 次の通話の時間を決める
+end: 近況を話し、次の通話の予定が決まったら終了。
+libs: repair, social
+p: can_hear | 聞こえる？ | Can you hear me? | Am I on mute? |
+p: you_froze | 画面が固まってたよ。 | You froze for a second. | You're breaking up. | break up は音声が途切れること。
+p: say_again_call | 最後のところ、もう一度言って。 | Could you say the last part again? | I missed what you said. |
+p: time_difference | そっちは今何時？ | What time is it there? | It's already ten at night here. |
+p: next_call | 次はいつ話す？ | When should we talk next? | Same time next Sunday? |
+
+## cheer-up-friend
+title: 落ち込んでいる友人を励ます
+level: intermediate | 4
+role: Friend feeling down | casual | 試験に落ちた、または失恋して落ち込んでいる友人。最初は口数が少ないが、話を聞いてもらうと少しずつ元気になる。
+goal: 友人の話を聞き、共感を示し、前向きな言葉や気分転換の提案をする。
+fact: The friend failed a certification exam by 3 points (or broke up with a partner of 2 years).
+fact: The friend is thinking of giving up.
+twist: The friend asks whether the learner has ever failed at something.
+twist: The friend accepts an invitation to go out for food.
+cond: *empathy | 共感を示す
+cond: *encourage | 前向きな言葉をかける
+cond: share | 自分の経験を話す
+cond: suggest | 気分転換を提案する
+end: 友人が少し前向きになったら終了。
+libs: repair, social
+p: whats_wrong | どうしたの？元気ないね。 | What's wrong? You seem down. | Is everything OK? |
+p: that_sucks | それはつらいね。 | That's really tough. | I'm sorry, that must be hard. |
+p: so_close | 3点差なんて惜しかったね。 | Only three points? You were so close. | You'll definitely pass next time. |
+p: dont_give_up | 諦めないで。 | Don't give up. | You've worked so hard. |
+p: my_failure | 私も一度試験に落ちたことがあるよ。 | I failed an exam once, too. | I know how you feel. |
+p: lets_eat | おいしいものでも食べに行こう。 | Let's go get something good to eat. | How about we go out tonight? |
+
+## dating-first-date
+title: 初めてのデートで会話を盛り上げる
+level: intermediate | 6
+role: Date | casual | マッチングアプリで知り合った人。少し緊張しているが、旅行や食べ物の話で打ち解ける。
+goal: 相手に質問をしながら会話を広げ、自分のことも話し、次に会う約束をする。
+fact: The date, Sam, is a graphic designer who loves travel, indie music, and trying new restaurants.
+fact: They are at a wine bar. Sam has been to Japan once and loved Kyoto.
+twist: Sam asks a deep question: What's something you're proud of?
+twist: There is an awkward silence; the learner restarts the conversation.
+cond: *questions | 相手に質問する
+cond: *self_share | 自分のことを話す
+cond: *keep_going | 沈黙をつないで会話を続ける
+cond: next_date | 次の約束をする
+end: 楽しく話して次に会う約束ができたら終了。
+libs: repair, social
+p: nice_to_finally | やっと会えてうれしいです。 | It's nice to finally meet you in person. | You look just like your photos. |
+p: favorite_trip | 今までで一番良かった旅行はどこですか？ | What's the best trip you've ever taken? | Where would you love to travel next? |
+p: proud_of | 誇りに思っているのは、一人で海外に行ったことかな。 | I'm proud that I traveled abroad on my own. | Hmm, that's a big question. |
+p: anyway_so | ところで、音楽は何を聴くんですか？ | So, what kind of music are you into? | Anyway, tell me about your work. |
+p: had_fun | 今日は楽しかったです。 | I had a really good time tonight. | This was fun. |
+p: see_again | また会えますか？ | Would you like to do this again sometime? | Can I see you again? |

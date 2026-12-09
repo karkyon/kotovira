@@ -1,0 +1,427 @@
+@pack daily-shopping
+@version 1.0.0
+@title 日常：買い物・食事・身の回りのサービス
+@desc スーパー（売り場・量り売り・総菜・精肉）、ファーマーズマーケット、コンビニ、ドラッグストア、携帯ショップ、家具の配送、花屋、クリーニング、美容院、眼鏡店、ピザの電話注文、行きつけのカフェ、友人との外食など、暮らしの中の買い物と食事。
+@category daily
+@prefix 買い物
+@tags shopping-daily
+
+## supermarket-find-items
+title: スーパーで売り場を聞き、在庫や代わりの品を相談する
+level: beginner | 5
+role: Supermarket employee | casual | 品出し中のスーパー店員。売り場の場所、在庫切れの代替品、入荷日を教える。
+goal: 買い物リストの品の売り場を尋ね、在庫切れの場合に代わりの品や入荷日を確認する。
+fact: Aisles: 3 baking, 5 international foods (soy sauce, rice), 7 cleaning products. Dairy and eggs at the back wall.
+fact: The organic almond milk is out of stock; delivery is on Thursday. Store brand is 1 dollar cheaper.
+fact: Japanese short-grain rice is in aisle 5, bottom shelf.
+twist: The employee offers to check the back room.
+twist: The item is discontinued; the employee suggests a similar brand.
+cond: *find | 売り場を尋ねる
+cond: *out_of_stock | 在庫切れに対応する
+cond: alternative | 代わりの品や入荷日を確認する
+end: 欲しい物が見つかるか代替案が決まったら終了。
+libs: repair, polite
+p: where_soy | 醤油はどこにありますか？ | Where can I find soy sauce? | Which aisle is the rice in? |
+p: out_of_stock | アーモンドミルクが売り切れなんですが。 | It looks like you're out of almond milk. | Are you out of this? |
+p: check_back | 在庫を見ていただけますか？ | Could you check in the back? | Do you have any more in stock? |
+p: when_restock | いつ入荷しますか？ | When will you get more in? | When's the next delivery? |
+p: similar_one | 似たような商品はありますか？ | Do you have anything similar? | Is the store brand any good? |
+p: bottom_shelf | 一番下の段ですね、ありがとう。 | The bottom shelf? Got it, thanks. | Found it, thanks! |
+
+## supermarket-checkout
+title: スーパーのレジで袋・ポイント・支払いをやりとりする
+level: beginner | 4
+role: Supermarket cashier | casual | レジ係。会員カード、袋、クーポン、支払い方法、レシートを手早く確認する。
+goal: レジでの質問に答え、袋・会員カード・クーポン・支払いを済ませる。
+fact: Cashier asks: Did you find everything OK? Do you have a rewards card? Paper or plastic? Bags cost 10 cents.
+fact: A coupon for 2 dollars off cereal is valid only for a specific brand.
+twist: An item rings up at the wrong price (sale price not applied).
+twist: The cashier asks if the learner would like to donate 1 dollar to a local charity.
+cond: *answer | レジ係の質問に答える
+cond: *bags_card | 袋と会員カードについて答える
+cond: price_check | 値段の間違いを指摘する
+cond: *pay | 支払いを済ませる
+end: 支払いが完了したら終了。
+libs: repair, pay
+p: found_everything | はい、全部見つかりました。 | Yes, I found everything, thanks. | Yeah, all good. |
+p: no_card | 会員カードは持っていません。 | I don't have a rewards card. | Can I use my phone number? |
+p: paper_bag | 紙袋でお願いします。 | Paper, please. | I brought my own bag. |
+p: sale_price | これはセール価格のはずですが。 | I think this is supposed to be on sale. | The sign said 2.99. |
+p: use_coupon_here | このクーポンを使えますか？ | Can I use this coupon? | Does this coupon apply? |
+p: no_donation | 寄付は今回は結構です。 | Not today, thanks. | Sure, I'll donate a dollar. |
+
+## deli-counter
+title: 総菜・デリカウンターで量を指定して注文する
+level: elementary | 4
+role: Deli counter staff | casual | デリの店員。ハムやチーズのスライスの厚さ、量、試食、サンドイッチの注文を受ける。
+goal: ハムやチーズを量と厚さを指定して注文し、試食や総菜について質問する。
+fact: Turkey breast 9.99 per pound, cheddar 7.99, potato salad 5.49 per pound. Slices can be thin, regular, or thick.
+fact: Customers take a number; the staff calls numbers.
+twist: The staff slices it too thick; the learner asks for thinner.
+twist: The staff offers a free sample of a new cheese.
+cond: *order_amount | 量を指定して注文する
+cond: *thickness | 厚さを指定する
+cond: sample | 試食をお願いする
+end: 注文が済んだら終了。
+libs: repair
+p: half_pound_turkey | ターキーを半ポンド、薄切りでお願いします。 | Half a pound of turkey, sliced thin, please. | Could I get half a pound of the turkey? |
+p: little_more | もう少し多めにお願いします。 | A little more, please. | That's perfect. |
+p: thinner | もう少し薄くできますか？ | Could you slice it a bit thinner? | Thinner, please. |
+p: sample_cheese | このチーズを試食できますか？ | Could I try a sample of this cheese? | What does this one taste like? |
+p: number_called | 次は私の番号ですか？ | Is that my number? | I'm number 42. |
+
+## butcher-fish
+title: 精肉・鮮魚コーナーで下処理を頼む
+level: intermediate | 5
+role: Butcher and fishmonger | casual | 精肉・鮮魚担当。部位や鮮度、量、下処理（骨抜き・三枚おろし・ひき肉）について相談に乗る。
+goal: 料理に合う部位や魚を相談し、量を伝えて下処理を頼む。
+fact: Pork shoulder for stew, ground beef (80/20 or 90/10), whole salmon or fillets, fresh mackerel arrived today.
+fact: Staff can debone, skin, slice thin for hot pot, or grind meat for free.
+fact: Fish is cleaned in 10 minutes.
+twist: Thinly sliced pork (like shabu-shabu) is not usually sold; the butcher offers to slice it.
+twist: The salmon is previously frozen; fresh is 4 dollars more per pound.
+cond: *purpose | 何を作るか伝えて相談する
+cond: *amount | 量を伝える
+cond: *prep | 下処理を頼む
+cond: freshness | 鮮度や産地を確認する
+end: 注文と下処理の依頼が済んだら終了。
+libs: repair
+p: making_stew | シチューを作るのですが、どの部位がいいですか？ | I'm making a stew. Which cut would you recommend? | What's good for slow cooking? |
+p: slice_thin | しゃぶしゃぶ用に薄く切ってもらえますか？ | Could you slice it really thin for hot pot? | Paper-thin, if possible. |
+p: two_pounds | 2ポンドお願いします。 | Two pounds, please. | Enough for four people. |
+p: fillet_fish | 三枚におろしてもらえますか？ | Could you fillet it for me? | Could you remove the bones? |
+p: is_fresh | これは生ですか、冷凍ですか？ | Is this fresh or frozen? | When did this come in? |
+
+## farmers-market
+title: ファーマーズマーケットで生産者と話して買う
+level: elementary | 5
+role: Farmer at a market stall | casual | 地元の農家。野菜の育て方、食べ方、旬を話すのが好き。まとめ買いでおまけする。
+goal: 旬の野菜について質問し、食べ方を聞き、まとめ買いでお得に買う。
+fact: The farmer sells heirloom tomatoes (4 dollars a pound), sweet corn (6 for 5), honey, and eggs. Everything is organic and picked yesterday.
+fact: Cash or mobile payment. Bring your own bag.
+twist: The farmer offers a bruised box of tomatoes for sauce at half price.
+twist: The farmer suggests a recipe for a vegetable the learner has never seen.
+cond: *ask_produce | 野菜について質問する
+cond: *cooking_tip | 食べ方を聞く
+cond: *buy | 量を伝えて買う
+end: 購入が済んだら終了。
+libs: repair, pay
+p: whats_in_season | 今の旬は何ですか？ | What's in season right now? | What's fresh today? |
+p: how_cook | これはどうやって食べるのがおすすめですか？ | How do you like to cook this? | What's the best way to eat it? |
+p: grow_yourself | ご自分で育てたんですか？ | Did you grow these yourself? | Are these organic? |
+p: six_corn | トウモロコシを6本ください。 | I'll take six ears of corn. | A pound of tomatoes, please. |
+p: sauce_box | ソース用の箱をください。 | I'll take the box for sauce. | That's a good deal. |
+
+## convenience-store
+title: コンビニで温め・宅配受取・支払いをする
+level: beginner | 3
+role: Convenience store clerk | casual | コンビニ店員。温め、袋、宅配便の受け取り、公共料金の支払いなどに対応する。
+goal: 商品の温めや袋を頼み、荷物の受け取りや支払いなどの用事を済ませる。
+fact: The store has a microwave for customers; clerk can heat burritos. Package pickup lockers need a code.
+fact: Lottery tickets and transit cards are sold here. ATM fee 3.50.
+twist: The locker code does not work; the clerk opens it manually after checking ID.
+twist: The clerk asks for ID because the learner is buying beer.
+cond: *request | 温めや袋などを頼む
+cond: *errand | 受け取りや支払いを済ませる
+end: 用事が済んだら終了。
+libs: repair, pay
+p: heat_up | 温めてもらえますか？ | Could you heat this up? | Can I use the microwave? |
+p: pick_up_package | 荷物の受け取りに来ました。 | I'm here to pick up a package. | My locker code isn't working. |
+p: no_bag_needed | 袋はいりません。 | I don't need a bag. | Could I get a bag? |
+p: id_here | 身分証です。 | Here's my ID. | Is a passport OK? |
+
+## drugstore-daily
+title: ドラッグストアで日用品と市販薬を探す
+level: elementary | 4
+role: Drugstore clerk | casual | ドラッグストア店員。売り場案内、ポイントカード、薬剤師への取り次ぎをする。
+goal: 日用品の売り場を尋ね、市販薬について薬剤師に聞くか確認し、会員割引を使う。
+fact: The store has toiletries in aisle 4, vitamins in aisle 6, and a pharmacy counter at the back.
+fact: Buy one get one 50 percent off on vitamins with a member card.
+twist: The learner wants allergy medicine; the clerk says ask the pharmacist because it is behind the counter.
+twist: The clerk recommends a cheaper store brand.
+cond: *find | 売り場を尋ねる
+cond: *advice | 薬について確認する
+cond: discount | 割引について確認する
+end: 欲しい物が見つかったら終了。
+libs: repair
+p: where_shampoo | シャンプーはどこですか？ | Where's the shampoo? | Do you sell razors? |
+p: allergy_med | 花粉症の薬はありますか？ | Do you have anything for hay fever? | Where's the allergy medicine? | 花粉症は hay fever / seasonal allergies。
+p: behind_counter | カウンターの中にあるんですか？ | Is it behind the counter? | Do I need to ask the pharmacist? |
+p: store_brand | 安いのはどれですか？ | Which one is cheaper? | Is the store brand the same? |
+p: member_deal | 会員割引はありますか？ | Is there a member discount? | How do I sign up? |
+
+## phone-carrier-shop
+title: 携帯ショップでプランの変更・解約・機種変更を相談する
+level: advanced | 7
+role: Mobile carrier sales rep | polite | 携帯会社の店員。プランの比較、契約期間、端末の分割、解約金を説明し、上位プランも勧める。
+goal: 今の使い方を説明してプランを比較し、費用・契約条件を確認して、不要なオプションを断りつつ決める。
+fact: Current plan: 15 GB, 55 dollars a month. Options: unlimited 70, 30 GB 60, family plan 2 lines 100.
+fact: New phone 899 dollars or 37.46 per month for 24 months. Early termination fee 150 dollars within 12 months.
+fact: Insurance 15 dollars per month; streaming bundle 10.
+twist: A promotion gives 200 dollars off a new phone if the learner trades in the old one.
+twist: The rep pushes the unlimited plan with a streaming bundle.
+cond: *explain_usage | 今の使い方を説明する
+cond: *compare | プランを比較する
+cond: *contract | 契約条件や解約金を確認する
+cond: decline_extra | 不要なオプションを断る
+cond: decide | 決定するか持ち帰る
+end: プラン変更を決めるか、考えると伝えて終わったら終了。
+libs: repair, pay
+p: change_plan | プランを見直したいのですが。 | I'd like to look at changing my plan. | I'm thinking about switching plans. |
+p: use_data | 毎月だいたい20GB使います。 | I use about twenty gigs a month. | I mostly use data for video. |
+p: compare_plans | 違いを教えてもらえますか？ | Could you explain the difference between these plans? | Which is the best value? |
+p: contract_length | 契約期間はありますか？ | Is there a contract? | What happens if I cancel early? |
+p: trade_in | 古い機種の下取りはできますか？ | Can I trade in my old phone? | How much would I get for it? |
+p: no_bundle | 動画サービスは要りません。 | I don't need the streaming bundle. | I'll skip the insurance. |
+p: total_monthly | 毎月の合計はいくらになりますか？ | What would my total be each month? | Does that include taxes and fees? |
+p: think_it_over | 一度持ち帰って考えます。 | I'd like to think it over. | Let me compare and come back. |
+
+## furniture-delivery
+title: 家具店で配送と組み立てを手配する
+level: intermediate | 6
+role: Furniture store sales associate | polite | 家具店の店員。配送日、時間帯、組み立て、古い家具の引き取り、搬入経路を確認する。
+goal: 買った家具の配送日時と組み立てを手配し、搬入条件や古い家具の引き取りを確認する。
+fact: Sofa 1,200 dollars and bookshelf 300. Delivery 99 dollars; assembly 60; old furniture removal 50.
+fact: Delivery windows: 8-12 or 12-5. Next available date: next Tuesday. The building has no elevator (3rd floor), which adds 30 dollars.
+fact: The sofa is 220 cm long; the door must be at least 80 cm wide.
+twist: The learner is not home on weekdays; Saturday delivery costs 30 dollars more.
+twist: The associate asks the learner to measure the stairway turn.
+cond: *schedule | 配送日時を決める
+cond: *services | 組み立てや引き取りを依頼する
+cond: *access | 搬入条件を伝える
+cond: total | 総額を確認する
+end: 配送の手配が完了したら終了。
+libs: repair, pay
+p: deliver_when | いつ配送してもらえますか？ | When can you deliver it? | What's the earliest delivery date? |
+p: morning_window | 午前の時間帯でお願いします。 | The morning window, please. | Can you call before you come? |
+p: no_elevator | エレベーターのない3階です。 | It's on the third floor with no elevator. | The stairs are quite narrow. |
+p: assemble | 組み立てもお願いできますか？ | Can you assemble it too? | Is assembly included? |
+p: take_old | 古いソファを引き取ってもらえますか？ | Could you take away my old sofa? | Do you remove old furniture? |
+p: will_fit | 入るか心配です。 | I'm worried it won't fit through the door. | Let me measure the doorway. |
+
+## florist
+title: 花屋で用途に合わせた花束を作ってもらう
+level: elementary | 4
+role: Florist | polite | 花屋。用途・予算・好きな色を聞いて花束を提案し、メッセージカードや配達を案内する。
+goal: 花束の用途と予算を伝えて作ってもらい、メッセージカードや配達を頼む。
+fact: Bouquets from 35 dollars. Seasonal flowers: tulips, ranunculus, peonies (expensive this week). Lilies are toxic to cats.
+fact: Same-day delivery within the city for 15 dollars if ordered by 2 p.m. Message cards are free.
+twist: The recipient has a cat; the florist suggests avoiding lilies.
+twist: The florist asks for the recipient's address and a delivery time.
+cond: *purpose | 用途と予算を伝える
+cond: *preference | 色や花の希望を伝える
+cond: extra | メッセージカードや配達を頼む
+end: 花束の注文が済んだら終了。
+libs: repair, pay
+p: bouquet_for | 母の誕生日用の花束をお願いします。 | I'd like a bouquet for my mother's birthday. | It's for a friend in the hospital. |
+p: budget_flowers | 予算は50ドルくらいです。 | My budget is around fifty dollars. | Nothing too expensive. |
+p: bright_colors | 明るい色がいいです。 | Something bright and cheerful, please. | She likes pink and white. |
+p: message_card | メッセージカードを付けてください。 | Could I add a message card? | What should I write? |
+p: deliver_today | 今日配達できますか？ | Can you deliver it today? | How much is delivery? |
+
+## dry-cleaner
+title: クリーニング店でシミ抜きと仕上がり日を相談する
+level: elementary | 4
+role: Dry cleaner clerk | polite | クリーニング店の店員。シミの種類、素材、料金、仕上がり日を確認する。
+goal: 衣類を出し、シミの場所と種類を伝えて、料金と仕上がり日を確認する。
+fact: Suit 18 dollars, shirt 4, coat 25. Ready in 2 days; next-day rush 50 percent extra.
+fact: Stain removal is free but not guaranteed. Wine and oil stains are hard.
+twist: A button is missing; the clerk offers to replace it.
+twist: The clerk warns the fabric is delicate and needs a waiver signature.
+cond: *drop_off | 衣類を出す
+cond: *stain | シミの場所と種類を伝える
+cond: *ready | 仕上がり日を確認する
+end: 預けて受け取り日が決まったら終了。
+libs: repair
+p: dry_clean_suit | このスーツのクリーニングをお願いします。 | I'd like to have this suit dry-cleaned. | Could you clean these shirts? |
+p: stain_here | ここに赤ワインのシミがあります。 | There's a red wine stain here. | Can you get this stain out? |
+p: ready_friday | 金曜日までにできますか？ | Could it be ready by Friday? | When will it be ready? |
+p: missing_button | ボタンも付けてもらえますか？ | Could you replace the missing button? | A button fell off. |
+
+## hair-salon
+title: 美容院で髪型の希望を細かく伝える
+level: intermediate | 6
+role: Hair stylist | casual | おしゃべりな美容師。長さ、スタイル、前髪、すき方、カラーの希望を確認し、提案もする。
+goal: 希望の髪型を長さや量で具体的に伝え、提案に意見を返し、仕上がりを確認する。
+fact: Cut 55 dollars, color 90, blow-dry included. The stylist suggests layers to add volume.
+fact: The learner wants it shorter but not too short, and wants to keep the length in front.
+twist: The stylist starts cutting more than expected; the learner asks to stop at that length.
+twist: The stylist asks if the learner wants product in their hair.
+cond: *describe | 希望の長さとスタイルを伝える
+cond: *details | 前髪や量など細かい希望を伝える
+cond: respond | 美容師の提案に答える
+cond: check | 仕上がりを確認する
+end: 仕上がりに満足、または調整を頼んで終わったら終了。
+libs: repair, pay
+p: trim | 毛先をそろえる程度でお願いします。 | Just a trim, please. | Just clean up the ends. | trim は軽くそろえること。
+p: shorter_not_too | 短くしたいけど、短すぎないようにしてください。 | I'd like it shorter, but not too short. | About three centimeters off. |
+p: like_this_photo | この写真みたいにしたいです。 | I'd like something like this photo. | Can you do this style? |
+p: bangs | 前髪は眉の上くらいでお願いします。 | Could you cut the bangs just above my eyebrows? | Leave the bangs long, please. | 前髪は米国で bangs、英国で fringe。
+p: thin_out | 量を少しすいてください。 | Could you thin it out a little? | My hair is really thick. |
+p: thats_enough | そのくらいで大丈夫です。 | That's enough, thanks. | Please stop there. |
+p: no_product | ワックスは付けなくていいです。 | No product, thanks. | Just a little, please. |
+
+## optician
+title: 眼鏡店で視力検査とフレーム選びをする
+level: intermediate | 5
+role: Optician | polite | 眼鏡店のスタッフ。視力測定、レンズの種類（ブルーライトカット・薄型）、フレーム、仕上がり日を説明する。
+goal: 視力測定を受け、レンズとフレームを選び、料金と仕上がり日を確認する。
+fact: Eye test free with purchase. Frames 120-350 dollars; thin lenses +80; blue light coating +40.
+fact: Ready in 7-10 days; express 2 days for 50 dollars extra.
+twist: The optician says the learner's prescription changed a lot and suggests seeing an eye doctor.
+twist: The frames the learner likes are out of stock in that color.
+cond: *eye_test | 視力測定の受け答えをする
+cond: *lenses | レンズの種類を選ぶ
+cond: *frame | フレームを選ぶ
+cond: timing | 料金と仕上がり日を確認する
+end: 注文が完了したら終了。
+libs: repair, pay
+p: new_glasses | 新しい眼鏡を作りたいです。 | I'd like to get new glasses. | I need an eye test. |
+p: clearer_which | 1と2、どちらがはっきり見えますか？ — 2の方がはっきりしています。 | Number two is clearer. | They look about the same. | 視力測定でよく聞かれる質問です。
+p: thin_lenses | 薄いレンズにしたいです。 | I'd like thinner lenses. | Is the blue light coating worth it? |
+p: frame_suit | 私の顔に合うフレームはどれですか？ | Which frames would suit my face? | Do you have something lighter? |
+p: when_ready_glasses | いつ受け取れますか？ | When will they be ready? | Is there an express option? |
+
+## pizza-delivery-phone
+title: ピザを電話で注文する（トッピング・住所・時間）
+level: elementary | 5
+role: Pizza shop order taker | casual | 忙しいピザ屋の店員。サイズ、生地、トッピング、サイドメニュー、住所、支払いを早口で確認する。
+goal: 電話でサイズ・生地・トッピングを指定して注文し、住所と配達時間、支払いを確認する。
+fact: Large pizza 18.99, medium 14.99. Crust: thin, regular, stuffed (+2). Toppings 1.50 each. Deal: two large two-topping pizzas for 29.99.
+fact: Delivery 45-60 minutes tonight; delivery fee 3.99. Address: 1420 Oak Street, apartment 3C.
+twist: The order taker suggests the two-pizza deal, which is cheaper.
+twist: The order taker repeats the address incorrectly.
+cond: *order | サイズとトッピングを指定する
+cond: *address | 住所を伝える
+cond: *time_payment | 配達時間と支払いを確認する
+cond: deal | セットや割引について判断する
+end: 注文と住所、配達時間が確認されたら終了。
+libs: repair, phone
+p: order_delivery | 配達をお願いしたいのですが。 | I'd like to order for delivery. | Can I place an order for delivery? |
+p: large_pepperoni | ペパロニとマッシュルームのLサイズ、薄い生地で。 | A large pepperoni and mushroom, thin crust. | One medium margherita, please. |
+p: half_half | 半分ずつ違うトッピングにできますか？ | Can I do half and half? | Half pepperoni, half veggie. |
+p: address_oak | 住所はオーク通り1420番地、3C号室です。 | It's 1420 Oak Street, apartment 3C. | The buzzer is 3C. |
+p: correct_address | 14ではなく1420です。 | Not fourteen. It's one-four-two-zero. | Let me repeat that. |
+p: how_long_delivery | どのくらいで届きますか？ | How long will it take? | Around what time? |
+
+## cafe-regular
+title: 行きつけのカフェで店員と世間話をする
+level: beginner | 3
+role: Friendly barista who knows you | casual | いつも来る客を覚えているバリスタ。いつもの注文の確認、最近の様子、新メニューを話す。
+goal: いつもの注文をして、新メニューや最近の出来事について気軽に話す。
+fact: The learner usually orders a small flat white. The barista is studying graphic design part-time.
+fact: New seasonal drink: maple cinnamon latte.
+twist: The barista mentions they are leaving the job next month.
+twist: The barista gives a free cookie because it is a loyalty stamp day.
+cond: *order | いつもの注文をする
+cond: *chat | 雑談する
+cond: new_menu | 新メニューについて聞く
+end: 注文と短い雑談ができたら終了。
+libs: social
+p: the_usual | いつものでお願いします。 | The usual, please. | My usual flat white, please. |
+p: how_are_you_doing | 調子はどう？ | How's it going? | How's school going? |
+p: whats_new_drink | 新しいのは何？ | What's the new drink? | Is the maple latte sweet? |
+p: try_new | 今日はそれにしてみようかな。 | Maybe I'll try that today. | I'll stick with my usual. | stick with は「〜のままにする」。
+p: going_to_miss | 寂しくなるね。 | I'm going to miss you. | Good luck with everything! |
+
+## restaurant-with-friends
+title: 友人と外食で店と料理を決め、シェアする
+level: elementary | 5
+role: Friend at dinner | casual | 一緒に食事する友人。何を頼むか迷い、シェアを提案し、会計の分け方も話す。
+goal: 友人と相談しながら料理を選び、シェアする量を決め、会計の分け方を決める。
+fact: They are at a Mexican restaurant. The friend is very hungry but on a budget; one of them doesn't eat pork.
+fact: Dishes: nachos to share 12, tacos 3 for 13, burrito bowl 14, fajitas for two 32.
+twist: The friend suggests ordering fajitas for two.
+twist: The friend forgot their wallet and asks the learner to cover them.
+cond: *decide_food | 料理を相談して決める
+cond: *share | シェアについて話す
+cond: *bill | 会計の分け方を決める
+end: 注文と支払い方法が決まったら終了。
+libs: repair, social
+p: what_getting | 何にする？ | What are you getting? | What looks good to you? |
+p: want_share | シェアしない？ | Do you want to share something? | Should we split the nachos? |
+p: no_pork_friend | 豚肉は食べないから、チキンにしよう。 | I don't eat pork, so let's get chicken. | Is there pork in this? |
+p: split_bill | 割り勘にしよう。 | Let's split the bill. | Let's just go halves. |
+p: cover_you | 今日は私が払うよ。 | I'll cover you today. | You can pay me back later. |
+
+## online-shopping-chat
+title: ネットショップのチャットサポートで配送遅れを問い合わせる
+level: intermediate | 5
+role: Online store support agent | polite | オンラインストアのチャット担当（音声で会話）。注文番号を確認し、配送状況、返金、再送を案内する。
+goal: 注文番号を伝えて配送が遅れている状況を確認し、再送か返金かを決める。
+fact: Order number 58-2210-73, ordered 10 days ago, estimated delivery was 3 days ago. Tracking shows stuck at the regional center.
+fact: The agent can open an investigation (3 business days), reship now, or refund.
+twist: Tracking shows delivered, but the learner did not receive it.
+twist: The agent offers a 10 dollar credit for the inconvenience.
+cond: *order_info | 注文番号を伝える
+cond: *problem | 問題を説明する
+cond: *solution | 再送か返金かを決める
+end: 対応方法が決まったら終了。
+libs: repair
+p: where_order | 注文した物がまだ届きません。 | My order hasn't arrived yet. | I'm checking on my order. |
+p: order_number | 注文番号は58-2210-73です。 | My order number is 58-2210-73. | Here's my order number. |
+p: says_delivered | 配達済みとなっていますが、受け取っていません。 | It says delivered, but I never got it. | It's not at my door. |
+p: reship | 再送してもらえますか？ | Could you send it again? | I'd prefer a refund. |
+p: how_long_investigation | 調査にはどのくらいかかりますか？ | How long will the investigation take? | When will I hear back? |
+
+## electronics-buy-laptop
+title: 家電量販店でノートパソコンを比較して買う
+level: intermediate | 6
+role: Electronics store sales associate | casual | パソコン売り場の店員。用途を聞き、スペック・価格・保証を比較し、延長保証も勧める。
+goal: 用途と予算を伝えて機種を比較し、スペックや保証を確認して購入を決める。
+fact: Model A: 13-inch, 16 GB memory, 512 GB, 1.2 kg, 999 dollars. Model B: 15-inch, 16 GB, 1 TB, 1.8 kg, 1,099 dollars. Battery: A 15 hours, B 10 hours.
+fact: Extended warranty: 2 years 149 dollars. Price matching with major online stores.
+twist: The learner finds Model A online for 949; the associate price-matches.
+twist: The associate says Model A is out of stock in silver; only gray.
+cond: *usage | 用途と予算を伝える
+cond: *compare | 機種を比較する
+cond: warranty | 保証について判断する
+cond: *decide | 購入を決める
+end: 購入する機種が決まったら終了。
+libs: repair, pay
+p: need_laptop | 仕事と旅行用のノートパソコンを探しています。 | I'm looking for a laptop for work and travel. | I need something light. |
+p: main_use | 主に書類作業とビデオ会議に使います。 | I'll mainly use it for documents and video calls. | Nothing heavy, like gaming. |
+p: difference_models | この2つの違いは何ですか？ | What's the difference between these two? | Is the extra storage worth it? |
+p: battery_life | バッテリーはどのくらいもちますか？ | How long does the battery last? | How heavy is it? |
+p: price_match | ネットでは949ドルでした。合わせてもらえますか？ | It's 949 online. Do you price-match? | Can you match this price? |
+p: warranty_need | 延長保証は必要ですか？ | Do I really need the extended warranty? | What does it cover? |
+
+## hardware-store
+title: ホームセンターで道具や部品を探す
+level: elementary | 4
+role: Hardware store employee | casual | ホームセンターの店員。修理の内容を聞いて必要な部品や道具を勧め、使い方のコツも教える。
+goal: 修理したいものを説明し、必要な部品と道具を教えてもらう。
+fact: The learner's bathroom faucet is dripping, or a picture needs to be hung on a plaster wall.
+fact: Faucet washer kit 6 dollars; adjustable wrench 15; wall anchors 5. Key cutting available at the front.
+twist: The employee says the leak might need a plumber if the cartridge is broken.
+twist: The employee asks for the brand of the faucet or a photo.
+cond: *explain_problem | 修理したいものを説明する
+cond: *get_parts | 部品や道具を確認する
+cond: how_to | 使い方を聞く
+end: 必要なものが分かったら終了。
+libs: repair
+p: faucet_dripping | 蛇口から水がポタポタ漏れています。 | My faucet keeps dripping. | The tap won't stop leaking. |
+p: what_need | 何が必要ですか？ | What do I need to fix it? | Which part should I get? |
+p: show_photo | 写真があります。 | I have a photo of it. | It's this brand. |
+p: hang_picture | 壁に絵を掛けたいです。 | I want to hang a picture on the wall. | What kind of screws should I use? |
+p: hard_to_do | 自分でできますか？ | Is it easy to do myself? | Should I call a plumber? |
+
+## gift-shopping-help
+title: 店員にプレゼント選びを手伝ってもらう
+level: elementary | 5
+role: Department store associate | polite | 百貨店の店員。贈る相手、関係、予算、趣味を聞いて提案し、ギフトレシートや包装を案内する。
+goal: 贈る相手と予算を伝えて提案を受け、選んで包装とギフトレシートを頼む。
+fact: Gift ideas: leather wallet 80, scarf 60, scented candle set 45, wireless earbuds 99.
+fact: Free gift wrapping and gift receipts (exchange without showing the price).
+twist: The recipient (a coworker leaving the company) — the associate suggests a group gift.
+twist: The associate asks about the recipient's style or favorite color.
+cond: *recipient | 相手と関係・予算を伝える
+cond: *choose | 提案から選ぶ
+cond: wrap_receipt | 包装やギフトレシートを頼む
+end: 購入と包装の依頼が済んだら終了。
+libs: repair, pay
+p: gift_for_boss | 上司への退職祝いを探しています。 | I'm looking for a farewell gift for my boss. | It's for my sister's birthday. |
+p: she_likes | 料理とガーデニングが好きな人です。 | She likes cooking and gardening. | He's into music. |
+p: not_too_personal | あまり個人的すぎないものがいいです。 | Something not too personal. | Something useful. |
+p: gift_receipt | ギフトレシートをお願いします。 | Could I get a gift receipt? | Can they exchange it? |
+p: wrap_this | プレゼント用に包んでもらえますか？ | Could you gift-wrap it? | Is wrapping free? |

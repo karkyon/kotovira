@@ -1,0 +1,3390 @@
+{
+  "schemaVersion": "1.0",
+  "packId": "daily-health",
+  "version": "1.0.0",
+  "language": "en-US",
+  "supportLanguage": "ja-JP",
+  "title": "日常：健康・医療",
+  "description": "病院の予約、かかりつけ医での症状説明、処方薬の受け取り、歯医者、救急外来、眼科、予防接種、子どもの受診、理学療法、健康診断、病欠の連絡、栄養相談、動物病院、パーソナルトレーナーなど。",
+  "author": "Kotovira Scene Library",
+  "createdAt": "2026-12-09T00:00:00Z",
+  "scenarios": [
+    {
+      "scenarioId": "doctor-appointment-book",
+      "title": "【健康】クリニックに電話して診察の予約を取る",
+      "category": "daily",
+      "level": "elementary",
+      "estimatedMinutes": 5,
+      "goal": "症状を簡単に伝え、保険と初診かどうかを答えて、都合の良い日時に予約する。",
+      "aiRole": {
+        "name": "Clinic receptionist",
+        "description": "クリニックの受付。症状の概要、初診かどうか、保険、希望日時を確認する。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The learner has had a persistent cough for 2 weeks. New patients need insurance information and should arrive 15 minutes early to fill out forms.",
+        "Openings: tomorrow 8:40 a.m. or Thursday 3:20 p.m. Telehealth video visits available today at 5 p.m.",
+        "Copay is 30 dollars.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The receptionist asks if the learner has a fever; if so, they must wear a mask and use the side entrance.",
+        "Twist 2: The receptionist offers a video visit instead."
+      ],
+      "successConditions": [
+        {
+          "id": "reason",
+          "description": "受診理由を伝える",
+          "required": true
+        },
+        {
+          "id": "insurance",
+          "description": "保険と初診について答える",
+          "required": true
+        },
+        {
+          "id": "time",
+          "description": "日時を決める",
+          "required": true
+        },
+        {
+          "id": "instructions",
+          "description": "当日の注意を確認する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 16,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "予約が確定したら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "doctor-appointment-book-01",
+          "intent": "see_doctor_book",
+          "sourceText": "診察の予約を取りたいのですが。",
+          "targetText": "I'd like to make an appointment to see a doctor.",
+          "alternatives": [
+            "Could I book an appointment? |"
+          ],
+          "audioText": "I'd like to make an appointment to see a doctor.",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "doctor-appointment-book-02",
+          "intent": "cough_two_weeks",
+          "sourceText": "2週間咳が続いています。",
+          "targetText": "I've had a cough for two weeks.",
+          "alternatives": [
+            "It won't go away. |"
+          ],
+          "audioText": "I've had a cough for two weeks.",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "doctor-appointment-book-03",
+          "intent": "new_patient",
+          "sourceText": "初めてです。",
+          "targetText": "I'm a new patient.",
+          "alternatives": [
+            "It's my first time. |"
+          ],
+          "audioText": "I'm a new patient.",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "doctor-appointment-book-04",
+          "intent": "insurance_have",
+          "sourceText": "保険に入っています。",
+          "targetText": "I have insurance through my employer.",
+          "alternatives": [
+            "Here's my insurance information. |"
+          ],
+          "audioText": "I have insurance through my employer.",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "doctor-appointment-book-05",
+          "intent": "earliest",
+          "sourceText": "一番早い時間はいつですか？",
+          "targetText": "What's the earliest available time?",
+          "alternatives": [
+            "Do you have anything today? |"
+          ],
+          "audioText": "What's the earliest available time?",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "doctor-appointment-book-06",
+          "intent": "video_visit",
+          "sourceText": "オンライン診療でも大丈夫です。",
+          "targetText": "A video visit is fine.",
+          "alternatives": [
+            "Can I do it online? |"
+          ],
+          "audioText": "A video visit is fine.",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "doctor-appointment-book-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "health",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "doctor-appointment-book-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "health",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "doctor-appointment-book-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "health",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "doctor-appointment-book-phone1",
+          "intent": "phone_open",
+          "sourceText": "もしもし、～の件でお電話しました。",
+          "targetText": "Hi, I'm calling about a reservation.",
+          "alternatives": [
+            "Hello, I'm calling to ask about something."
+          ],
+          "usageNote": "電話は最初に用件を言うと伝わりやすいです。",
+          "audioText": "Hi, I'm calling about a reservation.",
+          "tags": [
+            "health",
+            "phone"
+          ]
+        },
+        {
+          "phraseId": "doctor-appointment-book-phone2",
+          "intent": "spell_name",
+          "sourceText": "名前のスペルを言います。A-R-I-M-Aです。",
+          "targetText": "Let me spell my name. It's A-R-I-M-A.",
+          "alternatives": [
+            "That's A as in apple, R as in Robert..."
+          ],
+          "usageNote": "電話ではスペルの確認がよく求められます。",
+          "audioText": "Let me spell my name. It's A-R-I-M-A.",
+          "tags": [
+            "health",
+            "phone"
+          ]
+        },
+        {
+          "phraseId": "doctor-appointment-book-phone3",
+          "intent": "phone_hold",
+          "sourceText": "少々お待ちください。",
+          "targetText": "Just a moment, please.",
+          "alternatives": [
+            "Hold on a second. |"
+          ],
+          "audioText": "Just a moment, please.",
+          "tags": [
+            "health",
+            "phone"
+          ]
+        },
+        {
+          "phraseId": "doctor-appointment-book-phone4",
+          "intent": "phone_close",
+          "sourceText": "ありがとうございました。失礼します。",
+          "targetText": "Thank you for your help. Goodbye.",
+          "alternatives": [
+            "Thanks so much. Bye. |"
+          ],
+          "audioText": "Thank you for your help. Goodbye.",
+          "tags": [
+            "health",
+            "phone"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "gp-symptoms",
+      "title": "【健康】医師に症状を詳しく説明する",
+      "category": "daily",
+      "level": "intermediate",
+      "estimatedMinutes": 7,
+      "goal": "症状をいつから・どのくらい・どんな時に悪化するかなど具体的に説明し、診断と治療法を理解して質問する。",
+      "aiRole": {
+        "name": "Family doctor",
+        "description": "かかりつけ医。症状の始まり、程度、頻度、悪化する状況、服薬、既往歴を順に質問し、診察結果と治療方針を説明する。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Symptoms: headaches 3-4 times a week for a month, worse in the afternoon, sometimes with dizziness. The learner works long hours at a computer and sleeps 5 hours.",
+        "The doctor thinks they are tension headaches; recommends regular breaks, better sleep, and ibuprofen when needed; blood tests to rule out anemia.",
+        "Pain scale questions: on a scale of 1 to 10.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The doctor asks about stress and mood.",
+        "Twist 2: The doctor refers the learner to a specialist if headaches continue."
+      ],
+      "successConditions": [
+        {
+          "id": "onset",
+          "description": "いつからかを説明する",
+          "required": true
+        },
+        {
+          "id": "severity",
+          "description": "痛みの程度と頻度を伝える",
+          "required": true
+        },
+        {
+          "id": "triggers",
+          "description": "悪化する状況を伝える",
+          "required": true
+        },
+        {
+          "id": "history",
+          "description": "服薬や既往歴を答える",
+          "required": false
+        },
+        {
+          "id": "treatment",
+          "description": "治療方針を確認・質問する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "診断と次の対応（薬・検査）を理解したら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "gp-symptoms-01",
+          "intent": "headaches_month",
+          "sourceText": "1か月くらい頭痛が続いています。",
+          "targetText": "I've been having headaches for about a month.",
+          "alternatives": [
+            "It started about a month ago. |"
+          ],
+          "audioText": "I've been having headaches for about a month.",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "gp-symptoms-02",
+          "intent": "how_often_headache",
+          "sourceText": "週に3、4回です。",
+          "targetText": "About three or four times a week.",
+          "alternatives": [
+            "Almost every day. |"
+          ],
+          "audioText": "About three or four times a week.",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "gp-symptoms-03",
+          "intent": "worse_afternoon",
+          "sourceText": "午後になるとひどくなります。",
+          "targetText": "It gets worse in the afternoon.",
+          "alternatives": [
+            "It's worse after working on the computer. |"
+          ],
+          "audioText": "It gets worse in the afternoon.",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "gp-symptoms-04",
+          "intent": "pain_scale",
+          "sourceText": "痛さは10段階で6くらいです。",
+          "targetText": "It's about a six out of ten.",
+          "alternatives": [
+            "It's a dull pain, not sharp."
+          ],
+          "usageNote": "dull（鈍い）/ sharp（鋭い）/ throbbing（ズキズキ）。",
+          "audioText": "It's about a six out of ten.",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "gp-symptoms-05",
+          "intent": "dizzy_sometimes",
+          "sourceText": "時々めまいもします。",
+          "targetText": "Sometimes I feel dizzy too.",
+          "alternatives": [
+            "I feel a bit nauseous. |"
+          ],
+          "audioText": "Sometimes I feel dizzy too.",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "gp-symptoms-06",
+          "intent": "sleep_five",
+          "sourceText": "睡眠は5時間くらいです。",
+          "targetText": "I only sleep about five hours.",
+          "alternatives": [
+            "I've been under a lot of stress. |"
+          ],
+          "audioText": "I only sleep about five hours.",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "gp-symptoms-07",
+          "intent": "serious",
+          "sourceText": "何か深刻な病気ですか？",
+          "targetText": "Is it anything serious?",
+          "alternatives": [
+            "Should I be worried? |"
+          ],
+          "audioText": "Is it anything serious?",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "gp-symptoms-08",
+          "intent": "blood_test",
+          "sourceText": "血液検査はいつ結果が出ますか？",
+          "targetText": "When will I get the blood test results?",
+          "alternatives": [
+            "Do I need to fast?"
+          ],
+          "usageNote": "fast は「絶食する」。",
+          "audioText": "When will I get the blood test results?",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "gp-symptoms-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "health",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "gp-symptoms-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "health",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "gp-symptoms-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "health",
+            "repair"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "pharmacy-prescription",
+      "title": "【健康】薬局で処方薬を受け取り、飲み方を確認する",
+      "category": "daily",
+      "level": "intermediate",
+      "estimatedMinutes": 5,
+      "goal": "処方薬を受け取り、飲み方・副作用・飲み合わせを確認し、ジェネリックや費用について質問する。",
+      "aiRole": {
+        "name": "Pharmacist",
+        "description": "薬局の薬剤師。本人確認、保険、ジェネリック、飲み方、副作用、飲み合わせを説明する。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Prescription: amoxicillin 500 mg, three times a day for 7 days; finish the whole course. Generic is 8 dollars; brand name 35.",
+        "Side effects: upset stomach; take with food. Avoid alcohol. The learner also takes allergy medicine.",
+        "Ready in 20 minutes. Date of birth needed to confirm.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The insurance has not processed; the pharmacist offers a discount card price.",
+        "Twist 2: The pharmacist says one refill is allowed."
+      ],
+      "successConditions": [
+        {
+          "id": "pick_up",
+          "description": "名前と生年月日で受け取る",
+          "required": true
+        },
+        {
+          "id": "how_take",
+          "description": "飲み方を確認する",
+          "required": true
+        },
+        {
+          "id": "side_effects",
+          "description": "副作用や飲み合わせを確認する",
+          "required": true
+        },
+        {
+          "id": "cost",
+          "description": "費用やジェネリックを確認する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "薬の飲み方を理解して受け取ったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "pharmacy-prescription-01",
+          "intent": "pick_up_rx",
+          "sourceText": "処方薬を受け取りに来ました。",
+          "targetText": "I'm here to pick up a prescription.",
+          "alternatives": [
+            "Is my prescription ready? |"
+          ],
+          "audioText": "I'm here to pick up a prescription.",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "pharmacy-prescription-02",
+          "intent": "dob",
+          "sourceText": "生年月日は1990年5月3日です。",
+          "targetText": "My date of birth is May 3rd, 1990.",
+          "alternatives": [
+            "It's under Arima. |"
+          ],
+          "audioText": "My date of birth is May 3rd, 1990.",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "pharmacy-prescription-03",
+          "intent": "with_food",
+          "sourceText": "食後に飲むんですか？",
+          "targetText": "Should I take it with food?",
+          "alternatives": [
+            "Before or after meals? |"
+          ],
+          "audioText": "Should I take it with food?",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "pharmacy-prescription-04",
+          "intent": "other_meds",
+          "sourceText": "アレルギーの薬も飲んでいますが大丈夫ですか？",
+          "targetText": "I also take allergy medicine. Is that OK?",
+          "alternatives": [
+            "Can I take it with other medicine? |"
+          ],
+          "audioText": "I also take allergy medicine. Is that OK?",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "pharmacy-prescription-05",
+          "intent": "generic",
+          "sourceText": "ジェネリックはありますか？",
+          "targetText": "Is there a generic version?",
+          "alternatives": [
+            "Is it cheaper? |"
+          ],
+          "audioText": "Is there a generic version?",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "pharmacy-prescription-06",
+          "intent": "if_forget",
+          "sourceText": "飲み忘れたらどうすればいいですか？",
+          "targetText": "What if I forget a dose?",
+          "alternatives": [
+            "Should I take two next time? |"
+          ],
+          "audioText": "What if I forget a dose?",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "pharmacy-prescription-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "health",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "pharmacy-prescription-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "health",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "pharmacy-prescription-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "health",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "pharmacy-prescription-pay1",
+          "intent": "pay_card",
+          "sourceText": "カードで払えますか？",
+          "targetText": "Can I pay by card?",
+          "alternatives": [
+            "Do you take credit cards?",
+            "Is contactless OK?"
+          ],
+          "usageNote": "contactless はタッチ決済のことです。",
+          "audioText": "Can I pay by card?",
+          "tags": [
+            "health",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "pharmacy-prescription-pay2",
+          "intent": "ask_total",
+          "sourceText": "合計でいくらですか？",
+          "targetText": "How much is it altogether?",
+          "alternatives": [
+            "What's the total?",
+            "What do I owe you? |"
+          ],
+          "audioText": "How much is it altogether?",
+          "tags": [
+            "health",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "pharmacy-prescription-pay3",
+          "intent": "ask_tax",
+          "sourceText": "税込みですか？",
+          "targetText": "Does that include tax?",
+          "alternatives": [
+            "Is tax included?"
+          ],
+          "usageNote": "アメリカでは表示価格に税が含まれないことが多いです。",
+          "audioText": "Does that include tax?",
+          "tags": [
+            "health",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "pharmacy-prescription-pay4",
+          "intent": "ask_receipt",
+          "sourceText": "領収書をいただけますか？",
+          "targetText": "Could I get a receipt, please?",
+          "alternatives": [
+            "Can I have a receipt? |"
+          ],
+          "audioText": "Could I get a receipt, please?",
+          "tags": [
+            "health",
+            "pay"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "dentist-visit",
+      "title": "【健康】歯医者で痛みを説明し、治療方針を相談する",
+      "category": "daily",
+      "level": "intermediate",
+      "estimatedMinutes": 6,
+      "goal": "歯の痛みの場所と状況を説明し、治療法と費用を比較して決め、麻酔や痛みについて質問する。",
+      "aiRole": {
+        "name": "Dentist",
+        "description": "歯科医。痛む場所と状況を聞き、レントゲンの結果を説明し、治療の選択肢と費用を提示する。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Pain in a lower back tooth on the right; sensitive to cold and when chewing.",
+        "X-ray shows a cavity close to the nerve. Options: filling today (180 dollars after insurance) or root canal if the nerve is damaged (900).",
+        "Local anesthetic is used. Numbness lasts 2-3 hours.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The dentist recommends a cleaning as well; the learner asks if insurance covers it.",
+        "Twist 2: The dentist says a crown might be needed later."
+      ],
+      "successConditions": [
+        {
+          "id": "describe_pain",
+          "description": "痛む場所と状況を説明する",
+          "required": true
+        },
+        {
+          "id": "options",
+          "description": "治療法と費用を確認する",
+          "required": true
+        },
+        {
+          "id": "decide",
+          "description": "治療法を決める",
+          "required": true
+        },
+        {
+          "id": "concerns",
+          "description": "麻酔や治療後について質問する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "治療方針が決まったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "dentist-visit-01",
+          "intent": "tooth_hurts",
+          "sourceText": "右下の奥歯が痛みます。",
+          "targetText": "My lower back tooth on the right hurts.",
+          "alternatives": [
+            "I have a toothache. |"
+          ],
+          "audioText": "My lower back tooth on the right hurts.",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "dentist-visit-02",
+          "intent": "cold_sensitive",
+          "sourceText": "冷たい物がしみます。",
+          "targetText": "It's sensitive to cold.",
+          "alternatives": [
+            "It hurts when I chew. |"
+          ],
+          "audioText": "It's sensitive to cold.",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "dentist-visit-03",
+          "intent": "treatment_options",
+          "sourceText": "どんな治療方法がありますか？",
+          "targetText": "What are my options?",
+          "alternatives": [
+            "What do you recommend? |"
+          ],
+          "audioText": "What are my options?",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "dentist-visit-04",
+          "intent": "will_it_hurt",
+          "sourceText": "痛いですか？",
+          "targetText": "Will it hurt?",
+          "alternatives": [
+            "Will you numb it? |"
+          ],
+          "audioText": "Will it hurt?",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "dentist-visit-05",
+          "intent": "cover_insurance",
+          "sourceText": "保険は適用されますか？",
+          "targetText": "Does my insurance cover this?",
+          "alternatives": [
+            "How much will I pay? |"
+          ],
+          "audioText": "Does my insurance cover this?",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "dentist-visit-06",
+          "intent": "after_treatment",
+          "sourceText": "治療後に食べてもいいですか？",
+          "targetText": "Can I eat after the treatment?",
+          "alternatives": [
+            "How long will it be numb? |"
+          ],
+          "audioText": "Can I eat after the treatment?",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "dentist-visit-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "health",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "dentist-visit-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "health",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "dentist-visit-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "health",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "dentist-visit-pay1",
+          "intent": "pay_card",
+          "sourceText": "カードで払えますか？",
+          "targetText": "Can I pay by card?",
+          "alternatives": [
+            "Do you take credit cards?",
+            "Is contactless OK?"
+          ],
+          "usageNote": "contactless はタッチ決済のことです。",
+          "audioText": "Can I pay by card?",
+          "tags": [
+            "health",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "dentist-visit-pay2",
+          "intent": "ask_total",
+          "sourceText": "合計でいくらですか？",
+          "targetText": "How much is it altogether?",
+          "alternatives": [
+            "What's the total?",
+            "What do I owe you? |"
+          ],
+          "audioText": "How much is it altogether?",
+          "tags": [
+            "health",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "dentist-visit-pay3",
+          "intent": "ask_tax",
+          "sourceText": "税込みですか？",
+          "targetText": "Does that include tax?",
+          "alternatives": [
+            "Is tax included?"
+          ],
+          "usageNote": "アメリカでは表示価格に税が含まれないことが多いです。",
+          "audioText": "Does that include tax?",
+          "tags": [
+            "health",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "dentist-visit-pay4",
+          "intent": "ask_receipt",
+          "sourceText": "領収書をいただけますか？",
+          "targetText": "Could I get a receipt, please?",
+          "alternatives": [
+            "Can I have a receipt? |"
+          ],
+          "audioText": "Could I get a receipt, please?",
+          "tags": [
+            "health",
+            "pay"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "emergency-room",
+      "title": "【健康】救急外来で受付をし、状況を説明する",
+      "category": "daily",
+      "level": "advanced",
+      "estimatedMinutes": 6,
+      "goal": "救急外来で、何が起きたか・どこが痛むか・いつからかを素早く正確に伝え、待ち時間と次の流れを確認する。",
+      "aiRole": {
+        "name": "ER triage nurse",
+        "description": "救急外来のトリアージ看護師。素早く症状、痛みの程度、発症時間、アレルギー、服薬を聞き、待ち時間を伝える。",
+        "languageStyle": "neutral",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The learner cut their hand badly while cooking 40 minutes ago (or twisted their ankle playing soccer). Bleeding has slowed with pressure.",
+        "The nurse checks vitals, asks about tetanus shots, allergies and medication. Wait time: about 90 minutes for non-life-threatening cases.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The nurse asks when the learner last had a tetanus shot; the learner is not sure.",
+        "Twist 2: The learner feels faint while waiting and tells the nurse."
+      ],
+      "successConditions": [
+        {
+          "id": "what_happened",
+          "description": "何が起きたかを説明する",
+          "required": true
+        },
+        {
+          "id": "when_where",
+          "description": "いつ・どこが痛むかを伝える",
+          "required": true
+        },
+        {
+          "id": "medical_info",
+          "description": "アレルギー・服薬・予防接種について答える",
+          "required": true
+        },
+        {
+          "id": "wait_info",
+          "description": "待ち時間や次の流れを確認する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 24,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "トリアージが終わり、待ち時間と流れを理解したら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "emergency-room-01",
+          "intent": "cut_hand",
+          "sourceText": "料理中に手を深く切ってしまいました。",
+          "targetText": "I cut my hand badly while cooking.",
+          "alternatives": [
+            "I twisted my ankle playing soccer. |"
+          ],
+          "audioText": "I cut my hand badly while cooking.",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "emergency-room-02",
+          "intent": "forty_min",
+          "sourceText": "40分くらい前です。",
+          "targetText": "It happened about forty minutes ago.",
+          "alternatives": [
+            "Around eight o'clock. |"
+          ],
+          "audioText": "It happened about forty minutes ago.",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "emergency-room-03",
+          "intent": "bleeding_slowed",
+          "sourceText": "押さえていたら出血は少し収まりました。",
+          "targetText": "The bleeding has slowed down with pressure.",
+          "alternatives": [
+            "It's still bleeding. |"
+          ],
+          "audioText": "The bleeding has slowed down with pressure.",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "emergency-room-04",
+          "intent": "cant_walk",
+          "sourceText": "足に体重をかけられません。",
+          "targetText": "I can't put any weight on my foot.",
+          "alternatives": [
+            "It's really swollen. |"
+          ],
+          "audioText": "I can't put any weight on my foot.",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "emergency-room-05",
+          "intent": "tetanus",
+          "sourceText": "破傷風の予防接種はいつか覚えていません。",
+          "targetText": "I don't remember when I last had a tetanus shot.",
+          "alternatives": [
+            "Maybe ten years ago. |"
+          ],
+          "audioText": "I don't remember when I last had a tetanus shot.",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "emergency-room-06",
+          "intent": "feel_faint",
+          "sourceText": "気が遠くなりそうです。",
+          "targetText": "I'm feeling faint.",
+          "alternatives": [
+            "I think I'm going to pass out. |"
+          ],
+          "audioText": "I'm feeling faint.",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "emergency-room-07",
+          "intent": "how_long_wait_er",
+          "sourceText": "どのくらい待ちますか？",
+          "targetText": "How long is the wait?",
+          "alternatives": [
+            "When will I see a doctor? |"
+          ],
+          "audioText": "How long is the wait?",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "emergency-room-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "health",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "emergency-room-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "health",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "emergency-room-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "health",
+            "repair"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "eye-doctor",
+      "title": "【健康】眼科で目の症状を説明する",
+      "category": "daily",
+      "level": "intermediate",
+      "estimatedMinutes": 5,
+      "goal": "目の症状とコンタクトの使い方を説明し、診断と目薬の使い方を理解する。",
+      "aiRole": {
+        "name": "Ophthalmologist",
+        "description": "眼科医。症状、コンタクトの使用、画面を見る時間を聞き、検査結果と目薬の使い方を説明する。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Symptoms: red, itchy, dry eyes for a week; worse in the evening. The learner wears contact lenses 12 hours a day.",
+        "Diagnosis: dry eye and mild allergic conjunctivitis. Prescription eye drops twice a day; no contacts for one week; follow the 20-20-20 rule.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The doctor asks if the learner sleeps in their contacts.",
+        "Twist 2: The doctor recommends switching to daily disposable lenses."
+      ],
+      "successConditions": [
+        {
+          "id": "symptoms",
+          "description": "症状を説明する",
+          "required": true
+        },
+        {
+          "id": "lens_use",
+          "description": "コンタクトの使用について答える",
+          "required": true
+        },
+        {
+          "id": "instructions",
+          "description": "目薬や注意を確認する",
+          "required": true
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "治療方法を理解したら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "eye-doctor-01",
+          "intent": "eyes_itchy",
+          "sourceText": "目がかゆくて赤いです。",
+          "targetText": "My eyes are red and itchy.",
+          "alternatives": [
+            "My eyes feel dry. |"
+          ],
+          "audioText": "My eyes are red and itchy.",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "eye-doctor-02",
+          "intent": "wear_contacts",
+          "sourceText": "毎日12時間くらいコンタクトをしています。",
+          "targetText": "I wear contacts about twelve hours a day.",
+          "alternatives": [
+            "I sometimes fall asleep in them. |"
+          ],
+          "audioText": "I wear contacts about twelve hours a day.",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "eye-doctor-03",
+          "intent": "screen_time",
+          "sourceText": "パソコンを長時間見ています。",
+          "targetText": "I look at a computer screen all day.",
+          "alternatives": [
+            "I'm on my phone a lot. |"
+          ],
+          "audioText": "I look at a computer screen all day.",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "eye-doctor-04",
+          "intent": "drops_how",
+          "sourceText": "目薬は1日何回さしますか？",
+          "targetText": "How often should I use the drops?",
+          "alternatives": [
+            "Can I use them with contacts? |"
+          ],
+          "audioText": "How often should I use the drops?",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "eye-doctor-05",
+          "intent": "no_contacts",
+          "sourceText": "1週間コンタクトはだめですか？",
+          "targetText": "So no contacts for a week?",
+          "alternatives": [
+            "Can I wear glasses instead? |"
+          ],
+          "audioText": "So no contacts for a week?",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "eye-doctor-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "health",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "eye-doctor-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "health",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "eye-doctor-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "health",
+            "repair"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "vaccination",
+      "title": "【健康】予防接種を受ける（副反応・記録）",
+      "category": "daily",
+      "level": "elementary",
+      "estimatedMinutes": 4,
+      "goal": "体調やアレルギーの質問に答えて接種を受け、副反応と接種記録について確認する。",
+      "aiRole": {
+        "name": "Pharmacy nurse",
+        "description": "薬局の予防接種担当。体調、アレルギー、過去の副反応を確認し、接種後の注意を説明する。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Flu shot (or a booster). The nurse asks: feeling well today? allergies to eggs or latex? any reactions to vaccines before? pregnant?",
+        "Wait 15 minutes after the shot. Side effects: sore arm, mild fever for 1-2 days. A record card is given and the record is uploaded online.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The learner had a fever with a previous vaccine.",
+        "Twist 2: The nurse asks which arm the learner prefers."
+      ],
+      "successConditions": [
+        {
+          "id": "health_check",
+          "description": "体調やアレルギーの質問に答える",
+          "required": true
+        },
+        {
+          "id": "preference",
+          "description": "腕の希望などを伝える",
+          "required": true
+        },
+        {
+          "id": "aftercare",
+          "description": "副反応と注意を確認する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 16,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "接種を受けて注意事項を理解したら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "vaccination-01",
+          "intent": "flu_shot",
+          "sourceText": "インフルエンザの予防接種を受けたいです。",
+          "targetText": "I'd like to get a flu shot.",
+          "alternatives": [
+            "Do I need an appointment? |"
+          ],
+          "audioText": "I'd like to get a flu shot.",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "vaccination-02",
+          "intent": "feeling_fine",
+          "sourceText": "今日は体調は大丈夫です。",
+          "targetText": "I'm feeling fine today.",
+          "alternatives": [
+            "I have a slight cold. |"
+          ],
+          "audioText": "I'm feeling fine today.",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "vaccination-03",
+          "intent": "previous_reaction",
+          "sourceText": "前回は少し熱が出ました。",
+          "targetText": "Last time I had a slight fever.",
+          "alternatives": [
+            "My arm was sore for a few days. |"
+          ],
+          "audioText": "Last time I had a slight fever.",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "vaccination-04",
+          "intent": "left_arm",
+          "sourceText": "左腕でお願いします。",
+          "targetText": "My left arm, please.",
+          "alternatives": [
+            "I'm right-handed. |"
+          ],
+          "audioText": "My left arm, please.",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "vaccination-05",
+          "intent": "side_effects_vac",
+          "sourceText": "どんな副反応がありますか？",
+          "targetText": "What side effects should I expect?",
+          "alternatives": [
+            "Can I exercise today? |"
+          ],
+          "audioText": "What side effects should I expect?",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "vaccination-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "health",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "vaccination-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "health",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "vaccination-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "health",
+            "repair"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "child-sick-pediatrician",
+      "title": "【健康】子どもの病気で小児科を受診する",
+      "category": "daily",
+      "level": "intermediate",
+      "estimatedMinutes": 6,
+      "goal": "子どもの症状と経過を説明し、診断・家庭でのケア・登園の目安・再受診のタイミングを確認する。",
+      "aiRole": {
+        "name": "Pediatrician",
+        "description": "小児科医。子どもの症状、熱の経過、食事や水分、睡眠、保育園の出席について質問し、家庭でのケアを説明する。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The learner's 4-year-old daughter has had a fever of 39 degrees since last night, a runny nose, and is eating less but drinking water.",
+        "Diagnosis: a viral infection; antibiotics are not needed. Give children's acetaminophen every 6 hours as needed by weight. Return if fever lasts more than 3 days or she has trouble breathing.",
+        "Daycare: can return after 24 hours without fever.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The doctor asks if the daughter has had a seizure or rash.",
+        "Twist 2: The learner asks for a doctor's note for daycare."
+      ],
+      "successConditions": [
+        {
+          "id": "symptoms_child",
+          "description": "子どもの症状と経過を説明する",
+          "required": true
+        },
+        {
+          "id": "eating_drinking",
+          "description": "食事や水分について答える",
+          "required": true
+        },
+        {
+          "id": "home_care",
+          "description": "家庭でのケアを確認する",
+          "required": true
+        },
+        {
+          "id": "return_signs",
+          "description": "再受診の目安を確認する",
+          "required": false
+        },
+        {
+          "id": "daycare",
+          "description": "登園について確認する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "ケアの方法と再受診の目安を理解したら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "child-sick-pediatrician-01",
+          "intent": "daughter_fever",
+          "sourceText": "4歳の娘が昨夜から39度の熱があります。",
+          "targetText": "My four-year-old daughter has had a fever of 39 degrees since last night.",
+          "alternatives": [
+            "She's had a high fever since yesterday. |"
+          ],
+          "audioText": "My four-year-old daughter has had a fever of 39 degrees since last night.",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "child-sick-pediatrician-02",
+          "intent": "not_eating",
+          "sourceText": "あまり食べませんが、水は飲んでいます。",
+          "targetText": "She's not eating much, but she's drinking water.",
+          "alternatives": [
+            "She's been sleeping a lot. |"
+          ],
+          "audioText": "She's not eating much, but she's drinking water.",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "child-sick-pediatrician-03",
+          "intent": "antibiotics_need",
+          "sourceText": "抗生物質は必要ですか？",
+          "targetText": "Does she need antibiotics?",
+          "alternatives": [
+            "Is it the flu? |"
+          ],
+          "audioText": "Does she need antibiotics?",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "child-sick-pediatrician-04",
+          "intent": "how_much_medicine",
+          "sourceText": "薬はどのくらいあげればいいですか？",
+          "targetText": "How much medicine should I give her?",
+          "alternatives": [
+            "How often can she take it? |"
+          ],
+          "audioText": "How much medicine should I give her?",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "child-sick-pediatrician-05",
+          "intent": "when_come_back",
+          "sourceText": "どんな時にまた来ればいいですか？",
+          "targetText": "When should I bring her back?",
+          "alternatives": [
+            "What signs should I watch for? |"
+          ],
+          "audioText": "When should I bring her back?",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "child-sick-pediatrician-06",
+          "intent": "daycare_note",
+          "sourceText": "保育園用の診断書をもらえますか？",
+          "targetText": "Could I get a note for her daycare?",
+          "alternatives": [
+            "When can she go back to daycare? |"
+          ],
+          "audioText": "Could I get a note for her daycare?",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "child-sick-pediatrician-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "health",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "child-sick-pediatrician-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "health",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "child-sick-pediatrician-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "health",
+            "repair"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "physical-therapy",
+      "title": "【健康】理学療法士と腰痛のリハビリについて話す",
+      "category": "daily",
+      "level": "intermediate",
+      "estimatedMinutes": 6,
+      "goal": "痛みの変化を報告し、運動の指示を理解して質問し、日常生活の注意点を確認する。",
+      "aiRole": {
+        "name": "Physical therapist",
+        "description": "理学療法士。痛みの経過を聞き、運動を指導し、正しいフォームと回数、日常生活の注意を説明する。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The learner has lower back pain from sitting long hours; this is the third session. Pain went from 7 to 4 out of 10.",
+        "Exercises: cat-cow stretch 10 times, bridges 3 sets of 12, bird-dog 10 each side. Do them daily. Avoid lifting heavy things for 2 weeks.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: One exercise causes sharp pain; the therapist modifies it.",
+        "Twist 2: The therapist asks about the learner's desk and chair setup."
+      ],
+      "successConditions": [
+        {
+          "id": "report_progress",
+          "description": "痛みの変化を報告する",
+          "required": true
+        },
+        {
+          "id": "follow_exercise",
+          "description": "運動の指示を理解して質問する",
+          "required": true
+        },
+        {
+          "id": "feedback",
+          "description": "痛みや感覚を伝える",
+          "required": false
+        },
+        {
+          "id": "daily_life",
+          "description": "日常生活の注意を確認する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "運動のやり方と注意事項を理解したら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "physical-therapy-01",
+          "intent": "better_than",
+          "sourceText": "前回よりだいぶ良くなりました。",
+          "targetText": "It's much better than last time.",
+          "alternatives": [
+            "The pain is about a four now. |"
+          ],
+          "audioText": "It's much better than last time.",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "physical-therapy-02",
+          "intent": "like_this_ex",
+          "sourceText": "このやり方で合っていますか？",
+          "targetText": "Am I doing this right?",
+          "alternatives": [
+            "Is my back supposed to be straight? |"
+          ],
+          "audioText": "Am I doing this right?",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "physical-therapy-03",
+          "intent": "sharp_pain",
+          "sourceText": "これをすると鋭い痛みがあります。",
+          "targetText": "This one gives me a sharp pain.",
+          "alternatives": [
+            "It pulls a little here. |"
+          ],
+          "audioText": "This one gives me a sharp pain.",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "physical-therapy-04",
+          "intent": "how_many_times",
+          "sourceText": "何回やればいいですか？",
+          "targetText": "How many times should I do it?",
+          "alternatives": [
+            "How often per day? |"
+          ],
+          "audioText": "How many times should I do it?",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "physical-therapy-05",
+          "intent": "desk_setup",
+          "sourceText": "デスクの高さも関係ありますか？",
+          "targetText": "Does my desk setup matter?",
+          "alternatives": [
+            "Should I get a standing desk? |"
+          ],
+          "audioText": "Does my desk setup matter?",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "physical-therapy-06",
+          "intent": "can_i_run",
+          "sourceText": "ジョギングはしてもいいですか？",
+          "targetText": "Can I go jogging?",
+          "alternatives": [
+            "When can I go back to the gym? |"
+          ],
+          "audioText": "Can I go jogging?",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "physical-therapy-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "health",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "physical-therapy-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "health",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "physical-therapy-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "health",
+            "repair"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "health-checkup-results",
+      "title": "【健康】健康診断の結果を医師から聞く",
+      "category": "daily",
+      "level": "advanced",
+      "estimatedMinutes": 6,
+      "goal": "健康診断の結果の意味を理解し、改善のアドバイスと再検査の予定を確認する。",
+      "aiRole": {
+        "name": "Doctor reviewing results",
+        "description": "健診結果を説明する医師。数値の意味、生活習慣の改善、再検査の必要性を分かりやすく説明する。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Results: LDL cholesterol slightly high (148), blood pressure 135/88 (borderline), blood sugar normal, vitamin D low.",
+        "Advice: less saturated fat, 150 minutes of exercise a week, less salt, vitamin D supplement. Recheck in 6 months.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The doctor asks about family history of heart disease.",
+        "Twist 2: The learner asks whether medication is needed."
+      ],
+      "successConditions": [
+        {
+          "id": "understand_results",
+          "description": "結果の意味を質問して理解する",
+          "required": true
+        },
+        {
+          "id": "lifestyle",
+          "description": "生活習慣について答え、アドバイスを確認する",
+          "required": true
+        },
+        {
+          "id": "follow_up",
+          "description": "再検査や薬について確認する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 24,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "結果と次の対応を理解したら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "health-checkup-results-01",
+          "intent": "what_mean_result",
+          "sourceText": "この数値はどういう意味ですか？",
+          "targetText": "What does this number mean?",
+          "alternatives": [
+            "Is that high? |"
+          ],
+          "audioText": "What does this number mean?",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "health-checkup-results-02",
+          "intent": "is_borderline",
+          "sourceText": "境界域というのは心配するレベルですか？",
+          "targetText": "Is borderline something to worry about?",
+          "alternatives": [
+            "How bad is it? |"
+          ],
+          "audioText": "Is borderline something to worry about?",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "health-checkup-results-03",
+          "intent": "need_medication",
+          "sourceText": "薬は必要ですか？",
+          "targetText": "Do I need medication?",
+          "alternatives": [
+            "Can I improve it with diet? |"
+          ],
+          "audioText": "Do I need medication?",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "health-checkup-results-04",
+          "intent": "family_history",
+          "sourceText": "父が高血圧です。",
+          "targetText": "My father has high blood pressure.",
+          "alternatives": [
+            "No one in my family has heart problems. |"
+          ],
+          "audioText": "My father has high blood pressure.",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "health-checkup-results-05",
+          "intent": "what_change",
+          "sourceText": "何を変えればいいですか？",
+          "targetText": "What should I change?",
+          "alternatives": [
+            "How much exercise do I need? |"
+          ],
+          "audioText": "What should I change?",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "health-checkup-results-06",
+          "intent": "recheck",
+          "sourceText": "再検査はいつですか？",
+          "targetText": "When should I get it checked again?",
+          "alternatives": [
+            "Should I book now? |"
+          ],
+          "audioText": "When should I get it checked again?",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "health-checkup-results-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "health",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "health-checkup-results-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "health",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "health-checkup-results-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "health",
+            "repair"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "call-in-sick",
+      "title": "【健康】体調不良で会社に休みの連絡をする",
+      "category": "daily",
+      "level": "elementary",
+      "estimatedMinutes": 4,
+      "goal": "体調不良で休むことを伝え、症状と復帰の見込み、今日の仕事の引き継ぎを相談する。",
+      "aiRole": {
+        "name": "Manager",
+        "description": "上司。体調を気遣いつつ、今日の予定（会議・締め切り）の引き継ぎを確認する。",
+        "languageStyle": "neutral",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The learner has a fever and stomach problems since last night. There is a client meeting at 2 p.m. and a report due tomorrow.",
+        "The company requires a doctor's note for absences of 3 days or more.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The manager asks if the learner can join the meeting online for 15 minutes.",
+        "Twist 2: The manager asks who can cover the report."
+      ],
+      "successConditions": [
+        {
+          "id": "notify",
+          "description": "休むことを伝える",
+          "required": true
+        },
+        {
+          "id": "symptoms",
+          "description": "症状と復帰の見込みを伝える",
+          "required": true
+        },
+        {
+          "id": "handover",
+          "description": "仕事の引き継ぎを相談する",
+          "required": true
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 16,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "休みの連絡と引き継ぎが済んだら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "call-in-sick-01",
+          "intent": "calling_sick",
+          "sourceText": "体調が悪いので今日は休ませてください。",
+          "targetText": "I'm calling in sick today.",
+          "alternatives": [
+            "I'm not feeling well, so I need to take the day off."
+          ],
+          "usageNote": "call in sick で「病欠の連絡をする」。",
+          "audioText": "I'm calling in sick today.",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "call-in-sick-02",
+          "intent": "fever_stomach",
+          "sourceText": "昨夜から熱があってお腹も壊しています。",
+          "targetText": "I've had a fever and an upset stomach since last night.",
+          "alternatives": [
+            "I think it's food poisoning. |"
+          ],
+          "audioText": "I've had a fever and an upset stomach since last night.",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "call-in-sick-03",
+          "intent": "back_tomorrow",
+          "sourceText": "明日には戻れると思います。",
+          "targetText": "I hope to be back tomorrow.",
+          "alternatives": [
+            "I'll let you know tomorrow morning. |"
+          ],
+          "audioText": "I hope to be back tomorrow.",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "call-in-sick-04",
+          "intent": "cover_meeting",
+          "sourceText": "2時の会議はジョンにお願いできますか？",
+          "targetText": "Could John cover the two o'clock meeting?",
+          "alternatives": [
+            "I'll send my notes to John. |"
+          ],
+          "audioText": "Could John cover the two o'clock meeting?",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "call-in-sick-05",
+          "intent": "join_online",
+          "sourceText": "少しだけならオンラインで参加できます。",
+          "targetText": "I can join online for a few minutes.",
+          "alternatives": [
+            "I'm not sure I can manage it. |"
+          ],
+          "audioText": "I can join online for a few minutes.",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "call-in-sick-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "health",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "call-in-sick-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "health",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "call-in-sick-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "health",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "call-in-sick-phone1",
+          "intent": "phone_open",
+          "sourceText": "もしもし、～の件でお電話しました。",
+          "targetText": "Hi, I'm calling about a reservation.",
+          "alternatives": [
+            "Hello, I'm calling to ask about something."
+          ],
+          "usageNote": "電話は最初に用件を言うと伝わりやすいです。",
+          "audioText": "Hi, I'm calling about a reservation.",
+          "tags": [
+            "health",
+            "phone"
+          ]
+        },
+        {
+          "phraseId": "call-in-sick-phone2",
+          "intent": "spell_name",
+          "sourceText": "名前のスペルを言います。A-R-I-M-Aです。",
+          "targetText": "Let me spell my name. It's A-R-I-M-A.",
+          "alternatives": [
+            "That's A as in apple, R as in Robert..."
+          ],
+          "usageNote": "電話ではスペルの確認がよく求められます。",
+          "audioText": "Let me spell my name. It's A-R-I-M-A.",
+          "tags": [
+            "health",
+            "phone"
+          ]
+        },
+        {
+          "phraseId": "call-in-sick-phone3",
+          "intent": "phone_hold",
+          "sourceText": "少々お待ちください。",
+          "targetText": "Just a moment, please.",
+          "alternatives": [
+            "Hold on a second. |"
+          ],
+          "audioText": "Just a moment, please.",
+          "tags": [
+            "health",
+            "phone"
+          ]
+        },
+        {
+          "phraseId": "call-in-sick-phone4",
+          "intent": "phone_close",
+          "sourceText": "ありがとうございました。失礼します。",
+          "targetText": "Thank you for your help. Goodbye.",
+          "alternatives": [
+            "Thanks so much. Bye. |"
+          ],
+          "audioText": "Thank you for your help. Goodbye.",
+          "tags": [
+            "health",
+            "phone"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "nutrition-consult",
+      "title": "【健康】栄養士と食生活について相談する",
+      "category": "daily",
+      "level": "intermediate",
+      "estimatedMinutes": 5,
+      "goal": "普段の食事内容を説明し、目標を伝え、実行できる改善策について意見を交わす。",
+      "aiRole": {
+        "name": "Dietitian",
+        "description": "栄養士。普段の食事を聞き、目標に合わせて具体的で続けやすい改善策を提案する。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The learner skips breakfast, eats convenience-store lunches, and has late dinners at 10 p.m. Goal: more energy and lose 4 kg.",
+        "Suggestions: simple breakfast (yogurt, fruit, eggs), more vegetables and protein at lunch, a smaller earlier dinner, less sugary drinks.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The dietitian asks the learner to keep a food diary for a week.",
+        "Twist 2: The learner says they have no time to cook."
+      ],
+      "successConditions": [
+        {
+          "id": "describe_diet",
+          "description": "普段の食事を説明する",
+          "required": true
+        },
+        {
+          "id": "goal",
+          "description": "目標を伝える",
+          "required": true
+        },
+        {
+          "id": "respond",
+          "description": "提案に意見を返す",
+          "required": false
+        },
+        {
+          "id": "plan",
+          "description": "実行計画を決める",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "具体的な改善策が決まったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "nutrition-consult-01",
+          "intent": "skip_breakfast",
+          "sourceText": "朝ごはんはいつも抜いています。",
+          "targetText": "I usually skip breakfast.",
+          "alternatives": [
+            "I just have coffee in the morning. |"
+          ],
+          "audioText": "I usually skip breakfast.",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "nutrition-consult-02",
+          "intent": "late_dinner",
+          "sourceText": "夕食は夜10時ごろになります。",
+          "targetText": "I usually eat dinner around ten.",
+          "alternatives": [
+            "I work late most days. |"
+          ],
+          "audioText": "I usually eat dinner around ten.",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "nutrition-consult-03",
+          "intent": "want_energy",
+          "sourceText": "もっと元気に過ごしたいです。",
+          "targetText": "I want to have more energy.",
+          "alternatives": [
+            "I'd like to lose about four kilos. |"
+          ],
+          "audioText": "I want to have more energy.",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "nutrition-consult-04",
+          "intent": "no_time_cook",
+          "sourceText": "料理する時間がありません。",
+          "targetText": "I don't have time to cook.",
+          "alternatives": [
+            "What can I buy that's healthy? |"
+          ],
+          "audioText": "I don't have time to cook.",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "nutrition-consult-05",
+          "intent": "food_diary",
+          "sourceText": "食事記録をつけてみます。",
+          "targetText": "I'll try keeping a food diary.",
+          "alternatives": [
+            "That sounds doable."
+          ],
+          "usageNote": "doable は「実行できる」。",
+          "audioText": "I'll try keeping a food diary.",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "nutrition-consult-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "health",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "nutrition-consult-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "health",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "nutrition-consult-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "health",
+            "repair"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "vet-visit",
+      "title": "【健康】動物病院でペットの症状を説明する",
+      "category": "daily",
+      "level": "intermediate",
+      "estimatedMinutes": 5,
+      "goal": "ペットの症状と様子を説明し、診断・治療・費用・家でのケアを確認する。",
+      "aiRole": {
+        "name": "Veterinarian",
+        "description": "獣医。ペットの年齢、症状、食欲、排泄の様子を聞き、診断と治療、費用を説明する。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The learner's 7-year-old dog, Mochi, has been vomiting twice since yesterday and is not eating, but drinks water.",
+        "The vet suspects he ate something; recommends an X-ray (180 dollars) and anti-nausea medication; bland diet (boiled chicken and rice) for 3 days.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The X-ray shows a sock in the stomach; surgery may be needed.",
+        "Twist 2: The vet asks if Mochi's vaccinations are up to date."
+      ],
+      "successConditions": [
+        {
+          "id": "symptoms",
+          "description": "症状を説明する",
+          "required": true
+        },
+        {
+          "id": "behavior",
+          "description": "食欲や元気を説明する",
+          "required": true
+        },
+        {
+          "id": "treatment_cost",
+          "description": "治療と費用を確認する",
+          "required": true
+        },
+        {
+          "id": "home_care",
+          "description": "家でのケアを確認する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "治療方針と家でのケアを理解したら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "vet-visit-01",
+          "intent": "dog_vomiting",
+          "sourceText": "犬が昨日から2回吐いています。",
+          "targetText": "My dog has thrown up twice since yesterday.",
+          "alternatives": [
+            "He's been vomiting. |"
+          ],
+          "audioText": "My dog has thrown up twice since yesterday.",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "vet-visit-02",
+          "intent": "not_eating_dog",
+          "sourceText": "ご飯を食べませんが、水は飲みます。",
+          "targetText": "He won't eat, but he's drinking water.",
+          "alternatives": [
+            "He seems tired. |"
+          ],
+          "audioText": "He won't eat, but he's drinking water.",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "vet-visit-03",
+          "intent": "might_have_eaten",
+          "sourceText": "何か食べてしまったのかもしれません。",
+          "targetText": "He might have eaten something.",
+          "alternatives": [
+            "He likes to chew socks. |"
+          ],
+          "audioText": "He might have eaten something.",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "vet-visit-04",
+          "intent": "how_much_xray",
+          "sourceText": "レントゲンはいくらですか？",
+          "targetText": "How much is the X-ray?",
+          "alternatives": [
+            "Is it necessary? |"
+          ],
+          "audioText": "How much is the X-ray?",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "vet-visit-05",
+          "intent": "feed_what",
+          "sourceText": "家では何を食べさせればいいですか？",
+          "targetText": "What should I feed him at home?",
+          "alternatives": [
+            "How long should I wait? |"
+          ],
+          "audioText": "What should I feed him at home?",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "vet-visit-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "health",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "vet-visit-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "health",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "vet-visit-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "health",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "vet-visit-pay1",
+          "intent": "pay_card",
+          "sourceText": "カードで払えますか？",
+          "targetText": "Can I pay by card?",
+          "alternatives": [
+            "Do you take credit cards?",
+            "Is contactless OK?"
+          ],
+          "usageNote": "contactless はタッチ決済のことです。",
+          "audioText": "Can I pay by card?",
+          "tags": [
+            "health",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "vet-visit-pay2",
+          "intent": "ask_total",
+          "sourceText": "合計でいくらですか？",
+          "targetText": "How much is it altogether?",
+          "alternatives": [
+            "What's the total?",
+            "What do I owe you? |"
+          ],
+          "audioText": "How much is it altogether?",
+          "tags": [
+            "health",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "vet-visit-pay3",
+          "intent": "ask_tax",
+          "sourceText": "税込みですか？",
+          "targetText": "Does that include tax?",
+          "alternatives": [
+            "Is tax included?"
+          ],
+          "usageNote": "アメリカでは表示価格に税が含まれないことが多いです。",
+          "audioText": "Does that include tax?",
+          "tags": [
+            "health",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "vet-visit-pay4",
+          "intent": "ask_receipt",
+          "sourceText": "領収書をいただけますか？",
+          "targetText": "Could I get a receipt, please?",
+          "alternatives": [
+            "Can I have a receipt? |"
+          ],
+          "audioText": "Could I get a receipt, please?",
+          "tags": [
+            "health",
+            "pay"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "personal-trainer",
+      "title": "【健康】パーソナルトレーナーと目標とメニューを決める",
+      "category": "daily",
+      "level": "intermediate",
+      "estimatedMinutes": 5,
+      "goal": "目標と経験、体の不安を伝えて、トレーニング計画と頻度を決める。",
+      "aiRole": {
+        "name": "Personal trainer",
+        "description": "パーソナルトレーナー。目標、運動経験、けが、生活リズムを聞き、無理のない計画を提案する。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The learner wants to build strength and fix posture; has knee pain when running; can train twice a week for 1 hour.",
+        "Trainer suggests a program of squats (box squats), rows, planks, and mobility work; sessions 70 dollars, package of 10 for 600.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The trainer asks the learner to do a quick squat to check form.",
+        "Twist 2: The trainer asks about sleep and diet."
+      ],
+      "successConditions": [
+        {
+          "id": "goal",
+          "description": "目標を伝える",
+          "required": true
+        },
+        {
+          "id": "limitation",
+          "description": "けがや不安を伝える",
+          "required": true
+        },
+        {
+          "id": "plan",
+          "description": "頻度と計画を決める",
+          "required": true
+        },
+        {
+          "id": "cost",
+          "description": "料金を確認する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "計画と料金について合意したら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "personal-trainer-01",
+          "intent": "build_strength",
+          "sourceText": "筋力をつけて姿勢を良くしたいです。",
+          "targetText": "I want to build strength and improve my posture.",
+          "alternatives": [
+            "I want to get fitter. |"
+          ],
+          "audioText": "I want to build strength and improve my posture.",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "personal-trainer-02",
+          "intent": "knee_pain",
+          "sourceText": "走ると膝が痛みます。",
+          "targetText": "My knee hurts when I run.",
+          "alternatives": [
+            "I have a bad knee. |"
+          ],
+          "audioText": "My knee hurts when I run.",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "personal-trainer-03",
+          "intent": "twice_week",
+          "sourceText": "週2回なら来られます。",
+          "targetText": "I can come twice a week.",
+          "alternatives": [
+            "I only have about an hour. |"
+          ],
+          "audioText": "I can come twice a week.",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "personal-trainer-04",
+          "intent": "form_check",
+          "sourceText": "フォームを見てもらえますか？",
+          "targetText": "Could you check my form?",
+          "alternatives": [
+            "Is this deep enough? |"
+          ],
+          "audioText": "Could you check my form?",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "personal-trainer-05",
+          "intent": "package_price",
+          "sourceText": "回数券はありますか？",
+          "targetText": "Do you have package deals?",
+          "alternatives": [
+            "How much is it per session? |"
+          ],
+          "audioText": "Do you have package deals?",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "personal-trainer-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "health",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "personal-trainer-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "health",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "personal-trainer-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "health",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "personal-trainer-pay1",
+          "intent": "pay_card",
+          "sourceText": "カードで払えますか？",
+          "targetText": "Can I pay by card?",
+          "alternatives": [
+            "Do you take credit cards?",
+            "Is contactless OK?"
+          ],
+          "usageNote": "contactless はタッチ決済のことです。",
+          "audioText": "Can I pay by card?",
+          "tags": [
+            "health",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "personal-trainer-pay2",
+          "intent": "ask_total",
+          "sourceText": "合計でいくらですか？",
+          "targetText": "How much is it altogether?",
+          "alternatives": [
+            "What's the total?",
+            "What do I owe you? |"
+          ],
+          "audioText": "How much is it altogether?",
+          "tags": [
+            "health",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "personal-trainer-pay3",
+          "intent": "ask_tax",
+          "sourceText": "税込みですか？",
+          "targetText": "Does that include tax?",
+          "alternatives": [
+            "Is tax included?"
+          ],
+          "usageNote": "アメリカでは表示価格に税が含まれないことが多いです。",
+          "audioText": "Does that include tax?",
+          "tags": [
+            "health",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "personal-trainer-pay4",
+          "intent": "ask_receipt",
+          "sourceText": "領収書をいただけますか？",
+          "targetText": "Could I get a receipt, please?",
+          "alternatives": [
+            "Can I have a receipt? |"
+          ],
+          "audioText": "Could I get a receipt, please?",
+          "tags": [
+            "health",
+            "pay"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "mental-health-friend",
+      "title": "【健康】ストレスについて信頼できる人に話す",
+      "category": "daily",
+      "level": "advanced",
+      "estimatedMinutes": 5,
+      "goal": "最近の気持ちやストレスの原因を言葉にして伝え、相手の問いかけに答え、できる対策を一緒に考える。",
+      "aiRole": {
+        "name": "Close friend who listens well",
+        "description": "聞き上手な友人。急かさずに話を聞き、気持ちを言葉にするのを手伝い、必要ならカウンセリングなどの選択肢にも触れる。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The learner has been feeling stressed and tired because of work pressure and moving to a new city; sleeping badly for 2 weeks.",
+        "The friend suggests small steps: a walk after work, talking to the manager, and seeing a counselor through the company program (free, confidential).",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The friend shares that they also saw a counselor last year and it helped.",
+        "Twist 2: The friend asks what usually helps the learner relax."
+      ],
+      "successConditions": [
+        {
+          "id": "express_feelings",
+          "description": "気持ちを言葉にする",
+          "required": true
+        },
+        {
+          "id": "cause",
+          "description": "原因を説明する",
+          "required": true
+        },
+        {
+          "id": "respond",
+          "description": "問いかけに答える",
+          "required": true
+        },
+        {
+          "id": "next_step",
+          "description": "できる対策を考える",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 24,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "気持ちを話して、何か一つできることが見つかったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "mental-health-friend-01",
+          "intent": "been_stressed",
+          "sourceText": "最近ストレスがたまっていて。",
+          "targetText": "I've been really stressed lately.",
+          "alternatives": [
+            "I'm feeling a bit overwhelmed."
+          ],
+          "usageNote": "overwhelmed は「いっぱいいっぱい」。",
+          "audioText": "I've been really stressed lately.",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "mental-health-friend-02",
+          "intent": "cant_sleep",
+          "sourceText": "2週間くらいよく眠れていません。",
+          "targetText": "I haven't been sleeping well for about two weeks.",
+          "alternatives": [
+            "I keep waking up at night. |"
+          ],
+          "audioText": "I haven't been sleeping well for about two weeks.",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "mental-health-friend-03",
+          "intent": "because_work",
+          "sourceText": "仕事のプレッシャーと引っ越しが重なって。",
+          "targetText": "It's work pressure and the move, all at once.",
+          "alternatives": [
+            "Everything happened at the same time. |"
+          ],
+          "audioText": "It's work pressure and the move, all at once.",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "mental-health-friend-04",
+          "intent": "what_helps",
+          "sourceText": "散歩すると少し楽になります。",
+          "targetText": "Going for a walk usually helps a bit.",
+          "alternatives": [
+            "Music helps me relax. |"
+          ],
+          "audioText": "Going for a walk usually helps a bit.",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "mental-health-friend-05",
+          "intent": "counselor",
+          "sourceText": "カウンセリングも考えてみようかな。",
+          "targetText": "Maybe I should talk to a counselor.",
+          "alternatives": [
+            "Is it really confidential? |"
+          ],
+          "audioText": "Maybe I should talk to a counselor.",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "mental-health-friend-06",
+          "intent": "thanks_talking",
+          "sourceText": "話せてよかった。",
+          "targetText": "I'm glad I talked to you.",
+          "alternatives": [
+            "I feel a little lighter now. |"
+          ],
+          "audioText": "I'm glad I talked to you.",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "mental-health-friend-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "health",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "mental-health-friend-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "health",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "mental-health-friend-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "health",
+            "repair"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "hospital-visit-friend",
+      "title": "【健康】入院中の友人のお見舞いに行く",
+      "category": "daily",
+      "level": "elementary",
+      "estimatedMinutes": 4,
+      "goal": "お見舞いの言葉をかけ、体調を気遣い、相手が喜ぶ話題で会話し、手伝えることを申し出る。",
+      "aiRole": {
+        "name": "Friend in the hospital",
+        "description": "手術後で入院中の友人。体調や病院生活について話し、退屈しているので外の話を聞きたがる。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The friend had knee surgery 2 days ago and will stay 3 more days. The food is bland and they are bored.",
+        "Visiting hours end at 8 p.m.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The friend asks the learner to bring a book or a phone charger next time.",
+        "Twist 2: A nurse comes in; the learner asks if they should leave."
+      ],
+      "successConditions": [
+        {
+          "id": "greet_care",
+          "description": "お見舞いの言葉をかける",
+          "required": true
+        },
+        {
+          "id": "ask_condition",
+          "description": "体調を尋ねる",
+          "required": true
+        },
+        {
+          "id": "chat",
+          "description": "楽しい話題で話す",
+          "required": false
+        },
+        {
+          "id": "offer",
+          "description": "手伝いを申し出る",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 16,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "少し話して、次の約束をして帰るところで終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "hospital-visit-friend-01",
+          "intent": "how_feeling",
+          "sourceText": "具合はどう？",
+          "targetText": "How are you feeling?",
+          "alternatives": [
+            "How did the surgery go? |"
+          ],
+          "audioText": "How are you feeling?",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hospital-visit-friend-02",
+          "intent": "brought_you",
+          "sourceText": "お見舞いを持ってきたよ。",
+          "targetText": "I brought you some fruit.",
+          "alternatives": [
+            "I got you a magazine. |"
+          ],
+          "audioText": "I brought you some fruit.",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hospital-visit-friend-03",
+          "intent": "food_here",
+          "sourceText": "病院のご飯はどう？",
+          "targetText": "How's the hospital food?",
+          "alternatives": [
+            "Are they treating you well? |"
+          ],
+          "audioText": "How's the hospital food?",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hospital-visit-friend-04",
+          "intent": "need_anything",
+          "sourceText": "何か必要なものある？",
+          "targetText": "Is there anything you need?",
+          "alternatives": [
+            "I can bring something next time. |"
+          ],
+          "audioText": "Is there anything you need?",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hospital-visit-friend-05",
+          "intent": "get_well",
+          "sourceText": "早く良くなってね。",
+          "targetText": "Get well soon.",
+          "alternatives": [
+            "Take care of yourself. |"
+          ],
+          "audioText": "Get well soon.",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hospital-visit-friend-social1",
+          "intent": "ask_back",
+          "sourceText": "あなたはどうですか？",
+          "targetText": "How about you?",
+          "alternatives": [
+            "What about you?",
+            "And you?"
+          ],
+          "usageNote": "質問を返すと会話が続きます。",
+          "audioText": "How about you?",
+          "tags": [
+            "health",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "hospital-visit-friend-social2",
+          "intent": "react_interest",
+          "sourceText": "へえ、それは面白いですね！",
+          "targetText": "Oh, that's interesting!",
+          "alternatives": [
+            "Really? Tell me more.",
+            "No way!"
+          ],
+          "usageNote": "相づちは感情を込めて短く。",
+          "audioText": "Oh, that's interesting!",
+          "tags": [
+            "health",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "hospital-visit-friend-social3",
+          "intent": "buy_time",
+          "sourceText": "ええと、そうですね…",
+          "targetText": "Let me think...",
+          "alternatives": [
+            "Hmm, good question.",
+            "Well..."
+          ],
+          "usageNote": "考える間をつなぐ表現です。沈黙よりずっと自然です。",
+          "audioText": "Let me think...",
+          "tags": [
+            "health",
+            "social"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "allergy-season",
+      "title": "【健康】花粉症の症状について同僚と話し、対策を教え合う",
+      "category": "daily",
+      "level": "elementary",
+      "estimatedMinutes": 3,
+      "goal": "自分の症状を伝え、効果のある対策や薬について情報交換する。",
+      "aiRole": {
+        "name": "Coworker with allergies",
+        "description": "同じく花粉症の同僚。症状の比較、効く薬、対策について話す。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "It is pollen season. The coworker uses a nasal spray and an air purifier at home.",
+        "Japanese people often wear masks and use eye drops for hay fever.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The coworker asks why many Japanese people wear masks.",
+        "Twist 2: The coworker recommends a local honey remedy."
+      ],
+      "successConditions": [
+        {
+          "id": "symptoms",
+          "description": "症状を伝える",
+          "required": true
+        },
+        {
+          "id": "tips",
+          "description": "対策を教え合う",
+          "required": true
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 16,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "対策の情報交換ができたら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "allergy-season-01",
+          "intent": "hay_fever",
+          "sourceText": "花粉症がひどくて。",
+          "targetText": "My hay fever is really bad this year.",
+          "alternatives": [
+            "My allergies are killing me. |"
+          ],
+          "audioText": "My hay fever is really bad this year.",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "allergy-season-02",
+          "intent": "sneezing",
+          "sourceText": "くしゃみと目のかゆみが止まりません。",
+          "targetText": "I can't stop sneezing, and my eyes are itchy.",
+          "alternatives": [
+            "My nose is so stuffy. |"
+          ],
+          "audioText": "I can't stop sneezing, and my eyes are itchy.",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "allergy-season-03",
+          "intent": "what_take",
+          "sourceText": "何か効く薬ある？",
+          "targetText": "Have you found anything that works?",
+          "alternatives": [
+            "What do you take? |"
+          ],
+          "audioText": "Have you found anything that works?",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "allergy-season-04",
+          "intent": "masks_japan",
+          "sourceText": "日本では花粉対策でマスクをする人が多いです。",
+          "targetText": "In Japan, many people wear masks to block pollen.",
+          "alternatives": [
+            "It really helps. |"
+          ],
+          "audioText": "In Japan, many people wear masks to block pollen.",
+          "tags": [
+            "health",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "allergy-season-social1",
+          "intent": "ask_back",
+          "sourceText": "あなたはどうですか？",
+          "targetText": "How about you?",
+          "alternatives": [
+            "What about you?",
+            "And you?"
+          ],
+          "usageNote": "質問を返すと会話が続きます。",
+          "audioText": "How about you?",
+          "tags": [
+            "health",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "allergy-season-social2",
+          "intent": "react_interest",
+          "sourceText": "へえ、それは面白いですね！",
+          "targetText": "Oh, that's interesting!",
+          "alternatives": [
+            "Really? Tell me more.",
+            "No way!"
+          ],
+          "usageNote": "相づちは感情を込めて短く。",
+          "audioText": "Oh, that's interesting!",
+          "tags": [
+            "health",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "allergy-season-social3",
+          "intent": "buy_time",
+          "sourceText": "ええと、そうですね…",
+          "targetText": "Let me think...",
+          "alternatives": [
+            "Hmm, good question.",
+            "Well..."
+          ],
+          "usageNote": "考える間をつなぐ表現です。沈黙よりずっと自然です。",
+          "audioText": "Let me think...",
+          "tags": [
+            "health",
+            "social"
+          ]
+        }
+      ]
+    }
+  ]
+}

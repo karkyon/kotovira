@@ -1,0 +1,460 @@
+@pack daily-services
+@version 1.0.0
+@title 日常：手続き・窓口・電話サービス
+@desc 銀行口座の開設と送金、郵便局、インターネット障害のサポート電話、電気ガスの開通、部屋の内見と契約交渉、大家への修理依頼、引っ越し業者、役所、図書館、ジム入会、サブスク解約、車の修理、再配達、請求の問い合わせ、予約の電話など。
+@category daily
+@prefix 手続き
+@tags services
+
+## bank-open-account
+title: 銀行で口座を開設する（必要書類・手数料・カード）
+level: intermediate | 7
+role: Bank account representative | polite | 銀行の窓口担当。口座の種類、必要書類、月額手数料と免除条件、デビットカード、オンラインバンキングを説明する。
+goal: 口座の種類を比較して選び、必要書類と手数料の条件を確認し、カードの受け取りやアプリの設定を理解する。
+fact: Checking account: 12 dollars monthly fee, waived with a 1,500 minimum balance or direct deposit. Savings: 0.5 percent interest, 5 dollar fee waived with 300 balance.
+fact: Required: passport, visa or residence permit, proof of address (lease or utility bill), Social Security number or ITIN if available.
+fact: Debit card arrives by mail in 7-10 business days; a temporary card can be printed today.
+twist: The learner does not have proof of address yet; the rep accepts a letter from the employer.
+twist: The rep offers a 200 dollar bonus for setting up direct deposit within 60 days.
+cond: *purpose | 口座開設の目的と状況を伝える
+cond: *compare | 口座の種類を比較する
+cond: *documents | 必要書類を確認・提示する
+cond: *fees | 手数料と免除条件を確認する
+cond: card_app | カードやアプリについて確認する
+end: 口座開設の手続きが進み、カードの受け取り方法を確認したら終了。
+libs: repair
+p: open_account | 口座を開設したいのですが。 | I'd like to open a bank account. | I just moved here and need an account. |
+p: checking_savings | 普通預金と貯蓄口座の違いは何ですか？ | What's the difference between checking and savings? | Which account would you recommend? | checking は日常の決済用口座。
+p: monthly_fee | 月額手数料はかかりますか？ | Is there a monthly fee? | How can I avoid the fee? |
+p: what_documents_bank | 何の書類が必要ですか？ | What documents do I need? | Is my passport enough? |
+p: no_proof_address | 住所の証明がまだありません。 | I don't have proof of address yet. | Would a letter from my employer work? |
+p: direct_deposit | 給与振込にします。 | I'll set up direct deposit. | My salary will be paid into this account. |
+p: debit_card_when | デビットカードはいつ届きますか？ | When will I get my debit card? | Can I get a temporary card today? |
+p: online_banking | アプリの設定を手伝ってもらえますか？ | Could you help me set up the app? | Is online banking free? |
+
+## bank-wire-transfer
+title: 銀行で海外送金をする（手数料・レート・日数）
+level: advanced | 6
+role: Bank teller | neutral | 銀行の窓口係。送金先情報、手数料、為替レート、着金日数、上限を説明する。
+goal: 日本の口座へ送金するために必要な情報を伝え、手数料・レート・着金日数を比較して手続きする。
+fact: International wire fee 45 dollars; the receiving bank may charge 2,500 yen. Rate today: 1 dollar = 149.2 yen (bank rate includes a margin).
+fact: Required: recipient name, bank name, SWIFT code, account number, branch, address, purpose of transfer.
+fact: Arrives in 2-4 business days. Online transfers cost 35 dollars.
+twist: The teller suggests a cheaper online transfer service, but the learner asks about safety.
+twist: The SWIFT code the learner has is wrong; the teller asks to double-check.
+cond: *purpose | 送金の目的と金額を伝える
+cond: *details | 送金先情報を伝える
+cond: *fees_rate | 手数料とレートを確認する
+cond: timing | 着金日数を確認する
+end: 送金の手続きが完了したら終了。
+libs: repair
+p: send_money_japan | 日本の口座に送金したいです。 | I'd like to send money to an account in Japan. | I need to make an international wire transfer. |
+p: amount_send | 2,000ドル送りたいです。 | I want to send two thousand dollars. | How much can I send at once? |
+p: swift_code | SWIFTコードはこれです。 | Here's the SWIFT code. | Let me double-check the code. |
+p: fees_total | 手数料は全部でいくらですか？ | What are the total fees? | Will the receiving bank charge too? |
+p: exchange_rate_bank | レートはいくらですか？ | What rate are you giving today? | Is there a better rate online? |
+p: how_long_arrive | 何日で着きますか？ | How long will it take to arrive? | Will it get there by Friday? |
+p: purpose_family | 家族への仕送りです。 | It's to support my family. | It's for my savings. |
+
+## post-office-package
+title: 郵便局で荷物を送る（サイズ・速さ・保険・税関）
+level: elementary | 5
+role: Post office clerk | neutral | 郵便局員。送り先、中身、重さ、配送の速さと料金、保険、税関の書類を確認する。
+goal: 荷物の送り先と中身を伝え、配送方法を比較して選び、必要な書類を記入して送る。
+fact: Package 3 kg to Japan: Priority Mail International (6-10 days) 92 dollars; Priority Express (3-5 days) 130; First-Class only up to 2 kg.
+fact: Customs form requires contents and value. Lithium batteries cannot be sent. Insurance up to 200 dollars is included with Priority.
+fact: Tracking number on the receipt.
+twist: The box is not taped properly; the clerk asks to retape it (tape sold for 3 dollars).
+twist: The learner wants to send a phone with a battery; the clerk says it is not allowed.
+cond: *destination | 送り先と中身を伝える
+cond: *choose_service | 配送方法を選ぶ
+cond: *customs | 税関書類に対応する
+cond: tracking | 追跡番号や保険を確認する
+end: 荷物の発送が完了したら終了。
+libs: repair, pay
+p: mail_package | この荷物を日本に送りたいです。 | I'd like to mail this package to Japan. | I need to send this overseas. |
+p: whats_inside_post | 中身は本と服です。 | It's books and clothes. | Just some gifts. |
+p: cheapest_way | 一番安い方法は何ですか？ | What's the cheapest way to send it? | How long does Priority take? |
+p: fill_form | この用紙はどう書けばいいですか？ | How should I fill out this form? | Do I need to list every item? |
+p: buy_stamps | 切手も10枚ください。 | I'd also like ten stamps, please. | Do you sell envelopes? |
+p: tracking_post | 追跡はできますか？ | Does it come with tracking? | Is it insured? |
+
+## internet-outage-support
+title: インターネットが繋がらず、プロバイダのサポートに電話する
+level: intermediate | 7
+role: Internet provider tech support | polite | 技術サポート担当。本人確認後、ルーターの状態を聞き、再起動などの手順を順に指示し、直らなければ技術者の訪問を手配する。
+goal: 症状を説明し、指示に従って確認を行い、直らない場合は訪問修理の日時を決め、料金の扱いを確認する。
+fact: Account under Arima at 22 Elm Street. The router's light is blinking orange; the internet has been down since this morning.
+fact: Troubleshooting: unplug the router for 30 seconds, check cables, check the light color. A local outage may be affecting the area.
+fact: A technician visit is free if the problem is on the provider's side; next slots: tomorrow 8-12 or Friday 1-5. Credits for outages over 24 hours.
+twist: There is a known outage in the area; estimated fix in 4 hours.
+twist: The rep asks the learner to read the serial number on the back of the router.
+cond: *account | 本人確認に答える
+cond: *symptoms | 症状を説明する
+cond: *troubleshoot | 指示に従って確認し結果を伝える
+cond: visit | 訪問修理の日時を決める
+cond: credit | 料金の減額などを求める
+end: 原因が分かるか、修理の予定が決まったら終了。
+libs: repair, phone
+p: internet_down | 今朝からインターネットが繋がりません。 | My internet has been down since this morning. | I can't connect to the internet. |
+p: light_orange | ルーターのランプがオレンジ色に点滅しています。 | The light on the router is blinking orange. | All the lights are off. |
+p: already_restarted | もう再起動してみました。 | I've already restarted it. | I unplugged it and plugged it back in. |
+p: done_step | 今やりました。まだ繋がりません。 | OK, I did that. It's still not working. | Now it's green. |
+p: serial_number | シリアル番号を読み上げます。 | Let me read you the serial number. | Where do I find the serial number? |
+p: technician | 技術者に来てもらえますか？ | Could you send a technician? | When's the earliest appointment? |
+p: credit_bill | 使えなかった分は返金されますか？ | Will I get a credit for the downtime? | I work from home, so this is a big problem. |
+
+## utilities-setup
+title: 電気・ガスの開通を電話で申し込む
+level: intermediate | 5
+role: Utility company customer service | polite | 電力・ガス会社の担当者。住所、開始日、本人確認、デポジット、支払い方法を確認する。
+goal: 新居の住所と開始日を伝えてサービスを申し込み、デポジットや支払い方法を確認する。
+fact: Start service fee 25 dollars. New customers without credit history pay a 150 dollar deposit, refunded after 12 months of on-time payments.
+fact: Service can start the next business day if requested before 5 p.m. Autopay gives a 2 dollar monthly discount.
+twist: The previous tenant has not closed their account; the start date may be delayed.
+twist: The learner can avoid the deposit by providing a letter of credit from a previous utility.
+cond: *address_date | 住所と開始日を伝える
+cond: *identity | 本人確認に答える
+cond: *deposit | デポジットについて確認する
+cond: payment | 支払い方法を決める
+end: 開通日と支払い方法が決まったら終了。
+libs: repair, phone
+p: start_service | 新しい住所で電気の使用を開始したいです。 | I'd like to start electricity service at my new address. | I'm moving in next week. |
+p: start_date | 3月1日から使いたいです。 | I'd like it to start on March 1st. | Can it start tomorrow? |
+p: why_deposit | なぜデポジットが必要なんですか？ | Why do I need to pay a deposit? | Is there any way to avoid it? |
+p: no_credit_history | この国でのクレジット履歴がありません。 | I don't have a credit history here. | I just moved from Japan. |
+p: autopay | 自動引き落としにします。 | I'll sign up for autopay. | Can I pay online? |
+
+## apartment-viewing
+title: アパートの内見で条件を質問する
+level: intermediate | 7
+role: Leasing agent | polite | 不動産の賃貸担当。部屋を案内し、家賃、光熱費、契約期間、ペット、駐車場、入居審査を説明する。
+goal: 内見で部屋の状態を確認し、家賃に含まれるもの、契約条件、入居までの手続きを質問する。
+fact: 1-bedroom, 2nd floor, 1,850 dollars a month, water and trash included; electricity and internet are separate.
+fact: Lease 12 months; security deposit equal to one month; application fee 50. Pets: cats allowed (300 deposit), no dogs.
+fact: Laundry in the basement; one parking spot 100 dollars a month. Available from the 1st of next month.
+twist: Another applicant is interested; the agent says applying today is a good idea.
+twist: The learner notices water damage on the ceiling and asks about it.
+cond: *rent_included | 家賃と含まれるものを確認する
+cond: *lease_terms | 契約期間や敷金を確認する
+cond: *inspect | 部屋の状態を確認・質問する
+cond: rules | ペットや駐車場などのルールを確認する
+cond: next_step | 申し込み手続きを確認する
+end: 条件を理解し、申し込むかどうか決めたら終了。
+libs: repair
+p: rent_include | 家賃には何が含まれていますか？ | What's included in the rent? | Are utilities included? |
+p: lease_length | 契約期間はどのくらいですか？ | How long is the lease? | Is a six-month lease possible? |
+p: deposit_apartment | 敷金はいくらですか？ | How much is the security deposit? | Is it refundable? |
+p: water_stain | 天井のシミは何ですか？ | What's this stain on the ceiling? | Has there been a leak? |
+p: pets_allowed | 猫を飼っても大丈夫ですか？ | Are cats allowed? | Is there a pet fee? |
+p: quiet_building | 静かな建物ですか？ | Is the building quiet? | What are the neighbors like? |
+p: how_apply | 申し込むには何が必要ですか？ | What do I need to apply? | How long does approval take? |
+
+## lease-negotiation
+title: 家賃や契約条件を交渉する
+level: advanced | 6
+role: Landlord | neutral | 個人の大家。条件にはある程度柔軟だが、安定して家賃を払える入居者かを気にしている。
+goal: 家賃の値下げ、契約期間、入居日、修理などの条件を根拠を示して交渉し、合意する。
+fact: Asking rent 1,850. The unit has been empty for 6 weeks. Similar units nearby rent for 1,750.
+fact: The landlord prefers an 18-month lease and can lower rent to 1,775 for that, or include a parking spot.
+fact: The learner has a stable job and can pay 2 months upfront.
+twist: The landlord asks for a guarantor because the learner has no local credit history.
+twist: The landlord agrees to repaint the bedroom before move-in.
+cond: *ask_discount | 値下げを交渉する
+cond: *reason | 根拠を示す
+cond: *offer | 条件を提案する
+cond: *agree | 合意する
+end: 家賃や条件に合意したら終了。
+libs: repair
+p: flexible_rent | 家賃は交渉の余地がありますか？ | Is there any flexibility on the rent? | Would you consider a lower rent? |
+p: similar_units | 近くの似た部屋は1,750ドルでした。 | Similar apartments nearby are about 1,750. | I've seen a few places around here. |
+p: longer_lease | 18か月契約なら下げてもらえますか？ | Would you lower it if I signed an 18-month lease? | I'm happy to stay longer. |
+p: pay_upfront | 2か月分前払いできます。 | I can pay two months upfront. | I have a stable job. |
+p: guarantor | 保証人の代わりになるものはありますか？ | Is there an alternative to a guarantor? | Could I pay a larger deposit instead? |
+p: repaint | 入居前に塗り直してもらえますか？ | Could the bedroom be repainted before I move in? | Could you fix the window first? |
+p: deal_lease | それなら契約します。 | If you can do that, I'll sign. | That sounds fair. |
+
+## landlord-repair-request
+title: 大家・管理会社に修理を依頼する
+level: intermediate | 5
+role: Property manager | polite | 管理会社の担当者。故障の内容、いつから、緊急性を聞き、業者の訪問日時と立ち入りの許可を確認する。
+goal: 故障の内容と状況を説明し、修理業者の訪問日時と立ち会いについて決める。
+fact: The heater stopped working (it is 2 degrees outside), or the kitchen sink is leaking under the cabinet, or the fridge is not cooling.
+fact: Emergency repairs (no heat, major leaks) within 24 hours; others within 3-5 days. The maintenance worker can enter with permission if the tenant is not home.
+twist: The manager offers a space heater until the repair.
+twist: The manager asks the learner to send photos and a video.
+cond: *describe | 故障の内容を説明する
+cond: *since_when | いつからか伝える
+cond: *urgency | 緊急性を伝える
+cond: access | 訪問日時と立ち入りについて決める
+end: 修理の日時が決まったら終了。
+libs: repair, phone
+p: heater_broken | 暖房が動かなくなりました。 | The heater stopped working. | There's no heat in my apartment. |
+p: sink_leaking | キッチンのシンクの下から水が漏れています。 | The kitchen sink is leaking under the cabinet. | There's water on the floor. |
+p: since_yesterday | 昨日の夜からです。 | It started last night. | It's been like this for two days. |
+p: very_cold | とても寒くて困っています。 | It's really cold, so it's urgent. | I have a small child at home. |
+p: send_photos | 写真を送りましょうか？ | Should I send you some photos? | I can send a video. |
+p: let_them_in | 不在の時に入ってもらっても大丈夫です。 | It's OK if they come in while I'm out. | I'd prefer to be home. |
+
+## moving-company
+title: 引っ越し業者に見積もりを依頼する
+level: intermediate | 6
+role: Moving company estimator | polite | 引っ越し業者の見積もり担当。荷物の量、建物の条件、日程、梱包サービス、保険を確認して見積もる。
+goal: 引っ越しの日程と荷物の量、建物の条件を伝えて見積もりを取り、サービス内容と保険を比較する。
+fact: Move from a 1-bedroom apartment (3rd floor, no elevator) to a house 15 km away. Estimate: 3 movers, 5 hours at 150 dollars per hour.
+fact: Packing service +300; boxes 3 dollars each. Basic insurance covers 60 cents per pound; full value protection costs 120.
+fact: Weekend and end-of-month dates cost 15 percent more.
+twist: The learner has a piano; it requires a specialist (250 extra).
+twist: The only available date at the end of the month is the 31st, at a premium.
+cond: *date_size | 日程と荷物の量を伝える
+cond: *access | 建物の条件を伝える
+cond: *estimate | 見積もりと内訳を確認する
+cond: options | 梱包や保険について判断する
+end: 見積もり内容を理解して予約するか判断したら終了。
+libs: repair, pay
+p: moving_quote | 引っ越しの見積もりをお願いしたいです。 | I'd like to get a quote for a move. | How much would it cost to move a one-bedroom? |
+p: third_floor | エレベーターのない3階からです。 | It's from a third-floor apartment with no elevator. | There's parking right outside. |
+p: piano | ピアノがあります。 | I have a piano. | There's a big bookcase too. |
+p: packing_service | 梱包もお願いできますか？ | Do you offer packing services? | Can I pack myself to save money? |
+p: whats_insured | 壊れたら補償されますか？ | What happens if something gets damaged? | What does the insurance cover? |
+p: cheaper_day | 安くなる日はありますか？ | Which days are cheaper? | Is a weekday cheaper? |
+
+## city-hall-registration
+title: 役所で住民登録や書類の手続きをする
+level: intermediate | 6
+role: City hall clerk | formal | 役所の窓口係。必要書類、記入方法、番号札、処理日数、手数料を説明する。
+goal: 必要な手続きと書類を確認し、記入の分からない箇所を質問して手続きを完了する。
+fact: The learner needs to register their address (or apply for a residence certificate, or a parking permit). Required: passport, residence card, lease agreement.
+fact: Processing takes 5-7 business days; a temporary receipt is issued. Fee: 12 dollars for the certificate.
+fact: Take a number and wait; the wait is about 40 minutes.
+twist: The learner forgot the lease agreement; the clerk asks to come back or email a copy.
+twist: The clerk points out a mistake in the form (date format).
+cond: *purpose | 手続きの目的を伝える
+cond: *documents | 必要書類を確認する
+cond: *form_help | 記入方法を質問する
+cond: timeline | 処理日数や受け取り方法を確認する
+end: 手続きが完了するか、次回の手順が分かったら終了。
+libs: repair
+p: register_address | 住所の登録をしたいのですが。 | I'd like to register my address. | I need to apply for a residence certificate. |
+p: right_window | ここの窓口で合っていますか？ | Is this the right window? | Where should I go for this? |
+p: how_fill | この欄には何を書けばいいですか？ | What should I write in this box? | Do I put my family name first? |
+p: forgot_document | 賃貸契約書を忘れてしまいました。 | I forgot to bring my lease. | Can I email it to you? |
+p: date_format | 日付は月、日、年の順ですか？ | Is the date month, day, year? | Sorry, let me correct that. |
+p: when_ready_cert | いつ受け取れますか？ | When will it be ready? | Will it be mailed to me? |
+
+## library-card
+title: 図書館で利用カードを作り、本やサービスについて聞く
+level: beginner | 4
+role: Librarian | polite | 図書館司書。カードの作り方、貸出冊数と期間、予約、電子書籍、英会話サークルを案内する。
+goal: 図書館カードを作り、貸出のルールや便利なサービスを確認する。
+fact: Card is free for residents with photo ID and proof of address. Borrow up to 30 items for 3 weeks; renew twice online.
+fact: E-books and audiobooks are available on an app. Free English conversation group on Wednesdays at 6 p.m.
+twist: The learner does not have proof of address; the librarian gives a temporary card with a 2-item limit.
+twist: The librarian recommends easy readers for English learners.
+cond: *get_card | カードを作る
+cond: *rules | 貸出のルールを確認する
+cond: services | 電子書籍やイベントについて聞く
+end: カードを作ってルールを理解したら終了。
+libs: repair
+p: library_card | 図書館カードを作りたいです。 | I'd like to get a library card. | How do I sign up for a card? |
+p: how_many_books | 何冊まで借りられますか？ | How many books can I borrow? | How long can I keep them? |
+p: renew | 延長できますか？ | Can I renew them online? | What if I return them late? |
+p: ebooks | 電子書籍もありますか？ | Do you have e-books? | Is there an app? |
+p: conversation_group | 英会話の集まりはありますか？ | Is there an English conversation group? | Do you have events for learners? |
+
+## gym-membership
+title: ジムに入会する（料金・契約・解約条件）
+level: intermediate | 5
+role: Gym membership consultant | casual | ジムの入会担当。プランを比較し、入会金や長期契約を勧め、解約条件は聞かれると説明する。
+goal: プランと料金を比較し、契約期間や解約条件を確認して、自分に合う形で入会する。
+fact: Month-to-month 59 dollars with 99 joining fee; 12-month contract 45 per month with no joining fee. Cancellation of a contract costs 150 or 30 days' notice for month-to-month.
+fact: Classes included; personal training 70 per session. Free 3-day pass available.
+twist: The consultant offers to waive the joining fee if the learner signs today.
+twist: The learner asks to freeze the membership while traveling; it costs 10 per month.
+cond: *compare | プランを比較する
+cond: *cancel_terms | 解約条件を確認する
+cond: *decide | 入会を決めるか、体験を選ぶ
+cond: extras | クラスや休会について確認する
+end: 入会方法が決まったら終了。
+libs: repair, pay
+p: membership_options | どんなプランがありますか？ | What membership options do you have? | How much is a monthly membership? |
+p: joining_fee | 入会金はかかりますか？ | Is there a joining fee? | Can you waive the fee? |
+p: how_cancel | 解約するにはどうすればいいですか？ | How do I cancel if I need to? | Is there a cancellation fee? |
+p: freeze | 旅行中は休会できますか？ | Can I freeze my membership while I travel? | Is there a pause option? |
+p: free_trial | 無料体験はありますか？ | Do you have a free trial? | Can I try it first? |
+
+## cancel-subscription
+title: サブスクリプションの解約を電話でする（引き止めに対応）
+level: advanced | 5
+role: Retention specialist | polite | 解約を引き止める担当者。割引や一時停止を何度か提案してくる。最終的には解約に応じる。
+goal: 解約の意思をはっきり伝え、引き止めの提案を丁寧に断り、解約日と最終請求を確認する。
+fact: Streaming and magazine bundle, 24.99 per month, renews on the 15th. The learner wants to cancel today.
+fact: Offers: 3 months at half price, or pausing for up to 3 months. Cancellation takes effect at the end of the billing cycle.
+twist: The specialist offers a better deal (free for 2 months).
+twist: The specialist says cancellation must be done online; the learner insists on doing it now.
+cond: *state_intent | 解約の意思を伝える
+cond: *decline_offers | 引き止めを丁寧に断る
+cond: *confirm | 解約日と最終請求を確認する
+cond: confirmation_email | 解約の確認メールを求める
+end: 解約が確定し、確認方法が分かったら終了。
+libs: repair, phone
+p: cancel_sub | サブスクリプションを解約したいです。 | I'd like to cancel my subscription. | I'm calling to cancel. |
+p: not_using | もうあまり使っていないので。 | I'm not using it much anymore. | I need to cut back on expenses. |
+p: no_thanks_offer | ありがたいですが、解約でお願いします。 | I appreciate the offer, but I'd still like to cancel. | Thanks, but my mind is made up. | my mind is made up は「決心している」。
+p: cancel_today | 今日手続きできますか？ | Can you process it today? | I'd rather do it now on the phone. |
+p: final_charge | 最後の請求はいつですか？ | When's the last charge? | Will I be charged again? |
+p: email_confirm | 確認メールを送ってもらえますか？ | Could you send me a confirmation email? | Can I get a confirmation number? |
+
+## car-repair-shop
+title: 自動車修理工場で故障を説明し、見積もりを確認する
+level: intermediate | 6
+role: Auto mechanic | casual | 修理工場の整備士。症状を聞き、点検して原因と修理内容、見積もり、日数を説明する。
+goal: 車の症状を説明し、修理の内容と見積もりを確認して、修理するかどうか決める。
+fact: Symptoms: a squeaking noise when braking, and the check engine light is on.
+fact: Diagnosis: worn brake pads (front) 280 dollars, and a loose gas cap (free fix). Rotors may need replacing (+220).
+fact: Ready by 5 p.m. today if approved now. A loaner car is not available; a shuttle can take the learner home.
+twist: The mechanic recommends an oil change too (60 dollars).
+twist: The parts will take 2 days to arrive.
+cond: *symptoms | 症状を説明する
+cond: *estimate | 見積もりを確認する
+cond: *approve | 修理内容を承認・調整する
+cond: pickup | 仕上がり時間と帰り方を確認する
+end: 修理内容と受け取り時間が決まったら終了。
+libs: repair, pay
+p: noise_braking | ブレーキをかけるとキーキー音がします。 | It makes a squeaking noise when I brake. | There's a strange noise from the front. |
+p: engine_light | エンジン警告灯がついています。 | The check engine light is on. | A warning light came on yesterday. |
+p: estimate_repair | 見積もりをもらえますか？ | Could you give me an estimate? | How much will it cost? |
+p: necessary | それは今すぐ必要ですか？ | Is that really necessary right now? | Can it wait until next month? |
+p: only_brakes | ブレーキだけお願いします。 | Just the brakes for now, please. | Go ahead with that. |
+p: when_ready_car | 何時に取りに来られますか？ | When can I pick it up? | Could you call me when it's done? |
+
+## package-redelivery
+title: 不在票を見て再配達を依頼する
+level: elementary | 4
+role: Delivery company customer service | polite | 配送会社の担当者。追跡番号、住所、再配達の日時、置き配や営業所での受け取りを案内する。
+goal: 不在票の番号を伝えて再配達の日時を決めるか、別の受け取り方法を選ぶ。
+fact: Tracking number 1Z 98A 230 4471. A signature is required. Redelivery possible tomorrow 9-12 or 2-6.
+fact: Alternatively pick up at the local depot (open until 7 p.m.) with ID, or authorize release without signature.
+twist: The package requires an adult signature (alcohol), so it cannot be left at the door.
+twist: The agent suggests delivering to a nearby store pickup point.
+cond: *tracking | 追跡番号を伝える
+cond: *option | 受け取り方法を選ぶ
+cond: *time | 日時を決める
+end: 受け取りの方法と日時が決まったら終了。
+libs: repair, phone
+p: missed_delivery | 不在票が入っていました。 | I missed a delivery and got a notice. | I wasn't home when you came. |
+p: tracking_number | 追跡番号は1Z98Aの2304471です。 | The tracking number is 1Z 98A 230 4471. | Let me read the number. |
+p: redeliver | 明日の午前に再配達をお願いします。 | Could you redeliver it tomorrow morning? | Between nine and twelve, please. |
+p: leave_door | 玄関に置いてもらえますか？ | Can you leave it at the door? | No signature needed. |
+p: pick_up_depot | 営業所に取りに行けますか？ | Can I pick it up at the depot? | What do I need to bring? |
+
+## billing-complaint
+title: 請求額に誤りがあり、問い合わせる
+level: advanced | 6
+role: Billing department representative | polite | 請求担当。明細を確認し、誤請求の理由を調べて調整し、返金方法を説明する。
+goal: 請求額のどこがおかしいかを具体的に伝え、理由を確認して訂正・返金を求める。
+fact: The learner's phone bill is 142 dollars instead of the usual 65. It includes international roaming charges of 60 and a late fee of 17.
+fact: The learner had bought a travel pass that should have covered roaming; the payment was on time but posted a day late due to a bank holiday.
+fact: The rep can apply credits; refunds appear on the next bill.
+twist: The rep removes the late fee but says the roaming charge is valid because the pass expired.
+twist: The rep offers a one-time courtesy credit of 30 dollars.
+cond: *point_out | おかしな請求を具体的に伝える
+cond: *evidence | 根拠を示す
+cond: *request | 訂正や返金を求める
+cond: *resolution | 解決方法に合意する
+end: 請求の調整内容に合意したら終了。
+libs: repair, phone
+p: bill_higher | 今月の請求がいつもよりずっと高いです。 | My bill is much higher than usual this month. | I think I've been overcharged. |
+p: roaming_charge | ローミング料金は旅行パスに含まれているはずです。 | The roaming charges should be covered by my travel pass. | I bought a travel pass before my trip. |
+p: paid_on_time | 支払いは期限内にしました。 | I paid on time. | The payment was made on the 14th. |
+p: remove_fee | 延滞料を取り消してもらえますか？ | Could you remove the late fee? | Could you reverse that charge? |
+p: courtesy_credit | 調整していただけるとありがたいです。 | I'd appreciate it if you could adjust the bill. | Is there anything you can do? |
+p: when_refund | いつ反映されますか？ | When will the credit appear? | Will it be on my next bill? |
+
+## make-appointment-phone
+title: 電話で予約を取る・変更する（歯医者・美容院など）
+level: elementary | 4
+role: Receptionist | polite | 医院やサロンの受付。空き日時を提案し、名前と連絡先を聞き、キャンセル規定を伝える。
+goal: 電話で希望の日時を伝えて予約し、都合が悪くなった予約の変更もする。
+fact: Openings: Tuesday 10:30, Wednesday 4:15, Friday 9:00. Cancellation within 24 hours costs 25 dollars.
+fact: New patients/clients should arrive 10 minutes early.
+twist: The learner needs to reschedule an existing appointment.
+twist: Only early morning slots are open; the learner asks to be put on a cancellation list.
+cond: *request | 予約したい内容を伝える
+cond: *choose_time | 日時を決める
+cond: *details | 名前と連絡先を伝える
+cond: reschedule | 変更やキャンセル待ちを依頼する
+end: 予約の日時が確定したら終了。
+libs: repair, phone
+p: make_appointment | 予約を取りたいのですが。 | I'd like to make an appointment. | Do you have any openings this week? |
+p: after_work | 仕事の後の時間は空いていますか？ | Do you have anything after five? | Is there anything in the evening? |
+p: works_for_me | 水曜の4時15分で大丈夫です。 | Wednesday at 4:15 works for me. | I'll take Friday at nine. |
+p: reschedule_appt | 予約を変更したいです。 | I need to reschedule my appointment. | Something came up. |
+p: cancellation_list | キャンセルが出たら連絡もらえますか？ | Could you put me on the cancellation list? | Please call me if something opens up. |
+
+## insurance-call
+title: 保険会社に電話して補償内容を確認する
+level: advanced | 6
+role: Insurance customer service | polite | 保険会社の担当者。契約内容、補償範囲、免責金額、請求方法を説明する。
+goal: 自分の契約で補償されるか確認し、自己負担額と請求の手順を理解する。
+fact: Renter's insurance policy: covers theft and water damage to belongings up to 20,000 dollars, deductible 500. Does not cover flooding from outside.
+fact: The learner's laptop (1,400 dollars) was damaged when a pipe burst in the upstairs apartment.
+fact: Claims need photos, receipts or proof of value, and the landlord's repair report. Payment in 2-3 weeks.
+twist: The agent says the upstairs neighbor's insurance may pay instead.
+twist: The learner does not have the receipt; the agent accepts a bank statement.
+cond: *explain | 何が起きたかを説明する
+cond: *coverage | 補償されるか確認する
+cond: *deductible | 自己負担額を確認する
+cond: process | 請求の手順を確認する
+end: 請求の手順と自己負担を理解したら終了。
+libs: repair, phone
+p: water_damage | 上の階の水漏れでノートパソコンが壊れました。 | My laptop was damaged by a leak from the apartment upstairs. | A pipe burst upstairs. |
+p: covered_policy | 私の保険で補償されますか？ | Is this covered by my policy? | Am I covered for water damage? |
+p: deductible_how | 自己負担額はいくらですか？ | What's my deductible? | How much would I have to pay? |
+p: proof_value | レシートがない場合は？ | What if I don't have the receipt? | Would a bank statement work? |
+p: claim_steps | 請求の手順を教えてください。 | Could you walk me through the claim process? | What should I do first? | walk me through は「順を追って説明する」。
+
+## tax-office-question
+title: 税務署・税理士に年末の手続きを相談する
+level: advanced | 6
+role: Tax advisor | neutral | 税理士事務所の担当者。居住状況、収入の種類、必要書類、期限を確認し、専門用語をかみ砕いて説明する。
+goal: 自分の状況を説明して税金の申告が必要か確認し、必要書類と期限、費用を理解する。
+fact: The learner moved to the U.S. in March, works for a local company, and has a small savings account in Japan.
+fact: Filing deadline April 15. Documents: W-2 from the employer, 1099 forms for interest, passport and visa. Foreign bank accounts over 10,000 dollars must be reported.
+fact: Fee for a basic return: 250 dollars. The advisor may ask about the tax treaty between the U.S. and Japan.
+twist: The advisor asks if the learner has any income in Japan this year.
+twist: The advisor says an extension is possible but taxes owed are still due by April 15.
+cond: *situation | 自分の状況を説明する
+cond: *requirements | 申告が必要か・必要書類を確認する
+cond: *deadline | 期限を確認する
+cond: clarify_terms | 分からない用語を確認する
+end: 必要書類と期限を理解したら終了。
+libs: repair
+p: need_to_file | 私は確定申告が必要ですか？ | Do I need to file a tax return? | I'm not sure what I need to do. |
+p: moved_in_march | 3月にアメリカに引っ越してきました。 | I moved to the U.S. in March. | This is my first year here. |
+p: japan_account | 日本に銀行口座があります。 | I have a bank account in Japan. | It has about ten thousand dollars. |
+p: what_mean_term | 「W-2」とは何ですか？ | What's a W-2? | Sorry, what does that mean? |
+p: deadline_tax | 期限はいつですか？ | When's the deadline? | Can I get an extension? |
+p: fee_tax | 依頼するといくらかかりますか？ | How much would you charge? | What's included in the fee? |
+
+## dmv-license
+title: 運転免許の切り替え手続きをする
+level: intermediate | 6
+role: DMV clerk | formal | 運転免許センターの係員。事務的に、必要書類、筆記・実技試験、写真、手数料を説明する。
+goal: 免許の切り替えに必要な書類と試験を確認し、手続きを進める。
+fact: Japanese license holders must pass a written test (36 questions, 83 percent to pass) and a road test in this state. Fee 39 dollars.
+fact: Required: passport, visa, proof of address (2 documents), Social Security card or letter of ineligibility.
+fact: Road tests are booked 3-4 weeks out. A temporary paper license is valid for 60 days.
+twist: The learner has only one proof of address; the clerk says a bank statement can be the second.
+twist: The written test is available in Japanese.
+cond: *purpose | 目的を伝える
+cond: *documents | 必要書類を確認する
+cond: *tests | 試験について確認する
+cond: booking | 試験の予約や手数料を確認する
+end: 手続きの流れと次にやることが分かったら終了。
+libs: repair, pay
+p: transfer_license | 日本の免許を切り替えたいです。 | I'd like to transfer my Japanese driver's license. | I have a license from Japan. |
+p: need_test | 試験を受ける必要がありますか？ | Do I need to take a test? | Is there a road test? |
+p: japanese_test | 筆記試験は日本語でも受けられますか？ | Is the written test available in Japanese? | Can I take it in Japanese? |
+p: two_proofs | 住所の証明は2つ必要ですか？ | Do I need two proofs of address? | Would a bank statement count? |
+p: book_road_test | 実技試験の予約をしたいです。 | I'd like to book a road test. | When's the next available date? |

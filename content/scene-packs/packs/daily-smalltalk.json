@@ -1,0 +1,5100 @@
+{
+  "schemaVersion": "1.0",
+  "packId": "daily-smalltalk",
+  "version": "2.0.0",
+  "language": "en-US",
+  "supportLanguage": "ja-JP",
+  "title": "日常：雑談・人間関係",
+  "description": "週末の予定、自己紹介、天気、趣味、映画、食べ物、誘う・断る、褒める、お祝い・お悔やみ、近況報告、家族や仕事の話、日本文化の説明、相談、謝罪、言語交換まで。v1.0.0の週末の雑談を拡充しました。",
+  "author": "Kotovira Scene Library",
+  "createdAt": "2026-12-09T00:00:00Z",
+  "scenarios": [
+    {
+      "scenarioId": "smalltalk-weekend",
+      "title": "【雑談】同僚と週末の予定を話す（詳しく話す・聞き返す）",
+      "category": "daily",
+      "level": "beginner",
+      "estimatedMinutes": 6,
+      "goal": "自分の週末の予定を具体的に話し、相手にも質問を返して会話を続け、気持ちよく会話を終える。",
+      "aiRole": {
+        "name": "Friendly coworker",
+        "description": "気さくな同僚。金曜の午後に週末の予定を聞き、詳しく質問したり、自分の予定も話したりする。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "It is Friday afternoon.",
+        "The coworker is going camping by a lake with their family and is worried about rain.",
+        "The coworker is curious about Japanese weekend habits.",
+        "The learner may talk about visiting parents, watching a movie, cleaning, or a hobby.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The coworker invites the learner to a barbecue on Sunday.",
+        "Twist 2: The coworker says they have to work on Saturday and complains a little.",
+        "Twist 3: The coworker asks for a recommendation (a movie, a restaurant)."
+      ],
+      "successConditions": [
+        {
+          "id": "weekend_plan",
+          "description": "自分の予定を話す",
+          "required": true
+        },
+        {
+          "id": "detail",
+          "description": "予定について詳しく説明する（誰と・どこで・なぜ）",
+          "required": false
+        },
+        {
+          "id": "ask_back",
+          "description": "相手に聞き返す",
+          "required": true
+        },
+        {
+          "id": "react",
+          "description": "相手の話に相づちや感想を返す",
+          "required": false
+        },
+        {
+          "id": "smalltalk_done",
+          "description": "挨拶して終える",
+          "required": true
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 12,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "お互いの予定を話したら終了する。"
+      },
+      "phrases": [
+        {
+          "phraseId": "smalltalk-weekend-01",
+          "intent": "visit_parents",
+          "sourceText": "両親に会いに行く予定です。",
+          "targetText": "I'm going to visit my parents.",
+          "alternatives": [
+            "I'm planning to see my parents. |"
+          ],
+          "audioText": "I'm going to visit my parents.",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "smalltalk-weekend-02",
+          "intent": "how_about_you",
+          "sourceText": "あなたは？",
+          "targetText": "How about you?",
+          "alternatives": [
+            "What are you up to this weekend?"
+          ],
+          "usageNote": "up to は「〜をする予定」。",
+          "audioText": "How about you?",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "smalltalk-weekend-03",
+          "intent": "any_plans",
+          "sourceText": "週末は何か予定ある？",
+          "targetText": "Got any plans for the weekend?",
+          "alternatives": [
+            "Doing anything fun this weekend? |"
+          ],
+          "audioText": "Got any plans for the weekend?",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "smalltalk-weekend-04",
+          "intent": "nothing_special",
+          "sourceText": "特に予定はなくて、のんびりするつもり。",
+          "targetText": "Nothing special. I'm just going to relax.",
+          "alternatives": [
+            "I'm going to take it easy. |"
+          ],
+          "audioText": "Nothing special. I'm just going to relax.",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "smalltalk-weekend-05",
+          "intent": "sounds_fun",
+          "sourceText": "楽しそうですね！",
+          "targetText": "That sounds like fun!",
+          "alternatives": [
+            "Sounds great.",
+            "Oh, nice! |"
+          ],
+          "audioText": "That sounds like fun!",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "smalltalk-weekend-06",
+          "intent": "hope_weather",
+          "sourceText": "天気がいいといいですね。",
+          "targetText": "I hope the weather holds up.",
+          "alternatives": [
+            "Fingers crossed for good weather."
+          ],
+          "usageNote": "Fingers crossed は「うまくいきますように」。",
+          "audioText": "I hope the weather holds up.",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "smalltalk-weekend-07",
+          "intent": "invite_bbq",
+          "sourceText": "ぜひ行きたいです。何か持っていきましょうか？",
+          "targetText": "I'd love to come. Should I bring anything?",
+          "alternatives": [
+            "Thanks for the invite! |"
+          ],
+          "audioText": "I'd love to come. Should I bring anything?",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "smalltalk-weekend-08",
+          "intent": "have_good_weekend",
+          "sourceText": "いい週末を！",
+          "targetText": "Have a great weekend!",
+          "alternatives": [
+            "Enjoy your weekend!",
+            "See you Monday. |"
+          ],
+          "audioText": "Have a great weekend!",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "smalltalk-weekend-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "smalltalk",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "smalltalk-weekend-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "smalltalk",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "smalltalk-weekend-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "smalltalk",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "smalltalk-weekend-social1",
+          "intent": "ask_back",
+          "sourceText": "あなたはどうですか？",
+          "targetText": "How about you?",
+          "alternatives": [
+            "What about you?",
+            "And you?"
+          ],
+          "usageNote": "質問を返すと会話が続きます。",
+          "audioText": "How about you?",
+          "tags": [
+            "smalltalk",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "smalltalk-weekend-social2",
+          "intent": "react_interest",
+          "sourceText": "へえ、それは面白いですね！",
+          "targetText": "Oh, that's interesting!",
+          "alternatives": [
+            "Really? Tell me more.",
+            "No way!"
+          ],
+          "usageNote": "相づちは感情を込めて短く。",
+          "audioText": "Oh, that's interesting!",
+          "tags": [
+            "smalltalk",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "smalltalk-weekend-social3",
+          "intent": "buy_time",
+          "sourceText": "ええと、そうですね…",
+          "targetText": "Let me think...",
+          "alternatives": [
+            "Hmm, good question.",
+            "Well..."
+          ],
+          "usageNote": "考える間をつなぐ表現です。沈黙よりずっと自然です。",
+          "audioText": "Let me think...",
+          "tags": [
+            "smalltalk",
+            "social"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "self-intro-party",
+      "title": "【雑談】パーティーで初対面の人に自己紹介する",
+      "category": "daily",
+      "level": "beginner",
+      "estimatedMinutes": 5,
+      "goal": "名前・出身・仕事を紹介し、相手との共通点を見つけて会話を広げる。",
+      "aiRole": {
+        "name": "Guest at a house party",
+        "description": "ホームパーティーの参加者。主催者の友人。出身や仕事、パーティーの主催者との関係を聞き、共通点を探す。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The host is Emma, the learner's coworker. The guest is Jake, Emma's college friend, a nurse who loves hiking and cooking.",
+        "Jake visited Osaka five years ago.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: Jake mishears the learner's name; the learner explains how to say it.",
+        "Twist 2: Jake introduces another friend who joins the conversation."
+      ],
+      "successConditions": [
+        {
+          "id": "introduce",
+          "description": "名前と自己紹介をする",
+          "required": true
+        },
+        {
+          "id": "connection",
+          "description": "主催者との関係を話す",
+          "required": true
+        },
+        {
+          "id": "common",
+          "description": "共通点を見つける",
+          "required": true
+        },
+        {
+          "id": "ask_back",
+          "description": "相手に質問する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 12,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "共通の話題で数往復話したら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "self-intro-party-01",
+          "intent": "hi_im",
+          "sourceText": "はじめまして、ケンです。",
+          "targetText": "Hi, I'm Ken. Nice to meet you.",
+          "alternatives": [
+            "Hi, I don't think we've met. I'm Ken. |"
+          ],
+          "audioText": "Hi, I'm Ken. Nice to meet you.",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "self-intro-party-02",
+          "intent": "how_know_emma",
+          "sourceText": "エマとはどういう知り合いですか？",
+          "targetText": "How do you know Emma?",
+          "alternatives": [
+            "Are you a friend of Emma's? |"
+          ],
+          "audioText": "How do you know Emma?",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "self-intro-party-03",
+          "intent": "work_with",
+          "sourceText": "エマとは同じ職場です。",
+          "targetText": "Emma and I work together.",
+          "alternatives": [
+            "We're coworkers. |"
+          ],
+          "audioText": "Emma and I work together.",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "self-intro-party-04",
+          "intent": "from_japan",
+          "sourceText": "日本の名古屋出身です。",
+          "targetText": "I'm from Nagoya, in Japan.",
+          "alternatives": [
+            "I grew up near Tokyo. |"
+          ],
+          "audioText": "I'm from Nagoya, in Japan.",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "self-intro-party-05",
+          "intent": "what_do",
+          "sourceText": "お仕事は何をされているんですか？",
+          "targetText": "What do you do?",
+          "alternatives": [
+            "What line of work are you in? |"
+          ],
+          "audioText": "What do you do?",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "self-intro-party-06",
+          "intent": "name_pronounce",
+          "sourceText": "「ケン」です。Kenと同じ発音です。",
+          "targetText": "It's Ken, like the name Ken.",
+          "alternatives": [
+            "You can call me Ken. |"
+          ],
+          "audioText": "It's Ken, like the name Ken.",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "self-intro-party-07",
+          "intent": "me_too_hiking",
+          "sourceText": "私もハイキングが好きです！",
+          "targetText": "Oh, I love hiking too!",
+          "alternatives": [
+            "No way, me too! |"
+          ],
+          "audioText": "Oh, I love hiking too!",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "self-intro-party-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "smalltalk",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "self-intro-party-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "smalltalk",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "self-intro-party-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "smalltalk",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "self-intro-party-social1",
+          "intent": "ask_back",
+          "sourceText": "あなたはどうですか？",
+          "targetText": "How about you?",
+          "alternatives": [
+            "What about you?",
+            "And you?"
+          ],
+          "usageNote": "質問を返すと会話が続きます。",
+          "audioText": "How about you?",
+          "tags": [
+            "smalltalk",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "self-intro-party-social2",
+          "intent": "react_interest",
+          "sourceText": "へえ、それは面白いですね！",
+          "targetText": "Oh, that's interesting!",
+          "alternatives": [
+            "Really? Tell me more.",
+            "No way!"
+          ],
+          "usageNote": "相づちは感情を込めて短く。",
+          "audioText": "Oh, that's interesting!",
+          "tags": [
+            "smalltalk",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "self-intro-party-social3",
+          "intent": "buy_time",
+          "sourceText": "ええと、そうですね…",
+          "targetText": "Let me think...",
+          "alternatives": [
+            "Hmm, good question.",
+            "Well..."
+          ],
+          "usageNote": "考える間をつなぐ表現です。沈黙よりずっと自然です。",
+          "audioText": "Let me think...",
+          "tags": [
+            "smalltalk",
+            "social"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "meet-neighbor",
+      "title": "【雑談】引っ越し先で隣人に挨拶する",
+      "category": "daily",
+      "level": "beginner",
+      "estimatedMinutes": 5,
+      "goal": "引っ越してきたことを伝えて挨拶し、近所の情報を教えてもらう。",
+      "aiRole": {
+        "name": "Next-door neighbor",
+        "description": "長く住んでいる隣人。近所のこと（ゴミの日、おすすめの店、注意点）を親切に教える。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The neighbor, Linda, has lived there for 12 years and has a dog named Max.",
+        "Trash day is Thursday; recycling every other week. The good bakery is on the corner; parking on the street is restricted on Tuesday mornings.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: Linda offers her phone number in case of emergencies.",
+        "Twist 2: Linda mentions that the previous tenant was noisy, and hopes the learner is quiet."
+      ],
+      "successConditions": [
+        {
+          "id": "greet",
+          "description": "引っ越してきたと挨拶する",
+          "required": true
+        },
+        {
+          "id": "ask_area",
+          "description": "近所について質問する",
+          "required": true
+        },
+        {
+          "id": "exchange",
+          "description": "連絡先などを交換する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 12,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "挨拶と情報交換ができたら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "meet-neighbor-01",
+          "intent": "just_moved",
+          "sourceText": "隣に引っ越してきたアリマです。",
+          "targetText": "Hi, I just moved in next door. I'm Arima.",
+          "alternatives": [
+            "I'm your new neighbor. |"
+          ],
+          "audioText": "Hi, I just moved in next door. I'm Arima.",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "meet-neighbor-02",
+          "intent": "how_long_here",
+          "sourceText": "ここには長く住んでいるんですか？",
+          "targetText": "Have you lived here long?",
+          "alternatives": [
+            "How long have you been here? |"
+          ],
+          "audioText": "Have you lived here long?",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "meet-neighbor-03",
+          "intent": "trash_day",
+          "sourceText": "ゴミの日はいつですか？",
+          "targetText": "When's trash day?",
+          "alternatives": [
+            "How does recycling work here? |"
+          ],
+          "audioText": "When's trash day?",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "meet-neighbor-04",
+          "intent": "good_shops",
+          "sourceText": "近くにいいお店はありますか？",
+          "targetText": "Are there any good shops nearby?",
+          "alternatives": [
+            "Where do you buy groceries? |"
+          ],
+          "audioText": "Are there any good shops nearby?",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "meet-neighbor-05",
+          "intent": "let_me_know",
+          "sourceText": "何かあったら言ってください。",
+          "targetText": "Let me know if there's anything I can do.",
+          "alternatives": [
+            "Feel free to knock anytime. |"
+          ],
+          "audioText": "Let me know if there's anything I can do.",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "meet-neighbor-06",
+          "intent": "cute_dog",
+          "sourceText": "かわいい犬ですね。名前は何ですか？",
+          "targetText": "What a cute dog! What's his name?",
+          "alternatives": [
+            "How old is he? |"
+          ],
+          "audioText": "What a cute dog! What's his name?",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "meet-neighbor-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "smalltalk",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "meet-neighbor-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "smalltalk",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "meet-neighbor-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "smalltalk",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "meet-neighbor-social1",
+          "intent": "ask_back",
+          "sourceText": "あなたはどうですか？",
+          "targetText": "How about you?",
+          "alternatives": [
+            "What about you?",
+            "And you?"
+          ],
+          "usageNote": "質問を返すと会話が続きます。",
+          "audioText": "How about you?",
+          "tags": [
+            "smalltalk",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "meet-neighbor-social2",
+          "intent": "react_interest",
+          "sourceText": "へえ、それは面白いですね！",
+          "targetText": "Oh, that's interesting!",
+          "alternatives": [
+            "Really? Tell me more.",
+            "No way!"
+          ],
+          "usageNote": "相づちは感情を込めて短く。",
+          "audioText": "Oh, that's interesting!",
+          "tags": [
+            "smalltalk",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "meet-neighbor-social3",
+          "intent": "buy_time",
+          "sourceText": "ええと、そうですね…",
+          "targetText": "Let me think...",
+          "alternatives": [
+            "Hmm, good question.",
+            "Well..."
+          ],
+          "usageNote": "考える間をつなぐ表現です。沈黙よりずっと自然です。",
+          "audioText": "Let me think...",
+          "tags": [
+            "smalltalk",
+            "social"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "weather-chat",
+      "title": "【雑談】天気の話から会話を始める",
+      "category": "daily",
+      "level": "beginner",
+      "estimatedMinutes": 3,
+      "goal": "天気について自然に話しかけ、季節の話題に広げて短い会話を楽しむ。",
+      "aiRole": {
+        "name": "Person at the bus stop",
+        "description": "バス停で一緒に待つ人。天気、週末の予報、季節の話をする。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "It is unusually cold for April and it is raining. Tomorrow is forecast to be sunny and warm.",
+        "The person loves spring and cherry blossoms in the local park.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The person asks what the weather is like in Japan at this time of year.",
+        "Twist 2: The bus is late and the person jokes about it."
+      ],
+      "successConditions": [
+        {
+          "id": "start",
+          "description": "天気について話しかける",
+          "required": true
+        },
+        {
+          "id": "respond",
+          "description": "相手の話に応じる",
+          "required": true
+        },
+        {
+          "id": "expand",
+          "description": "季節や日本の天気の話に広げる",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 12,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "数往復の会話ができたら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "weather-chat-01",
+          "intent": "cold_today",
+          "sourceText": "今日は寒いですね。",
+          "targetText": "It's freezing today, isn't it?",
+          "alternatives": [
+            "Pretty cold today, huh? |"
+          ],
+          "audioText": "It's freezing today, isn't it?",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "weather-chat-02",
+          "intent": "crazy_weather",
+          "sourceText": "4月なのに変な天気ですね。",
+          "targetText": "Crazy weather for April.",
+          "alternatives": [
+            "It feels more like winter. |"
+          ],
+          "audioText": "Crazy weather for April.",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "weather-chat-03",
+          "intent": "forecast",
+          "sourceText": "明日は晴れるらしいですよ。",
+          "targetText": "I heard it's supposed to be sunny tomorrow.",
+          "alternatives": [
+            "The forecast says it'll warm up."
+          ],
+          "usageNote": "be supposed to は「〜らしい、〜のはず」。",
+          "audioText": "I heard it's supposed to be sunny tomorrow.",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "weather-chat-04",
+          "intent": "japan_spring",
+          "sourceText": "日本では今ごろ桜が満開です。",
+          "targetText": "In Japan, the cherry blossoms are in full bloom now.",
+          "alternatives": [
+            "It's usually warm in Japan this time of year. |"
+          ],
+          "audioText": "In Japan, the cherry blossoms are in full bloom now.",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "weather-chat-05",
+          "intent": "bus_late",
+          "sourceText": "バス、遅いですね。",
+          "targetText": "The bus is running late again.",
+          "alternatives": [
+            "Typical, right? |"
+          ],
+          "audioText": "The bus is running late again.",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "weather-chat-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "smalltalk",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "weather-chat-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "smalltalk",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "weather-chat-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "smalltalk",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "weather-chat-social1",
+          "intent": "ask_back",
+          "sourceText": "あなたはどうですか？",
+          "targetText": "How about you?",
+          "alternatives": [
+            "What about you?",
+            "And you?"
+          ],
+          "usageNote": "質問を返すと会話が続きます。",
+          "audioText": "How about you?",
+          "tags": [
+            "smalltalk",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "weather-chat-social2",
+          "intent": "react_interest",
+          "sourceText": "へえ、それは面白いですね！",
+          "targetText": "Oh, that's interesting!",
+          "alternatives": [
+            "Really? Tell me more.",
+            "No way!"
+          ],
+          "usageNote": "相づちは感情を込めて短く。",
+          "audioText": "Oh, that's interesting!",
+          "tags": [
+            "smalltalk",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "weather-chat-social3",
+          "intent": "buy_time",
+          "sourceText": "ええと、そうですね…",
+          "targetText": "Let me think...",
+          "alternatives": [
+            "Hmm, good question.",
+            "Well..."
+          ],
+          "usageNote": "考える間をつなぐ表現です。沈黙よりずっと自然です。",
+          "audioText": "Let me think...",
+          "tags": [
+            "smalltalk",
+            "social"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "hobby-talk",
+      "title": "【雑談】趣味について詳しく話す",
+      "category": "daily",
+      "level": "elementary",
+      "estimatedMinutes": 5,
+      "goal": "自分の趣味を始めたきっかけや楽しさを説明し、相手の趣味にも興味を示す。",
+      "aiRole": {
+        "name": "New friend at a cafe",
+        "description": "最近知り合った友人。趣味について興味津々で、始めたきっかけや頻度、おすすめを聞く。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The friend plays guitar in a small band and recently started rock climbing.",
+        "The friend asks follow-up questions: How did you get into it? How often? Would you recommend it?",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The friend invites the learner to try climbing together.",
+        "Twist 2: The friend has never heard of the learner's hobby and asks for an explanation."
+      ],
+      "successConditions": [
+        {
+          "id": "my_hobby",
+          "description": "自分の趣味を話す",
+          "required": true
+        },
+        {
+          "id": "reason",
+          "description": "始めたきっかけや魅力を説明する",
+          "required": true
+        },
+        {
+          "id": "ask_back",
+          "description": "相手の趣味について質問する",
+          "required": true
+        },
+        {
+          "id": "plan",
+          "description": "一緒にやる約束などに応じる",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 16,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "お互いの趣味について話したら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "hobby-talk-01",
+          "intent": "into_photography",
+          "sourceText": "最近写真にはまっています。",
+          "targetText": "I've been really into photography lately.",
+          "alternatives": [
+            "My hobby is photography."
+          ],
+          "usageNote": "be into は「はまっている」。",
+          "audioText": "I've been really into photography lately.",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hobby-talk-02",
+          "intent": "got_into",
+          "sourceText": "友達の影響で始めました。",
+          "targetText": "I got into it because of a friend.",
+          "alternatives": [
+            "I started about two years ago. |"
+          ],
+          "audioText": "I got into it because of a friend.",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hobby-talk-03",
+          "intent": "how_often",
+          "sourceText": "週末によく撮りに行きます。",
+          "targetText": "I usually go out shooting on weekends.",
+          "alternatives": [
+            "I try to do it once a week. |"
+          ],
+          "audioText": "I usually go out shooting on weekends.",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hobby-talk-04",
+          "intent": "what_like",
+          "sourceText": "一番楽しいのは、普段見逃すものに気づけることです。",
+          "targetText": "The best part is noticing things I'd normally miss.",
+          "alternatives": [
+            "It helps me relax. |"
+          ],
+          "audioText": "The best part is noticing things I'd normally miss.",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hobby-talk-05",
+          "intent": "how_get_into",
+          "sourceText": "どうやって始めたんですか？",
+          "targetText": "How did you get into climbing?",
+          "alternatives": [
+            "Is it hard to start? |"
+          ],
+          "audioText": "How did you get into climbing?",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hobby-talk-06",
+          "intent": "love_to_try",
+          "sourceText": "ぜひやってみたいです。",
+          "targetText": "I'd love to give it a try.",
+          "alternatives": [
+            "Count me in! |"
+          ],
+          "audioText": "I'd love to give it a try.",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hobby-talk-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "smalltalk",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "hobby-talk-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "smalltalk",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "hobby-talk-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "smalltalk",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "hobby-talk-social1",
+          "intent": "ask_back",
+          "sourceText": "あなたはどうですか？",
+          "targetText": "How about you?",
+          "alternatives": [
+            "What about you?",
+            "And you?"
+          ],
+          "usageNote": "質問を返すと会話が続きます。",
+          "audioText": "How about you?",
+          "tags": [
+            "smalltalk",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "hobby-talk-social2",
+          "intent": "react_interest",
+          "sourceText": "へえ、それは面白いですね！",
+          "targetText": "Oh, that's interesting!",
+          "alternatives": [
+            "Really? Tell me more.",
+            "No way!"
+          ],
+          "usageNote": "相づちは感情を込めて短く。",
+          "audioText": "Oh, that's interesting!",
+          "tags": [
+            "smalltalk",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "hobby-talk-social3",
+          "intent": "buy_time",
+          "sourceText": "ええと、そうですね…",
+          "targetText": "Let me think...",
+          "alternatives": [
+            "Hmm, good question.",
+            "Well..."
+          ],
+          "usageNote": "考える間をつなぐ表現です。沈黙よりずっと自然です。",
+          "audioText": "Let me think...",
+          "tags": [
+            "smalltalk",
+            "social"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "movie-talk",
+      "title": "【雑談】最近見た映画やドラマについて話す",
+      "category": "daily",
+      "level": "elementary",
+      "estimatedMinutes": 5,
+      "goal": "最近見た作品のあらすじと感想を説明し、相手のおすすめも聞く。",
+      "aiRole": {
+        "name": "Friend",
+        "description": "映画好きの友人。最近見た作品の感想を聞き、ネタバレを避けつつ意見を交わす。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The friend just watched a sci-fi movie and loved the ending but thought it was too long.",
+        "The friend has been binge-watching a crime drama series.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The friend asks the learner not to give spoilers.",
+        "Twist 2: The friend disagrees with the learner's opinion, politely."
+      ],
+      "successConditions": [
+        {
+          "id": "describe",
+          "description": "見た作品を説明する",
+          "required": true
+        },
+        {
+          "id": "opinion",
+          "description": "感想を述べる",
+          "required": true
+        },
+        {
+          "id": "ask_recommend",
+          "description": "おすすめを聞く",
+          "required": true
+        },
+        {
+          "id": "agree_disagree",
+          "description": "賛成・反対を伝える",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 16,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "作品について意見交換したら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "movie-talk-01",
+          "intent": "watched_recently",
+          "sourceText": "最近、いい映画を見ました。",
+          "targetText": "I watched a great movie recently.",
+          "alternatives": [
+            "Have you seen anything good lately? |"
+          ],
+          "audioText": "I watched a great movie recently.",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "movie-talk-02",
+          "intent": "its_about",
+          "sourceText": "宇宙飛行士が家に帰ろうとする話です。",
+          "targetText": "It's about an astronaut trying to get home.",
+          "alternatives": [
+            "It's a thriller set in Tokyo. |"
+          ],
+          "audioText": "It's about an astronaut trying to get home.",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "movie-talk-03",
+          "intent": "no_spoilers",
+          "sourceText": "ネタバレしないでね！",
+          "targetText": "No spoilers, please!",
+          "alternatives": [
+            "Don't tell me the ending! |"
+          ],
+          "audioText": "No spoilers, please!",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "movie-talk-04",
+          "intent": "a_bit_long",
+          "sourceText": "ちょっと長すぎたかな。",
+          "targetText": "It was a bit too long, I thought.",
+          "alternatives": [
+            "The ending was amazing, though. |"
+          ],
+          "audioText": "It was a bit too long, I thought.",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "movie-talk-05",
+          "intent": "binge_watch",
+          "sourceText": "週末に一気見しました。",
+          "targetText": "I binge-watched it over the weekend.",
+          "alternatives": [
+            "I couldn't stop watching."
+          ],
+          "usageNote": "binge-watch は「一気見する」。",
+          "audioText": "I binge-watched it over the weekend.",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "movie-talk-06",
+          "intent": "disagree_politely",
+          "sourceText": "そうかな、私は好きだったけど。",
+          "targetText": "Really? I actually liked it.",
+          "alternatives": [
+            "I see your point, but I thought it was great. |"
+          ],
+          "audioText": "Really? I actually liked it.",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "movie-talk-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "smalltalk",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "movie-talk-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "smalltalk",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "movie-talk-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "smalltalk",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "movie-talk-social1",
+          "intent": "ask_back",
+          "sourceText": "あなたはどうですか？",
+          "targetText": "How about you?",
+          "alternatives": [
+            "What about you?",
+            "And you?"
+          ],
+          "usageNote": "質問を返すと会話が続きます。",
+          "audioText": "How about you?",
+          "tags": [
+            "smalltalk",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "movie-talk-social2",
+          "intent": "react_interest",
+          "sourceText": "へえ、それは面白いですね！",
+          "targetText": "Oh, that's interesting!",
+          "alternatives": [
+            "Really? Tell me more.",
+            "No way!"
+          ],
+          "usageNote": "相づちは感情を込めて短く。",
+          "audioText": "Oh, that's interesting!",
+          "tags": [
+            "smalltalk",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "movie-talk-social3",
+          "intent": "buy_time",
+          "sourceText": "ええと、そうですね…",
+          "targetText": "Let me think...",
+          "alternatives": [
+            "Hmm, good question.",
+            "Well..."
+          ],
+          "usageNote": "考える間をつなぐ表現です。沈黙よりずっと自然です。",
+          "audioText": "Let me think...",
+          "tags": [
+            "smalltalk",
+            "social"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "food-preference-talk",
+      "title": "【雑談】好きな食べ物・苦手な食べ物について話す",
+      "category": "daily",
+      "level": "beginner",
+      "estimatedMinutes": 4,
+      "goal": "好きな物と苦手な物を理由とともに話し、相手の好みや料理の話に広げる。",
+      "aiRole": {
+        "name": "Coworker at lunch",
+        "description": "一緒にランチを食べる同僚。好き嫌いや日本食について聞き、料理するかどうかも話す。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The coworker loves spicy food, hates cilantro, and is learning to make sushi at home.",
+        "The coworker asks if Japanese people really eat raw egg.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The coworker offers the learner a taste of their homemade kimchi.",
+        "Twist 2: The coworker asks for an easy Japanese recipe."
+      ],
+      "successConditions": [
+        {
+          "id": "likes",
+          "description": "好きな物を話す",
+          "required": true
+        },
+        {
+          "id": "dislikes",
+          "description": "苦手な物を理由とともに話す",
+          "required": true
+        },
+        {
+          "id": "ask_back",
+          "description": "相手に質問する",
+          "required": false
+        },
+        {
+          "id": "explain_japan",
+          "description": "日本の食べ物について説明する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 12,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "食べ物の話で数往復したら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "food-preference-talk-01",
+          "intent": "love_spicy",
+          "sourceText": "辛い物が大好きです。",
+          "targetText": "I love spicy food.",
+          "alternatives": [
+            "I'm a big fan of Thai food. |"
+          ],
+          "audioText": "I love spicy food.",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "food-preference-talk-02",
+          "intent": "cant_stand",
+          "sourceText": "パクチーはどうしても苦手です。",
+          "targetText": "I can't stand cilantro.",
+          "alternatives": [
+            "I'm not a big fan of olives. |"
+          ],
+          "audioText": "I can't stand cilantro.",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "food-preference-talk-03",
+          "intent": "raw_egg",
+          "sourceText": "日本では卵かけご飯として生卵を食べます。",
+          "targetText": "In Japan, we eat raw egg on rice. It's called tamago kake gohan.",
+          "alternatives": [
+            "Yes, but the eggs are very fresh. |"
+          ],
+          "audioText": "In Japan, we eat raw egg on rice. It's called tamago kake gohan.",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "food-preference-talk-04",
+          "intent": "easy_recipe",
+          "sourceText": "簡単な料理なら親子丼がおすすめです。",
+          "targetText": "For an easy dish, I'd recommend oyakodon.",
+          "alternatives": [
+            "It's chicken and egg on rice. |"
+          ],
+          "audioText": "For an easy dish, I'd recommend oyakodon.",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "food-preference-talk-05",
+          "intent": "try_some",
+          "sourceText": "少し食べてみてもいい？",
+          "targetText": "Can I try a little?",
+          "alternatives": [
+            "Mind if I have a taste? |"
+          ],
+          "audioText": "Can I try a little?",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "food-preference-talk-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "smalltalk",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "food-preference-talk-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "smalltalk",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "food-preference-talk-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "smalltalk",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "food-preference-talk-social1",
+          "intent": "ask_back",
+          "sourceText": "あなたはどうですか？",
+          "targetText": "How about you?",
+          "alternatives": [
+            "What about you?",
+            "And you?"
+          ],
+          "usageNote": "質問を返すと会話が続きます。",
+          "audioText": "How about you?",
+          "tags": [
+            "smalltalk",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "food-preference-talk-social2",
+          "intent": "react_interest",
+          "sourceText": "へえ、それは面白いですね！",
+          "targetText": "Oh, that's interesting!",
+          "alternatives": [
+            "Really? Tell me more.",
+            "No way!"
+          ],
+          "usageNote": "相づちは感情を込めて短く。",
+          "audioText": "Oh, that's interesting!",
+          "tags": [
+            "smalltalk",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "food-preference-talk-social3",
+          "intent": "buy_time",
+          "sourceText": "ええと、そうですね…",
+          "targetText": "Let me think...",
+          "alternatives": [
+            "Hmm, good question.",
+            "Well..."
+          ],
+          "usageNote": "考える間をつなぐ表現です。沈黙よりずっと自然です。",
+          "audioText": "Let me think...",
+          "tags": [
+            "smalltalk",
+            "social"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "invite-dinner",
+      "title": "【雑談】友人を食事に誘い、日時と場所を決める",
+      "category": "daily",
+      "level": "elementary",
+      "estimatedMinutes": 5,
+      "goal": "友人を食事に誘い、お互いの都合を調整して日時と店を決める。",
+      "aiRole": {
+        "name": "Friend",
+        "description": "友人。誘いに興味を示すが、予定が合わない日があり、場所の好みも言う。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The friend is busy on Thursday and Friday; free on Saturday evening or Sunday lunch.",
+        "The friend is trying to eat less meat this month.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The friend suggests inviting another friend.",
+        "Twist 2: The friend has to cancel the plan the day before (the learner reschedules)."
+      ],
+      "successConditions": [
+        {
+          "id": "invite",
+          "description": "食事に誘う",
+          "required": true
+        },
+        {
+          "id": "schedule",
+          "description": "日時を調整する",
+          "required": true
+        },
+        {
+          "id": "place",
+          "description": "店を決める",
+          "required": true
+        },
+        {
+          "id": "confirm",
+          "description": "待ち合わせを確認する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 16,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "日時・場所・待ち合わせが決まったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "invite-dinner-01",
+          "intent": "want_dinner",
+          "sourceText": "今度ご飯でもどう？",
+          "targetText": "Do you want to grab dinner sometime?",
+          "alternatives": [
+            "Are you free for dinner this week?"
+          ],
+          "usageNote": "grab dinner は気軽に「ご飯を食べる」。",
+          "audioText": "Do you want to grab dinner sometime?",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "invite-dinner-02",
+          "intent": "when_free",
+          "sourceText": "いつが空いてる？",
+          "targetText": "When are you free?",
+          "alternatives": [
+            "What day works for you? |"
+          ],
+          "audioText": "When are you free?",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "invite-dinner-03",
+          "intent": "saturday_ok",
+          "sourceText": "土曜の夜はどう？",
+          "targetText": "How about Saturday evening?",
+          "alternatives": [
+            "Does Saturday work? |"
+          ],
+          "audioText": "How about Saturday evening?",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "invite-dinner-04",
+          "intent": "veggie_place",
+          "sourceText": "野菜料理のおいしい店を知ってるよ。",
+          "targetText": "I know a great place with lots of vegetarian dishes.",
+          "alternatives": [
+            "Do you like Indian food? |"
+          ],
+          "audioText": "I know a great place with lots of vegetarian dishes.",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "invite-dinner-05",
+          "intent": "invite_sam",
+          "sourceText": "サムも誘おうか？",
+          "targetText": "Should we invite Sam too?",
+          "alternatives": [
+            "The more, the merrier. |"
+          ],
+          "audioText": "Should we invite Sam too?",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "invite-dinner-06",
+          "intent": "meet_where",
+          "sourceText": "7時に駅の前で待ち合わせよう。",
+          "targetText": "Let's meet in front of the station at seven.",
+          "alternatives": [
+            "I'll see you there. |"
+          ],
+          "audioText": "Let's meet in front of the station at seven.",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "invite-dinner-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "smalltalk",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "invite-dinner-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "smalltalk",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "invite-dinner-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "smalltalk",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "invite-dinner-social1",
+          "intent": "ask_back",
+          "sourceText": "あなたはどうですか？",
+          "targetText": "How about you?",
+          "alternatives": [
+            "What about you?",
+            "And you?"
+          ],
+          "usageNote": "質問を返すと会話が続きます。",
+          "audioText": "How about you?",
+          "tags": [
+            "smalltalk",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "invite-dinner-social2",
+          "intent": "react_interest",
+          "sourceText": "へえ、それは面白いですね！",
+          "targetText": "Oh, that's interesting!",
+          "alternatives": [
+            "Really? Tell me more.",
+            "No way!"
+          ],
+          "usageNote": "相づちは感情を込めて短く。",
+          "audioText": "Oh, that's interesting!",
+          "tags": [
+            "smalltalk",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "invite-dinner-social3",
+          "intent": "buy_time",
+          "sourceText": "ええと、そうですね…",
+          "targetText": "Let me think...",
+          "alternatives": [
+            "Hmm, good question.",
+            "Well..."
+          ],
+          "usageNote": "考える間をつなぐ表現です。沈黙よりずっと自然です。",
+          "audioText": "Let me think...",
+          "tags": [
+            "smalltalk",
+            "social"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "decline-invitation",
+      "title": "【雑談】誘いを丁寧に断る・別の案を出す",
+      "category": "daily",
+      "level": "intermediate",
+      "estimatedMinutes": 4,
+      "goal": "誘いを角を立てずに断り、理由を添えて、別の機会を提案する。",
+      "aiRole": {
+        "name": "Coworker",
+        "description": "同僚。飲み会や週末のイベントに誘ってくる。断られても気にしないが、理由や代わりの予定を聞いてくる。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The coworker invites the learner to drinks after work tonight, a karaoke party on Saturday, or a 10 km charity run.",
+        "The learner has to study for an exam or has family plans.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The coworker insists a little (\"Just one drink!\").",
+        "Twist 2: The coworker suggests next week instead."
+      ],
+      "successConditions": [
+        {
+          "id": "decline",
+          "description": "丁寧に断る",
+          "required": true
+        },
+        {
+          "id": "reason",
+          "description": "理由を伝える",
+          "required": true
+        },
+        {
+          "id": "alternative",
+          "description": "別の機会を提案する",
+          "required": true
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "断ったうえで次の機会について話がまとまったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "decline-invitation-01",
+          "intent": "wish_could",
+          "sourceText": "行きたいんだけど、今日は無理なんだ。",
+          "targetText": "I wish I could, but I can't make it tonight.",
+          "alternatives": [
+            "I'd love to, but I already have plans. |"
+          ],
+          "audioText": "I wish I could, but I can't make it tonight.",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "decline-invitation-02",
+          "intent": "studying",
+          "sourceText": "試験勉強をしないといけなくて。",
+          "targetText": "I have to study for an exam.",
+          "alternatives": [
+            "I've got family stuff this weekend. |"
+          ],
+          "audioText": "I have to study for an exam.",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "decline-invitation-03",
+          "intent": "rain_check",
+          "sourceText": "また今度誘ってくれる？",
+          "targetText": "Can I take a rain check?",
+          "alternatives": [
+            "Maybe next time?"
+          ],
+          "usageNote": "take a rain check は「また今度にする」。",
+          "audioText": "Can I take a rain check?",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "decline-invitation-04",
+          "intent": "one_drink",
+          "sourceText": "じゃあ1杯だけね。",
+          "targetText": "OK, maybe just one drink.",
+          "alternatives": [
+            "I really can't tonight, sorry. |"
+          ],
+          "audioText": "OK, maybe just one drink.",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "decline-invitation-05",
+          "intent": "next_week",
+          "sourceText": "来週ならどう？",
+          "targetText": "How about next week instead?",
+          "alternatives": [
+            "I'm free next Friday. |"
+          ],
+          "audioText": "How about next week instead?",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "decline-invitation-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "smalltalk",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "decline-invitation-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "smalltalk",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "decline-invitation-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "smalltalk",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "decline-invitation-social1",
+          "intent": "ask_back",
+          "sourceText": "あなたはどうですか？",
+          "targetText": "How about you?",
+          "alternatives": [
+            "What about you?",
+            "And you?"
+          ],
+          "usageNote": "質問を返すと会話が続きます。",
+          "audioText": "How about you?",
+          "tags": [
+            "smalltalk",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "decline-invitation-social2",
+          "intent": "react_interest",
+          "sourceText": "へえ、それは面白いですね！",
+          "targetText": "Oh, that's interesting!",
+          "alternatives": [
+            "Really? Tell me more.",
+            "No way!"
+          ],
+          "usageNote": "相づちは感情を込めて短く。",
+          "audioText": "Oh, that's interesting!",
+          "tags": [
+            "smalltalk",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "decline-invitation-social3",
+          "intent": "buy_time",
+          "sourceText": "ええと、そうですね…",
+          "targetText": "Let me think...",
+          "alternatives": [
+            "Hmm, good question.",
+            "Well..."
+          ],
+          "usageNote": "考える間をつなぐ表現です。沈黙よりずっと自然です。",
+          "audioText": "Let me think...",
+          "tags": [
+            "smalltalk",
+            "social"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "compliment-talk",
+      "title": "【雑談】相手を褒める・褒められて返す",
+      "category": "daily",
+      "level": "elementary",
+      "estimatedMinutes": 3,
+      "goal": "相手を具体的に褒め、褒められた時は自然にお礼を言って会話を続ける。",
+      "aiRole": {
+        "name": "Friend or coworker",
+        "description": "友人。新しい髪型や服、仕事の成果を褒め合い、少し謙遜もする。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The friend got a new haircut and finished a big project. The learner's presentation last week was praised by the boss.",
+        "In English, saying thank you to compliments is more natural than strongly denying them.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The friend asks where the learner bought their jacket.",
+        "Twist 2: The friend compliments the learner's English."
+      ],
+      "successConditions": [
+        {
+          "id": "give_compliment",
+          "description": "相手を褒める",
+          "required": true
+        },
+        {
+          "id": "receive",
+          "description": "褒め言葉に自然に返す",
+          "required": true
+        },
+        {
+          "id": "follow_up",
+          "description": "質問して会話を続ける",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 16,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "褒め合いから会話が少し広がったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "compliment-talk-01",
+          "intent": "love_haircut",
+          "sourceText": "髪型いいね！",
+          "targetText": "I love your new haircut!",
+          "alternatives": [
+            "Your hair looks great. |"
+          ],
+          "audioText": "I love your new haircut!",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "compliment-talk-02",
+          "intent": "great_job",
+          "sourceText": "プロジェクト、おつかれさま。すごかったね。",
+          "targetText": "Great job on the project. That was impressive.",
+          "alternatives": [
+            "You did an amazing job. |"
+          ],
+          "audioText": "Great job on the project. That was impressive.",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "compliment-talk-03",
+          "intent": "thanks_compliment",
+          "sourceText": "ありがとう、うれしい！",
+          "targetText": "Thanks, that's really nice of you to say.",
+          "alternatives": [
+            "Aw, thank you!"
+          ],
+          "usageNote": "英語では謙遜しすぎず素直にお礼を言うのが自然です。",
+          "audioText": "Thanks, that's really nice of you to say.",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "compliment-talk-04",
+          "intent": "english_good",
+          "sourceText": "まだまだですが、ありがとうございます。",
+          "targetText": "Thank you. I'm still working on it.",
+          "alternatives": [
+            "Thanks, I'm practicing every day. |"
+          ],
+          "audioText": "Thank you. I'm still working on it.",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "compliment-talk-05",
+          "intent": "where_buy",
+          "sourceText": "それどこで買ったの？",
+          "targetText": "Where did you get it?",
+          "alternatives": [
+            "It suits you. |"
+          ],
+          "audioText": "Where did you get it?",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "compliment-talk-social1",
+          "intent": "ask_back",
+          "sourceText": "あなたはどうですか？",
+          "targetText": "How about you?",
+          "alternatives": [
+            "What about you?",
+            "And you?"
+          ],
+          "usageNote": "質問を返すと会話が続きます。",
+          "audioText": "How about you?",
+          "tags": [
+            "smalltalk",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "compliment-talk-social2",
+          "intent": "react_interest",
+          "sourceText": "へえ、それは面白いですね！",
+          "targetText": "Oh, that's interesting!",
+          "alternatives": [
+            "Really? Tell me more.",
+            "No way!"
+          ],
+          "usageNote": "相づちは感情を込めて短く。",
+          "audioText": "Oh, that's interesting!",
+          "tags": [
+            "smalltalk",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "compliment-talk-social3",
+          "intent": "buy_time",
+          "sourceText": "ええと、そうですね…",
+          "targetText": "Let me think...",
+          "alternatives": [
+            "Hmm, good question.",
+            "Well..."
+          ],
+          "usageNote": "考える間をつなぐ表現です。沈黙よりずっと自然です。",
+          "audioText": "Let me think...",
+          "tags": [
+            "smalltalk",
+            "social"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "congratulate",
+      "title": "【雑談】昇進・結婚・出産などをお祝いする",
+      "category": "daily",
+      "level": "elementary",
+      "estimatedMinutes": 4,
+      "goal": "嬉しいニュースにお祝いを伝え、詳細を質問して一緒に喜ぶ。",
+      "aiRole": {
+        "name": "Friend",
+        "description": "嬉しいニュースを伝えてくる友人。詳細を話したがっている。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The friend got promoted to manager (or got engaged, or is expecting a baby in June).",
+        "The friend wants to celebrate with a small dinner next week.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The friend shares a funny story about how it happened.",
+        "Twist 2: The friend asks the learner to keep it secret for now."
+      ],
+      "successConditions": [
+        {
+          "id": "congratulate",
+          "description": "お祝いを伝える",
+          "required": true
+        },
+        {
+          "id": "ask_details",
+          "description": "詳細を質問する",
+          "required": true
+        },
+        {
+          "id": "offer",
+          "description": "お祝いの申し出をする",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 16,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "お祝いの気持ちを伝えて詳細を聞いたら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "congratulate-01",
+          "intent": "congrats",
+          "sourceText": "おめでとう！",
+          "targetText": "Congratulations! That's wonderful news!",
+          "alternatives": [
+            "Congrats! I'm so happy for you. |"
+          ],
+          "audioText": "Congratulations! That's wonderful news!",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "congratulate-02",
+          "intent": "tell_me_everything",
+          "sourceText": "全部教えて！",
+          "targetText": "Tell me everything!",
+          "alternatives": [
+            "How did it happen? |"
+          ],
+          "audioText": "Tell me everything!",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "congratulate-03",
+          "intent": "when_wedding",
+          "sourceText": "結婚式はいつ？",
+          "targetText": "When's the wedding?",
+          "alternatives": [
+            "When are you due?"
+          ],
+          "usageNote": "due は出産予定。",
+          "audioText": "When's the wedding?",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "congratulate-04",
+          "intent": "deserve_it",
+          "sourceText": "当然だよ、頑張ってたもん。",
+          "targetText": "You totally deserve it.",
+          "alternatives": [
+            "All your hard work paid off. |"
+          ],
+          "audioText": "You totally deserve it.",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "congratulate-05",
+          "intent": "celebrate",
+          "sourceText": "お祝いしよう！",
+          "targetText": "We should celebrate!",
+          "alternatives": [
+            "Let me buy you a drink. |"
+          ],
+          "audioText": "We should celebrate!",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "congratulate-06",
+          "intent": "my_lips_sealed",
+          "sourceText": "誰にも言わないよ。",
+          "targetText": "My lips are sealed.",
+          "alternatives": [
+            "I won't tell anyone. |"
+          ],
+          "audioText": "My lips are sealed.",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "congratulate-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "smalltalk",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "congratulate-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "smalltalk",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "congratulate-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "smalltalk",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "congratulate-social1",
+          "intent": "ask_back",
+          "sourceText": "あなたはどうですか？",
+          "targetText": "How about you?",
+          "alternatives": [
+            "What about you?",
+            "And you?"
+          ],
+          "usageNote": "質問を返すと会話が続きます。",
+          "audioText": "How about you?",
+          "tags": [
+            "smalltalk",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "congratulate-social2",
+          "intent": "react_interest",
+          "sourceText": "へえ、それは面白いですね！",
+          "targetText": "Oh, that's interesting!",
+          "alternatives": [
+            "Really? Tell me more.",
+            "No way!"
+          ],
+          "usageNote": "相づちは感情を込めて短く。",
+          "audioText": "Oh, that's interesting!",
+          "tags": [
+            "smalltalk",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "congratulate-social3",
+          "intent": "buy_time",
+          "sourceText": "ええと、そうですね…",
+          "targetText": "Let me think...",
+          "alternatives": [
+            "Hmm, good question.",
+            "Well..."
+          ],
+          "usageNote": "考える間をつなぐ表現です。沈黙よりずっと自然です。",
+          "audioText": "Let me think...",
+          "tags": [
+            "smalltalk",
+            "social"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "condolence",
+      "title": "【雑談】お悔やみ・励ましの言葉をかける",
+      "category": "daily",
+      "level": "intermediate",
+      "estimatedMinutes": 4,
+      "goal": "相手を気遣う言葉をかけ、話を聞き、無理のない形で手助けを申し出る。",
+      "aiRole": {
+        "name": "Coworker",
+        "description": "家族を亡くしたり、ペットを亡くしたり、つらいことがあった同僚。気丈に振る舞っているが少し落ち込んでいる。",
+        "languageStyle": "neutral",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The coworker's grandmother passed away last week (or their dog died, or they did not get the job they wanted).",
+        "The coworker took a few days off and just came back.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The coworker starts to share memories.",
+        "Twist 2: The coworker says they would rather not talk about it."
+      ],
+      "successConditions": [
+        {
+          "id": "sympathy",
+          "description": "お悔やみや気遣いを伝える",
+          "required": true
+        },
+        {
+          "id": "listen",
+          "description": "話を聞いて共感を示す",
+          "required": true
+        },
+        {
+          "id": "offer_help",
+          "description": "手助けを申し出る",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "気遣いを伝えて、相手の様子に合わせて会話を終えたら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "condolence-01",
+          "intent": "so_sorry",
+          "sourceText": "お悔やみ申し上げます。",
+          "targetText": "I'm so sorry for your loss.",
+          "alternatives": [
+            "I was sorry to hear about your grandmother. |"
+          ],
+          "audioText": "I'm so sorry for your loss.",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "condolence-02",
+          "intent": "how_holding",
+          "sourceText": "大丈夫？",
+          "targetText": "How are you holding up?",
+          "alternatives": [
+            "How are you doing?"
+          ],
+          "usageNote": "holding up は「持ちこたえている」。",
+          "audioText": "How are you holding up?",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "condolence-03",
+          "intent": "here_for_you",
+          "sourceText": "何かあったら言ってね。",
+          "targetText": "I'm here if you need anything.",
+          "alternatives": [
+            "Let me know if there's anything I can do. |"
+          ],
+          "audioText": "I'm here if you need anything.",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "condolence-04",
+          "intent": "sounds_wonderful",
+          "sourceText": "素敵な方だったんですね。",
+          "targetText": "She sounds like a wonderful person.",
+          "alternatives": [
+            "That's a lovely memory. |"
+          ],
+          "audioText": "She sounds like a wonderful person.",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "condolence-05",
+          "intent": "no_need_talk",
+          "sourceText": "無理に話さなくていいよ。",
+          "targetText": "You don't have to talk about it.",
+          "alternatives": [
+            "Take your time. |"
+          ],
+          "audioText": "You don't have to talk about it.",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "condolence-06",
+          "intent": "cover_work",
+          "sourceText": "仕事は手伝うから。",
+          "targetText": "I can cover some of your work.",
+          "alternatives": [
+            "Don't worry about the meeting. |"
+          ],
+          "audioText": "I can cover some of your work.",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "condolence-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "smalltalk",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "condolence-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "smalltalk",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "condolence-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "smalltalk",
+            "repair"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "catch-up-old-friend",
+      "title": "【雑談】久しぶりに会った友人と近況を話す",
+      "category": "daily",
+      "level": "elementary",
+      "estimatedMinutes": 6,
+      "goal": "久しぶりの再会を喜び、お互いの近況を詳しく話し、思い出話をする。",
+      "aiRole": {
+        "name": "Old friend from a study-abroad program",
+        "description": "5年ぶりに会った留学時代の友人。仕事・住まい・恋人などの近況を話し、昔の思い出も話す。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The friend, Chris, moved to Denver, changed jobs to a game company, and got a cat.",
+        "They met at a language school in Vancouver 5 years ago and often went to a ramen shop together.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: Chris asks if the learner still keeps in touch with other classmates.",
+        "Twist 2: Chris suggests planning a reunion trip."
+      ],
+      "successConditions": [
+        {
+          "id": "greet",
+          "description": "再会を喜ぶ",
+          "required": true
+        },
+        {
+          "id": "update",
+          "description": "自分の近況を話す",
+          "required": true
+        },
+        {
+          "id": "ask_back",
+          "description": "相手の近況を質問する",
+          "required": true
+        },
+        {
+          "id": "memory",
+          "description": "思い出話をする",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 16,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "近況と思い出を話して、また会う約束をしたら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "catch-up-old-friend-01",
+          "intent": "long_time",
+          "sourceText": "久しぶり！",
+          "targetText": "Long time no see!",
+          "alternatives": [
+            "It's been ages!"
+          ],
+          "usageNote": "It's been ages は「すごく久しぶり」。",
+          "audioText": "Long time no see!",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "catch-up-old-friend-02",
+          "intent": "havent_changed",
+          "sourceText": "全然変わってないね。",
+          "targetText": "You haven't changed a bit.",
+          "alternatives": [
+            "You look great. |"
+          ],
+          "audioText": "You haven't changed a bit.",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "catch-up-old-friend-03",
+          "intent": "whats_new",
+          "sourceText": "最近どう？",
+          "targetText": "What's new with you?",
+          "alternatives": [
+            "What have you been up to? |"
+          ],
+          "audioText": "What's new with you?",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "catch-up-old-friend-04",
+          "intent": "changed_jobs",
+          "sourceText": "去年転職したんだ。",
+          "targetText": "I changed jobs last year.",
+          "alternatives": [
+            "I moved to a new apartment. |"
+          ],
+          "audioText": "I changed jobs last year.",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "catch-up-old-friend-05",
+          "intent": "remember_ramen",
+          "sourceText": "あのラーメン屋、覚えてる？",
+          "targetText": "Do you remember that ramen place?",
+          "alternatives": [
+            "We used to go there every Friday."
+          ],
+          "usageNote": "used to で「よく〜したものだ」。",
+          "audioText": "Do you remember that ramen place?",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "catch-up-old-friend-06",
+          "intent": "keep_in_touch",
+          "sourceText": "他のクラスメイトとまだ連絡取ってる？",
+          "targetText": "Do you still keep in touch with anyone from class?",
+          "alternatives": [
+            "Have you heard from Maria? |"
+          ],
+          "audioText": "Do you still keep in touch with anyone from class?",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "catch-up-old-friend-07",
+          "intent": "lets_meet_again",
+          "sourceText": "また集まろうよ。",
+          "targetText": "We should get everyone together again.",
+          "alternatives": [
+            "Let's not wait another five years. |"
+          ],
+          "audioText": "We should get everyone together again.",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "catch-up-old-friend-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "smalltalk",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "catch-up-old-friend-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "smalltalk",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "catch-up-old-friend-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "smalltalk",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "catch-up-old-friend-social1",
+          "intent": "ask_back",
+          "sourceText": "あなたはどうですか？",
+          "targetText": "How about you?",
+          "alternatives": [
+            "What about you?",
+            "And you?"
+          ],
+          "usageNote": "質問を返すと会話が続きます。",
+          "audioText": "How about you?",
+          "tags": [
+            "smalltalk",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "catch-up-old-friend-social2",
+          "intent": "react_interest",
+          "sourceText": "へえ、それは面白いですね！",
+          "targetText": "Oh, that's interesting!",
+          "alternatives": [
+            "Really? Tell me more.",
+            "No way!"
+          ],
+          "usageNote": "相づちは感情を込めて短く。",
+          "audioText": "Oh, that's interesting!",
+          "tags": [
+            "smalltalk",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "catch-up-old-friend-social3",
+          "intent": "buy_time",
+          "sourceText": "ええと、そうですね…",
+          "targetText": "Let me think...",
+          "alternatives": [
+            "Hmm, good question.",
+            "Well..."
+          ],
+          "usageNote": "考える間をつなぐ表現です。沈黙よりずっと自然です。",
+          "audioText": "Let me think...",
+          "tags": [
+            "smalltalk",
+            "social"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "talk-family",
+      "title": "【雑談】家族について話す",
+      "category": "daily",
+      "level": "beginner",
+      "estimatedMinutes": 4,
+      "goal": "家族構成や家族のことを紹介し、相手の家族についても質問する。",
+      "aiRole": {
+        "name": "New friend",
+        "description": "新しい友人。家族構成やきょうだい、実家について聞き、自分の家族の話もする。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The friend has two older sisters and a younger brother; their parents live on a farm in Iowa.",
+        "The friend is curious about Japanese family life.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The friend asks if the learner lives with their parents.",
+        "Twist 2: The friend shows a family photo on their phone."
+      ],
+      "successConditions": [
+        {
+          "id": "family_members",
+          "description": "家族構成を話す",
+          "required": true
+        },
+        {
+          "id": "describe",
+          "description": "家族の誰かについて詳しく話す",
+          "required": true
+        },
+        {
+          "id": "ask_back",
+          "description": "相手の家族について質問する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 12,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "お互いの家族について話したら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "talk-family-01",
+          "intent": "family_of_four",
+          "sourceText": "4人家族です。",
+          "targetText": "There are four people in my family.",
+          "alternatives": [
+            "I have a younger brother. |"
+          ],
+          "audioText": "There are four people in my family.",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "talk-family-02",
+          "intent": "only_child",
+          "sourceText": "一人っ子です。",
+          "targetText": "I'm an only child.",
+          "alternatives": [
+            "I'm the oldest. |"
+          ],
+          "audioText": "I'm an only child.",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "talk-family-03",
+          "intent": "parents_live",
+          "sourceText": "両親は静岡に住んでいます。",
+          "targetText": "My parents live in Shizuoka.",
+          "alternatives": [
+            "I live on my own. |"
+          ],
+          "audioText": "My parents live in Shizuoka.",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "talk-family-04",
+          "intent": "get_along",
+          "sourceText": "兄とは仲がいいです。",
+          "targetText": "I get along well with my brother.",
+          "alternatives": [
+            "We're very close."
+          ],
+          "usageNote": "get along with は「仲が良い」。",
+          "audioText": "I get along well with my brother.",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "talk-family-05",
+          "intent": "any_siblings",
+          "sourceText": "きょうだいはいますか？",
+          "targetText": "Do you have any brothers or sisters?",
+          "alternatives": [
+            "Are you the youngest? |"
+          ],
+          "audioText": "Do you have any brothers or sisters?",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "talk-family-06",
+          "intent": "look_alike",
+          "sourceText": "お姉さんと似てますね。",
+          "targetText": "You look like your sister.",
+          "alternatives": [
+            "Is this your mom? |"
+          ],
+          "audioText": "You look like your sister.",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "talk-family-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "smalltalk",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "talk-family-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "smalltalk",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "talk-family-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "smalltalk",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "talk-family-social1",
+          "intent": "ask_back",
+          "sourceText": "あなたはどうですか？",
+          "targetText": "How about you?",
+          "alternatives": [
+            "What about you?",
+            "And you?"
+          ],
+          "usageNote": "質問を返すと会話が続きます。",
+          "audioText": "How about you?",
+          "tags": [
+            "smalltalk",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "talk-family-social2",
+          "intent": "react_interest",
+          "sourceText": "へえ、それは面白いですね！",
+          "targetText": "Oh, that's interesting!",
+          "alternatives": [
+            "Really? Tell me more.",
+            "No way!"
+          ],
+          "usageNote": "相づちは感情を込めて短く。",
+          "audioText": "Oh, that's interesting!",
+          "tags": [
+            "smalltalk",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "talk-family-social3",
+          "intent": "buy_time",
+          "sourceText": "ええと、そうですね…",
+          "targetText": "Let me think...",
+          "alternatives": [
+            "Hmm, good question.",
+            "Well..."
+          ],
+          "usageNote": "考える間をつなぐ表現です。沈黙よりずっと自然です。",
+          "audioText": "Let me think...",
+          "tags": [
+            "smalltalk",
+            "social"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "talk-job",
+      "title": "【雑談】自分の仕事について説明する",
+      "category": "daily",
+      "level": "intermediate",
+      "estimatedMinutes": 5,
+      "goal": "自分の仕事内容を分かりやすく説明し、好きな点や大変な点を話し、相手の仕事にも質問する。",
+      "aiRole": {
+        "name": "Person at a networking event",
+        "description": "交流会で知り合った人。仕事内容、職場、やりがい、大変なことを聞く。",
+        "languageStyle": "neutral",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The person works in marketing for a sports brand and is curious about working culture in Japan.",
+        "The learner works as a system engineer at a manufacturing company (or another job they choose).",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The person asks about overtime and work-life balance in Japan.",
+        "Twist 2: The person asks what the learner wants to do in the future."
+      ],
+      "successConditions": [
+        {
+          "id": "explain_job",
+          "description": "仕事内容を説明する",
+          "required": true
+        },
+        {
+          "id": "pros_cons",
+          "description": "やりがいや大変な点を話す",
+          "required": true
+        },
+        {
+          "id": "ask_back",
+          "description": "相手の仕事について質問する",
+          "required": true
+        },
+        {
+          "id": "culture",
+          "description": "日本の働き方について話す",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "仕事について数往復話したら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "talk-job-01",
+          "intent": "work_as",
+          "sourceText": "製造業の会社でシステムエンジニアをしています。",
+          "targetText": "I work as a systems engineer at a manufacturing company.",
+          "alternatives": [
+            "I'm in IT. |"
+          ],
+          "audioText": "I work as a systems engineer at a manufacturing company.",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "talk-job-02",
+          "intent": "responsible_for",
+          "sourceText": "工場の生産管理システムを担当しています。",
+          "targetText": "I'm responsible for the factory's production system.",
+          "alternatives": [
+            "I mainly work on internal software. |"
+          ],
+          "audioText": "I'm responsible for the factory's production system.",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "talk-job-03",
+          "intent": "like_about",
+          "sourceText": "問題を解決できた時にやりがいを感じます。",
+          "targetText": "I find it rewarding when I solve a tricky problem.",
+          "alternatives": [
+            "I like working with my team. |"
+          ],
+          "audioText": "I find it rewarding when I solve a tricky problem.",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "talk-job-04",
+          "intent": "challenging",
+          "sourceText": "締め切り前は大変です。",
+          "targetText": "It can be stressful before deadlines.",
+          "alternatives": [
+            "The hardest part is the long meetings. |"
+          ],
+          "audioText": "It can be stressful before deadlines.",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "talk-job-05",
+          "intent": "overtime",
+          "sourceText": "日本では残業が多いですが、変わってきています。",
+          "targetText": "Overtime is common in Japan, but it's changing.",
+          "alternatives": [
+            "More companies allow remote work now. |"
+          ],
+          "audioText": "Overtime is common in Japan, but it's changing.",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "talk-job-06",
+          "intent": "future_goal",
+          "sourceText": "将来は海外のチームと働きたいです。",
+          "targetText": "In the future, I'd like to work with overseas teams.",
+          "alternatives": [
+            "That's why I'm learning English. |"
+          ],
+          "audioText": "In the future, I'd like to work with overseas teams.",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "talk-job-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "smalltalk",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "talk-job-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "smalltalk",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "talk-job-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "smalltalk",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "talk-job-social1",
+          "intent": "ask_back",
+          "sourceText": "あなたはどうですか？",
+          "targetText": "How about you?",
+          "alternatives": [
+            "What about you?",
+            "And you?"
+          ],
+          "usageNote": "質問を返すと会話が続きます。",
+          "audioText": "How about you?",
+          "tags": [
+            "smalltalk",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "talk-job-social2",
+          "intent": "react_interest",
+          "sourceText": "へえ、それは面白いですね！",
+          "targetText": "Oh, that's interesting!",
+          "alternatives": [
+            "Really? Tell me more.",
+            "No way!"
+          ],
+          "usageNote": "相づちは感情を込めて短く。",
+          "audioText": "Oh, that's interesting!",
+          "tags": [
+            "smalltalk",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "talk-job-social3",
+          "intent": "buy_time",
+          "sourceText": "ええと、そうですね…",
+          "targetText": "Let me think...",
+          "alternatives": [
+            "Hmm, good question.",
+            "Well..."
+          ],
+          "usageNote": "考える間をつなぐ表現です。沈黙よりずっと自然です。",
+          "audioText": "Let me think...",
+          "tags": [
+            "smalltalk",
+            "social"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "explain-japan-culture",
+      "title": "【雑談】日本の文化や習慣について説明する",
+      "category": "daily",
+      "level": "intermediate",
+      "estimatedMinutes": 6,
+      "goal": "日本の習慣を理由も添えて分かりやすく説明し、相手の国との違いについて話す。",
+      "aiRole": {
+        "name": "Curious friend",
+        "description": "日本に興味津々の友人。お辞儀、靴を脱ぐ、チップがない、お正月などについて質問してくる。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The friend is planning a trip to Japan next spring and has heard many rumors.",
+        "Questions may include: Why do people take off shoes at home? Is tipping rude? Why are trains so punctual? What do people do at New Year?",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The friend asks about something the learner finds hard to explain (e.g. why people wear masks).",
+        "Twist 2: The friend compares it with their own country's custom."
+      ],
+      "successConditions": [
+        {
+          "id": "explain",
+          "description": "習慣を説明する",
+          "required": true
+        },
+        {
+          "id": "reason",
+          "description": "理由を添える",
+          "required": true
+        },
+        {
+          "id": "compare",
+          "description": "相手の国と比較する",
+          "required": false
+        },
+        {
+          "id": "advice",
+          "description": "旅行のアドバイスをする",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "2つ以上の習慣について説明したら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "explain-japan-culture-01",
+          "intent": "take_off_shoes",
+          "sourceText": "日本では家に入る時に靴を脱ぎます。",
+          "targetText": "In Japan, we take our shoes off when we go into a house.",
+          "alternatives": [
+            "It keeps the floors clean. |"
+          ],
+          "audioText": "In Japan, we take our shoes off when we go into a house.",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "explain-japan-culture-02",
+          "intent": "no_tipping",
+          "sourceText": "日本ではチップは必要ありません。",
+          "targetText": "You don't need to tip in Japan.",
+          "alternatives": [
+            "Sometimes it can even be confusing for staff. |"
+          ],
+          "audioText": "You don't need to tip in Japan.",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "explain-japan-culture-03",
+          "intent": "new_year",
+          "sourceText": "お正月には家族で集まって特別な料理を食べます。",
+          "targetText": "At New Year's, families get together and eat special food.",
+          "alternatives": [
+            "Many people visit shrines. |"
+          ],
+          "audioText": "At New Year's, families get together and eat special food.",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "explain-japan-culture-04",
+          "intent": "its_because",
+          "sourceText": "それは〜だからだと思います。",
+          "targetText": "I think it's because people value cleanliness.",
+          "alternatives": [
+            "Part of the reason is that... |"
+          ],
+          "audioText": "I think it's because people value cleanliness.",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "explain-japan-culture-05",
+          "intent": "hard_to_explain",
+          "sourceText": "説明が難しいんですが…",
+          "targetText": "That's a little hard to explain, but...",
+          "alternatives": [
+            "Let me think how to put it. |"
+          ],
+          "audioText": "That's a little hard to explain, but...",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "explain-japan-culture-06",
+          "intent": "tip_for_trip",
+          "sourceText": "交通系ICカードを買うと便利ですよ。",
+          "targetText": "I'd recommend getting a transit card.",
+          "alternatives": [
+            "Try visiting in early April. |"
+          ],
+          "audioText": "I'd recommend getting a transit card.",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "explain-japan-culture-07",
+          "intent": "whats_it_like",
+          "sourceText": "あなたの国ではどうですか？",
+          "targetText": "What's it like in your country?",
+          "alternatives": [
+            "Is it different there? |"
+          ],
+          "audioText": "What's it like in your country?",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "explain-japan-culture-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "smalltalk",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "explain-japan-culture-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "smalltalk",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "explain-japan-culture-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "smalltalk",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "explain-japan-culture-social1",
+          "intent": "ask_back",
+          "sourceText": "あなたはどうですか？",
+          "targetText": "How about you?",
+          "alternatives": [
+            "What about you?",
+            "And you?"
+          ],
+          "usageNote": "質問を返すと会話が続きます。",
+          "audioText": "How about you?",
+          "tags": [
+            "smalltalk",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "explain-japan-culture-social2",
+          "intent": "react_interest",
+          "sourceText": "へえ、それは面白いですね！",
+          "targetText": "Oh, that's interesting!",
+          "alternatives": [
+            "Really? Tell me more.",
+            "No way!"
+          ],
+          "usageNote": "相づちは感情を込めて短く。",
+          "audioText": "Oh, that's interesting!",
+          "tags": [
+            "smalltalk",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "explain-japan-culture-social3",
+          "intent": "buy_time",
+          "sourceText": "ええと、そうですね…",
+          "targetText": "Let me think...",
+          "alternatives": [
+            "Hmm, good question.",
+            "Well..."
+          ],
+          "usageNote": "考える間をつなぐ表現です。沈黙よりずっと自然です。",
+          "audioText": "Let me think...",
+          "tags": [
+            "smalltalk",
+            "social"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "ask-advice",
+      "title": "【雑談】友人に悩みを相談する・アドバイスをもらう",
+      "category": "daily",
+      "level": "intermediate",
+      "estimatedMinutes": 5,
+      "goal": "悩みを分かりやすく説明し、アドバイスを聞いて意見を返し、自分の考えをまとめる。",
+      "aiRole": {
+        "name": "Supportive friend",
+        "description": "親身な友人。質問しながら状況を整理し、自分の経験を話してアドバイスする。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The learner is deciding whether to take a job offer in another city, or whether to study abroad, or how to deal with a difficult coworker.",
+        "The friend once moved cities for a job and has mixed feelings about it.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The friend asks a tough question: What would you regret more?",
+        "Twist 2: The friend gives advice the learner disagrees with."
+      ],
+      "successConditions": [
+        {
+          "id": "explain_problem",
+          "description": "悩みを説明する",
+          "required": true
+        },
+        {
+          "id": "respond_advice",
+          "description": "アドバイスに意見を返す",
+          "required": true
+        },
+        {
+          "id": "decision",
+          "description": "自分の考えをまとめる",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "相談を通して考えがまとまり、お礼を言ったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "ask-advice-01",
+          "intent": "need_advice",
+          "sourceText": "ちょっと相談に乗ってくれる？",
+          "targetText": "Can I ask your advice about something?",
+          "alternatives": [
+            "Do you have a minute? I need some advice. |"
+          ],
+          "audioText": "Can I ask your advice about something?",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "ask-advice-02",
+          "intent": "cant_decide",
+          "sourceText": "転職するか迷っています。",
+          "targetText": "I can't decide whether to take the new job.",
+          "alternatives": [
+            "I'm torn between two options."
+          ],
+          "usageNote": "be torn between は「どちらにするか迷う」。",
+          "audioText": "I can't decide whether to take the new job.",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "ask-advice-03",
+          "intent": "pros_cons_talk",
+          "sourceText": "給料はいいけど、家族と離れることになるんです。",
+          "targetText": "The pay is better, but I'd be far from my family.",
+          "alternatives": [
+            "There are pros and cons. |"
+          ],
+          "audioText": "The pay is better, but I'd be far from my family.",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "ask-advice-04",
+          "intent": "what_would_you",
+          "sourceText": "あなたならどうする？",
+          "targetText": "What would you do in my shoes?",
+          "alternatives": [
+            "What do you think I should do? |"
+          ],
+          "audioText": "What would you do in my shoes?",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "ask-advice-05",
+          "intent": "good_point",
+          "sourceText": "それは確かに一理あるね。",
+          "targetText": "That's a good point.",
+          "alternatives": [
+            "I hadn't thought of that. |"
+          ],
+          "audioText": "That's a good point.",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "ask-advice-06",
+          "intent": "not_sure_agree",
+          "sourceText": "うーん、それはどうかな。",
+          "targetText": "Hmm, I'm not sure about that.",
+          "alternatives": [
+            "I see what you mean, but... |"
+          ],
+          "audioText": "Hmm, I'm not sure about that.",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "ask-advice-07",
+          "intent": "thanks_listening",
+          "sourceText": "聞いてくれてありがとう。",
+          "targetText": "Thanks for listening. It really helped.",
+          "alternatives": [
+            "I feel better now. |"
+          ],
+          "audioText": "Thanks for listening. It really helped.",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "ask-advice-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "smalltalk",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "ask-advice-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "smalltalk",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "ask-advice-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "smalltalk",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "ask-advice-social1",
+          "intent": "ask_back",
+          "sourceText": "あなたはどうですか？",
+          "targetText": "How about you?",
+          "alternatives": [
+            "What about you?",
+            "And you?"
+          ],
+          "usageNote": "質問を返すと会話が続きます。",
+          "audioText": "How about you?",
+          "tags": [
+            "smalltalk",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "ask-advice-social2",
+          "intent": "react_interest",
+          "sourceText": "へえ、それは面白いですね！",
+          "targetText": "Oh, that's interesting!",
+          "alternatives": [
+            "Really? Tell me more.",
+            "No way!"
+          ],
+          "usageNote": "相づちは感情を込めて短く。",
+          "audioText": "Oh, that's interesting!",
+          "tags": [
+            "smalltalk",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "ask-advice-social3",
+          "intent": "buy_time",
+          "sourceText": "ええと、そうですね…",
+          "targetText": "Let me think...",
+          "alternatives": [
+            "Hmm, good question.",
+            "Well..."
+          ],
+          "usageNote": "考える間をつなぐ表現です。沈黙よりずっと自然です。",
+          "audioText": "Let me think...",
+          "tags": [
+            "smalltalk",
+            "social"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "apologize-late",
+      "title": "【雑談】待ち合わせに遅れて謝る",
+      "category": "daily",
+      "level": "elementary",
+      "estimatedMinutes": 3,
+      "goal": "遅れたことを謝り、理由を説明し、埋め合わせを申し出る。",
+      "aiRole": {
+        "name": "Friend waiting",
+        "description": "20分待っていた友人。少し不満そうだが、ちゃんと謝れば許してくれる。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The learner is 20 minutes late for a movie or lunch. The train was delayed, or the learner overslept.",
+        "The movie starts in 5 minutes; or the restaurant held the table.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The friend is annoyed because the learner did not send a message.",
+        "Twist 2: The friend jokes that the learner owes them coffee."
+      ],
+      "successConditions": [
+        {
+          "id": "apologize",
+          "description": "謝る",
+          "required": true
+        },
+        {
+          "id": "reason",
+          "description": "理由を説明する",
+          "required": true
+        },
+        {
+          "id": "make_up",
+          "description": "埋め合わせを申し出る",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 16,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "友人が許して次の行動に移ったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "apologize-late-01",
+          "intent": "so_sorry_late",
+          "sourceText": "遅れて本当にごめん！",
+          "targetText": "I'm so sorry I'm late!",
+          "alternatives": [
+            "Sorry to keep you waiting. |"
+          ],
+          "audioText": "I'm so sorry I'm late!",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "apologize-late-02",
+          "intent": "train_delayed",
+          "sourceText": "電車が遅れちゃって。",
+          "targetText": "The train was delayed.",
+          "alternatives": [
+            "I got stuck in traffic. |"
+          ],
+          "audioText": "The train was delayed.",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "apologize-late-03",
+          "intent": "should_have_texted",
+          "sourceText": "連絡すればよかった。",
+          "targetText": "I should have texted you.",
+          "alternatives": [
+            "My phone died. |"
+          ],
+          "audioText": "I should have texted you.",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "apologize-late-04",
+          "intent": "coffee_on_me",
+          "sourceText": "コーヒーおごるよ。",
+          "targetText": "Coffee's on me.",
+          "alternatives": [
+            "Let me make it up to you."
+          ],
+          "usageNote": "make it up to you で「埋め合わせする」。",
+          "audioText": "Coffee's on me.",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "apologize-late-05",
+          "intent": "lets_go",
+          "sourceText": "急ごう！",
+          "targetText": "Let's hurry!",
+          "alternatives": [
+            "We can still make it. |"
+          ],
+          "audioText": "Let's hurry!",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "apologize-late-social1",
+          "intent": "ask_back",
+          "sourceText": "あなたはどうですか？",
+          "targetText": "How about you?",
+          "alternatives": [
+            "What about you?",
+            "And you?"
+          ],
+          "usageNote": "質問を返すと会話が続きます。",
+          "audioText": "How about you?",
+          "tags": [
+            "smalltalk",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "apologize-late-social2",
+          "intent": "react_interest",
+          "sourceText": "へえ、それは面白いですね！",
+          "targetText": "Oh, that's interesting!",
+          "alternatives": [
+            "Really? Tell me more.",
+            "No way!"
+          ],
+          "usageNote": "相づちは感情を込めて短く。",
+          "audioText": "Oh, that's interesting!",
+          "tags": [
+            "smalltalk",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "apologize-late-social3",
+          "intent": "buy_time",
+          "sourceText": "ええと、そうですね…",
+          "targetText": "Let me think...",
+          "alternatives": [
+            "Hmm, good question.",
+            "Well..."
+          ],
+          "usageNote": "考える間をつなぐ表現です。沈黙よりずっと自然です。",
+          "audioText": "Let me think...",
+          "tags": [
+            "smalltalk",
+            "social"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "gym-smalltalk",
+      "title": "【雑談】ジムで顔見知りと軽く話す",
+      "category": "daily",
+      "level": "elementary",
+      "estimatedMinutes": 3,
+      "goal": "器具の空き具合を聞いたり、トレーニングについて雑談したりして顔見知りと自然に話す。",
+      "aiRole": {
+        "name": "Regular gym member",
+        "description": "同じジムによく来る人。トレーニングの内容、器具の順番待ち、目標について気軽に話す。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The member is training for a half marathon and comes every morning at 6.",
+        "The squat rack is busy; the member has 2 more sets.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The member offers to spot the learner on the bench press.",
+        "Twist 2: The member recommends a stretching class."
+      ],
+      "successConditions": [
+        {
+          "id": "ask_equipment",
+          "description": "器具が空いているか尋ねる",
+          "required": true
+        },
+        {
+          "id": "chat",
+          "description": "トレーニングについて雑談する",
+          "required": true
+        },
+        {
+          "id": "goal",
+          "description": "目標について話す",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 16,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "数往復の雑談ができたら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "gym-smalltalk-01",
+          "intent": "using_this",
+          "sourceText": "これ使っていますか？",
+          "targetText": "Are you using this?",
+          "alternatives": [
+            "Mind if I work in?"
+          ],
+          "usageNote": "work in は器具を交代で使うこと。",
+          "audioText": "Are you using this?",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "gym-smalltalk-02",
+          "intent": "how_many_sets",
+          "sourceText": "あと何セットですか？",
+          "targetText": "How many sets do you have left?",
+          "alternatives": [
+            "I'll wait, no rush. |"
+          ],
+          "audioText": "How many sets do you have left?",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "gym-smalltalk-03",
+          "intent": "training_for",
+          "sourceText": "何かに向けてトレーニングしているんですか？",
+          "targetText": "Are you training for something?",
+          "alternatives": [
+            "You're here every morning! |"
+          ],
+          "audioText": "Are you training for something?",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "gym-smalltalk-04",
+          "intent": "my_goal",
+          "sourceText": "体力をつけたくて始めました。",
+          "targetText": "I started because I want to get in shape.",
+          "alternatives": [
+            "I'm trying to build some strength. |"
+          ],
+          "audioText": "I started because I want to get in shape.",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "gym-smalltalk-05",
+          "intent": "spot_me",
+          "sourceText": "補助をお願いできますか？",
+          "targetText": "Could you spot me?",
+          "alternatives": [
+            "Would you mind spotting me?"
+          ],
+          "usageNote": "spot は筋トレの補助。",
+          "audioText": "Could you spot me?",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "gym-smalltalk-social1",
+          "intent": "ask_back",
+          "sourceText": "あなたはどうですか？",
+          "targetText": "How about you?",
+          "alternatives": [
+            "What about you?",
+            "And you?"
+          ],
+          "usageNote": "質問を返すと会話が続きます。",
+          "audioText": "How about you?",
+          "tags": [
+            "smalltalk",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "gym-smalltalk-social2",
+          "intent": "react_interest",
+          "sourceText": "へえ、それは面白いですね！",
+          "targetText": "Oh, that's interesting!",
+          "alternatives": [
+            "Really? Tell me more.",
+            "No way!"
+          ],
+          "usageNote": "相づちは感情を込めて短く。",
+          "audioText": "Oh, that's interesting!",
+          "tags": [
+            "smalltalk",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "gym-smalltalk-social3",
+          "intent": "buy_time",
+          "sourceText": "ええと、そうですね…",
+          "targetText": "Let me think...",
+          "alternatives": [
+            "Hmm, good question.",
+            "Well..."
+          ],
+          "usageNote": "考える間をつなぐ表現です。沈黙よりずっと自然です。",
+          "audioText": "Let me think...",
+          "tags": [
+            "smalltalk",
+            "social"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "language-exchange",
+      "title": "【雑談】言語交換パートナーと初めて話す",
+      "category": "daily",
+      "level": "intermediate",
+      "estimatedMinutes": 6,
+      "goal": "言語交換の進め方（時間配分・訂正の仕方）を決め、お互いの学習目標や苦手な点を話す。",
+      "aiRole": {
+        "name": "Language exchange partner",
+        "description": "日本語を学ぶアメリカ人。英語と日本語を半分ずつ使うルールを提案し、学習方法や目標について話す。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The partner, Olivia, studies Japanese for work and wants to pass JLPT N3. She struggles with kanji and keigo.",
+        "They meet online for one hour; Olivia suggests 30 minutes in each language.",
+        "Olivia asks how the learner wants to be corrected.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: Olivia asks the learner to explain a difficult Japanese grammar point in English.",
+        "Twist 2: Olivia suggests meeting in person at a café next time."
+      ],
+      "successConditions": [
+        {
+          "id": "rules",
+          "description": "進め方を決める",
+          "required": true
+        },
+        {
+          "id": "goals",
+          "description": "自分の目標と苦手を話す",
+          "required": true
+        },
+        {
+          "id": "correction",
+          "description": "訂正の仕方を伝える",
+          "required": true
+        },
+        {
+          "id": "ask_back",
+          "description": "相手の学習について質問する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "進め方と次回の予定が決まったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "language-exchange-01",
+          "intent": "half_half",
+          "sourceText": "30分ずつにしましょう。",
+          "targetText": "Let's do thirty minutes each.",
+          "alternatives": [
+            "Shall we split the time evenly? |"
+          ],
+          "audioText": "Let's do thirty minutes each.",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "language-exchange-02",
+          "intent": "correct_me",
+          "sourceText": "間違えたら遠慮なく直してください。",
+          "targetText": "Please correct me whenever I make a mistake.",
+          "alternatives": [
+            "Could you correct me at the end instead? |"
+          ],
+          "audioText": "Please correct me whenever I make a mistake.",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "language-exchange-03",
+          "intent": "my_goal_english",
+          "sourceText": "仕事で英語の会議に出られるようになりたいです。",
+          "targetText": "I want to be able to join meetings in English.",
+          "alternatives": [
+            "My goal is to speak more naturally. |"
+          ],
+          "audioText": "I want to be able to join meetings in English.",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "language-exchange-04",
+          "intent": "weak_point",
+          "sourceText": "聞き取りが一番苦手です。",
+          "targetText": "Listening is my weakest point.",
+          "alternatives": [
+            "I struggle with phrasal verbs. |"
+          ],
+          "audioText": "Listening is my weakest point.",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "language-exchange-05",
+          "intent": "why_japanese",
+          "sourceText": "なぜ日本語を勉強しているんですか？",
+          "targetText": "Why are you learning Japanese?",
+          "alternatives": [
+            "How long have you been studying? |"
+          ],
+          "audioText": "Why are you learning Japanese?",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "language-exchange-06",
+          "intent": "explain_grammar",
+          "sourceText": "「は」と「が」の違いは説明が難しいですね。",
+          "targetText": "The difference between wa and ga is tricky to explain.",
+          "alternatives": [
+            "Let me give you an example. |"
+          ],
+          "audioText": "The difference between wa and ga is tricky to explain.",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "language-exchange-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "smalltalk",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "language-exchange-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "smalltalk",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "language-exchange-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "smalltalk",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "language-exchange-social1",
+          "intent": "ask_back",
+          "sourceText": "あなたはどうですか？",
+          "targetText": "How about you?",
+          "alternatives": [
+            "What about you?",
+            "And you?"
+          ],
+          "usageNote": "質問を返すと会話が続きます。",
+          "audioText": "How about you?",
+          "tags": [
+            "smalltalk",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "language-exchange-social2",
+          "intent": "react_interest",
+          "sourceText": "へえ、それは面白いですね！",
+          "targetText": "Oh, that's interesting!",
+          "alternatives": [
+            "Really? Tell me more.",
+            "No way!"
+          ],
+          "usageNote": "相づちは感情を込めて短く。",
+          "audioText": "Oh, that's interesting!",
+          "tags": [
+            "smalltalk",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "language-exchange-social3",
+          "intent": "buy_time",
+          "sourceText": "ええと、そうですね…",
+          "targetText": "Let me think...",
+          "alternatives": [
+            "Hmm, good question.",
+            "Well..."
+          ],
+          "usageNote": "考える間をつなぐ表現です。沈黙よりずっと自然です。",
+          "audioText": "Let me think...",
+          "tags": [
+            "smalltalk",
+            "social"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "video-call-friend",
+      "title": "【雑談】海外の友人とビデオ通話する（接続トラブルも）",
+      "category": "daily",
+      "level": "elementary",
+      "estimatedMinutes": 5,
+      "goal": "接続の問題に対処しながら、近況を話し、次の通話の時間を時差を考えて決める。",
+      "aiRole": {
+        "name": "Friend overseas",
+        "description": "時差のある国に住む友人。最近の出来事を話すが、時々音声が途切れる。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The friend lives in London (8 or 9 hours behind Japan). It is morning there and evening in Japan.",
+        "The friend started a new job and is planning to visit Japan in autumn.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The connection freezes; the learner asks the friend to repeat.",
+        "Twist 2: The friend's audio is not working; they switch to chat for a moment."
+      ],
+      "successConditions": [
+        {
+          "id": "connection",
+          "description": "接続の問題に対処する",
+          "required": true
+        },
+        {
+          "id": "catch_up",
+          "description": "近況を話す",
+          "required": true
+        },
+        {
+          "id": "schedule",
+          "description": "次の通話の時間を決める",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 16,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "近況を話し、次の通話の予定が決まったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "video-call-friend-01",
+          "intent": "can_hear",
+          "sourceText": "聞こえる？",
+          "targetText": "Can you hear me?",
+          "alternatives": [
+            "Am I on mute? |"
+          ],
+          "audioText": "Can you hear me?",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "video-call-friend-02",
+          "intent": "you_froze",
+          "sourceText": "画面が固まってたよ。",
+          "targetText": "You froze for a second.",
+          "alternatives": [
+            "You're breaking up."
+          ],
+          "usageNote": "break up は音声が途切れること。",
+          "audioText": "You froze for a second.",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "video-call-friend-03",
+          "intent": "say_again_call",
+          "sourceText": "最後のところ、もう一度言って。",
+          "targetText": "Could you say the last part again?",
+          "alternatives": [
+            "I missed what you said. |"
+          ],
+          "audioText": "Could you say the last part again?",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "video-call-friend-04",
+          "intent": "time_difference",
+          "sourceText": "そっちは今何時？",
+          "targetText": "What time is it there?",
+          "alternatives": [
+            "It's already ten at night here. |"
+          ],
+          "audioText": "What time is it there?",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "video-call-friend-05",
+          "intent": "next_call",
+          "sourceText": "次はいつ話す？",
+          "targetText": "When should we talk next?",
+          "alternatives": [
+            "Same time next Sunday? |"
+          ],
+          "audioText": "When should we talk next?",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "video-call-friend-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "smalltalk",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "video-call-friend-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "smalltalk",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "video-call-friend-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "smalltalk",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "video-call-friend-social1",
+          "intent": "ask_back",
+          "sourceText": "あなたはどうですか？",
+          "targetText": "How about you?",
+          "alternatives": [
+            "What about you?",
+            "And you?"
+          ],
+          "usageNote": "質問を返すと会話が続きます。",
+          "audioText": "How about you?",
+          "tags": [
+            "smalltalk",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "video-call-friend-social2",
+          "intent": "react_interest",
+          "sourceText": "へえ、それは面白いですね！",
+          "targetText": "Oh, that's interesting!",
+          "alternatives": [
+            "Really? Tell me more.",
+            "No way!"
+          ],
+          "usageNote": "相づちは感情を込めて短く。",
+          "audioText": "Oh, that's interesting!",
+          "tags": [
+            "smalltalk",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "video-call-friend-social3",
+          "intent": "buy_time",
+          "sourceText": "ええと、そうですね…",
+          "targetText": "Let me think...",
+          "alternatives": [
+            "Hmm, good question.",
+            "Well..."
+          ],
+          "usageNote": "考える間をつなぐ表現です。沈黙よりずっと自然です。",
+          "audioText": "Let me think...",
+          "tags": [
+            "smalltalk",
+            "social"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "cheer-up-friend",
+      "title": "【雑談】落ち込んでいる友人を励ます",
+      "category": "daily",
+      "level": "intermediate",
+      "estimatedMinutes": 4,
+      "goal": "友人の話を聞き、共感を示し、前向きな言葉や気分転換の提案をする。",
+      "aiRole": {
+        "name": "Friend feeling down",
+        "description": "試験に落ちた、または失恋して落ち込んでいる友人。最初は口数が少ないが、話を聞いてもらうと少しずつ元気になる。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The friend failed a certification exam by 3 points (or broke up with a partner of 2 years).",
+        "The friend is thinking of giving up.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The friend asks whether the learner has ever failed at something.",
+        "Twist 2: The friend accepts an invitation to go out for food."
+      ],
+      "successConditions": [
+        {
+          "id": "empathy",
+          "description": "共感を示す",
+          "required": true
+        },
+        {
+          "id": "encourage",
+          "description": "前向きな言葉をかける",
+          "required": true
+        },
+        {
+          "id": "share",
+          "description": "自分の経験を話す",
+          "required": false
+        },
+        {
+          "id": "suggest",
+          "description": "気分転換を提案する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "友人が少し前向きになったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "cheer-up-friend-01",
+          "intent": "whats_wrong",
+          "sourceText": "どうしたの？元気ないね。",
+          "targetText": "What's wrong? You seem down.",
+          "alternatives": [
+            "Is everything OK? |"
+          ],
+          "audioText": "What's wrong? You seem down.",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "cheer-up-friend-02",
+          "intent": "that_sucks",
+          "sourceText": "それはつらいね。",
+          "targetText": "That's really tough.",
+          "alternatives": [
+            "I'm sorry, that must be hard. |"
+          ],
+          "audioText": "That's really tough.",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "cheer-up-friend-03",
+          "intent": "so_close",
+          "sourceText": "3点差なんて惜しかったね。",
+          "targetText": "Only three points? You were so close.",
+          "alternatives": [
+            "You'll definitely pass next time. |"
+          ],
+          "audioText": "Only three points? You were so close.",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "cheer-up-friend-04",
+          "intent": "dont_give_up",
+          "sourceText": "諦めないで。",
+          "targetText": "Don't give up.",
+          "alternatives": [
+            "You've worked so hard. |"
+          ],
+          "audioText": "Don't give up.",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "cheer-up-friend-05",
+          "intent": "my_failure",
+          "sourceText": "私も一度試験に落ちたことがあるよ。",
+          "targetText": "I failed an exam once, too.",
+          "alternatives": [
+            "I know how you feel. |"
+          ],
+          "audioText": "I failed an exam once, too.",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "cheer-up-friend-06",
+          "intent": "lets_eat",
+          "sourceText": "おいしいものでも食べに行こう。",
+          "targetText": "Let's go get something good to eat.",
+          "alternatives": [
+            "How about we go out tonight? |"
+          ],
+          "audioText": "Let's go get something good to eat.",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "cheer-up-friend-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "smalltalk",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "cheer-up-friend-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "smalltalk",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "cheer-up-friend-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "smalltalk",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "cheer-up-friend-social1",
+          "intent": "ask_back",
+          "sourceText": "あなたはどうですか？",
+          "targetText": "How about you?",
+          "alternatives": [
+            "What about you?",
+            "And you?"
+          ],
+          "usageNote": "質問を返すと会話が続きます。",
+          "audioText": "How about you?",
+          "tags": [
+            "smalltalk",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "cheer-up-friend-social2",
+          "intent": "react_interest",
+          "sourceText": "へえ、それは面白いですね！",
+          "targetText": "Oh, that's interesting!",
+          "alternatives": [
+            "Really? Tell me more.",
+            "No way!"
+          ],
+          "usageNote": "相づちは感情を込めて短く。",
+          "audioText": "Oh, that's interesting!",
+          "tags": [
+            "smalltalk",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "cheer-up-friend-social3",
+          "intent": "buy_time",
+          "sourceText": "ええと、そうですね…",
+          "targetText": "Let me think...",
+          "alternatives": [
+            "Hmm, good question.",
+            "Well..."
+          ],
+          "usageNote": "考える間をつなぐ表現です。沈黙よりずっと自然です。",
+          "audioText": "Let me think...",
+          "tags": [
+            "smalltalk",
+            "social"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "dating-first-date",
+      "title": "【雑談】初めてのデートで会話を盛り上げる",
+      "category": "daily",
+      "level": "intermediate",
+      "estimatedMinutes": 6,
+      "goal": "相手に質問をしながら会話を広げ、自分のことも話し、次に会う約束をする。",
+      "aiRole": {
+        "name": "Date",
+        "description": "マッチングアプリで知り合った人。少し緊張しているが、旅行や食べ物の話で打ち解ける。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The date, Sam, is a graphic designer who loves travel, indie music, and trying new restaurants.",
+        "They are at a wine bar. Sam has been to Japan once and loved Kyoto.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: Sam asks a deep question: What's something you're proud of?",
+        "Twist 2: There is an awkward silence; the learner restarts the conversation."
+      ],
+      "successConditions": [
+        {
+          "id": "questions",
+          "description": "相手に質問する",
+          "required": true
+        },
+        {
+          "id": "self_share",
+          "description": "自分のことを話す",
+          "required": true
+        },
+        {
+          "id": "keep_going",
+          "description": "沈黙をつないで会話を続ける",
+          "required": true
+        },
+        {
+          "id": "next_date",
+          "description": "次の約束をする",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "楽しく話して次に会う約束ができたら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "dating-first-date-01",
+          "intent": "nice_to_finally",
+          "sourceText": "やっと会えてうれしいです。",
+          "targetText": "It's nice to finally meet you in person.",
+          "alternatives": [
+            "You look just like your photos. |"
+          ],
+          "audioText": "It's nice to finally meet you in person.",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "dating-first-date-02",
+          "intent": "favorite_trip",
+          "sourceText": "今までで一番良かった旅行はどこですか？",
+          "targetText": "What's the best trip you've ever taken?",
+          "alternatives": [
+            "Where would you love to travel next? |"
+          ],
+          "audioText": "What's the best trip you've ever taken?",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "dating-first-date-03",
+          "intent": "proud_of",
+          "sourceText": "誇りに思っているのは、一人で海外に行ったことかな。",
+          "targetText": "I'm proud that I traveled abroad on my own.",
+          "alternatives": [
+            "Hmm, that's a big question. |"
+          ],
+          "audioText": "I'm proud that I traveled abroad on my own.",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "dating-first-date-04",
+          "intent": "anyway_so",
+          "sourceText": "ところで、音楽は何を聴くんですか？",
+          "targetText": "So, what kind of music are you into?",
+          "alternatives": [
+            "Anyway, tell me about your work. |"
+          ],
+          "audioText": "So, what kind of music are you into?",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "dating-first-date-05",
+          "intent": "had_fun",
+          "sourceText": "今日は楽しかったです。",
+          "targetText": "I had a really good time tonight.",
+          "alternatives": [
+            "This was fun. |"
+          ],
+          "audioText": "I had a really good time tonight.",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "dating-first-date-06",
+          "intent": "see_again",
+          "sourceText": "また会えますか？",
+          "targetText": "Would you like to do this again sometime?",
+          "alternatives": [
+            "Can I see you again? |"
+          ],
+          "audioText": "Would you like to do this again sometime?",
+          "tags": [
+            "smalltalk",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "dating-first-date-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "smalltalk",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "dating-first-date-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "smalltalk",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "dating-first-date-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "smalltalk",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "dating-first-date-social1",
+          "intent": "ask_back",
+          "sourceText": "あなたはどうですか？",
+          "targetText": "How about you?",
+          "alternatives": [
+            "What about you?",
+            "And you?"
+          ],
+          "usageNote": "質問を返すと会話が続きます。",
+          "audioText": "How about you?",
+          "tags": [
+            "smalltalk",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "dating-first-date-social2",
+          "intent": "react_interest",
+          "sourceText": "へえ、それは面白いですね！",
+          "targetText": "Oh, that's interesting!",
+          "alternatives": [
+            "Really? Tell me more.",
+            "No way!"
+          ],
+          "usageNote": "相づちは感情を込めて短く。",
+          "audioText": "Oh, that's interesting!",
+          "tags": [
+            "smalltalk",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "dating-first-date-social3",
+          "intent": "buy_time",
+          "sourceText": "ええと、そうですね…",
+          "targetText": "Let me think...",
+          "alternatives": [
+            "Hmm, good question.",
+            "Well..."
+          ],
+          "usageNote": "考える間をつなぐ表現です。沈黙よりずっと自然です。",
+          "audioText": "Let me think...",
+          "tags": [
+            "smalltalk",
+            "social"
+          ]
+        }
+      ]
+    }
+  ]
+}

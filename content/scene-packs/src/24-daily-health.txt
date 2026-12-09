@@ -1,0 +1,376 @@
+@pack daily-health
+@version 1.0.0
+@title 日常：健康・医療
+@desc 病院の予約、かかりつけ医での症状説明、処方薬の受け取り、歯医者、救急外来、眼科、予防接種、子どもの受診、理学療法、健康診断、病欠の連絡、栄養相談、動物病院、パーソナルトレーナーなど。
+@category daily
+@prefix 健康
+@tags health
+
+## doctor-appointment-book
+title: クリニックに電話して診察の予約を取る
+level: elementary | 5
+role: Clinic receptionist | polite | クリニックの受付。症状の概要、初診かどうか、保険、希望日時を確認する。
+goal: 症状を簡単に伝え、保険と初診かどうかを答えて、都合の良い日時に予約する。
+fact: The learner has had a persistent cough for 2 weeks. New patients need insurance information and should arrive 15 minutes early to fill out forms.
+fact: Openings: tomorrow 8:40 a.m. or Thursday 3:20 p.m. Telehealth video visits available today at 5 p.m.
+fact: Copay is 30 dollars.
+twist: The receptionist asks if the learner has a fever; if so, they must wear a mask and use the side entrance.
+twist: The receptionist offers a video visit instead.
+cond: *reason | 受診理由を伝える
+cond: *insurance | 保険と初診について答える
+cond: *time | 日時を決める
+cond: instructions | 当日の注意を確認する
+end: 予約が確定したら終了。
+libs: repair, phone
+p: see_doctor_book | 診察の予約を取りたいのですが。 | I'd like to make an appointment to see a doctor. | Could I book an appointment? |
+p: cough_two_weeks | 2週間咳が続いています。 | I've had a cough for two weeks. | It won't go away. |
+p: new_patient | 初めてです。 | I'm a new patient. | It's my first time. |
+p: insurance_have | 保険に入っています。 | I have insurance through my employer. | Here's my insurance information. |
+p: earliest | 一番早い時間はいつですか？ | What's the earliest available time? | Do you have anything today? |
+p: video_visit | オンライン診療でも大丈夫です。 | A video visit is fine. | Can I do it online? |
+
+## gp-symptoms
+title: 医師に症状を詳しく説明する
+level: intermediate | 7
+role: Family doctor | polite | かかりつけ医。症状の始まり、程度、頻度、悪化する状況、服薬、既往歴を順に質問し、診察結果と治療方針を説明する。
+goal: 症状をいつから・どのくらい・どんな時に悪化するかなど具体的に説明し、診断と治療法を理解して質問する。
+fact: Symptoms: headaches 3-4 times a week for a month, worse in the afternoon, sometimes with dizziness. The learner works long hours at a computer and sleeps 5 hours.
+fact: The doctor thinks they are tension headaches; recommends regular breaks, better sleep, and ibuprofen when needed; blood tests to rule out anemia.
+fact: Pain scale questions: on a scale of 1 to 10.
+twist: The doctor asks about stress and mood.
+twist: The doctor refers the learner to a specialist if headaches continue.
+cond: *onset | いつからかを説明する
+cond: *severity | 痛みの程度と頻度を伝える
+cond: *triggers | 悪化する状況を伝える
+cond: history | 服薬や既往歴を答える
+cond: treatment | 治療方針を確認・質問する
+end: 診断と次の対応（薬・検査）を理解したら終了。
+libs: repair
+p: headaches_month | 1か月くらい頭痛が続いています。 | I've been having headaches for about a month. | It started about a month ago. |
+p: how_often_headache | 週に3、4回です。 | About three or four times a week. | Almost every day. |
+p: worse_afternoon | 午後になるとひどくなります。 | It gets worse in the afternoon. | It's worse after working on the computer. |
+p: pain_scale | 痛さは10段階で6くらいです。 | It's about a six out of ten. | It's a dull pain, not sharp. | dull（鈍い）/ sharp（鋭い）/ throbbing（ズキズキ）。
+p: dizzy_sometimes | 時々めまいもします。 | Sometimes I feel dizzy too. | I feel a bit nauseous. |
+p: sleep_five | 睡眠は5時間くらいです。 | I only sleep about five hours. | I've been under a lot of stress. |
+p: serious | 何か深刻な病気ですか？ | Is it anything serious? | Should I be worried? |
+p: blood_test | 血液検査はいつ結果が出ますか？ | When will I get the blood test results? | Do I need to fast? | fast は「絶食する」。
+
+## pharmacy-prescription
+title: 薬局で処方薬を受け取り、飲み方を確認する
+level: intermediate | 5
+role: Pharmacist | polite | 薬局の薬剤師。本人確認、保険、ジェネリック、飲み方、副作用、飲み合わせを説明する。
+goal: 処方薬を受け取り、飲み方・副作用・飲み合わせを確認し、ジェネリックや費用について質問する。
+fact: Prescription: amoxicillin 500 mg, three times a day for 7 days; finish the whole course. Generic is 8 dollars; brand name 35.
+fact: Side effects: upset stomach; take with food. Avoid alcohol. The learner also takes allergy medicine.
+fact: Ready in 20 minutes. Date of birth needed to confirm.
+twist: The insurance has not processed; the pharmacist offers a discount card price.
+twist: The pharmacist says one refill is allowed.
+cond: *pick_up | 名前と生年月日で受け取る
+cond: *how_take | 飲み方を確認する
+cond: *side_effects | 副作用や飲み合わせを確認する
+cond: cost | 費用やジェネリックを確認する
+end: 薬の飲み方を理解して受け取ったら終了。
+libs: repair, pay
+p: pick_up_rx | 処方薬を受け取りに来ました。 | I'm here to pick up a prescription. | Is my prescription ready? |
+p: dob | 生年月日は1990年5月3日です。 | My date of birth is May 3rd, 1990. | It's under Arima. |
+p: with_food | 食後に飲むんですか？ | Should I take it with food? | Before or after meals? |
+p: other_meds | アレルギーの薬も飲んでいますが大丈夫ですか？ | I also take allergy medicine. Is that OK? | Can I take it with other medicine? |
+p: generic | ジェネリックはありますか？ | Is there a generic version? | Is it cheaper? |
+p: if_forget | 飲み忘れたらどうすればいいですか？ | What if I forget a dose? | Should I take two next time? |
+
+## dentist-visit
+title: 歯医者で痛みを説明し、治療方針を相談する
+level: intermediate | 6
+role: Dentist | polite | 歯科医。痛む場所と状況を聞き、レントゲンの結果を説明し、治療の選択肢と費用を提示する。
+goal: 歯の痛みの場所と状況を説明し、治療法と費用を比較して決め、麻酔や痛みについて質問する。
+fact: Pain in a lower back tooth on the right; sensitive to cold and when chewing.
+fact: X-ray shows a cavity close to the nerve. Options: filling today (180 dollars after insurance) or root canal if the nerve is damaged (900).
+fact: Local anesthetic is used. Numbness lasts 2-3 hours.
+twist: The dentist recommends a cleaning as well; the learner asks if insurance covers it.
+twist: The dentist says a crown might be needed later.
+cond: *describe_pain | 痛む場所と状況を説明する
+cond: *options | 治療法と費用を確認する
+cond: *decide | 治療法を決める
+cond: concerns | 麻酔や治療後について質問する
+end: 治療方針が決まったら終了。
+libs: repair, pay
+p: tooth_hurts | 右下の奥歯が痛みます。 | My lower back tooth on the right hurts. | I have a toothache. |
+p: cold_sensitive | 冷たい物がしみます。 | It's sensitive to cold. | It hurts when I chew. |
+p: treatment_options | どんな治療方法がありますか？ | What are my options? | What do you recommend? |
+p: will_it_hurt | 痛いですか？ | Will it hurt? | Will you numb it? |
+p: cover_insurance | 保険は適用されますか？ | Does my insurance cover this? | How much will I pay? |
+p: after_treatment | 治療後に食べてもいいですか？ | Can I eat after the treatment? | How long will it be numb? |
+
+## emergency-room
+title: 救急外来で受付をし、状況を説明する
+level: advanced | 6
+role: ER triage nurse | neutral | 救急外来のトリアージ看護師。素早く症状、痛みの程度、発症時間、アレルギー、服薬を聞き、待ち時間を伝える。
+goal: 救急外来で、何が起きたか・どこが痛むか・いつからかを素早く正確に伝え、待ち時間と次の流れを確認する。
+fact: The learner cut their hand badly while cooking 40 minutes ago (or twisted their ankle playing soccer). Bleeding has slowed with pressure.
+fact: The nurse checks vitals, asks about tetanus shots, allergies and medication. Wait time: about 90 minutes for non-life-threatening cases.
+twist: The nurse asks when the learner last had a tetanus shot; the learner is not sure.
+twist: The learner feels faint while waiting and tells the nurse.
+cond: *what_happened | 何が起きたかを説明する
+cond: *when_where | いつ・どこが痛むかを伝える
+cond: *medical_info | アレルギー・服薬・予防接種について答える
+cond: wait_info | 待ち時間や次の流れを確認する
+end: トリアージが終わり、待ち時間と流れを理解したら終了。
+libs: repair
+p: cut_hand | 料理中に手を深く切ってしまいました。 | I cut my hand badly while cooking. | I twisted my ankle playing soccer. |
+p: forty_min | 40分くらい前です。 | It happened about forty minutes ago. | Around eight o'clock. |
+p: bleeding_slowed | 押さえていたら出血は少し収まりました。 | The bleeding has slowed down with pressure. | It's still bleeding. |
+p: cant_walk | 足に体重をかけられません。 | I can't put any weight on my foot. | It's really swollen. |
+p: tetanus | 破傷風の予防接種はいつか覚えていません。 | I don't remember when I last had a tetanus shot. | Maybe ten years ago. |
+p: feel_faint | 気が遠くなりそうです。 | I'm feeling faint. | I think I'm going to pass out. |
+p: how_long_wait_er | どのくらい待ちますか？ | How long is the wait? | When will I see a doctor? |
+
+## eye-doctor
+title: 眼科で目の症状を説明する
+level: intermediate | 5
+role: Ophthalmologist | polite | 眼科医。症状、コンタクトの使用、画面を見る時間を聞き、検査結果と目薬の使い方を説明する。
+goal: 目の症状とコンタクトの使い方を説明し、診断と目薬の使い方を理解する。
+fact: Symptoms: red, itchy, dry eyes for a week; worse in the evening. The learner wears contact lenses 12 hours a day.
+fact: Diagnosis: dry eye and mild allergic conjunctivitis. Prescription eye drops twice a day; no contacts for one week; follow the 20-20-20 rule.
+twist: The doctor asks if the learner sleeps in their contacts.
+twist: The doctor recommends switching to daily disposable lenses.
+cond: *symptoms | 症状を説明する
+cond: *lens_use | コンタクトの使用について答える
+cond: *instructions | 目薬や注意を確認する
+end: 治療方法を理解したら終了。
+libs: repair
+p: eyes_itchy | 目がかゆくて赤いです。 | My eyes are red and itchy. | My eyes feel dry. |
+p: wear_contacts | 毎日12時間くらいコンタクトをしています。 | I wear contacts about twelve hours a day. | I sometimes fall asleep in them. |
+p: screen_time | パソコンを長時間見ています。 | I look at a computer screen all day. | I'm on my phone a lot. |
+p: drops_how | 目薬は1日何回さしますか？ | How often should I use the drops? | Can I use them with contacts? |
+p: no_contacts | 1週間コンタクトはだめですか？ | So no contacts for a week? | Can I wear glasses instead? |
+
+## vaccination
+title: 予防接種を受ける（副反応・記録）
+level: elementary | 4
+role: Pharmacy nurse | polite | 薬局の予防接種担当。体調、アレルギー、過去の副反応を確認し、接種後の注意を説明する。
+goal: 体調やアレルギーの質問に答えて接種を受け、副反応と接種記録について確認する。
+fact: Flu shot (or a booster). The nurse asks: feeling well today? allergies to eggs or latex? any reactions to vaccines before? pregnant?
+fact: Wait 15 minutes after the shot. Side effects: sore arm, mild fever for 1-2 days. A record card is given and the record is uploaded online.
+twist: The learner had a fever with a previous vaccine.
+twist: The nurse asks which arm the learner prefers.
+cond: *health_check | 体調やアレルギーの質問に答える
+cond: *preference | 腕の希望などを伝える
+cond: aftercare | 副反応と注意を確認する
+end: 接種を受けて注意事項を理解したら終了。
+libs: repair
+p: flu_shot | インフルエンザの予防接種を受けたいです。 | I'd like to get a flu shot. | Do I need an appointment? |
+p: feeling_fine | 今日は体調は大丈夫です。 | I'm feeling fine today. | I have a slight cold. |
+p: previous_reaction | 前回は少し熱が出ました。 | Last time I had a slight fever. | My arm was sore for a few days. |
+p: left_arm | 左腕でお願いします。 | My left arm, please. | I'm right-handed. |
+p: side_effects_vac | どんな副反応がありますか？ | What side effects should I expect? | Can I exercise today? |
+
+## child-sick-pediatrician
+title: 子どもの病気で小児科を受診する
+level: intermediate | 6
+role: Pediatrician | polite | 小児科医。子どもの症状、熱の経過、食事や水分、睡眠、保育園の出席について質問し、家庭でのケアを説明する。
+goal: 子どもの症状と経過を説明し、診断・家庭でのケア・登園の目安・再受診のタイミングを確認する。
+fact: The learner's 4-year-old daughter has had a fever of 39 degrees since last night, a runny nose, and is eating less but drinking water.
+fact: Diagnosis: a viral infection; antibiotics are not needed. Give children's acetaminophen every 6 hours as needed by weight. Return if fever lasts more than 3 days or she has trouble breathing.
+fact: Daycare: can return after 24 hours without fever.
+twist: The doctor asks if the daughter has had a seizure or rash.
+twist: The learner asks for a doctor's note for daycare.
+cond: *symptoms_child | 子どもの症状と経過を説明する
+cond: *eating_drinking | 食事や水分について答える
+cond: *home_care | 家庭でのケアを確認する
+cond: return_signs | 再受診の目安を確認する
+cond: daycare | 登園について確認する
+end: ケアの方法と再受診の目安を理解したら終了。
+libs: repair
+p: daughter_fever | 4歳の娘が昨夜から39度の熱があります。 | My four-year-old daughter has had a fever of 39 degrees since last night. | She's had a high fever since yesterday. |
+p: not_eating | あまり食べませんが、水は飲んでいます。 | She's not eating much, but she's drinking water. | She's been sleeping a lot. |
+p: antibiotics_need | 抗生物質は必要ですか？ | Does she need antibiotics? | Is it the flu? |
+p: how_much_medicine | 薬はどのくらいあげればいいですか？ | How much medicine should I give her? | How often can she take it? |
+p: when_come_back | どんな時にまた来ればいいですか？ | When should I bring her back? | What signs should I watch for? |
+p: daycare_note | 保育園用の診断書をもらえますか？ | Could I get a note for her daycare? | When can she go back to daycare? |
+
+## physical-therapy
+title: 理学療法士と腰痛のリハビリについて話す
+level: intermediate | 6
+role: Physical therapist | casual | 理学療法士。痛みの経過を聞き、運動を指導し、正しいフォームと回数、日常生活の注意を説明する。
+goal: 痛みの変化を報告し、運動の指示を理解して質問し、日常生活の注意点を確認する。
+fact: The learner has lower back pain from sitting long hours; this is the third session. Pain went from 7 to 4 out of 10.
+fact: Exercises: cat-cow stretch 10 times, bridges 3 sets of 12, bird-dog 10 each side. Do them daily. Avoid lifting heavy things for 2 weeks.
+twist: One exercise causes sharp pain; the therapist modifies it.
+twist: The therapist asks about the learner's desk and chair setup.
+cond: *report_progress | 痛みの変化を報告する
+cond: *follow_exercise | 運動の指示を理解して質問する
+cond: feedback | 痛みや感覚を伝える
+cond: daily_life | 日常生活の注意を確認する
+end: 運動のやり方と注意事項を理解したら終了。
+libs: repair
+p: better_than | 前回よりだいぶ良くなりました。 | It's much better than last time. | The pain is about a four now. |
+p: like_this_ex | このやり方で合っていますか？ | Am I doing this right? | Is my back supposed to be straight? |
+p: sharp_pain | これをすると鋭い痛みがあります。 | This one gives me a sharp pain. | It pulls a little here. |
+p: how_many_times | 何回やればいいですか？ | How many times should I do it? | How often per day? |
+p: desk_setup | デスクの高さも関係ありますか？ | Does my desk setup matter? | Should I get a standing desk? |
+p: can_i_run | ジョギングはしてもいいですか？ | Can I go jogging? | When can I go back to the gym? |
+
+## health-checkup-results
+title: 健康診断の結果を医師から聞く
+level: advanced | 6
+role: Doctor reviewing results | polite | 健診結果を説明する医師。数値の意味、生活習慣の改善、再検査の必要性を分かりやすく説明する。
+goal: 健康診断の結果の意味を理解し、改善のアドバイスと再検査の予定を確認する。
+fact: Results: LDL cholesterol slightly high (148), blood pressure 135/88 (borderline), blood sugar normal, vitamin D low.
+fact: Advice: less saturated fat, 150 minutes of exercise a week, less salt, vitamin D supplement. Recheck in 6 months.
+twist: The doctor asks about family history of heart disease.
+twist: The learner asks whether medication is needed.
+cond: *understand_results | 結果の意味を質問して理解する
+cond: *lifestyle | 生活習慣について答え、アドバイスを確認する
+cond: follow_up | 再検査や薬について確認する
+end: 結果と次の対応を理解したら終了。
+libs: repair
+p: what_mean_result | この数値はどういう意味ですか？ | What does this number mean? | Is that high? |
+p: is_borderline | 境界域というのは心配するレベルですか？ | Is borderline something to worry about? | How bad is it? |
+p: need_medication | 薬は必要ですか？ | Do I need medication? | Can I improve it with diet? |
+p: family_history | 父が高血圧です。 | My father has high blood pressure. | No one in my family has heart problems. |
+p: what_change | 何を変えればいいですか？ | What should I change? | How much exercise do I need? |
+p: recheck | 再検査はいつですか？ | When should I get it checked again? | Should I book now? |
+
+## call-in-sick
+title: 体調不良で会社に休みの連絡をする
+level: elementary | 4
+role: Manager | neutral | 上司。体調を気遣いつつ、今日の予定（会議・締め切り）の引き継ぎを確認する。
+goal: 体調不良で休むことを伝え、症状と復帰の見込み、今日の仕事の引き継ぎを相談する。
+fact: The learner has a fever and stomach problems since last night. There is a client meeting at 2 p.m. and a report due tomorrow.
+fact: The company requires a doctor's note for absences of 3 days or more.
+twist: The manager asks if the learner can join the meeting online for 15 minutes.
+twist: The manager asks who can cover the report.
+cond: *notify | 休むことを伝える
+cond: *symptoms | 症状と復帰の見込みを伝える
+cond: *handover | 仕事の引き継ぎを相談する
+end: 休みの連絡と引き継ぎが済んだら終了。
+libs: repair, phone
+p: calling_sick | 体調が悪いので今日は休ませてください。 | I'm calling in sick today. | I'm not feeling well, so I need to take the day off. | call in sick で「病欠の連絡をする」。
+p: fever_stomach | 昨夜から熱があってお腹も壊しています。 | I've had a fever and an upset stomach since last night. | I think it's food poisoning. |
+p: back_tomorrow | 明日には戻れると思います。 | I hope to be back tomorrow. | I'll let you know tomorrow morning. |
+p: cover_meeting | 2時の会議はジョンにお願いできますか？ | Could John cover the two o'clock meeting? | I'll send my notes to John. |
+p: join_online | 少しだけならオンラインで参加できます。 | I can join online for a few minutes. | I'm not sure I can manage it. |
+
+## nutrition-consult
+title: 栄養士と食生活について相談する
+level: intermediate | 5
+role: Dietitian | casual | 栄養士。普段の食事を聞き、目標に合わせて具体的で続けやすい改善策を提案する。
+goal: 普段の食事内容を説明し、目標を伝え、実行できる改善策について意見を交わす。
+fact: The learner skips breakfast, eats convenience-store lunches, and has late dinners at 10 p.m. Goal: more energy and lose 4 kg.
+fact: Suggestions: simple breakfast (yogurt, fruit, eggs), more vegetables and protein at lunch, a smaller earlier dinner, less sugary drinks.
+twist: The dietitian asks the learner to keep a food diary for a week.
+twist: The learner says they have no time to cook.
+cond: *describe_diet | 普段の食事を説明する
+cond: *goal | 目標を伝える
+cond: respond | 提案に意見を返す
+cond: plan | 実行計画を決める
+end: 具体的な改善策が決まったら終了。
+libs: repair
+p: skip_breakfast | 朝ごはんはいつも抜いています。 | I usually skip breakfast. | I just have coffee in the morning. |
+p: late_dinner | 夕食は夜10時ごろになります。 | I usually eat dinner around ten. | I work late most days. |
+p: want_energy | もっと元気に過ごしたいです。 | I want to have more energy. | I'd like to lose about four kilos. |
+p: no_time_cook | 料理する時間がありません。 | I don't have time to cook. | What can I buy that's healthy? |
+p: food_diary | 食事記録をつけてみます。 | I'll try keeping a food diary. | That sounds doable. | doable は「実行できる」。
+
+## vet-visit
+title: 動物病院でペットの症状を説明する
+level: intermediate | 5
+role: Veterinarian | polite | 獣医。ペットの年齢、症状、食欲、排泄の様子を聞き、診断と治療、費用を説明する。
+goal: ペットの症状と様子を説明し、診断・治療・費用・家でのケアを確認する。
+fact: The learner's 7-year-old dog, Mochi, has been vomiting twice since yesterday and is not eating, but drinks water.
+fact: The vet suspects he ate something; recommends an X-ray (180 dollars) and anti-nausea medication; bland diet (boiled chicken and rice) for 3 days.
+twist: The X-ray shows a sock in the stomach; surgery may be needed.
+twist: The vet asks if Mochi's vaccinations are up to date.
+cond: *symptoms | 症状を説明する
+cond: *behavior | 食欲や元気を説明する
+cond: *treatment_cost | 治療と費用を確認する
+cond: home_care | 家でのケアを確認する
+end: 治療方針と家でのケアを理解したら終了。
+libs: repair, pay
+p: dog_vomiting | 犬が昨日から2回吐いています。 | My dog has thrown up twice since yesterday. | He's been vomiting. |
+p: not_eating_dog | ご飯を食べませんが、水は飲みます。 | He won't eat, but he's drinking water. | He seems tired. |
+p: might_have_eaten | 何か食べてしまったのかもしれません。 | He might have eaten something. | He likes to chew socks. |
+p: how_much_xray | レントゲンはいくらですか？ | How much is the X-ray? | Is it necessary? |
+p: feed_what | 家では何を食べさせればいいですか？ | What should I feed him at home? | How long should I wait? |
+
+## personal-trainer
+title: パーソナルトレーナーと目標とメニューを決める
+level: intermediate | 5
+role: Personal trainer | casual | パーソナルトレーナー。目標、運動経験、けが、生活リズムを聞き、無理のない計画を提案する。
+goal: 目標と経験、体の不安を伝えて、トレーニング計画と頻度を決める。
+fact: The learner wants to build strength and fix posture; has knee pain when running; can train twice a week for 1 hour.
+fact: Trainer suggests a program of squats (box squats), rows, planks, and mobility work; sessions 70 dollars, package of 10 for 600.
+twist: The trainer asks the learner to do a quick squat to check form.
+twist: The trainer asks about sleep and diet.
+cond: *goal | 目標を伝える
+cond: *limitation | けがや不安を伝える
+cond: *plan | 頻度と計画を決める
+cond: cost | 料金を確認する
+end: 計画と料金について合意したら終了。
+libs: repair, pay
+p: build_strength | 筋力をつけて姿勢を良くしたいです。 | I want to build strength and improve my posture. | I want to get fitter. |
+p: knee_pain | 走ると膝が痛みます。 | My knee hurts when I run. | I have a bad knee. |
+p: twice_week | 週2回なら来られます。 | I can come twice a week. | I only have about an hour. |
+p: form_check | フォームを見てもらえますか？ | Could you check my form? | Is this deep enough? |
+p: package_price | 回数券はありますか？ | Do you have package deals? | How much is it per session? |
+
+## mental-health-friend
+title: ストレスについて信頼できる人に話す
+level: advanced | 5
+role: Close friend who listens well | casual | 聞き上手な友人。急かさずに話を聞き、気持ちを言葉にするのを手伝い、必要ならカウンセリングなどの選択肢にも触れる。
+goal: 最近の気持ちやストレスの原因を言葉にして伝え、相手の問いかけに答え、できる対策を一緒に考える。
+fact: The learner has been feeling stressed and tired because of work pressure and moving to a new city; sleeping badly for 2 weeks.
+fact: The friend suggests small steps: a walk after work, talking to the manager, and seeing a counselor through the company program (free, confidential).
+twist: The friend shares that they also saw a counselor last year and it helped.
+twist: The friend asks what usually helps the learner relax.
+cond: *express_feelings | 気持ちを言葉にする
+cond: *cause | 原因を説明する
+cond: *respond | 問いかけに答える
+cond: next_step | できる対策を考える
+end: 気持ちを話して、何か一つできることが見つかったら終了。
+libs: repair
+p: been_stressed | 最近ストレスがたまっていて。 | I've been really stressed lately. | I'm feeling a bit overwhelmed. | overwhelmed は「いっぱいいっぱい」。
+p: cant_sleep | 2週間くらいよく眠れていません。 | I haven't been sleeping well for about two weeks. | I keep waking up at night. |
+p: because_work | 仕事のプレッシャーと引っ越しが重なって。 | It's work pressure and the move, all at once. | Everything happened at the same time. |
+p: what_helps | 散歩すると少し楽になります。 | Going for a walk usually helps a bit. | Music helps me relax. |
+p: counselor | カウンセリングも考えてみようかな。 | Maybe I should talk to a counselor. | Is it really confidential? |
+p: thanks_talking | 話せてよかった。 | I'm glad I talked to you. | I feel a little lighter now. |
+
+## hospital-visit-friend
+title: 入院中の友人のお見舞いに行く
+level: elementary | 4
+role: Friend in the hospital | casual | 手術後で入院中の友人。体調や病院生活について話し、退屈しているので外の話を聞きたがる。
+goal: お見舞いの言葉をかけ、体調を気遣い、相手が喜ぶ話題で会話し、手伝えることを申し出る。
+fact: The friend had knee surgery 2 days ago and will stay 3 more days. The food is bland and they are bored.
+fact: Visiting hours end at 8 p.m.
+twist: The friend asks the learner to bring a book or a phone charger next time.
+twist: A nurse comes in; the learner asks if they should leave.
+cond: *greet_care | お見舞いの言葉をかける
+cond: *ask_condition | 体調を尋ねる
+cond: chat | 楽しい話題で話す
+cond: offer | 手伝いを申し出る
+end: 少し話して、次の約束をして帰るところで終了。
+libs: social
+p: how_feeling | 具合はどう？ | How are you feeling? | How did the surgery go? |
+p: brought_you | お見舞いを持ってきたよ。 | I brought you some fruit. | I got you a magazine. |
+p: food_here | 病院のご飯はどう？ | How's the hospital food? | Are they treating you well? |
+p: need_anything | 何か必要なものある？ | Is there anything you need? | I can bring something next time. |
+p: get_well | 早く良くなってね。 | Get well soon. | Take care of yourself. |
+
+## allergy-season
+title: 花粉症の症状について同僚と話し、対策を教え合う
+level: elementary | 3
+role: Coworker with allergies | casual | 同じく花粉症の同僚。症状の比較、効く薬、対策について話す。
+goal: 自分の症状を伝え、効果のある対策や薬について情報交換する。
+fact: It is pollen season. The coworker uses a nasal spray and an air purifier at home.
+fact: Japanese people often wear masks and use eye drops for hay fever.
+twist: The coworker asks why many Japanese people wear masks.
+twist: The coworker recommends a local honey remedy.
+cond: *symptoms | 症状を伝える
+cond: *tips | 対策を教え合う
+end: 対策の情報交換ができたら終了。
+libs: social
+p: hay_fever | 花粉症がひどくて。 | My hay fever is really bad this year. | My allergies are killing me. |
+p: sneezing | くしゃみと目のかゆみが止まりません。 | I can't stop sneezing, and my eyes are itchy. | My nose is so stuffy. |
+p: what_take | 何か効く薬ある？ | Have you found anything that works? | What do you take? |
+p: masks_japan | 日本では花粉対策でマスクをする人が多いです。 | In Japan, many people wear masks to block pollen. | It really helps. |

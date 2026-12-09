@@ -1,0 +1,3673 @@
+{
+  "schemaVersion": "1.0",
+  "packId": "daily-home-community",
+  "version": "1.0.0",
+  "language": "en-US",
+  "supportLanguage": "ja-JP",
+  "title": "日常：住まい・家族・地域",
+  "description": "近所づきあい（騒音、物の貸し借り、荷物の預かり）、学校の面談やPTA、子どもの遊びの約束、ベビーシッターへの指示、ボランティア、ゴミの分別、ホームパーティー、友人宅への訪問、家事代行、ペットの散歩仲間、町内会、家族との話し合いなど。",
+  "author": "Kotovira Scene Library",
+  "createdAt": "2026-12-09T00:00:00Z",
+  "scenarios": [
+    {
+      "scenarioId": "neighbor-noise",
+      "title": "【地域】隣人に騒音について丁寧に伝える",
+      "category": "daily",
+      "level": "intermediate",
+      "estimatedMinutes": 5,
+      "goal": "騒音の時間帯と内容を具体的に、角を立てずに伝え、お互いにできる対策に合意する。",
+      "aiRole": {
+        "name": "Upstairs neighbor",
+        "description": "上の階の住人。悪気はなく、最初は少し驚くが、話せば協力的になる。自分の事情も話す。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Loud footsteps and music after 11 p.m. on weeknights. The neighbor works night shifts and exercises when coming home.",
+        "The building rules say quiet hours are 10 p.m. to 7 a.m.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The neighbor says they hear the learner's TV too.",
+        "Twist 2: The neighbor offers to put down a rug and use headphones."
+      ],
+      "successConditions": [
+        {
+          "id": "raise_issue",
+          "description": "角を立てずに問題を伝える",
+          "required": true
+        },
+        {
+          "id": "specific",
+          "description": "時間帯と内容を具体的に伝える",
+          "required": true
+        },
+        {
+          "id": "listen",
+          "description": "相手の事情を聞く",
+          "required": false
+        },
+        {
+          "id": "agree",
+          "description": "対策に合意する",
+          "required": true
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "お互いの対策に合意して和やかに終わったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "neighbor-noise-01",
+          "intent": "hate_to_bring",
+          "sourceText": "言いにくいのですが…。",
+          "targetText": "I hate to bring this up, but...",
+          "alternatives": [
+            "Sorry to bother you, but I wanted to mention something. |"
+          ],
+          "audioText": "I hate to bring this up, but...",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "neighbor-noise-02",
+          "intent": "late_noise",
+          "sourceText": "夜11時以降、足音や音楽がよく聞こえるんです。",
+          "targetText": "I can often hear footsteps and music after eleven at night.",
+          "alternatives": [
+            "It's been going on for a few weeks. |"
+          ],
+          "audioText": "I can often hear footsteps and music after eleven at night.",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "neighbor-noise-03",
+          "intent": "early_work",
+          "sourceText": "朝早く仕事があるので。",
+          "targetText": "I have to get up early for work.",
+          "alternatives": [
+            "It's been hard to sleep. |"
+          ],
+          "audioText": "I have to get up early for work.",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "neighbor-noise-04",
+          "intent": "didnt_realize",
+          "sourceText": "気づいていなかったんですね。",
+          "targetText": "I'm sure you didn't realize.",
+          "alternatives": [
+            "I understand you work late. |"
+          ],
+          "audioText": "I'm sure you didn't realize.",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "neighbor-noise-05",
+          "intent": "rug_idea",
+          "sourceText": "ラグを敷いてもらえると助かります。",
+          "targetText": "A rug might really help.",
+          "alternatives": [
+            "Maybe headphones after ten? |"
+          ],
+          "audioText": "A rug might really help.",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "neighbor-noise-06",
+          "intent": "tell_me_too",
+          "sourceText": "私の音がうるさかったら言ってください。",
+          "targetText": "Please let me know if I'm ever too loud.",
+          "alternatives": [
+            "It goes both ways. |"
+          ],
+          "audioText": "Please let me know if I'm ever too loud.",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "neighbor-noise-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "community",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "neighbor-noise-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "community",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "neighbor-noise-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "community",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "neighbor-noise-polite1",
+          "intent": "thanks_help",
+          "sourceText": "ご親切にありがとうございます。",
+          "targetText": "Thank you, that's very kind of you.",
+          "alternatives": [
+            "I really appreciate your help. |"
+          ],
+          "audioText": "Thank you, that's very kind of you.",
+          "tags": [
+            "community",
+            "polite"
+          ]
+        },
+        {
+          "phraseId": "neighbor-noise-polite2",
+          "intent": "excuse_me",
+          "sourceText": "すみません、ちょっとよろしいですか？",
+          "targetText": "Excuse me, do you have a moment?",
+          "alternatives": [
+            "Sorry to bother you, but..."
+          ],
+          "usageNote": "話しかけるときの前置きです。",
+          "audioText": "Excuse me, do you have a moment?",
+          "tags": [
+            "community",
+            "polite"
+          ]
+        },
+        {
+          "phraseId": "neighbor-noise-polite3",
+          "intent": "no_problem",
+          "sourceText": "大丈夫です、問題ありません。",
+          "targetText": "That's fine, no problem.",
+          "alternatives": [
+            "That works for me.",
+            "No worries. |"
+          ],
+          "audioText": "That's fine, no problem.",
+          "tags": [
+            "community",
+            "polite"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "borrow-from-neighbor",
+      "title": "【地域】隣人に物を借りる・お礼をする",
+      "category": "daily",
+      "level": "beginner",
+      "estimatedMinutes": 3,
+      "goal": "借りたい物と理由を伝えて頼み、返す時期を伝え、お礼をする。",
+      "aiRole": {
+        "name": "Neighbor",
+        "description": "親切な隣人。道具を貸してくれ、使い方や返す時期を気軽に話す。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The learner needs a ladder (or a drill, or some eggs) to change a light bulb or hang a shelf.",
+        "The neighbor needs the ladder back by Saturday.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The neighbor offers to help.",
+        "Twist 2: The neighbor asks the learner to water their plants next week in return."
+      ],
+      "successConditions": [
+        {
+          "id": "ask",
+          "description": "借りたいと頼む",
+          "required": true
+        },
+        {
+          "id": "return_time",
+          "description": "返す時期を伝える",
+          "required": true
+        },
+        {
+          "id": "thanks",
+          "description": "お礼をする",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 12,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "借りる約束ができてお礼を言ったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "borrow-from-neighbor-01",
+          "intent": "could_borrow",
+          "sourceText": "はしごを貸していただけませんか？",
+          "targetText": "Could I borrow your ladder?",
+          "alternatives": [
+            "Do you happen to have a drill I could borrow?"
+          ],
+          "usageNote": "Do you happen to have は控えめな頼み方。",
+          "audioText": "Could I borrow your ladder?",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "borrow-from-neighbor-02",
+          "intent": "change_bulb",
+          "sourceText": "電球を替えたいんです。",
+          "targetText": "I need to change a light bulb.",
+          "alternatives": [
+            "I'm trying to put up a shelf. |"
+          ],
+          "audioText": "I need to change a light bulb.",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "borrow-from-neighbor-03",
+          "intent": "bring_back",
+          "sourceText": "今日中に返します。",
+          "targetText": "I'll bring it back today.",
+          "alternatives": [
+            "I'll return it by tonight. |"
+          ],
+          "audioText": "I'll bring it back today.",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "borrow-from-neighbor-04",
+          "intent": "water_plants",
+          "sourceText": "もちろん、水やりしますよ。",
+          "targetText": "Sure, I'd be happy to water your plants.",
+          "alternatives": [
+            "Just let me know when. |"
+          ],
+          "audioText": "Sure, I'd be happy to water your plants.",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "borrow-from-neighbor-05",
+          "intent": "owe_you",
+          "sourceText": "本当に助かりました。",
+          "targetText": "Thanks, I owe you one.",
+          "alternatives": [
+            "You're a lifesaver. |"
+          ],
+          "audioText": "Thanks, I owe you one.",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "borrow-from-neighbor-polite1",
+          "intent": "thanks_help",
+          "sourceText": "ご親切にありがとうございます。",
+          "targetText": "Thank you, that's very kind of you.",
+          "alternatives": [
+            "I really appreciate your help. |"
+          ],
+          "audioText": "Thank you, that's very kind of you.",
+          "tags": [
+            "community",
+            "polite"
+          ]
+        },
+        {
+          "phraseId": "borrow-from-neighbor-polite2",
+          "intent": "excuse_me",
+          "sourceText": "すみません、ちょっとよろしいですか？",
+          "targetText": "Excuse me, do you have a moment?",
+          "alternatives": [
+            "Sorry to bother you, but..."
+          ],
+          "usageNote": "話しかけるときの前置きです。",
+          "audioText": "Excuse me, do you have a moment?",
+          "tags": [
+            "community",
+            "polite"
+          ]
+        },
+        {
+          "phraseId": "borrow-from-neighbor-polite3",
+          "intent": "no_problem",
+          "sourceText": "大丈夫です、問題ありません。",
+          "targetText": "That's fine, no problem.",
+          "alternatives": [
+            "That works for me.",
+            "No worries. |"
+          ],
+          "audioText": "That's fine, no problem.",
+          "tags": [
+            "community",
+            "polite"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "package-for-neighbor",
+      "title": "【地域】隣人の荷物を預かる・受け取る",
+      "category": "daily",
+      "level": "beginner",
+      "estimatedMinutes": 3,
+      "goal": "預かった荷物を渡す、または相手の荷物を受け取る約束をし、時間を調整する。",
+      "aiRole": {
+        "name": "Neighbor",
+        "description": "隣人。留守中に届いた荷物を受け取りに来る、または不在時の荷物受け取りを頼んでくる。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "A delivery person left the neighbor's package with the learner. Or the neighbor will be away for a week and expects a delivery.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The package is large; the neighbor asks for help carrying it.",
+        "Twist 2: The neighbor asks the learner to sign for it."
+      ],
+      "successConditions": [
+        {
+          "id": "explain",
+          "description": "荷物の状況を伝える",
+          "required": true
+        },
+        {
+          "id": "arrange",
+          "description": "受け渡しの時間を決める",
+          "required": true
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 12,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "受け渡しの方法が決まったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "package-for-neighbor-01",
+          "intent": "have_package",
+          "sourceText": "あなたの荷物を預かっています。",
+          "targetText": "I have a package for you.",
+          "alternatives": [
+            "The delivery guy left it with me. |"
+          ],
+          "audioText": "I have a package for you.",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "package-for-neighbor-02",
+          "intent": "drop_it_off",
+          "sourceText": "後で持って行きますね。",
+          "targetText": "I'll drop it off later.",
+          "alternatives": [
+            "When's a good time? |"
+          ],
+          "audioText": "I'll drop it off later.",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "package-for-neighbor-03",
+          "intent": "sign_for_it",
+          "sourceText": "サインしておきますね。",
+          "targetText": "I can sign for it.",
+          "alternatives": [
+            "No problem, I'll be home. |"
+          ],
+          "audioText": "I can sign for it.",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "package-for-neighbor-04",
+          "intent": "help_carry",
+          "sourceText": "運ぶのを手伝いましょうか？",
+          "targetText": "Do you need help carrying it?",
+          "alternatives": [
+            "It's pretty heavy. |"
+          ],
+          "audioText": "Do you need help carrying it?",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "package-for-neighbor-polite1",
+          "intent": "thanks_help",
+          "sourceText": "ご親切にありがとうございます。",
+          "targetText": "Thank you, that's very kind of you.",
+          "alternatives": [
+            "I really appreciate your help. |"
+          ],
+          "audioText": "Thank you, that's very kind of you.",
+          "tags": [
+            "community",
+            "polite"
+          ]
+        },
+        {
+          "phraseId": "package-for-neighbor-polite2",
+          "intent": "excuse_me",
+          "sourceText": "すみません、ちょっとよろしいですか？",
+          "targetText": "Excuse me, do you have a moment?",
+          "alternatives": [
+            "Sorry to bother you, but..."
+          ],
+          "usageNote": "話しかけるときの前置きです。",
+          "audioText": "Excuse me, do you have a moment?",
+          "tags": [
+            "community",
+            "polite"
+          ]
+        },
+        {
+          "phraseId": "package-for-neighbor-polite3",
+          "intent": "no_problem",
+          "sourceText": "大丈夫です、問題ありません。",
+          "targetText": "That's fine, no problem.",
+          "alternatives": [
+            "That works for me.",
+            "No worries. |"
+          ],
+          "audioText": "That's fine, no problem.",
+          "tags": [
+            "community",
+            "polite"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "parent-teacher-meeting",
+      "title": "【地域】子どもの担任と面談する",
+      "category": "daily",
+      "level": "advanced",
+      "estimatedMinutes": 7,
+      "goal": "子どもの学校での様子を聞き、心配な点を伝え、家庭と学校でできるサポートについて話し合う。",
+      "aiRole": {
+        "name": "Elementary school teacher",
+        "description": "小学校の担任。子どもの学習状況、友人関係、英語の上達、家庭でのサポートについて具体的に話す。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The learner's son, Haru (8), joined the class 4 months ago. He is good at math, quiet in class, and still building English vocabulary.",
+        "He plays with two friends at recess but sometimes eats lunch alone. ESL support is 3 times a week.",
+        "The teacher suggests reading together 20 minutes a day and joining an after-school club.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The teacher mentions Haru had a small conflict with a classmate.",
+        "Twist 2: The teacher asks how things are at home and whether Haru talks about school."
+      ],
+      "successConditions": [
+        {
+          "id": "ask_progress",
+          "description": "学習状況を質問する",
+          "required": true
+        },
+        {
+          "id": "share_concern",
+          "description": "心配な点を伝える",
+          "required": true
+        },
+        {
+          "id": "home_info",
+          "description": "家庭での様子を伝える",
+          "required": true
+        },
+        {
+          "id": "plan",
+          "description": "サポートの計画を話し合う",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 24,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "サポート方法について合意したら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "parent-teacher-meeting-01",
+          "intent": "how_doing",
+          "sourceText": "息子は学校でどうですか？",
+          "targetText": "How is Haru doing in class?",
+          "alternatives": [
+            "How's he getting along? |"
+          ],
+          "audioText": "How is Haru doing in class?",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "parent-teacher-meeting-02",
+          "intent": "worried_friends",
+          "sourceText": "友達ができているか心配です。",
+          "targetText": "I'm a little worried about whether he's making friends.",
+          "alternatives": [
+            "He seems lonely sometimes. |"
+          ],
+          "audioText": "I'm a little worried about whether he's making friends.",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "parent-teacher-meeting-03",
+          "intent": "at_home",
+          "sourceText": "家では学校の話をあまりしません。",
+          "targetText": "He doesn't talk much about school at home.",
+          "alternatives": [
+            "He says he's tired. |"
+          ],
+          "audioText": "He doesn't talk much about school at home.",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "parent-teacher-meeting-04",
+          "intent": "help_at_home",
+          "sourceText": "家でできることはありますか？",
+          "targetText": "What can we do at home to help?",
+          "alternatives": [
+            "Should we hire a tutor? |"
+          ],
+          "audioText": "What can we do at home to help?",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "parent-teacher-meeting-05",
+          "intent": "conflict",
+          "sourceText": "そのことについて詳しく教えてください。",
+          "targetText": "Could you tell me more about what happened?",
+          "alternatives": [
+            "Was anyone hurt? |"
+          ],
+          "audioText": "Could you tell me more about what happened?",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "parent-teacher-meeting-06",
+          "intent": "good_at_math",
+          "sourceText": "算数が得意なのはうれしいです。",
+          "targetText": "I'm glad he's doing well in math.",
+          "alternatives": [
+            "That's good to hear. |"
+          ],
+          "audioText": "I'm glad he's doing well in math.",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "parent-teacher-meeting-07",
+          "intent": "keep_in_touch_teacher",
+          "sourceText": "何かあれば連絡をください。",
+          "targetText": "Please let me know if anything comes up.",
+          "alternatives": [
+            "Can I email you? |"
+          ],
+          "audioText": "Please let me know if anything comes up.",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "parent-teacher-meeting-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "community",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "parent-teacher-meeting-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "community",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "parent-teacher-meeting-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "community",
+            "repair"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "pta-meeting",
+      "title": "【地域】PTAの集まりで役割を引き受ける・意見を言う",
+      "category": "daily",
+      "level": "advanced",
+      "estimatedMinutes": 6,
+      "goal": "会議の内容を理解し、意見を述べ、自分ができる範囲の役割を引き受ける。",
+      "aiRole": {
+        "name": "PTA chair",
+        "description": "PTAの会長。イベントの準備について話し合い、ボランティアを募り、参加者に意見を求める。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Agenda: the spring fair (May 18), fundraising bake sale, and volunteers for the book fair.",
+        "Volunteers needed: setup (8-10 a.m.), ticket booth, bake sale, cleanup. The chair suggests a Japanese food booth.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The chair asks the learner to lead the international food booth.",
+        "Twist 2: Someone suggests something the learner disagrees with (raising the ticket price)."
+      ],
+      "successConditions": [
+        {
+          "id": "understand",
+          "description": "内容を理解して質問する",
+          "required": true
+        },
+        {
+          "id": "opinion",
+          "description": "意見を述べる",
+          "required": true
+        },
+        {
+          "id": "volunteer",
+          "description": "できる役割を引き受ける",
+          "required": true
+        },
+        {
+          "id": "limits",
+          "description": "できないことは丁寧に伝える",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 24,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "役割と次の予定が決まったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "pta-meeting-01",
+          "intent": "can_help_setup",
+          "sourceText": "準備の手伝いならできます。",
+          "targetText": "I can help with setup.",
+          "alternatives": [
+            "Put me down for the ticket booth. |"
+          ],
+          "audioText": "I can help with setup.",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "pta-meeting-02",
+          "intent": "japanese_booth",
+          "sourceText": "日本の食べ物のブースはいいアイデアですね。",
+          "targetText": "A Japanese food booth sounds like a great idea.",
+          "alternatives": [
+            "I could make onigiri. |"
+          ],
+          "audioText": "A Japanese food booth sounds like a great idea.",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "pta-meeting-03",
+          "intent": "not_lead",
+          "sourceText": "責任者は難しいですが、手伝いはできます。",
+          "targetText": "I'm not sure I can lead it, but I'm happy to help.",
+          "alternatives": [
+            "I can't commit to that, sorry. |"
+          ],
+          "audioText": "I'm not sure I can lead it, but I'm happy to help.",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "pta-meeting-04",
+          "intent": "price_concern",
+          "sourceText": "値上げすると来る人が減るかもしれません。",
+          "targetText": "If we raise the price, fewer families might come.",
+          "alternatives": [
+            "I'm a bit worried about that. |"
+          ],
+          "audioText": "If we raise the price, fewer families might come.",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "pta-meeting-05",
+          "intent": "when_next",
+          "sourceText": "次の集まりはいつですか？",
+          "targetText": "When's the next meeting?",
+          "alternatives": [
+            "Will you email the details? |"
+          ],
+          "audioText": "When's the next meeting?",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "pta-meeting-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "community",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "pta-meeting-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "community",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "pta-meeting-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "community",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "pta-meeting-social1",
+          "intent": "ask_back",
+          "sourceText": "あなたはどうですか？",
+          "targetText": "How about you?",
+          "alternatives": [
+            "What about you?",
+            "And you?"
+          ],
+          "usageNote": "質問を返すと会話が続きます。",
+          "audioText": "How about you?",
+          "tags": [
+            "community",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "pta-meeting-social2",
+          "intent": "react_interest",
+          "sourceText": "へえ、それは面白いですね！",
+          "targetText": "Oh, that's interesting!",
+          "alternatives": [
+            "Really? Tell me more.",
+            "No way!"
+          ],
+          "usageNote": "相づちは感情を込めて短く。",
+          "audioText": "Oh, that's interesting!",
+          "tags": [
+            "community",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "pta-meeting-social3",
+          "intent": "buy_time",
+          "sourceText": "ええと、そうですね…",
+          "targetText": "Let me think...",
+          "alternatives": [
+            "Hmm, good question.",
+            "Well..."
+          ],
+          "usageNote": "考える間をつなぐ表現です。沈黙よりずっと自然です。",
+          "audioText": "Let me think...",
+          "tags": [
+            "community",
+            "social"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "playdate-arrange",
+      "title": "【地域】子どもの遊びの約束を他の親と決める",
+      "category": "daily",
+      "level": "intermediate",
+      "estimatedMinutes": 5,
+      "goal": "遊びの日時と場所、送迎の方法、アレルギーなどの注意を確認して約束する。",
+      "aiRole": {
+        "name": "Another parent",
+        "description": "子どもの同級生の親。日時、場所、送迎、アレルギーやルールについて気さくに話す。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The learner's daughter and Lily (7) are friends. Lily's parent suggests Saturday afternoon at the park or at their house.",
+        "Lily has a peanut allergy. Lily's family has a dog.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The learner's daughter is a little scared of dogs.",
+        "Twist 2: The other parent asks if the learner can pick up Lily from school on Friday instead."
+      ],
+      "successConditions": [
+        {
+          "id": "date_place",
+          "description": "日時と場所を決める",
+          "required": true
+        },
+        {
+          "id": "pickup",
+          "description": "送迎を決める",
+          "required": true
+        },
+        {
+          "id": "safety",
+          "description": "アレルギーやペットなどの注意を確認する",
+          "required": true
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "約束の内容がすべて決まったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "playdate-arrange-01",
+          "intent": "play_together",
+          "sourceText": "今度一緒に遊ばせませんか？",
+          "targetText": "Would Lily like to come over and play sometime?",
+          "alternatives": [
+            "Let's set up a playdate. |"
+          ],
+          "audioText": "Would Lily like to come over and play sometime?",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "playdate-arrange-02",
+          "intent": "saturday_park",
+          "sourceText": "土曜の午後、公園でどうですか？",
+          "targetText": "How about Saturday afternoon at the park?",
+          "alternatives": [
+            "What time works for you? |"
+          ],
+          "audioText": "How about Saturday afternoon at the park?",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "playdate-arrange-03",
+          "intent": "allergy_snacks",
+          "sourceText": "アレルギーはありますか？おやつに気をつけます。",
+          "targetText": "Does she have any allergies? I'll be careful with snacks.",
+          "alternatives": [
+            "Is there anything she can't eat? |"
+          ],
+          "audioText": "Does she have any allergies? I'll be careful with snacks.",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "playdate-arrange-04",
+          "intent": "scared_dogs",
+          "sourceText": "娘は犬が少し苦手なんです。",
+          "targetText": "My daughter's a little scared of dogs.",
+          "alternatives": [
+            "Could the dog stay in another room? |"
+          ],
+          "audioText": "My daughter's a little scared of dogs.",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "playdate-arrange-05",
+          "intent": "pick_up_drop",
+          "sourceText": "5時に迎えに行きます。",
+          "targetText": "I'll pick her up at five.",
+          "alternatives": [
+            "Could you drop her off? |"
+          ],
+          "audioText": "I'll pick her up at five.",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "playdate-arrange-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "community",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "playdate-arrange-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "community",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "playdate-arrange-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "community",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "playdate-arrange-social1",
+          "intent": "ask_back",
+          "sourceText": "あなたはどうですか？",
+          "targetText": "How about you?",
+          "alternatives": [
+            "What about you?",
+            "And you?"
+          ],
+          "usageNote": "質問を返すと会話が続きます。",
+          "audioText": "How about you?",
+          "tags": [
+            "community",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "playdate-arrange-social2",
+          "intent": "react_interest",
+          "sourceText": "へえ、それは面白いですね！",
+          "targetText": "Oh, that's interesting!",
+          "alternatives": [
+            "Really? Tell me more.",
+            "No way!"
+          ],
+          "usageNote": "相づちは感情を込めて短く。",
+          "audioText": "Oh, that's interesting!",
+          "tags": [
+            "community",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "playdate-arrange-social3",
+          "intent": "buy_time",
+          "sourceText": "ええと、そうですね…",
+          "targetText": "Let me think...",
+          "alternatives": [
+            "Hmm, good question.",
+            "Well..."
+          ],
+          "usageNote": "考える間をつなぐ表現です。沈黙よりずっと自然です。",
+          "audioText": "Let me think...",
+          "tags": [
+            "community",
+            "social"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "babysitter-instructions",
+      "title": "【地域】ベビーシッターに注意事項を伝える",
+      "category": "daily",
+      "level": "intermediate",
+      "estimatedMinutes": 6,
+      "goal": "子どもの予定・食事・ルール・緊急時の対応を具体的に伝え、シッターの質問に答える。",
+      "aiRole": {
+        "name": "Babysitter",
+        "description": "初めて来るベビーシッター。子どもの寝る時間、食事、ルール、緊急時の連絡先を確認する。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Two kids: Sora (6) and Mei (3). Dinner at 6 (pasta in the fridge), bath at 7, bed at 8 (Mei needs her stuffed rabbit).",
+        "Rules: no screens after 7, no sweets. Mei is allergic to kiwi. Parents will be back by 10:30; emergency numbers on the fridge.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The babysitter asks what to do if Mei won't stop crying.",
+        "Twist 2: The babysitter asks if a friend can visit (the learner says no)."
+      ],
+      "successConditions": [
+        {
+          "id": "schedule",
+          "description": "予定を伝える",
+          "required": true
+        },
+        {
+          "id": "food_rules",
+          "description": "食事とルールを伝える",
+          "required": true
+        },
+        {
+          "id": "emergency",
+          "description": "緊急時の連絡を伝える",
+          "required": true
+        },
+        {
+          "id": "answer",
+          "description": "シッターの質問に答える",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "シッターが内容を理解し、出かけるところで終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "babysitter-instructions-01",
+          "intent": "dinner_fridge",
+          "sourceText": "夕食は冷蔵庫のパスタを温めてください。",
+          "targetText": "Dinner is pasta in the fridge. Just heat it up.",
+          "alternatives": [
+            "They can have fruit after dinner. |"
+          ],
+          "audioText": "Dinner is pasta in the fridge. Just heat it up.",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "babysitter-instructions-02",
+          "intent": "bedtime",
+          "sourceText": "8時に寝かせてください。",
+          "targetText": "Bedtime is at eight.",
+          "alternatives": [
+            "Mei needs her stuffed rabbit to sleep. |"
+          ],
+          "audioText": "Bedtime is at eight.",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "babysitter-instructions-03",
+          "intent": "no_screens",
+          "sourceText": "7時以降はテレビやタブレットはなしです。",
+          "targetText": "No screens after seven.",
+          "alternatives": [
+            "No sweets, please. |"
+          ],
+          "audioText": "No screens after seven.",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "babysitter-instructions-04",
+          "intent": "kiwi_allergy",
+          "sourceText": "メイはキウイアレルギーです。",
+          "targetText": "Mei is allergic to kiwi.",
+          "alternatives": [
+            "Please check labels. |"
+          ],
+          "audioText": "Mei is allergic to kiwi.",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "babysitter-instructions-05",
+          "intent": "emergency_numbers",
+          "sourceText": "緊急連絡先は冷蔵庫に貼ってあります。",
+          "targetText": "The emergency numbers are on the fridge.",
+          "alternatives": [
+            "Call me anytime. |"
+          ],
+          "audioText": "The emergency numbers are on the fridge.",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "babysitter-instructions-06",
+          "intent": "if_crying",
+          "sourceText": "泣き止まなかったら抱っこして歌を歌ってあげてください。",
+          "targetText": "If she won't stop crying, try holding her and singing.",
+          "alternatives": [
+            "Text me if you need me. |"
+          ],
+          "audioText": "If she won't stop crying, try holding her and singing.",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "babysitter-instructions-07",
+          "intent": "no_visitors",
+          "sourceText": "友達を呼ぶのはやめてください。",
+          "targetText": "Please don't have any friends over.",
+          "alternatives": [
+            "No visitors, please. |"
+          ],
+          "audioText": "Please don't have any friends over.",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "babysitter-instructions-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "community",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "babysitter-instructions-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "community",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "babysitter-instructions-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "community",
+            "repair"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "community-volunteer",
+      "title": "【地域】地域のボランティアに申し込む",
+      "category": "daily",
+      "level": "intermediate",
+      "estimatedMinutes": 5,
+      "goal": "ボランティアに興味があると伝え、活動内容とシフトを確認して申し込む。",
+      "aiRole": {
+        "name": "Volunteer coordinator",
+        "description": "フードバンクのボランティア担当。活動内容、シフト、必要な研修、服装を説明する。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Food bank tasks: sorting donations, packing boxes, serving meals, delivering to seniors (needs a driver's license).",
+        "Shifts: Tuesday 6-8 p.m., Saturday 9-12. One-hour orientation is required. Closed-toe shoes.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: Saturday is full; the coordinator suggests Tuesday or a waiting list.",
+        "Twist 2: The coordinator asks if the learner can help with translation for Japanese-speaking families."
+      ],
+      "successConditions": [
+        {
+          "id": "interest",
+          "description": "興味と経験を伝える",
+          "required": true
+        },
+        {
+          "id": "tasks",
+          "description": "活動内容を確認する",
+          "required": true
+        },
+        {
+          "id": "schedule",
+          "description": "シフトを決める",
+          "required": true
+        },
+        {
+          "id": "requirements",
+          "description": "研修や服装を確認する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "申し込みが完了したら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "community-volunteer-01",
+          "intent": "want_volunteer",
+          "sourceText": "ボランティアをしたいのですが。",
+          "targetText": "I'd like to volunteer here.",
+          "alternatives": [
+            "How can I get involved? |"
+          ],
+          "audioText": "I'd like to volunteer here.",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "community-volunteer-02",
+          "intent": "what_tasks",
+          "sourceText": "どんな活動がありますか？",
+          "targetText": "What kind of tasks are there?",
+          "alternatives": [
+            "What would I be doing? |"
+          ],
+          "audioText": "What kind of tasks are there?",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "community-volunteer-03",
+          "intent": "available_saturday",
+          "sourceText": "土曜日の午前なら参加できます。",
+          "targetText": "I'm available on Saturday mornings.",
+          "alternatives": [
+            "I can do one shift a week. |"
+          ],
+          "audioText": "I'm available on Saturday mornings.",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "community-volunteer-04",
+          "intent": "speak_japanese",
+          "sourceText": "日本語の通訳ならお手伝いできます。",
+          "targetText": "I can help with Japanese translation.",
+          "alternatives": [
+            "I speak Japanese, if that's useful. |"
+          ],
+          "audioText": "I can help with Japanese translation.",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "community-volunteer-05",
+          "intent": "training_needed",
+          "sourceText": "研修は必要ですか？",
+          "targetText": "Do I need any training?",
+          "alternatives": [
+            "What should I wear? |"
+          ],
+          "audioText": "Do I need any training?",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "community-volunteer-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "community",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "community-volunteer-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "community",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "community-volunteer-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "community",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "community-volunteer-social1",
+          "intent": "ask_back",
+          "sourceText": "あなたはどうですか？",
+          "targetText": "How about you?",
+          "alternatives": [
+            "What about you?",
+            "And you?"
+          ],
+          "usageNote": "質問を返すと会話が続きます。",
+          "audioText": "How about you?",
+          "tags": [
+            "community",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "community-volunteer-social2",
+          "intent": "react_interest",
+          "sourceText": "へえ、それは面白いですね！",
+          "targetText": "Oh, that's interesting!",
+          "alternatives": [
+            "Really? Tell me more.",
+            "No way!"
+          ],
+          "usageNote": "相づちは感情を込めて短く。",
+          "audioText": "Oh, that's interesting!",
+          "tags": [
+            "community",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "community-volunteer-social3",
+          "intent": "buy_time",
+          "sourceText": "ええと、そうですね…",
+          "targetText": "Let me think...",
+          "alternatives": [
+            "Hmm, good question.",
+            "Well..."
+          ],
+          "usageNote": "考える間をつなぐ表現です。沈黙よりずっと自然です。",
+          "audioText": "Let me think...",
+          "tags": [
+            "community",
+            "social"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "recycling-rules",
+      "title": "【地域】ゴミの分別ルールを管理人に確認する",
+      "category": "daily",
+      "level": "elementary",
+      "estimatedMinutes": 4,
+      "goal": "ゴミの分別と出す日・場所を確認し、粗大ゴミの出し方を聞く。",
+      "aiRole": {
+        "name": "Building superintendent",
+        "description": "建物の管理人。ゴミ・リサイクル・粗大ゴミのルール、出す日と場所を説明する。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Trash: black bags, in the bins behind the building, daily. Recycling (paper, plastic, cans, glass together) in blue bins, Monday and Thursday. Compost: green bin.",
+        "Bulk items (furniture) need a city pickup appointment, free up to 3 items a month.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The learner put recycling in the wrong bin; the superintendent explains kindly.",
+        "Twist 2: Batteries and electronics must go to a drop-off center."
+      ],
+      "successConditions": [
+        {
+          "id": "sorting",
+          "description": "分別方法を確認する",
+          "required": true
+        },
+        {
+          "id": "schedule",
+          "description": "出す日と場所を確認する",
+          "required": true
+        },
+        {
+          "id": "bulk",
+          "description": "粗大ゴミの出し方を確認する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 16,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "ルールを理解したら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "recycling-rules-01",
+          "intent": "how_recycling",
+          "sourceText": "リサイクルはどう分ければいいですか？",
+          "targetText": "How does recycling work here?",
+          "alternatives": [
+            "Do I need to separate plastic and paper? |"
+          ],
+          "audioText": "How does recycling work here?",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "recycling-rules-02",
+          "intent": "which_bin",
+          "sourceText": "これはどのゴミ箱ですか？",
+          "targetText": "Which bin does this go in?",
+          "alternatives": [
+            "Is this recyclable? |"
+          ],
+          "audioText": "Which bin does this go in?",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "recycling-rules-03",
+          "intent": "trash_days",
+          "sourceText": "何曜日に出せばいいですか？",
+          "targetText": "What days is pickup?",
+          "alternatives": [
+            "Can I take it out anytime? |"
+          ],
+          "audioText": "What days is pickup?",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "recycling-rules-04",
+          "intent": "old_sofa",
+          "sourceText": "古いソファはどうやって捨てればいいですか？",
+          "targetText": "How do I get rid of an old sofa?",
+          "alternatives": [
+            "Is there a bulk pickup? |"
+          ],
+          "audioText": "How do I get rid of an old sofa?",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "recycling-rules-05",
+          "intent": "batteries",
+          "sourceText": "電池はどこに出せばいいですか？",
+          "targetText": "Where do I take batteries?",
+          "alternatives": [
+            "What about old electronics? |"
+          ],
+          "audioText": "Where do I take batteries?",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "recycling-rules-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "community",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "recycling-rules-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "community",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "recycling-rules-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "community",
+            "repair"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "host-home-party",
+      "title": "【地域】ホームパーティーで客を迎え、もてなす",
+      "category": "daily",
+      "level": "intermediate",
+      "estimatedMinutes": 6,
+      "goal": "客を迎え入れ、コートや手土産を受け取り、飲み物を勧め、他の客を紹介して会話をつなぐ。",
+      "aiRole": {
+        "name": "Guest arriving at the party",
+        "description": "パーティーに来た友人。手土産を渡し、家を褒め、飲み物や食べ物について質問し、他の客を紹介してもらう。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The learner is hosting a dinner party with Japanese dishes (gyoza, karaage, salad). Drinks: beer, wine, green tea, sparkling water.",
+        "Guests: coworkers and neighbors. One guest is vegetarian.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The guest brings a dish that needs to be heated in the oven.",
+        "Twist 2: The guest asks for the recipe for the gyoza."
+      ],
+      "successConditions": [
+        {
+          "id": "welcome",
+          "description": "客を迎える",
+          "required": true
+        },
+        {
+          "id": "offer_drink",
+          "description": "飲み物などを勧める",
+          "required": true
+        },
+        {
+          "id": "introduce",
+          "description": "他の客を紹介する",
+          "required": false
+        },
+        {
+          "id": "explain_food",
+          "description": "料理を説明する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "客がくつろいで会話が始まったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "host-home-party-01",
+          "intent": "come_in",
+          "sourceText": "いらっしゃい！入って。",
+          "targetText": "Hi, come on in!",
+          "alternatives": [
+            "Welcome! I'm glad you could make it. |"
+          ],
+          "audioText": "Hi, come on in!",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "host-home-party-02",
+          "intent": "take_coat",
+          "sourceText": "コートを預かるね。",
+          "targetText": "Let me take your coat.",
+          "alternatives": [
+            "You can put your bag here. |"
+          ],
+          "audioText": "Let me take your coat.",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "host-home-party-03",
+          "intent": "didnt_have_to",
+          "sourceText": "わざわざありがとう！",
+          "targetText": "You didn't have to bring anything!",
+          "alternatives": [
+            "Thank you, that's so thoughtful. |"
+          ],
+          "audioText": "You didn't have to bring anything!",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "host-home-party-04",
+          "intent": "what_drink",
+          "sourceText": "何飲む？",
+          "targetText": "What can I get you to drink?",
+          "alternatives": [
+            "We have beer, wine, or tea. |"
+          ],
+          "audioText": "What can I get you to drink?",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "host-home-party-05",
+          "intent": "meet_friend",
+          "sourceText": "同僚のアレックスを紹介するね。",
+          "targetText": "Let me introduce you to Alex. We work together.",
+          "alternatives": [
+            "Have you met Alex? |"
+          ],
+          "audioText": "Let me introduce you to Alex. We work together.",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "host-home-party-06",
+          "intent": "these_are",
+          "sourceText": "これは餃子で、中に豚肉と野菜が入っています。",
+          "targetText": "These are gyoza, Japanese dumplings with pork and vegetables.",
+          "alternatives": [
+            "The salad is vegetarian. |"
+          ],
+          "audioText": "These are gyoza, Japanese dumplings with pork and vegetables.",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "host-home-party-07",
+          "intent": "help_yourself",
+          "sourceText": "自由に取ってね。",
+          "targetText": "Help yourself!",
+          "alternatives": [
+            "Make yourself at home. |"
+          ],
+          "audioText": "Help yourself!",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "host-home-party-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "community",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "host-home-party-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "community",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "host-home-party-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "community",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "host-home-party-social1",
+          "intent": "ask_back",
+          "sourceText": "あなたはどうですか？",
+          "targetText": "How about you?",
+          "alternatives": [
+            "What about you?",
+            "And you?"
+          ],
+          "usageNote": "質問を返すと会話が続きます。",
+          "audioText": "How about you?",
+          "tags": [
+            "community",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "host-home-party-social2",
+          "intent": "react_interest",
+          "sourceText": "へえ、それは面白いですね！",
+          "targetText": "Oh, that's interesting!",
+          "alternatives": [
+            "Really? Tell me more.",
+            "No way!"
+          ],
+          "usageNote": "相づちは感情を込めて短く。",
+          "audioText": "Oh, that's interesting!",
+          "tags": [
+            "community",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "host-home-party-social3",
+          "intent": "buy_time",
+          "sourceText": "ええと、そうですね…",
+          "targetText": "Let me think...",
+          "alternatives": [
+            "Hmm, good question.",
+            "Well..."
+          ],
+          "usageNote": "考える間をつなぐ表現です。沈黙よりずっと自然です。",
+          "audioText": "Let me think...",
+          "tags": [
+            "community",
+            "social"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "dinner-at-friends",
+      "title": "【地域】友人の家に招かれて食事をする",
+      "category": "daily",
+      "level": "intermediate",
+      "estimatedMinutes": 5,
+      "goal": "招待のお礼を言い、料理を褒め、おかわりを丁寧に断るか受け、食後に手伝いを申し出て帰る。",
+      "aiRole": {
+        "name": "Host friend",
+        "description": "家に招いてくれた友人。料理を勧め、家族を紹介し、おかわりを勧め、デザートも出す。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The friend made lasagna and a salad; dessert is apple pie. The friend's partner and 10-year-old son are there.",
+        "In many Western homes, guests offer to help with the dishes and bring a small gift (wine, flowers, chocolate).",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The friend insists on a second helping.",
+        "Twist 2: The son asks the learner questions about Japan."
+      ],
+      "successConditions": [
+        {
+          "id": "thanks",
+          "description": "招待のお礼を言う",
+          "required": true
+        },
+        {
+          "id": "compliment_food",
+          "description": "料理を褒める",
+          "required": true
+        },
+        {
+          "id": "second_helping",
+          "description": "おかわりに答える",
+          "required": true
+        },
+        {
+          "id": "offer_help",
+          "description": "片付けの手伝いを申し出る",
+          "required": false
+        },
+        {
+          "id": "leave",
+          "description": "帰りの挨拶をする",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "食事を終えてお礼を言い帰るところで終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "dinner-at-friends-01",
+          "intent": "thanks_invite",
+          "sourceText": "招待してくれてありがとう。",
+          "targetText": "Thanks so much for having me.",
+          "alternatives": [
+            "Thank you for inviting me. |"
+          ],
+          "audioText": "Thanks so much for having me.",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "dinner-at-friends-02",
+          "intent": "smells_amazing",
+          "sourceText": "いい匂い！",
+          "targetText": "Something smells amazing!",
+          "alternatives": [
+            "Wow, this looks delicious. |"
+          ],
+          "audioText": "Something smells amazing!",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "dinner-at-friends-03",
+          "intent": "so_good",
+          "sourceText": "このラザニア、すごくおいしい！",
+          "targetText": "This lasagna is so good!",
+          "alternatives": [
+            "Did you make this from scratch?"
+          ],
+          "usageNote": "from scratch は「一から手作りで」。",
+          "audioText": "This lasagna is so good!",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "dinner-at-friends-04",
+          "intent": "im_full",
+          "sourceText": "もうお腹いっぱい、ありがとう。",
+          "targetText": "I'm full, but thank you.",
+          "alternatives": [
+            "Just a small piece, then. |"
+          ],
+          "audioText": "I'm full, but thank you.",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "dinner-at-friends-05",
+          "intent": "help_dishes",
+          "sourceText": "片付け手伝うよ。",
+          "targetText": "Let me help with the dishes.",
+          "alternatives": [
+            "Can I help clean up? |"
+          ],
+          "audioText": "Let me help with the dishes.",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "dinner-at-friends-06",
+          "intent": "should_go",
+          "sourceText": "そろそろ失礼するね。",
+          "targetText": "I should get going.",
+          "alternatives": [
+            "It's getting late. |"
+          ],
+          "audioText": "I should get going.",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "dinner-at-friends-07",
+          "intent": "next_time_mine",
+          "sourceText": "次はうちに来てね。",
+          "targetText": "Next time, come over to my place.",
+          "alternatives": [
+            "I'll cook Japanese food for you. |"
+          ],
+          "audioText": "Next time, come over to my place.",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "dinner-at-friends-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "community",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "dinner-at-friends-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "community",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "dinner-at-friends-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "community",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "dinner-at-friends-social1",
+          "intent": "ask_back",
+          "sourceText": "あなたはどうですか？",
+          "targetText": "How about you?",
+          "alternatives": [
+            "What about you?",
+            "And you?"
+          ],
+          "usageNote": "質問を返すと会話が続きます。",
+          "audioText": "How about you?",
+          "tags": [
+            "community",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "dinner-at-friends-social2",
+          "intent": "react_interest",
+          "sourceText": "へえ、それは面白いですね！",
+          "targetText": "Oh, that's interesting!",
+          "alternatives": [
+            "Really? Tell me more.",
+            "No way!"
+          ],
+          "usageNote": "相づちは感情を込めて短く。",
+          "audioText": "Oh, that's interesting!",
+          "tags": [
+            "community",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "dinner-at-friends-social3",
+          "intent": "buy_time",
+          "sourceText": "ええと、そうですね…",
+          "targetText": "Let me think...",
+          "alternatives": [
+            "Hmm, good question.",
+            "Well..."
+          ],
+          "usageNote": "考える間をつなぐ表現です。沈黙よりずっと自然です。",
+          "audioText": "Let me think...",
+          "tags": [
+            "community",
+            "social"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "cleaning-service",
+      "title": "【地域】家事代行サービスに作業内容を伝える",
+      "category": "daily",
+      "level": "intermediate",
+      "estimatedMinutes": 5,
+      "goal": "掃除の優先順位と注意点を伝え、料金・時間・次回の予定を確認する。",
+      "aiRole": {
+        "name": "House cleaner",
+        "description": "家事代行のスタッフ。優先する場所、使ってほしくない洗剤、ペット、鍵の受け渡しを確認する。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Standard clean 3 hours, 120 dollars: kitchen, bathrooms, vacuum, dusting. Inside fridge and oven +30 each.",
+        "The learner has a cat and prefers eco-friendly products. The wooden floor should not be wet-mopped.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The cleaner asks for a key for the next time.",
+        "Twist 2: The cleaner says they cannot finish everything in 3 hours."
+      ],
+      "successConditions": [
+        {
+          "id": "priority",
+          "description": "優先する場所を伝える",
+          "required": true
+        },
+        {
+          "id": "cautions",
+          "description": "注意点を伝える",
+          "required": true
+        },
+        {
+          "id": "logistics",
+          "description": "鍵や次回の予定を決める",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "作業内容と次回の予定が決まったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "cleaning-service-01",
+          "intent": "focus_kitchen",
+          "sourceText": "今日は特にキッチンとお風呂をお願いします。",
+          "targetText": "Could you focus on the kitchen and bathroom today?",
+          "alternatives": [
+            "The bathroom is the priority. |"
+          ],
+          "audioText": "Could you focus on the kitchen and bathroom today?",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "cleaning-service-02",
+          "intent": "eco_products",
+          "sourceText": "環境に優しい洗剤を使ってください。",
+          "targetText": "Please use eco-friendly products.",
+          "alternatives": [
+            "I have my own cleaning supplies. |"
+          ],
+          "audioText": "Please use eco-friendly products.",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "cleaning-service-03",
+          "intent": "wood_floor",
+          "sourceText": "木の床は水拭きしないでください。",
+          "targetText": "Please don't wet-mop the wood floor.",
+          "alternatives": [
+            "Just a dry mop, please. |"
+          ],
+          "audioText": "Please don't wet-mop the wood floor.",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "cleaning-service-04",
+          "intent": "cat_out",
+          "sourceText": "猫が外に出ないように気をつけてください。",
+          "targetText": "Please make sure the cat doesn't get out.",
+          "alternatives": [
+            "She's shy, so she might hide. |"
+          ],
+          "audioText": "Please make sure the cat doesn't get out.",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "cleaning-service-05",
+          "intent": "key_next",
+          "sourceText": "次回のために鍵を預けます。",
+          "targetText": "I'll leave a key for next time.",
+          "alternatives": [
+            "Can you text me when you're done? |"
+          ],
+          "audioText": "I'll leave a key for next time.",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "cleaning-service-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "community",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "cleaning-service-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "community",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "cleaning-service-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "community",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "cleaning-service-pay1",
+          "intent": "pay_card",
+          "sourceText": "カードで払えますか？",
+          "targetText": "Can I pay by card?",
+          "alternatives": [
+            "Do you take credit cards?",
+            "Is contactless OK?"
+          ],
+          "usageNote": "contactless はタッチ決済のことです。",
+          "audioText": "Can I pay by card?",
+          "tags": [
+            "community",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "cleaning-service-pay2",
+          "intent": "ask_total",
+          "sourceText": "合計でいくらですか？",
+          "targetText": "How much is it altogether?",
+          "alternatives": [
+            "What's the total?",
+            "What do I owe you? |"
+          ],
+          "audioText": "How much is it altogether?",
+          "tags": [
+            "community",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "cleaning-service-pay3",
+          "intent": "ask_tax",
+          "sourceText": "税込みですか？",
+          "targetText": "Does that include tax?",
+          "alternatives": [
+            "Is tax included?"
+          ],
+          "usageNote": "アメリカでは表示価格に税が含まれないことが多いです。",
+          "audioText": "Does that include tax?",
+          "tags": [
+            "community",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "cleaning-service-pay4",
+          "intent": "ask_receipt",
+          "sourceText": "領収書をいただけますか？",
+          "targetText": "Could I get a receipt, please?",
+          "alternatives": [
+            "Can I have a receipt? |"
+          ],
+          "audioText": "Could I get a receipt, please?",
+          "tags": [
+            "community",
+            "pay"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "dog-park-chat",
+      "title": "【地域】犬の散歩仲間と話す",
+      "category": "daily",
+      "level": "beginner",
+      "estimatedMinutes": 4,
+      "goal": "犬について話しかけ、情報交換し、また会う約束をする。",
+      "aiRole": {
+        "name": "Dog owner at the park",
+        "description": "ドッグパークの常連。犬の名前、犬種、年齢、しつけ、近所のおすすめの動物病院について話す。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The owner has a 2-year-old golden retriever named Buddy. They recommend the vet on Elm Street and a dog trainer.",
+        "The learner's dog is a 1-year-old shiba inu who pulls on the leash.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The dogs start playing roughly; the owners separate them.",
+        "Twist 2: The owner asks what a shiba inu is like."
+      ],
+      "successConditions": [
+        {
+          "id": "start",
+          "description": "犬について話しかける",
+          "required": true
+        },
+        {
+          "id": "exchange",
+          "description": "犬の情報やおすすめを交換する",
+          "required": true
+        },
+        {
+          "id": "plan",
+          "description": "また会う約束をする",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 12,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "数往復話して和やかに終わったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "dog-park-chat-01",
+          "intent": "cute_dog_name",
+          "sourceText": "かわいいですね、名前は？",
+          "targetText": "What a cute dog! What's her name?",
+          "alternatives": [
+            "How old is he? |"
+          ],
+          "audioText": "What a cute dog! What's her name?",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "dog-park-chat-02",
+          "intent": "what_breed",
+          "sourceText": "犬種は何ですか？",
+          "targetText": "What breed is he?",
+          "alternatives": [
+            "Is he friendly? |"
+          ],
+          "audioText": "What breed is he?",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "dog-park-chat-03",
+          "intent": "shiba_like",
+          "sourceText": "柴犬は頑固だけど賢いです。",
+          "targetText": "Shibas are stubborn but smart.",
+          "alternatives": [
+            "He's a bit independent. |"
+          ],
+          "audioText": "Shibas are stubborn but smart.",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "dog-park-chat-04",
+          "intent": "pulls_leash",
+          "sourceText": "リードを引っ張るんです。",
+          "targetText": "He pulls on the leash a lot.",
+          "alternatives": [
+            "Any training tips? |"
+          ],
+          "audioText": "He pulls on the leash a lot.",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "dog-park-chat-05",
+          "intent": "good_vet",
+          "sourceText": "いい動物病院を知っていますか？",
+          "targetText": "Do you know a good vet around here?",
+          "alternatives": [
+            "Where do you go? |"
+          ],
+          "audioText": "Do you know a good vet around here?",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "dog-park-chat-06",
+          "intent": "see_you_here",
+          "sourceText": "また会いましょう。",
+          "targetText": "Maybe see you here tomorrow?",
+          "alternatives": [
+            "We're usually here around seven. |"
+          ],
+          "audioText": "Maybe see you here tomorrow?",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "dog-park-chat-social1",
+          "intent": "ask_back",
+          "sourceText": "あなたはどうですか？",
+          "targetText": "How about you?",
+          "alternatives": [
+            "What about you?",
+            "And you?"
+          ],
+          "usageNote": "質問を返すと会話が続きます。",
+          "audioText": "How about you?",
+          "tags": [
+            "community",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "dog-park-chat-social2",
+          "intent": "react_interest",
+          "sourceText": "へえ、それは面白いですね！",
+          "targetText": "Oh, that's interesting!",
+          "alternatives": [
+            "Really? Tell me more.",
+            "No way!"
+          ],
+          "usageNote": "相づちは感情を込めて短く。",
+          "audioText": "Oh, that's interesting!",
+          "tags": [
+            "community",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "dog-park-chat-social3",
+          "intent": "buy_time",
+          "sourceText": "ええと、そうですね…",
+          "targetText": "Let me think...",
+          "alternatives": [
+            "Hmm, good question.",
+            "Well..."
+          ],
+          "usageNote": "考える間をつなぐ表現です。沈黙よりずっと自然です。",
+          "audioText": "Let me think...",
+          "tags": [
+            "community",
+            "social"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "family-plan-holiday",
+      "title": "【地域】家族と長期休暇の計画を話し合う",
+      "category": "daily",
+      "level": "intermediate",
+      "estimatedMinutes": 6,
+      "goal": "行き先や日程、予算について意見を出し合い、譲り合って計画をまとめる。",
+      "aiRole": {
+        "name": "Spouse or partner",
+        "description": "配偶者。予算、行き先、子どもの希望、仕事の都合について意見を出し合う。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Options: a beach resort (relaxing, expensive), visiting grandparents in Japan, or a road trip to national parks.",
+        "Budget about 5,000 dollars; the kids want a pool; the partner can only take one week off in August.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The partner strongly prefers visiting family.",
+        "Twist 2: Flights in August are very expensive; the partner suggests July."
+      ],
+      "successConditions": [
+        {
+          "id": "propose",
+          "description": "自分の案を出す",
+          "required": true
+        },
+        {
+          "id": "reason",
+          "description": "理由を説明する",
+          "required": true
+        },
+        {
+          "id": "compromise",
+          "description": "妥協案を出す",
+          "required": true
+        },
+        {
+          "id": "decide",
+          "description": "計画をまとめる",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "行き先と時期が決まったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "family-plan-holiday-01",
+          "intent": "where_this_year",
+          "sourceText": "今年の夏はどこに行く？",
+          "targetText": "Where should we go this summer?",
+          "alternatives": [
+            "Any ideas for our vacation? |"
+          ],
+          "audioText": "Where should we go this summer?",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "family-plan-holiday-02",
+          "intent": "beach_idea",
+          "sourceText": "ビーチでのんびりしたいな。",
+          "targetText": "I'd love to just relax on a beach.",
+          "alternatives": [
+            "What about somewhere warm? |"
+          ],
+          "audioText": "I'd love to just relax on a beach.",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "family-plan-holiday-03",
+          "intent": "kids_pool",
+          "sourceText": "子どもたちはプールがあるところがいいって。",
+          "targetText": "The kids want somewhere with a pool.",
+          "alternatives": [
+            "We should think about the kids too. |"
+          ],
+          "audioText": "The kids want somewhere with a pool.",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "family-plan-holiday-04",
+          "intent": "budget_tight",
+          "sourceText": "予算が厳しいかも。",
+          "targetText": "That might be over our budget.",
+          "alternatives": [
+            "Flights are really expensive in August. |"
+          ],
+          "audioText": "That might be over our budget.",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "family-plan-holiday-05",
+          "intent": "compromise_both",
+          "sourceText": "じゃあ、両方少しずつにしよう。",
+          "targetText": "How about we do a bit of both?",
+          "alternatives": [
+            "What if we split the week? |"
+          ],
+          "audioText": "How about we do a bit of both?",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "family-plan-holiday-06",
+          "intent": "settled",
+          "sourceText": "じゃあ、それで決まり！",
+          "targetText": "OK, it's settled, then.",
+          "alternatives": [
+            "Let's book it. |"
+          ],
+          "audioText": "OK, it's settled, then.",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "family-plan-holiday-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "community",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "family-plan-holiday-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "community",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "family-plan-holiday-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "community",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "family-plan-holiday-social1",
+          "intent": "ask_back",
+          "sourceText": "あなたはどうですか？",
+          "targetText": "How about you?",
+          "alternatives": [
+            "What about you?",
+            "And you?"
+          ],
+          "usageNote": "質問を返すと会話が続きます。",
+          "audioText": "How about you?",
+          "tags": [
+            "community",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "family-plan-holiday-social2",
+          "intent": "react_interest",
+          "sourceText": "へえ、それは面白いですね！",
+          "targetText": "Oh, that's interesting!",
+          "alternatives": [
+            "Really? Tell me more.",
+            "No way!"
+          ],
+          "usageNote": "相づちは感情を込めて短く。",
+          "audioText": "Oh, that's interesting!",
+          "tags": [
+            "community",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "family-plan-holiday-social3",
+          "intent": "buy_time",
+          "sourceText": "ええと、そうですね…",
+          "targetText": "Let me think...",
+          "alternatives": [
+            "Hmm, good question.",
+            "Well..."
+          ],
+          "usageNote": "考える間をつなぐ表現です。沈黙よりずっと自然です。",
+          "audioText": "Let me think...",
+          "tags": [
+            "community",
+            "social"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "neighborhood-meeting",
+      "title": "【地域】町内会・管理組合の会議で意見を言う",
+      "category": "daily",
+      "level": "advanced",
+      "estimatedMinutes": 6,
+      "goal": "議題について質問し、賛成・反対の意見を理由とともに述べ、提案する。",
+      "aiRole": {
+        "name": "Neighborhood association chair",
+        "description": "町内会の会長。防犯カメラの設置、駐車ルール、会費の値上げについて意見を求める。",
+        "languageStyle": "neutral",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Proposals: installing security cameras (cost 4,000 dollars shared, 40 per household), changing street parking rules, raising annual dues from 60 to 80.",
+        "Recently there were two bicycle thefts in the area.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: Someone raises privacy concerns about the cameras.",
+        "Twist 2: The chair asks the learner, as a newer resident, for their view."
+      ],
+      "successConditions": [
+        {
+          "id": "question",
+          "description": "議題について質問する",
+          "required": true
+        },
+        {
+          "id": "opinion",
+          "description": "意見を理由とともに述べる",
+          "required": true
+        },
+        {
+          "id": "suggest",
+          "description": "代案を提案する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 24,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "意見を述べて議論が進んだら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "neighborhood-meeting-01",
+          "intent": "how_much_each",
+          "sourceText": "1世帯いくら負担するんですか？",
+          "targetText": "How much would each household pay?",
+          "alternatives": [
+            "Who would maintain them? |"
+          ],
+          "audioText": "How much would each household pay?",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "neighborhood-meeting-02",
+          "intent": "support_cameras",
+          "sourceText": "防犯カメラには賛成です。",
+          "targetText": "I'm in favor of the cameras.",
+          "alternatives": [
+            "I think it's a good idea, considering the thefts. |"
+          ],
+          "audioText": "I'm in favor of the cameras.",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "neighborhood-meeting-03",
+          "intent": "privacy_point",
+          "sourceText": "プライバシーの懸念も分かります。",
+          "targetText": "I understand the privacy concerns.",
+          "alternatives": [
+            "Where would the cameras point? |"
+          ],
+          "audioText": "I understand the privacy concerns.",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "neighborhood-meeting-04",
+          "intent": "alternative_light",
+          "sourceText": "街灯を増やすのはどうでしょう？",
+          "targetText": "What about adding more street lights instead?",
+          "alternatives": [
+            "Could we start with one camera? |"
+          ],
+          "audioText": "What about adding more street lights instead?",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "neighborhood-meeting-05",
+          "intent": "dues_reason",
+          "sourceText": "会費を上げる理由を教えてください。",
+          "targetText": "Could you explain why the dues need to go up?",
+          "alternatives": [
+            "What will the extra money be used for? |"
+          ],
+          "audioText": "Could you explain why the dues need to go up?",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "neighborhood-meeting-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "community",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "neighborhood-meeting-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "community",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "neighborhood-meeting-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "community",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "neighborhood-meeting-social1",
+          "intent": "ask_back",
+          "sourceText": "あなたはどうですか？",
+          "targetText": "How about you?",
+          "alternatives": [
+            "What about you?",
+            "And you?"
+          ],
+          "usageNote": "質問を返すと会話が続きます。",
+          "audioText": "How about you?",
+          "tags": [
+            "community",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "neighborhood-meeting-social2",
+          "intent": "react_interest",
+          "sourceText": "へえ、それは面白いですね！",
+          "targetText": "Oh, that's interesting!",
+          "alternatives": [
+            "Really? Tell me more.",
+            "No way!"
+          ],
+          "usageNote": "相づちは感情を込めて短く。",
+          "audioText": "Oh, that's interesting!",
+          "tags": [
+            "community",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "neighborhood-meeting-social3",
+          "intent": "buy_time",
+          "sourceText": "ええと、そうですね…",
+          "targetText": "Let me think...",
+          "alternatives": [
+            "Hmm, good question.",
+            "Well..."
+          ],
+          "usageNote": "考える間をつなぐ表現です。沈黙よりずっと自然です。",
+          "audioText": "Let me think...",
+          "tags": [
+            "community",
+            "social"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "grandparents-video-call",
+      "title": "【地域】子どもと一緒に祖父母とのビデオ通話を手伝う（家族の通訳）",
+      "category": "daily",
+      "level": "intermediate",
+      "estimatedMinutes": 5,
+      "goal": "子どもの近況を英語で伝え、子どもの言葉を補いながら会話を手伝い、訪問の予定を決める。",
+      "aiRole": {
+        "name": "Child's English-speaking grandparent",
+        "description": "英語を話す義理の祖父母。孫の学校や様子を知りたがり、次の訪問の予定も話す。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The learner's partner is American; the grandparents live in Ohio. The child (6) is shy on video.",
+        "The child just lost a tooth and won a drawing contest. The grandparents want to visit at Christmas.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The child runs away from the screen; the learner keeps the conversation going.",
+        "Twist 2: The grandparents ask what the child would like for a present."
+      ],
+      "successConditions": [
+        {
+          "id": "update",
+          "description": "子どもの近況を伝える",
+          "required": true
+        },
+        {
+          "id": "help_child",
+          "description": "子どもの会話を手伝う",
+          "required": true
+        },
+        {
+          "id": "plan_visit",
+          "description": "訪問の予定を話す",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "近況を伝え、訪問の予定を話したら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "grandparents-video-call-01",
+          "intent": "show_grandma",
+          "sourceText": "ほら、おばあちゃんに見せてあげて。",
+          "targetText": "Show Grandma your tooth!",
+          "alternatives": [
+            "Say hi to Grandpa. |"
+          ],
+          "audioText": "Show Grandma your tooth!",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "grandparents-video-call-02",
+          "intent": "lost_tooth",
+          "sourceText": "昨日歯が抜けたんです。",
+          "targetText": "She lost her first tooth yesterday.",
+          "alternatives": [
+            "The tooth fairy came! |"
+          ],
+          "audioText": "She lost her first tooth yesterday.",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "grandparents-video-call-03",
+          "intent": "won_contest",
+          "sourceText": "絵のコンテストで賞を取りました。",
+          "targetText": "She won a prize in a drawing contest.",
+          "alternatives": [
+            "We're so proud of her. |"
+          ],
+          "audioText": "She won a prize in a drawing contest.",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "grandparents-video-call-04",
+          "intent": "shy_today",
+          "sourceText": "今日はちょっと恥ずかしがっています。",
+          "targetText": "She's feeling a bit shy today.",
+          "alternatives": [
+            "She'll come back in a minute. |"
+          ],
+          "audioText": "She's feeling a bit shy today.",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "grandparents-video-call-05",
+          "intent": "christmas_visit",
+          "sourceText": "クリスマスに来てくれるのを楽しみにしています。",
+          "targetText": "We're looking forward to your visit at Christmas.",
+          "alternatives": [
+            "When are you thinking of coming? |"
+          ],
+          "audioText": "We're looking forward to your visit at Christmas.",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "grandparents-video-call-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "community",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "grandparents-video-call-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "community",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "grandparents-video-call-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "community",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "grandparents-video-call-social1",
+          "intent": "ask_back",
+          "sourceText": "あなたはどうですか？",
+          "targetText": "How about you?",
+          "alternatives": [
+            "What about you?",
+            "And you?"
+          ],
+          "usageNote": "質問を返すと会話が続きます。",
+          "audioText": "How about you?",
+          "tags": [
+            "community",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "grandparents-video-call-social2",
+          "intent": "react_interest",
+          "sourceText": "へえ、それは面白いですね！",
+          "targetText": "Oh, that's interesting!",
+          "alternatives": [
+            "Really? Tell me more.",
+            "No way!"
+          ],
+          "usageNote": "相づちは感情を込めて短く。",
+          "audioText": "Oh, that's interesting!",
+          "tags": [
+            "community",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "grandparents-video-call-social3",
+          "intent": "buy_time",
+          "sourceText": "ええと、そうですね…",
+          "targetText": "Let me think...",
+          "alternatives": [
+            "Hmm, good question.",
+            "Well..."
+          ],
+          "usageNote": "考える間をつなぐ表現です。沈黙よりずっと自然です。",
+          "audioText": "Let me think...",
+          "tags": [
+            "community",
+            "social"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "landlord-move-out",
+      "title": "【地域】退去時の立ち会いで敷金の返還について話す",
+      "category": "daily",
+      "level": "advanced",
+      "estimatedMinutes": 6,
+      "goal": "退去時の部屋の状態について説明し、通常損耗と主張して差し引きを減らし、敷金の返還時期と方法を確認する。",
+      "aiRole": {
+        "name": "Landlord at move-out inspection",
+        "description": "大家。部屋をチェックし、傷や汚れの修繕費を敷金から差し引こうとする。根拠を示されれば譲る。",
+        "languageStyle": "neutral",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Security deposit 1,850. The landlord wants to deduct 200 for wall marks, 150 for carpet cleaning, and 80 for a broken blind.",
+        "The learner has move-in photos showing the carpet stain was already there. Normal wear and tear cannot be deducted under state law.",
+        "The deposit must be returned within 21 days with an itemized list.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The landlord agrees to drop the carpet charge after seeing the photos.",
+        "Twist 2: The landlord asks for a forwarding address."
+      ],
+      "successConditions": [
+        {
+          "id": "respond_deductions",
+          "description": "差し引きについて意見を述べる",
+          "required": true
+        },
+        {
+          "id": "evidence",
+          "description": "証拠を示す",
+          "required": true
+        },
+        {
+          "id": "agree",
+          "description": "金額に合意する",
+          "required": true
+        },
+        {
+          "id": "return_method",
+          "description": "返還時期と方法を確認する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 24,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "敷金の返還額と方法に合意したら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "landlord-move-out-01",
+          "intent": "normal_wear",
+          "sourceText": "それは通常の損耗だと思います。",
+          "targetText": "I think that's normal wear and tear.",
+          "alternatives": [
+            "Those marks are from regular use. |"
+          ],
+          "audioText": "I think that's normal wear and tear.",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "landlord-move-out-02",
+          "intent": "move_in_photos",
+          "sourceText": "入居時の写真があります。",
+          "targetText": "I have photos from when I moved in.",
+          "alternatives": [
+            "The stain was already there. |"
+          ],
+          "audioText": "I have photos from when I moved in.",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "landlord-move-out-03",
+          "intent": "blind_broken",
+          "sourceText": "ブラインドは私が壊しました。その分は払います。",
+          "targetText": "I did break the blind, so I'll pay for that.",
+          "alternatives": [
+            "That's fair. |"
+          ],
+          "audioText": "I did break the blind, so I'll pay for that.",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "landlord-move-out-04",
+          "intent": "itemized_list",
+          "sourceText": "明細を送ってもらえますか？",
+          "targetText": "Could you send me an itemized list?",
+          "alternatives": [
+            "Can I see the receipts? |"
+          ],
+          "audioText": "Could you send me an itemized list?",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "landlord-move-out-05",
+          "intent": "when_deposit",
+          "sourceText": "敷金はいつ返ってきますか？",
+          "targetText": "When will I get my deposit back?",
+          "alternatives": [
+            "Within 21 days, right? |"
+          ],
+          "audioText": "When will I get my deposit back?",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "landlord-move-out-06",
+          "intent": "forwarding",
+          "sourceText": "新しい住所はこちらです。",
+          "targetText": "Here's my forwarding address.",
+          "alternatives": [
+            "You can transfer it to my bank. |"
+          ],
+          "audioText": "Here's my forwarding address.",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "landlord-move-out-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "community",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "landlord-move-out-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "community",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "landlord-move-out-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "community",
+            "repair"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "school-enrollment",
+      "title": "【地域】子どもの学校の転入手続きをする",
+      "category": "daily",
+      "level": "advanced",
+      "estimatedMinutes": 6,
+      "goal": "子どもの転入に必要な書類と手続きを確認し、学年や英語支援、通学方法について質問する。",
+      "aiRole": {
+        "name": "School registrar",
+        "description": "学区の学校の事務担当。必要書類、予防接種の記録、学年の決め方、英語支援、通学方法を説明する。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Required: birth certificate (translated), proof of address, immunization records (translated, matching U.S. requirements), previous school records.",
+        "Grade placement is by age (child born in May, age 9, goes into 4th grade). ESL testing on the first day. School bus stop 3 blocks away.",
+        "Lunch costs 3.25 dollars; free or reduced lunch applications available.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: One vaccine is missing; the registrar says the child can start with a 30-day grace period.",
+        "Twist 2: The learner asks if the child can be placed one grade lower because of language."
+      ],
+      "successConditions": [
+        {
+          "id": "documents",
+          "description": "必要書類を確認する",
+          "required": true
+        },
+        {
+          "id": "grade",
+          "description": "学年について確認・相談する",
+          "required": true
+        },
+        {
+          "id": "support",
+          "description": "英語支援について質問する",
+          "required": true
+        },
+        {
+          "id": "logistics",
+          "description": "通学や給食について確認する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 24,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "転入手続きの流れが分かったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "school-enrollment-01",
+          "intent": "enroll_son",
+          "sourceText": "息子を転入させたいのですが。",
+          "targetText": "I'd like to enroll my son.",
+          "alternatives": [
+            "We just moved here from Japan. |"
+          ],
+          "audioText": "I'd like to enroll my son.",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "school-enrollment-02",
+          "intent": "documents_school",
+          "sourceText": "必要な書類は何ですか？",
+          "targetText": "What documents do you need?",
+          "alternatives": [
+            "Do they need to be translated? |"
+          ],
+          "audioText": "What documents do you need?",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "school-enrollment-03",
+          "intent": "which_grade",
+          "sourceText": "何年生になりますか？",
+          "targetText": "Which grade will he be in?",
+          "alternatives": [
+            "Could he start one grade lower? |"
+          ],
+          "audioText": "Which grade will he be in?",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "school-enrollment-04",
+          "intent": "english_support",
+          "sourceText": "英語のサポートはありますか？",
+          "targetText": "Is there English language support?",
+          "alternatives": [
+            "How does ESL work? |"
+          ],
+          "audioText": "Is there English language support?",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "school-enrollment-05",
+          "intent": "missing_vaccine",
+          "sourceText": "予防接種が1つ足りないかもしれません。",
+          "targetText": "He might be missing one vaccination.",
+          "alternatives": [
+            "Can he start anyway? |"
+          ],
+          "audioText": "He might be missing one vaccination.",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "school-enrollment-06",
+          "intent": "school_bus",
+          "sourceText": "スクールバスはありますか？",
+          "targetText": "Is there a school bus?",
+          "alternatives": [
+            "Where's the nearest stop? |"
+          ],
+          "audioText": "Is there a school bus?",
+          "tags": [
+            "community",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "school-enrollment-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "community",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "school-enrollment-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "community",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "school-enrollment-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "community",
+            "repair"
+          ]
+        }
+      ]
+    }
+  ]
+}

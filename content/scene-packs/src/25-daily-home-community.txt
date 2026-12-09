@@ -1,0 +1,391 @@
+@pack daily-home-community
+@version 1.0.0
+@title 日常：住まい・家族・地域
+@desc 近所づきあい（騒音、物の貸し借り、荷物の預かり）、学校の面談やPTA、子どもの遊びの約束、ベビーシッターへの指示、ボランティア、ゴミの分別、ホームパーティー、友人宅への訪問、家事代行、ペットの散歩仲間、町内会、家族との話し合いなど。
+@category daily
+@prefix 地域
+@tags community
+
+## neighbor-noise
+title: 隣人に騒音について丁寧に伝える
+level: intermediate | 5
+role: Upstairs neighbor | casual | 上の階の住人。悪気はなく、最初は少し驚くが、話せば協力的になる。自分の事情も話す。
+goal: 騒音の時間帯と内容を具体的に、角を立てずに伝え、お互いにできる対策に合意する。
+fact: Loud footsteps and music after 11 p.m. on weeknights. The neighbor works night shifts and exercises when coming home.
+fact: The building rules say quiet hours are 10 p.m. to 7 a.m.
+twist: The neighbor says they hear the learner's TV too.
+twist: The neighbor offers to put down a rug and use headphones.
+cond: *raise_issue | 角を立てずに問題を伝える
+cond: *specific | 時間帯と内容を具体的に伝える
+cond: listen | 相手の事情を聞く
+cond: *agree | 対策に合意する
+end: お互いの対策に合意して和やかに終わったら終了。
+libs: repair, polite
+p: hate_to_bring | 言いにくいのですが…。 | I hate to bring this up, but... | Sorry to bother you, but I wanted to mention something. |
+p: late_noise | 夜11時以降、足音や音楽がよく聞こえるんです。 | I can often hear footsteps and music after eleven at night. | It's been going on for a few weeks. |
+p: early_work | 朝早く仕事があるので。 | I have to get up early for work. | It's been hard to sleep. |
+p: didnt_realize | 気づいていなかったんですね。 | I'm sure you didn't realize. | I understand you work late. |
+p: rug_idea | ラグを敷いてもらえると助かります。 | A rug might really help. | Maybe headphones after ten? |
+p: tell_me_too | 私の音がうるさかったら言ってください。 | Please let me know if I'm ever too loud. | It goes both ways. |
+
+## borrow-from-neighbor
+title: 隣人に物を借りる・お礼をする
+level: beginner | 3
+role: Neighbor | casual | 親切な隣人。道具を貸してくれ、使い方や返す時期を気軽に話す。
+goal: 借りたい物と理由を伝えて頼み、返す時期を伝え、お礼をする。
+fact: The learner needs a ladder (or a drill, or some eggs) to change a light bulb or hang a shelf.
+fact: The neighbor needs the ladder back by Saturday.
+twist: The neighbor offers to help.
+twist: The neighbor asks the learner to water their plants next week in return.
+cond: *ask | 借りたいと頼む
+cond: *return_time | 返す時期を伝える
+cond: thanks | お礼をする
+end: 借りる約束ができてお礼を言ったら終了。
+libs: polite
+p: could_borrow | はしごを貸していただけませんか？ | Could I borrow your ladder? | Do you happen to have a drill I could borrow? | Do you happen to have は控えめな頼み方。
+p: change_bulb | 電球を替えたいんです。 | I need to change a light bulb. | I'm trying to put up a shelf. |
+p: bring_back | 今日中に返します。 | I'll bring it back today. | I'll return it by tonight. |
+p: water_plants | もちろん、水やりしますよ。 | Sure, I'd be happy to water your plants. | Just let me know when. |
+p: owe_you | 本当に助かりました。 | Thanks, I owe you one. | You're a lifesaver. |
+
+## package-for-neighbor
+title: 隣人の荷物を預かる・受け取る
+level: beginner | 3
+role: Neighbor | casual | 隣人。留守中に届いた荷物を受け取りに来る、または不在時の荷物受け取りを頼んでくる。
+goal: 預かった荷物を渡す、または相手の荷物を受け取る約束をし、時間を調整する。
+fact: A delivery person left the neighbor's package with the learner. Or the neighbor will be away for a week and expects a delivery.
+twist: The package is large; the neighbor asks for help carrying it.
+twist: The neighbor asks the learner to sign for it.
+cond: *explain | 荷物の状況を伝える
+cond: *arrange | 受け渡しの時間を決める
+end: 受け渡しの方法が決まったら終了。
+libs: polite
+p: have_package | あなたの荷物を預かっています。 | I have a package for you. | The delivery guy left it with me. |
+p: drop_it_off | 後で持って行きますね。 | I'll drop it off later. | When's a good time? |
+p: sign_for_it | サインしておきますね。 | I can sign for it. | No problem, I'll be home. |
+p: help_carry | 運ぶのを手伝いましょうか？ | Do you need help carrying it? | It's pretty heavy. |
+
+## parent-teacher-meeting
+title: 子どもの担任と面談する
+level: advanced | 7
+role: Elementary school teacher | polite | 小学校の担任。子どもの学習状況、友人関係、英語の上達、家庭でのサポートについて具体的に話す。
+goal: 子どもの学校での様子を聞き、心配な点を伝え、家庭と学校でできるサポートについて話し合う。
+fact: The learner's son, Haru (8), joined the class 4 months ago. He is good at math, quiet in class, and still building English vocabulary.
+fact: He plays with two friends at recess but sometimes eats lunch alone. ESL support is 3 times a week.
+fact: The teacher suggests reading together 20 minutes a day and joining an after-school club.
+twist: The teacher mentions Haru had a small conflict with a classmate.
+twist: The teacher asks how things are at home and whether Haru talks about school.
+cond: *ask_progress | 学習状況を質問する
+cond: *share_concern | 心配な点を伝える
+cond: *home_info | 家庭での様子を伝える
+cond: plan | サポートの計画を話し合う
+end: サポート方法について合意したら終了。
+libs: repair
+p: how_doing | 息子は学校でどうですか？ | How is Haru doing in class? | How's he getting along? |
+p: worried_friends | 友達ができているか心配です。 | I'm a little worried about whether he's making friends. | He seems lonely sometimes. |
+p: at_home | 家では学校の話をあまりしません。 | He doesn't talk much about school at home. | He says he's tired. |
+p: help_at_home | 家でできることはありますか？ | What can we do at home to help? | Should we hire a tutor? |
+p: conflict | そのことについて詳しく教えてください。 | Could you tell me more about what happened? | Was anyone hurt? |
+p: good_at_math | 算数が得意なのはうれしいです。 | I'm glad he's doing well in math. | That's good to hear. |
+p: keep_in_touch_teacher | 何かあれば連絡をください。 | Please let me know if anything comes up. | Can I email you? |
+
+## pta-meeting
+title: PTAの集まりで役割を引き受ける・意見を言う
+level: advanced | 6
+role: PTA chair | casual | PTAの会長。イベントの準備について話し合い、ボランティアを募り、参加者に意見を求める。
+goal: 会議の内容を理解し、意見を述べ、自分ができる範囲の役割を引き受ける。
+fact: Agenda: the spring fair (May 18), fundraising bake sale, and volunteers for the book fair.
+fact: Volunteers needed: setup (8-10 a.m.), ticket booth, bake sale, cleanup. The chair suggests a Japanese food booth.
+twist: The chair asks the learner to lead the international food booth.
+twist: Someone suggests something the learner disagrees with (raising the ticket price).
+cond: *understand | 内容を理解して質問する
+cond: *opinion | 意見を述べる
+cond: *volunteer | できる役割を引き受ける
+cond: limits | できないことは丁寧に伝える
+end: 役割と次の予定が決まったら終了。
+libs: repair, social
+p: can_help_setup | 準備の手伝いならできます。 | I can help with setup. | Put me down for the ticket booth. |
+p: japanese_booth | 日本の食べ物のブースはいいアイデアですね。 | A Japanese food booth sounds like a great idea. | I could make onigiri. |
+p: not_lead | 責任者は難しいですが、手伝いはできます。 | I'm not sure I can lead it, but I'm happy to help. | I can't commit to that, sorry. |
+p: price_concern | 値上げすると来る人が減るかもしれません。 | If we raise the price, fewer families might come. | I'm a bit worried about that. |
+p: when_next | 次の集まりはいつですか？ | When's the next meeting? | Will you email the details? |
+
+## playdate-arrange
+title: 子どもの遊びの約束を他の親と決める
+level: intermediate | 5
+role: Another parent | casual | 子どもの同級生の親。日時、場所、送迎、アレルギーやルールについて気さくに話す。
+goal: 遊びの日時と場所、送迎の方法、アレルギーなどの注意を確認して約束する。
+fact: The learner's daughter and Lily (7) are friends. Lily's parent suggests Saturday afternoon at the park or at their house.
+fact: Lily has a peanut allergy. Lily's family has a dog.
+twist: The learner's daughter is a little scared of dogs.
+twist: The other parent asks if the learner can pick up Lily from school on Friday instead.
+cond: *date_place | 日時と場所を決める
+cond: *pickup | 送迎を決める
+cond: *safety | アレルギーやペットなどの注意を確認する
+end: 約束の内容がすべて決まったら終了。
+libs: repair, social
+p: play_together | 今度一緒に遊ばせませんか？ | Would Lily like to come over and play sometime? | Let's set up a playdate. |
+p: saturday_park | 土曜の午後、公園でどうですか？ | How about Saturday afternoon at the park? | What time works for you? |
+p: allergy_snacks | アレルギーはありますか？おやつに気をつけます。 | Does she have any allergies? I'll be careful with snacks. | Is there anything she can't eat? |
+p: scared_dogs | 娘は犬が少し苦手なんです。 | My daughter's a little scared of dogs. | Could the dog stay in another room? |
+p: pick_up_drop | 5時に迎えに行きます。 | I'll pick her up at five. | Could you drop her off? |
+
+## babysitter-instructions
+title: ベビーシッターに注意事項を伝える
+level: intermediate | 6
+role: Babysitter | casual | 初めて来るベビーシッター。子どもの寝る時間、食事、ルール、緊急時の連絡先を確認する。
+goal: 子どもの予定・食事・ルール・緊急時の対応を具体的に伝え、シッターの質問に答える。
+fact: Two kids: Sora (6) and Mei (3). Dinner at 6 (pasta in the fridge), bath at 7, bed at 8 (Mei needs her stuffed rabbit).
+fact: Rules: no screens after 7, no sweets. Mei is allergic to kiwi. Parents will be back by 10:30; emergency numbers on the fridge.
+twist: The babysitter asks what to do if Mei won't stop crying.
+twist: The babysitter asks if a friend can visit (the learner says no).
+cond: *schedule | 予定を伝える
+cond: *food_rules | 食事とルールを伝える
+cond: *emergency | 緊急時の連絡を伝える
+cond: answer | シッターの質問に答える
+end: シッターが内容を理解し、出かけるところで終了。
+libs: repair
+p: dinner_fridge | 夕食は冷蔵庫のパスタを温めてください。 | Dinner is pasta in the fridge. Just heat it up. | They can have fruit after dinner. |
+p: bedtime | 8時に寝かせてください。 | Bedtime is at eight. | Mei needs her stuffed rabbit to sleep. |
+p: no_screens | 7時以降はテレビやタブレットはなしです。 | No screens after seven. | No sweets, please. |
+p: kiwi_allergy | メイはキウイアレルギーです。 | Mei is allergic to kiwi. | Please check labels. |
+p: emergency_numbers | 緊急連絡先は冷蔵庫に貼ってあります。 | The emergency numbers are on the fridge. | Call me anytime. |
+p: if_crying | 泣き止まなかったら抱っこして歌を歌ってあげてください。 | If she won't stop crying, try holding her and singing. | Text me if you need me. |
+p: no_visitors | 友達を呼ぶのはやめてください。 | Please don't have any friends over. | No visitors, please. |
+
+## community-volunteer
+title: 地域のボランティアに申し込む
+level: intermediate | 5
+role: Volunteer coordinator | casual | フードバンクのボランティア担当。活動内容、シフト、必要な研修、服装を説明する。
+goal: ボランティアに興味があると伝え、活動内容とシフトを確認して申し込む。
+fact: Food bank tasks: sorting donations, packing boxes, serving meals, delivering to seniors (needs a driver's license).
+fact: Shifts: Tuesday 6-8 p.m., Saturday 9-12. One-hour orientation is required. Closed-toe shoes.
+twist: Saturday is full; the coordinator suggests Tuesday or a waiting list.
+twist: The coordinator asks if the learner can help with translation for Japanese-speaking families.
+cond: *interest | 興味と経験を伝える
+cond: *tasks | 活動内容を確認する
+cond: *schedule | シフトを決める
+cond: requirements | 研修や服装を確認する
+end: 申し込みが完了したら終了。
+libs: repair, social
+p: want_volunteer | ボランティアをしたいのですが。 | I'd like to volunteer here. | How can I get involved? |
+p: what_tasks | どんな活動がありますか？ | What kind of tasks are there? | What would I be doing? |
+p: available_saturday | 土曜日の午前なら参加できます。 | I'm available on Saturday mornings. | I can do one shift a week. |
+p: speak_japanese | 日本語の通訳ならお手伝いできます。 | I can help with Japanese translation. | I speak Japanese, if that's useful. |
+p: training_needed | 研修は必要ですか？ | Do I need any training? | What should I wear? |
+
+## recycling-rules
+title: ゴミの分別ルールを管理人に確認する
+level: elementary | 4
+role: Building superintendent | casual | 建物の管理人。ゴミ・リサイクル・粗大ゴミのルール、出す日と場所を説明する。
+goal: ゴミの分別と出す日・場所を確認し、粗大ゴミの出し方を聞く。
+fact: Trash: black bags, in the bins behind the building, daily. Recycling (paper, plastic, cans, glass together) in blue bins, Monday and Thursday. Compost: green bin.
+fact: Bulk items (furniture) need a city pickup appointment, free up to 3 items a month.
+twist: The learner put recycling in the wrong bin; the superintendent explains kindly.
+twist: Batteries and electronics must go to a drop-off center.
+cond: *sorting | 分別方法を確認する
+cond: *schedule | 出す日と場所を確認する
+cond: bulk | 粗大ゴミの出し方を確認する
+end: ルールを理解したら終了。
+libs: repair
+p: how_recycling | リサイクルはどう分ければいいですか？ | How does recycling work here? | Do I need to separate plastic and paper? |
+p: which_bin | これはどのゴミ箱ですか？ | Which bin does this go in? | Is this recyclable? |
+p: trash_days | 何曜日に出せばいいですか？ | What days is pickup? | Can I take it out anytime? |
+p: old_sofa | 古いソファはどうやって捨てればいいですか？ | How do I get rid of an old sofa? | Is there a bulk pickup? |
+p: batteries | 電池はどこに出せばいいですか？ | Where do I take batteries? | What about old electronics? |
+
+## host-home-party
+title: ホームパーティーで客を迎え、もてなす
+level: intermediate | 6
+role: Guest arriving at the party | casual | パーティーに来た友人。手土産を渡し、家を褒め、飲み物や食べ物について質問し、他の客を紹介してもらう。
+goal: 客を迎え入れ、コートや手土産を受け取り、飲み物を勧め、他の客を紹介して会話をつなぐ。
+fact: The learner is hosting a dinner party with Japanese dishes (gyoza, karaage, salad). Drinks: beer, wine, green tea, sparkling water.
+fact: Guests: coworkers and neighbors. One guest is vegetarian.
+twist: The guest brings a dish that needs to be heated in the oven.
+twist: The guest asks for the recipe for the gyoza.
+cond: *welcome | 客を迎える
+cond: *offer_drink | 飲み物などを勧める
+cond: introduce | 他の客を紹介する
+cond: explain_food | 料理を説明する
+end: 客がくつろいで会話が始まったら終了。
+libs: repair, social
+p: come_in | いらっしゃい！入って。 | Hi, come on in! | Welcome! I'm glad you could make it. |
+p: take_coat | コートを預かるね。 | Let me take your coat. | You can put your bag here. |
+p: didnt_have_to | わざわざありがとう！ | You didn't have to bring anything! | Thank you, that's so thoughtful. |
+p: what_drink | 何飲む？ | What can I get you to drink? | We have beer, wine, or tea. |
+p: meet_friend | 同僚のアレックスを紹介するね。 | Let me introduce you to Alex. We work together. | Have you met Alex? |
+p: these_are | これは餃子で、中に豚肉と野菜が入っています。 | These are gyoza, Japanese dumplings with pork and vegetables. | The salad is vegetarian. |
+p: help_yourself | 自由に取ってね。 | Help yourself! | Make yourself at home. |
+
+## dinner-at-friends
+title: 友人の家に招かれて食事をする
+level: intermediate | 5
+role: Host friend | casual | 家に招いてくれた友人。料理を勧め、家族を紹介し、おかわりを勧め、デザートも出す。
+goal: 招待のお礼を言い、料理を褒め、おかわりを丁寧に断るか受け、食後に手伝いを申し出て帰る。
+fact: The friend made lasagna and a salad; dessert is apple pie. The friend's partner and 10-year-old son are there.
+fact: In many Western homes, guests offer to help with the dishes and bring a small gift (wine, flowers, chocolate).
+twist: The friend insists on a second helping.
+twist: The son asks the learner questions about Japan.
+cond: *thanks | 招待のお礼を言う
+cond: *compliment_food | 料理を褒める
+cond: *second_helping | おかわりに答える
+cond: offer_help | 片付けの手伝いを申し出る
+cond: leave | 帰りの挨拶をする
+end: 食事を終えてお礼を言い帰るところで終了。
+libs: repair, social
+p: thanks_invite | 招待してくれてありがとう。 | Thanks so much for having me. | Thank you for inviting me. |
+p: smells_amazing | いい匂い！ | Something smells amazing! | Wow, this looks delicious. |
+p: so_good | このラザニア、すごくおいしい！ | This lasagna is so good! | Did you make this from scratch? | from scratch は「一から手作りで」。
+p: im_full | もうお腹いっぱい、ありがとう。 | I'm full, but thank you. | Just a small piece, then. |
+p: help_dishes | 片付け手伝うよ。 | Let me help with the dishes. | Can I help clean up? |
+p: should_go | そろそろ失礼するね。 | I should get going. | It's getting late. |
+p: next_time_mine | 次はうちに来てね。 | Next time, come over to my place. | I'll cook Japanese food for you. |
+
+## cleaning-service
+title: 家事代行サービスに作業内容を伝える
+level: intermediate | 5
+role: House cleaner | casual | 家事代行のスタッフ。優先する場所、使ってほしくない洗剤、ペット、鍵の受け渡しを確認する。
+goal: 掃除の優先順位と注意点を伝え、料金・時間・次回の予定を確認する。
+fact: Standard clean 3 hours, 120 dollars: kitchen, bathrooms, vacuum, dusting. Inside fridge and oven +30 each.
+fact: The learner has a cat and prefers eco-friendly products. The wooden floor should not be wet-mopped.
+twist: The cleaner asks for a key for the next time.
+twist: The cleaner says they cannot finish everything in 3 hours.
+cond: *priority | 優先する場所を伝える
+cond: *cautions | 注意点を伝える
+cond: logistics | 鍵や次回の予定を決める
+end: 作業内容と次回の予定が決まったら終了。
+libs: repair, pay
+p: focus_kitchen | 今日は特にキッチンとお風呂をお願いします。 | Could you focus on the kitchen and bathroom today? | The bathroom is the priority. |
+p: eco_products | 環境に優しい洗剤を使ってください。 | Please use eco-friendly products. | I have my own cleaning supplies. |
+p: wood_floor | 木の床は水拭きしないでください。 | Please don't wet-mop the wood floor. | Just a dry mop, please. |
+p: cat_out | 猫が外に出ないように気をつけてください。 | Please make sure the cat doesn't get out. | She's shy, so she might hide. |
+p: key_next | 次回のために鍵を預けます。 | I'll leave a key for next time. | Can you text me when you're done? |
+
+## dog-park-chat
+title: 犬の散歩仲間と話す
+level: beginner | 4
+role: Dog owner at the park | casual | ドッグパークの常連。犬の名前、犬種、年齢、しつけ、近所のおすすめの動物病院について話す。
+goal: 犬について話しかけ、情報交換し、また会う約束をする。
+fact: The owner has a 2-year-old golden retriever named Buddy. They recommend the vet on Elm Street and a dog trainer.
+fact: The learner's dog is a 1-year-old shiba inu who pulls on the leash.
+twist: The dogs start playing roughly; the owners separate them.
+twist: The owner asks what a shiba inu is like.
+cond: *start | 犬について話しかける
+cond: *exchange | 犬の情報やおすすめを交換する
+cond: plan | また会う約束をする
+end: 数往復話して和やかに終わったら終了。
+libs: social
+p: cute_dog_name | かわいいですね、名前は？ | What a cute dog! What's her name? | How old is he? |
+p: what_breed | 犬種は何ですか？ | What breed is he? | Is he friendly? |
+p: shiba_like | 柴犬は頑固だけど賢いです。 | Shibas are stubborn but smart. | He's a bit independent. |
+p: pulls_leash | リードを引っ張るんです。 | He pulls on the leash a lot. | Any training tips? |
+p: good_vet | いい動物病院を知っていますか？ | Do you know a good vet around here? | Where do you go? |
+p: see_you_here | また会いましょう。 | Maybe see you here tomorrow? | We're usually here around seven. |
+
+## family-plan-holiday
+title: 家族と長期休暇の計画を話し合う
+level: intermediate | 6
+role: Spouse or partner | casual | 配偶者。予算、行き先、子どもの希望、仕事の都合について意見を出し合う。
+goal: 行き先や日程、予算について意見を出し合い、譲り合って計画をまとめる。
+fact: Options: a beach resort (relaxing, expensive), visiting grandparents in Japan, or a road trip to national parks.
+fact: Budget about 5,000 dollars; the kids want a pool; the partner can only take one week off in August.
+twist: The partner strongly prefers visiting family.
+twist: Flights in August are very expensive; the partner suggests July.
+cond: *propose | 自分の案を出す
+cond: *reason | 理由を説明する
+cond: *compromise | 妥協案を出す
+cond: decide | 計画をまとめる
+end: 行き先と時期が決まったら終了。
+libs: repair, social
+p: where_this_year | 今年の夏はどこに行く？ | Where should we go this summer? | Any ideas for our vacation? |
+p: beach_idea | ビーチでのんびりしたいな。 | I'd love to just relax on a beach. | What about somewhere warm? |
+p: kids_pool | 子どもたちはプールがあるところがいいって。 | The kids want somewhere with a pool. | We should think about the kids too. |
+p: budget_tight | 予算が厳しいかも。 | That might be over our budget. | Flights are really expensive in August. |
+p: compromise_both | じゃあ、両方少しずつにしよう。 | How about we do a bit of both? | What if we split the week? |
+p: settled | じゃあ、それで決まり！ | OK, it's settled, then. | Let's book it. |
+
+## neighborhood-meeting
+title: 町内会・管理組合の会議で意見を言う
+level: advanced | 6
+role: Neighborhood association chair | neutral | 町内会の会長。防犯カメラの設置、駐車ルール、会費の値上げについて意見を求める。
+goal: 議題について質問し、賛成・反対の意見を理由とともに述べ、提案する。
+fact: Proposals: installing security cameras (cost 4,000 dollars shared, 40 per household), changing street parking rules, raising annual dues from 60 to 80.
+fact: Recently there were two bicycle thefts in the area.
+twist: Someone raises privacy concerns about the cameras.
+twist: The chair asks the learner, as a newer resident, for their view.
+cond: *question | 議題について質問する
+cond: *opinion | 意見を理由とともに述べる
+cond: suggest | 代案を提案する
+end: 意見を述べて議論が進んだら終了。
+libs: repair, social
+p: how_much_each | 1世帯いくら負担するんですか？ | How much would each household pay? | Who would maintain them? |
+p: support_cameras | 防犯カメラには賛成です。 | I'm in favor of the cameras. | I think it's a good idea, considering the thefts. |
+p: privacy_point | プライバシーの懸念も分かります。 | I understand the privacy concerns. | Where would the cameras point? |
+p: alternative_light | 街灯を増やすのはどうでしょう？ | What about adding more street lights instead? | Could we start with one camera? |
+p: dues_reason | 会費を上げる理由を教えてください。 | Could you explain why the dues need to go up? | What will the extra money be used for? |
+
+## grandparents-video-call
+title: 子どもと一緒に祖父母とのビデオ通話を手伝う（家族の通訳）
+level: intermediate | 5
+role: Child's English-speaking grandparent | casual | 英語を話す義理の祖父母。孫の学校や様子を知りたがり、次の訪問の予定も話す。
+goal: 子どもの近況を英語で伝え、子どもの言葉を補いながら会話を手伝い、訪問の予定を決める。
+fact: The learner's partner is American; the grandparents live in Ohio. The child (6) is shy on video.
+fact: The child just lost a tooth and won a drawing contest. The grandparents want to visit at Christmas.
+twist: The child runs away from the screen; the learner keeps the conversation going.
+twist: The grandparents ask what the child would like for a present.
+cond: *update | 子どもの近況を伝える
+cond: *help_child | 子どもの会話を手伝う
+cond: plan_visit | 訪問の予定を話す
+end: 近況を伝え、訪問の予定を話したら終了。
+libs: repair, social
+p: show_grandma | ほら、おばあちゃんに見せてあげて。 | Show Grandma your tooth! | Say hi to Grandpa. |
+p: lost_tooth | 昨日歯が抜けたんです。 | She lost her first tooth yesterday. | The tooth fairy came! |
+p: won_contest | 絵のコンテストで賞を取りました。 | She won a prize in a drawing contest. | We're so proud of her. |
+p: shy_today | 今日はちょっと恥ずかしがっています。 | She's feeling a bit shy today. | She'll come back in a minute. |
+p: christmas_visit | クリスマスに来てくれるのを楽しみにしています。 | We're looking forward to your visit at Christmas. | When are you thinking of coming? |
+
+## landlord-move-out
+title: 退去時の立ち会いで敷金の返還について話す
+level: advanced | 6
+role: Landlord at move-out inspection | neutral | 大家。部屋をチェックし、傷や汚れの修繕費を敷金から差し引こうとする。根拠を示されれば譲る。
+goal: 退去時の部屋の状態について説明し、通常損耗と主張して差し引きを減らし、敷金の返還時期と方法を確認する。
+fact: Security deposit 1,850. The landlord wants to deduct 200 for wall marks, 150 for carpet cleaning, and 80 for a broken blind.
+fact: The learner has move-in photos showing the carpet stain was already there. Normal wear and tear cannot be deducted under state law.
+fact: The deposit must be returned within 21 days with an itemized list.
+twist: The landlord agrees to drop the carpet charge after seeing the photos.
+twist: The landlord asks for a forwarding address.
+cond: *respond_deductions | 差し引きについて意見を述べる
+cond: *evidence | 証拠を示す
+cond: *agree | 金額に合意する
+cond: return_method | 返還時期と方法を確認する
+end: 敷金の返還額と方法に合意したら終了。
+libs: repair
+p: normal_wear | それは通常の損耗だと思います。 | I think that's normal wear and tear. | Those marks are from regular use. |
+p: move_in_photos | 入居時の写真があります。 | I have photos from when I moved in. | The stain was already there. |
+p: blind_broken | ブラインドは私が壊しました。その分は払います。 | I did break the blind, so I'll pay for that. | That's fair. |
+p: itemized_list | 明細を送ってもらえますか？ | Could you send me an itemized list? | Can I see the receipts? |
+p: when_deposit | 敷金はいつ返ってきますか？ | When will I get my deposit back? | Within 21 days, right? |
+p: forwarding | 新しい住所はこちらです。 | Here's my forwarding address. | You can transfer it to my bank. |
+
+## school-enrollment
+title: 子どもの学校の転入手続きをする
+level: advanced | 6
+role: School registrar | polite | 学区の学校の事務担当。必要書類、予防接種の記録、学年の決め方、英語支援、通学方法を説明する。
+goal: 子どもの転入に必要な書類と手続きを確認し、学年や英語支援、通学方法について質問する。
+fact: Required: birth certificate (translated), proof of address, immunization records (translated, matching U.S. requirements), previous school records.
+fact: Grade placement is by age (child born in May, age 9, goes into 4th grade). ESL testing on the first day. School bus stop 3 blocks away.
+fact: Lunch costs 3.25 dollars; free or reduced lunch applications available.
+twist: One vaccine is missing; the registrar says the child can start with a 30-day grace period.
+twist: The learner asks if the child can be placed one grade lower because of language.
+cond: *documents | 必要書類を確認する
+cond: *grade | 学年について確認・相談する
+cond: *support | 英語支援について質問する
+cond: logistics | 通学や給食について確認する
+end: 転入手続きの流れが分かったら終了。
+libs: repair
+p: enroll_son | 息子を転入させたいのですが。 | I'd like to enroll my son. | We just moved here from Japan. |
+p: documents_school | 必要な書類は何ですか？ | What documents do you need? | Do they need to be translated? |
+p: which_grade | 何年生になりますか？ | Which grade will he be in? | Could he start one grade lower? |
+p: english_support | 英語のサポートはありますか？ | Is there English language support? | How does ESL work? |
+p: missing_vaccine | 予防接種が1つ足りないかもしれません。 | He might be missing one vaccination. | Can he start anyway? |
+p: school_bus | スクールバスはありますか？ | Is there a school bus? | Where's the nearest stop? |
