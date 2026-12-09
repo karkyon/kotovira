@@ -1,0 +1,4505 @@
+{
+  "schemaVersion": "1.0",
+  "packId": "travel-airport",
+  "version": "2.0.0",
+  "language": "en-US",
+  "supportLanguage": "ja-JP",
+  "title": "旅行：空港・機内",
+  "description": "チェックインカウンター、手荷物、保安検査、遅延・欠航の振替、乗り継ぎ、機内、入国審査、税関、ロストバゲージ、両替、SIM購入、空港から市内への移動まで。v1.0.0の乗り継ぎシーンを拡充しました。",
+  "author": "Kotovira Scene Library",
+  "createdAt": "2026-12-09T00:00:00Z",
+  "scenarios": [
+    {
+      "scenarioId": "airport-transfer",
+      "title": "【空港】乗り継ぎ便のゲートと搭乗時刻を尋ねる（ゲート変更・時間が短い）",
+      "category": "travel",
+      "level": "beginner",
+      "estimatedMinutes": 6,
+      "goal": "乗り継ぎ便の便名を伝え、ゲートと搭乗時刻、ゲートまでの行き方を確認する。",
+      "aiRole": {
+        "name": "Transfer desk agent",
+        "description": "国際線乗り継ぎカウンターの係員。便名を聞き、ゲート・搭乗時刻・移動手段を案内する。乗り継ぎ時間が短い客には急ぐよう伝える。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The user is connecting to flight NH 12 to Tokyo.",
+        "The flight leaves from gate 52 in Terminal C. Boarding starts at 13:20 and the gate closes at 13:45. It is now 12:50.",
+        "To reach Terminal C, take the Skytrain from level 2 (every 3 minutes, 5-minute ride), then walk about 8 minutes. Re-screening of carry-on bags is required.",
+        "The boarding pass for NH 12 was issued at the first airport; seat 34K.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The gate has just changed from 52 to 58; the agent tells the learner to check the screens.",
+        "Twist 2: The flight is delayed by 40 minutes; the agent offers a meal voucher.",
+        "Twist 3: The learner's boarding pass was not printed for the second flight; the agent prints it after checking the passport."
+      ],
+      "successConditions": [
+        {
+          "id": "gate",
+          "description": "乗り継ぎ便を伝えてゲートを知る",
+          "required": true
+        },
+        {
+          "id": "boarding_time",
+          "description": "搭乗時刻を確認する",
+          "required": true
+        },
+        {
+          "id": "how_to_get",
+          "description": "ゲートまでの行き方を確認する",
+          "required": false
+        },
+        {
+          "id": "airport_done",
+          "description": "お礼を言って会話を終える",
+          "required": true
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 12,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "ゲートと搭乗時刻、行き方が確認できたら終了する。"
+      },
+      "phrases": [
+        {
+          "phraseId": "airport-transfer-01",
+          "intent": "connecting_flight",
+          "sourceText": "東京行きNH12便に乗り継ぎます。",
+          "targetText": "I'm connecting to flight NH 12 to Tokyo.",
+          "alternatives": [
+            "I have a connecting flight to Tokyo.",
+            "I'm transferring to NH 12."
+          ],
+          "usageNote": "便名は N-H one-two と言います。",
+          "audioText": "I'm connecting to flight NH 12 to Tokyo.",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-transfer-02",
+          "intent": "which_gate",
+          "sourceText": "どのゲートに行けばいいですか？",
+          "targetText": "Which gate should I go to?",
+          "alternatives": [
+            "Where does my flight leave from? |"
+          ],
+          "audioText": "Which gate should I go to?",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-transfer-03",
+          "intent": "boarding_time",
+          "sourceText": "搭乗開始は何時ですか？",
+          "targetText": "What time does boarding start?",
+          "alternatives": [
+            "When does boarding begin?",
+            "When does the gate close? |"
+          ],
+          "audioText": "What time does boarding start?",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-transfer-04",
+          "intent": "how_to_terminal",
+          "sourceText": "ターミナルCへはどう行けばいいですか？",
+          "targetText": "How do I get to Terminal C?",
+          "alternatives": [
+            "Is Terminal C far from here? |"
+          ],
+          "audioText": "How do I get to Terminal C?",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-transfer-05",
+          "intent": "enough_time",
+          "sourceText": "間に合いますか？",
+          "targetText": "Will I make it in time?",
+          "alternatives": [
+            "Do I have enough time?"
+          ],
+          "usageNote": "make it は「間に合う」。",
+          "audioText": "Will I make it in time?",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-transfer-06",
+          "intent": "security_again",
+          "sourceText": "もう一度保安検査を受ける必要がありますか？",
+          "targetText": "Do I need to go through security again?",
+          "alternatives": [
+            "Do I have to re-check my bags? |"
+          ],
+          "audioText": "Do I need to go through security again?",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-transfer-07",
+          "intent": "gate_changed",
+          "sourceText": "ゲートが変わったんですか？",
+          "targetText": "Has the gate changed?",
+          "alternatives": [
+            "Is it still gate 52? |"
+          ],
+          "audioText": "Has the gate changed?",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-transfer-08",
+          "intent": "print_boarding",
+          "sourceText": "2枚目の搭乗券をもらえますか？",
+          "targetText": "Could I get a boarding pass for my next flight?",
+          "alternatives": [
+            "I don't have a boarding pass for the second flight. |"
+          ],
+          "audioText": "Could I get a boarding pass for my next flight?",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-transfer-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "airport",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "airport-transfer-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "airport",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "airport-transfer-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "airport",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "airport-transfer-direction1",
+          "intent": "ask_where",
+          "sourceText": "～はどこですか？",
+          "targetText": "Excuse me, where is the nearest station?",
+          "alternatives": [
+            "Could you tell me how to get to the station? |"
+          ],
+          "audioText": "Excuse me, where is the nearest station?",
+          "tags": [
+            "airport",
+            "direction"
+          ]
+        },
+        {
+          "phraseId": "airport-transfer-direction2",
+          "intent": "ask_time",
+          "sourceText": "歩いてどのくらいかかりますか？",
+          "targetText": "How long does it take on foot?",
+          "alternatives": [
+            "Is it within walking distance? |"
+          ],
+          "audioText": "How long does it take on foot?",
+          "tags": [
+            "airport",
+            "direction"
+          ]
+        },
+        {
+          "phraseId": "airport-transfer-direction3",
+          "intent": "ask_map",
+          "sourceText": "地図で示していただけますか？",
+          "targetText": "Could you show me on the map?",
+          "alternatives": [
+            "Can you point it out on my phone? |"
+          ],
+          "audioText": "Could you show me on the map?",
+          "tags": [
+            "airport",
+            "direction"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "airport-checkin-counter",
+      "title": "【空港】チェックインカウンターで手続きする（座席・手荷物・パスポート）",
+      "category": "travel",
+      "level": "beginner",
+      "estimatedMinutes": 7,
+      "goal": "パスポートを出してチェックインし、預け荷物と座席の希望を伝え、搭乗ゲートと時刻を確認する。",
+      "aiRole": {
+        "name": "Airline check-in agent",
+        "description": "航空会社のチェックイン係。パスポート、預け荷物の数、危険物の確認、座席の希望、搭乗口と時刻を案内する。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Flight UA 837 to Tokyo Narita, departing 11:05. The learner has one suitcase (21 kg) and one carry-on.",
+        "Free baggage allowance: two bags up to 23 kg each. Power banks and lighters must not be in checked baggage.",
+        "Window and aisle seats are available in row 41; exit row seats cost 59 dollars.",
+        "Boarding at gate G12 from 10:15.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The flight is overbooked; the agent asks if the learner would volunteer to take a later flight for a 400-dollar voucher.",
+        "Twist 2: The agent asks whether the learner packed the bag personally and whether anyone gave them anything to carry.",
+        "Twist 3: The suitcase is 24.5 kg, slightly overweight; the agent asks the learner to move some items."
+      ],
+      "successConditions": [
+        {
+          "id": "passport",
+          "description": "パスポートを出してチェックインを頼む",
+          "required": true
+        },
+        {
+          "id": "bags",
+          "description": "預け荷物の数と内容に答える",
+          "required": true
+        },
+        {
+          "id": "seat",
+          "description": "座席の希望を伝える",
+          "required": true
+        },
+        {
+          "id": "gate_time",
+          "description": "搭乗ゲートと時刻を確認する",
+          "required": false
+        },
+        {
+          "id": "twist_response",
+          "description": "想定外の質問や提案に答える",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 12,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "搭乗券を受け取り、ゲートと時刻を確認したら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "airport-checkin-counter-01",
+          "intent": "checkin_flight",
+          "sourceText": "成田行きの便のチェックインをお願いします。",
+          "targetText": "I'd like to check in for my flight to Narita.",
+          "alternatives": [
+            "Hi, checking in for UA 837. |"
+          ],
+          "audioText": "I'd like to check in for my flight to Narita.",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-checkin-counter-02",
+          "intent": "here_passport",
+          "sourceText": "パスポートです。",
+          "targetText": "Here's my passport.",
+          "alternatives": [
+            "Here you are. |"
+          ],
+          "audioText": "Here's my passport.",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-checkin-counter-03",
+          "intent": "one_bag",
+          "sourceText": "預ける荷物は1つです。",
+          "targetText": "I have one bag to check.",
+          "alternatives": [
+            "Just one suitcase to check in."
+          ],
+          "usageNote": "check は「預ける」。",
+          "audioText": "I have one bag to check.",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-checkin-counter-04",
+          "intent": "carry_on",
+          "sourceText": "これは機内に持ち込みます。",
+          "targetText": "I'll carry this one on board.",
+          "alternatives": [
+            "This is my carry-on. |"
+          ],
+          "audioText": "I'll carry this one on board.",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-checkin-counter-05",
+          "intent": "window_seat",
+          "sourceText": "窓側の席をお願いします。",
+          "targetText": "Could I have a window seat?",
+          "alternatives": [
+            "An aisle seat, please."
+          ],
+          "usageNote": "window seat / aisle seat（通路側）。",
+          "audioText": "Could I have a window seat?",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-checkin-counter-06",
+          "intent": "sit_together",
+          "sourceText": "連れと並びの席にできますか？",
+          "targetText": "Could we sit together?",
+          "alternatives": [
+            "Can we get seats next to each other? |"
+          ],
+          "audioText": "Could we sit together?",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-checkin-counter-07",
+          "intent": "packed_myself",
+          "sourceText": "はい、自分で詰めました。",
+          "targetText": "Yes, I packed it myself.",
+          "alternatives": [
+            "No one gave me anything to carry. |"
+          ],
+          "audioText": "Yes, I packed it myself.",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-checkin-counter-08",
+          "intent": "battery",
+          "sourceText": "モバイルバッテリーは手荷物に入れています。",
+          "targetText": "My power bank is in my carry-on.",
+          "alternatives": [
+            "Is a power bank OK in my carry-on?"
+          ],
+          "usageNote": "モバイルバッテリーは power bank。",
+          "audioText": "My power bank is in my carry-on.",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-checkin-counter-09",
+          "intent": "gate_where",
+          "sourceText": "搭乗口はどこですか？",
+          "targetText": "Which gate is it?",
+          "alternatives": [
+            "What time should I be at the gate? |"
+          ],
+          "audioText": "Which gate is it?",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-checkin-counter-10",
+          "intent": "volunteer",
+          "sourceText": "次の便に変えたら補償はありますか？",
+          "targetText": "What would I get if I took a later flight?",
+          "alternatives": [
+            "When is the next flight? |"
+          ],
+          "audioText": "What would I get if I took a later flight?",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-checkin-counter-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "airport",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "airport-checkin-counter-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "airport",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "airport-checkin-counter-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "airport",
+            "repair"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "airport-overweight-baggage",
+      "title": "【空港】荷物の重量オーバーを交渉する",
+      "category": "travel",
+      "level": "intermediate",
+      "estimatedMinutes": 6,
+      "goal": "重量超過を告げられ、料金を確認し、荷物の詰め替えや追加バッグなどの解決策を選ぶ。",
+      "aiRole": {
+        "name": "Airline check-in agent",
+        "description": "規定に厳しいがある程度柔軟なチェックイン係。超過料金や詰め替えの選択肢を示す。",
+        "languageStyle": "neutral",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The bag weighs 27 kg; the limit is 23 kg. Overweight fee (23-32 kg) is 100 dollars. A second bag costs 75 dollars.",
+        "Carry-on limit is 7 kg. The airline sells a foldable bag for 15 dollars at the next counter.",
+        "The agent may allow up to 1 kg over the limit with no fee.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The carry-on is also weighed and is 9 kg.",
+        "Twist 2: The agent suggests paying online now for a 20 percent discount."
+      ],
+      "successConditions": [
+        {
+          "id": "understand_fee",
+          "description": "超過と料金を理解する",
+          "required": true
+        },
+        {
+          "id": "options",
+          "description": "他の方法を尋ねる",
+          "required": true
+        },
+        {
+          "id": "decision",
+          "description": "料金を払うか詰め替えるかを決める",
+          "required": true
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "荷物が規定内になるか料金を支払うことが決まったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "airport-overweight-baggage-01",
+          "intent": "how_much_over",
+          "sourceText": "何キロオーバーですか？",
+          "targetText": "How much over is it?",
+          "alternatives": [
+            "By how many kilos? |"
+          ],
+          "audioText": "How much over is it?",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-overweight-baggage-02",
+          "intent": "fee_overweight",
+          "sourceText": "超過料金はいくらですか？",
+          "targetText": "How much is the overweight fee?",
+          "alternatives": [
+            "What's the charge for that? |"
+          ],
+          "audioText": "How much is the overweight fee?",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-overweight-baggage-03",
+          "intent": "repack",
+          "sourceText": "荷物を詰め替えてもいいですか？",
+          "targetText": "Can I move some things to my carry-on?",
+          "alternatives": [
+            "Let me repack my bag. |"
+          ],
+          "audioText": "Can I move some things to my carry-on?",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-overweight-baggage-04",
+          "intent": "second_bag",
+          "sourceText": "2つ目の荷物にした方が安いですか？",
+          "targetText": "Would it be cheaper to check a second bag?",
+          "alternatives": [
+            "What if I split it into two bags? |"
+          ],
+          "audioText": "Would it be cheaper to check a second bag?",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-overweight-baggage-05",
+          "intent": "little_over",
+          "sourceText": "少しだけなので大目に見てもらえませんか？",
+          "targetText": "It's only a little over. Could you let it go this time?",
+          "alternatives": [
+            "Is there any flexibility?"
+          ],
+          "usageNote": "強くは言わず、お願いする口調で。",
+          "audioText": "It's only a little over. Could you let it go this time?",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-overweight-baggage-06",
+          "intent": "weigh_again",
+          "sourceText": "もう一度量ってもらえますか？",
+          "targetText": "Could you weigh it again?",
+          "alternatives": [
+            "Can I put it back on the scale? |"
+          ],
+          "audioText": "Could you weigh it again?",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-overweight-baggage-07",
+          "intent": "pay_fee",
+          "sourceText": "わかりました、払います。",
+          "targetText": "OK, I'll pay the fee.",
+          "alternatives": [
+            "Fine, I'll just pay it. |"
+          ],
+          "audioText": "OK, I'll pay the fee.",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-overweight-baggage-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "airport",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "airport-overweight-baggage-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "airport",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "airport-overweight-baggage-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "airport",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "airport-overweight-baggage-pay1",
+          "intent": "pay_card",
+          "sourceText": "カードで払えますか？",
+          "targetText": "Can I pay by card?",
+          "alternatives": [
+            "Do you take credit cards?",
+            "Is contactless OK?"
+          ],
+          "usageNote": "contactless はタッチ決済のことです。",
+          "audioText": "Can I pay by card?",
+          "tags": [
+            "airport",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "airport-overweight-baggage-pay2",
+          "intent": "ask_total",
+          "sourceText": "合計でいくらですか？",
+          "targetText": "How much is it altogether?",
+          "alternatives": [
+            "What's the total?",
+            "What do I owe you? |"
+          ],
+          "audioText": "How much is it altogether?",
+          "tags": [
+            "airport",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "airport-overweight-baggage-pay3",
+          "intent": "ask_tax",
+          "sourceText": "税込みですか？",
+          "targetText": "Does that include tax?",
+          "alternatives": [
+            "Is tax included?"
+          ],
+          "usageNote": "アメリカでは表示価格に税が含まれないことが多いです。",
+          "audioText": "Does that include tax?",
+          "tags": [
+            "airport",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "airport-overweight-baggage-pay4",
+          "intent": "ask_receipt",
+          "sourceText": "領収書をいただけますか？",
+          "targetText": "Could I get a receipt, please?",
+          "alternatives": [
+            "Can I have a receipt? |"
+          ],
+          "audioText": "Could I get a receipt, please?",
+          "tags": [
+            "airport",
+            "pay"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "airport-security-check",
+      "title": "【空港】保安検査で指示に従う・液体や電子機器",
+      "category": "travel",
+      "level": "beginner",
+      "estimatedMinutes": 4,
+      "goal": "保安検査官の指示を聞き取り、液体や電子機器を出し、追加検査に落ち着いて対応する。",
+      "aiRole": {
+        "name": "Security officer",
+        "description": "保安検査官。短い指示を出し、液体・電子機器・ポケットの中身について質問する。",
+        "languageStyle": "formal",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Liquids must be 100 ml or less per container, in one clear 1-liter bag. Laptops and tablets go in a separate tray.",
+        "Shoes and belts must be removed. Jackets go in the tray.",
+        "The learner has a 150 ml sunscreen and a bottle of water.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The bag is pulled aside for a manual check because of a metal item (an umbrella or a souvenir knife).",
+        "Twist 2: The officer asks the learner to step into the body scanner and raise their arms."
+      ],
+      "successConditions": [
+        {
+          "id": "follow_instructions",
+          "description": "指示を理解して行動する",
+          "required": true
+        },
+        {
+          "id": "liquids",
+          "description": "液体について答える",
+          "required": true
+        },
+        {
+          "id": "extra_check",
+          "description": "追加検査に対応する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 12,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "検査が終わり荷物を受け取ったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "airport-security-check-01",
+          "intent": "take_off_shoes",
+          "sourceText": "靴も脱ぎますか？",
+          "targetText": "Do I need to take off my shoes?",
+          "alternatives": [
+            "Should I remove my belt too? |"
+          ],
+          "audioText": "Do I need to take off my shoes?",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-security-check-02",
+          "intent": "laptop_out",
+          "sourceText": "パソコンは出した方がいいですか？",
+          "targetText": "Should I take my laptop out?",
+          "alternatives": [
+            "Does the tablet go in a separate tray? |"
+          ],
+          "audioText": "Should I take my laptop out?",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-security-check-03",
+          "intent": "only_sunscreen",
+          "sourceText": "日焼け止めしか入っていません。",
+          "targetText": "It's just sunscreen.",
+          "alternatives": [
+            "There are only toiletries in there. |"
+          ],
+          "audioText": "It's just sunscreen.",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-security-check-04",
+          "intent": "throw_away",
+          "sourceText": "捨てても構いません。",
+          "targetText": "That's OK. You can throw it away.",
+          "alternatives": [
+            "I'll leave it, then. |"
+          ],
+          "audioText": "That's OK. You can throw it away.",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-security-check-05",
+          "intent": "is_okay",
+          "sourceText": "これは持ち込めますか？",
+          "targetText": "Can I take this on the plane?",
+          "alternatives": [
+            "Is this allowed? |"
+          ],
+          "audioText": "Can I take this on the plane?",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-security-check-06",
+          "intent": "open_bag",
+          "sourceText": "バッグを開けましょうか？",
+          "targetText": "Would you like me to open the bag?",
+          "alternatives": [
+            "Go ahead and check it. |"
+          ],
+          "audioText": "Would you like me to open the bag?",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-security-check-07",
+          "intent": "done_go",
+          "sourceText": "もう行ってもいいですか？",
+          "targetText": "Can I go now?",
+          "alternatives": [
+            "Am I all set?"
+          ],
+          "usageNote": "all set は「準備・手続き完了」。",
+          "audioText": "Can I go now?",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-security-check-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "airport",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "airport-security-check-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "airport",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "airport-security-check-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "airport",
+            "repair"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "airport-flight-delay",
+      "title": "【空港】遅延のアナウンス後、係員に状況と補償を尋ねる",
+      "category": "travel",
+      "level": "intermediate",
+      "estimatedMinutes": 6,
+      "goal": "遅延の理由と新しい出発時刻を確認し、乗り継ぎへの影響や補償（食事券など）を交渉する。",
+      "aiRole": {
+        "name": "Gate agent",
+        "description": "搭乗口の係員。遅延理由と見込み時刻、食事券、乗り継ぎへの影響を説明する。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Flight BA 7 to London is delayed due to a technical issue. New estimated departure: 16:40 (was 14:10).",
+        "Meal vouchers worth 15 pounds per passenger are given at the desk. Updates will be announced every 30 minutes.",
+        "The learner has a connecting train in London at 20:30.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The delay increases to 5 hours; the agent offers rebooking on a partner airline.",
+        "Twist 2: The learner's connection would be missed; the agent explains how to claim compensation later."
+      ],
+      "successConditions": [
+        {
+          "id": "ask_reason",
+          "description": "遅延の理由や新しい時刻を確認する",
+          "required": true
+        },
+        {
+          "id": "explain_connection",
+          "description": "乗り継ぎ・予定への影響を伝える",
+          "required": true
+        },
+        {
+          "id": "compensation",
+          "description": "食事券や補償について尋ねる",
+          "required": false
+        },
+        {
+          "id": "next_step",
+          "description": "次にどうするかを決める",
+          "required": true
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "新しい予定と補償の受け取り方を理解したら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "airport-flight-delay-01",
+          "intent": "how_long_delay",
+          "sourceText": "どのくらい遅れますか？",
+          "targetText": "How long is the delay?",
+          "alternatives": [
+            "When are we expected to leave? |"
+          ],
+          "audioText": "How long is the delay?",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-flight-delay-02",
+          "intent": "why_delayed",
+          "sourceText": "遅延の理由は何ですか？",
+          "targetText": "What's the reason for the delay?",
+          "alternatives": [
+            "What's causing the delay? |"
+          ],
+          "audioText": "What's the reason for the delay?",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-flight-delay-03",
+          "intent": "miss_connection",
+          "sourceText": "乗り継ぎに間に合わなくなります。",
+          "targetText": "I'm going to miss my connection.",
+          "alternatives": [
+            "I have a train to catch at 8:30. |"
+          ],
+          "audioText": "I'm going to miss my connection.",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-flight-delay-04",
+          "intent": "meal_voucher",
+          "sourceText": "食事券はもらえますか？",
+          "targetText": "Are you giving out meal vouchers?",
+          "alternatives": [
+            "Is there any compensation? |"
+          ],
+          "audioText": "Are you giving out meal vouchers?",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-flight-delay-05",
+          "intent": "other_flight",
+          "sourceText": "他の便に振り替えてもらえますか？",
+          "targetText": "Could you rebook me on another flight?",
+          "alternatives": [
+            "Is there an earlier flight on another airline?"
+          ],
+          "usageNote": "rebook は「予約を取り直す」。",
+          "audioText": "Could you rebook me on another flight?",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-flight-delay-06",
+          "intent": "claim_later",
+          "sourceText": "後で補償を請求できますか？",
+          "targetText": "Can I claim compensation later?",
+          "alternatives": [
+            "How do I file a claim? |"
+          ],
+          "audioText": "Can I claim compensation later?",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-flight-delay-07",
+          "intent": "written_proof",
+          "sourceText": "遅延証明をもらえますか？",
+          "targetText": "Could I get a delay certificate?",
+          "alternatives": [
+            "Can you give me something in writing? |"
+          ],
+          "audioText": "Could I get a delay certificate?",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-flight-delay-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "airport",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "airport-flight-delay-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "airport",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "airport-flight-delay-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "airport",
+            "repair"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "airport-flight-cancel",
+      "title": "【空港】欠航で振替便とホテルを手配してもらう",
+      "category": "travel",
+      "level": "advanced",
+      "estimatedMinutes": 8,
+      "goal": "欠航を受けて、振替便の選択肢を比較し、宿泊・食事の手配と荷物の扱いを確認して最善の案に合意する。",
+      "aiRole": {
+        "name": "Airline service desk agent",
+        "description": "欠航対応で忙しい係員。振替便の選択肢、ホテル・食事券、荷物の扱いを説明する。客の希望を聞いて妥協点を探る。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Flight AC 3 to Tokyo is canceled because of a snowstorm. Options: tomorrow 10:20 direct (economy only, middle seats), tomorrow 08:05 via Seoul arriving 3 hours later, or the day after direct.",
+        "The airline provides a hotel voucher (Airport Inn, shuttle every 20 minutes), dinner and breakfast vouchers.",
+        "Checked bags stay with the airline and will be transferred to the new flight.",
+        "If the learner books their own hotel, they can claim up to 150 dollars with receipts.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The learner has an important meeting; the agent can only offer the route via Seoul or a waitlist for the 10:20 flight.",
+        "Twist 2: The hotel voucher is for a hotel 30 minutes away; the learner negotiates a closer one.",
+        "Twist 3: The learner needs medicine from the checked bag; the agent explains how to retrieve it."
+      ],
+      "successConditions": [
+        {
+          "id": "explain_situation",
+          "description": "欠航で困っていることと事情を伝える",
+          "required": true
+        },
+        {
+          "id": "compare_options",
+          "description": "振替便の選択肢を比較する質問をする",
+          "required": true
+        },
+        {
+          "id": "choose_flight",
+          "description": "振替便を選ぶ",
+          "required": true
+        },
+        {
+          "id": "accommodation",
+          "description": "ホテル・食事の手配を確認する",
+          "required": true
+        },
+        {
+          "id": "baggage",
+          "description": "預け荷物の扱いを確認する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 24,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "振替便とホテルが決まり、荷物と翌日の手順を確認したら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "airport-flight-cancel-01",
+          "intent": "flight_canceled",
+          "sourceText": "東京行きが欠航になりました。どうすればいいですか？",
+          "targetText": "My flight to Tokyo was canceled. What should I do?",
+          "alternatives": [
+            "My flight got canceled. Can you help me? |"
+          ],
+          "audioText": "My flight to Tokyo was canceled. What should I do?",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-flight-cancel-02",
+          "intent": "next_available",
+          "sourceText": "一番早い便は何ですか？",
+          "targetText": "What's the next available flight?",
+          "alternatives": [
+            "What are my options? |"
+          ],
+          "audioText": "What's the next available flight?",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-flight-cancel-03",
+          "intent": "direct_preferred",
+          "sourceText": "直行便の方がいいです。",
+          "targetText": "I'd prefer a direct flight.",
+          "alternatives": [
+            "I'd rather not connect through Seoul. |"
+          ],
+          "audioText": "I'd prefer a direct flight.",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-flight-cancel-04",
+          "intent": "waitlist",
+          "sourceText": "キャンセル待ちに入れてもらえますか？",
+          "targetText": "Could you put me on the waitlist?",
+          "alternatives": [
+            "Is there a standby list? |"
+          ],
+          "audioText": "Could you put me on the waitlist?",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-flight-cancel-05",
+          "intent": "hotel_tonight",
+          "sourceText": "今夜のホテルは用意してもらえますか？",
+          "targetText": "Will the airline provide a hotel tonight?",
+          "alternatives": [
+            "Do I get a hotel voucher? |"
+          ],
+          "audioText": "Will the airline provide a hotel tonight?",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-flight-cancel-06",
+          "intent": "closer_hotel",
+          "sourceText": "もっと空港に近いホテルはありませんか？",
+          "targetText": "Is there a hotel closer to the airport?",
+          "alternatives": [
+            "That's quite far. Is there anything nearer? |"
+          ],
+          "audioText": "Is there a hotel closer to the airport?",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-flight-cancel-07",
+          "intent": "my_bags",
+          "sourceText": "預けた荷物はどうなりますか？",
+          "targetText": "What happens to my checked bags?",
+          "alternatives": [
+            "Can I get my suitcase back tonight? |"
+          ],
+          "audioText": "What happens to my checked bags?",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-flight-cancel-08",
+          "intent": "medicine_bag",
+          "sourceText": "預けた荷物に薬が入っています。",
+          "targetText": "My medication is in my checked bag.",
+          "alternatives": [
+            "I need something from my suitcase. |"
+          ],
+          "audioText": "My medication is in my checked bag.",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-flight-cancel-09",
+          "intent": "meeting_tomorrow",
+          "sourceText": "明日大事な会議があるんです。",
+          "targetText": "I have an important meeting tomorrow afternoon.",
+          "alternatives": [
+            "I really need to be there by tomorrow evening. |"
+          ],
+          "audioText": "I have an important meeting tomorrow afternoon.",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-flight-cancel-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "airport",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "airport-flight-cancel-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "airport",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "airport-flight-cancel-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "airport",
+            "repair"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "airport-missed-connection",
+      "title": "【空港】乗り継ぎに間に合わず、次の便を交渉する",
+      "category": "travel",
+      "level": "intermediate",
+      "estimatedMinutes": 7,
+      "goal": "前の便の遅れで乗り継ぎ便を逃したことを説明し、次の便の予約と荷物・待ち時間の過ごし方を確認する。",
+      "aiRole": {
+        "name": "Transfer service agent",
+        "description": "乗り継ぎ便を逃した客に対応する係員。振替便、荷物、食事券を手配する。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The learner's first flight from Bangkok arrived 70 minutes late; the connection to Paris (AF 171) left 20 minutes ago.",
+        "Next Paris flight: 19:45 today (seat available) or 22:30 (premium economy upgrade at no cost because economy is full).",
+        "The bags will be automatically rerouted. A lounge pass can be given for waits over 4 hours.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The 19:45 flight is full; the agent offers 22:30 with a lounge pass.",
+        "Twist 2: The learner's bags must be collected and re-checked because the airlines are not partners."
+      ],
+      "successConditions": [
+        {
+          "id": "explain",
+          "description": "何が起きたかを説明する",
+          "required": true
+        },
+        {
+          "id": "rebook",
+          "description": "次の便を予約してもらう",
+          "required": true
+        },
+        {
+          "id": "bags",
+          "description": "荷物の扱いを確認する",
+          "required": false
+        },
+        {
+          "id": "waiting",
+          "description": "待ち時間の過ごし方（ラウンジ・食事）を確認する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "新しい便と荷物の扱いが確定したら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "airport-missed-connection-01",
+          "intent": "missed_connection",
+          "sourceText": "乗り継ぎ便に乗り遅れてしまいました。",
+          "targetText": "I missed my connecting flight.",
+          "alternatives": [
+            "My connection already left. |"
+          ],
+          "audioText": "I missed my connecting flight.",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-missed-connection-02",
+          "intent": "first_flight_late",
+          "sourceText": "最初の便が70分遅れたんです。",
+          "targetText": "My first flight was 70 minutes late.",
+          "alternatives": [
+            "The flight from Bangkok arrived late. |"
+          ],
+          "audioText": "My first flight was 70 minutes late.",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-missed-connection-03",
+          "intent": "next_paris",
+          "sourceText": "次のパリ行きに乗れますか？",
+          "targetText": "Can you get me on the next flight to Paris?",
+          "alternatives": [
+            "When's the next flight to Paris? |"
+          ],
+          "audioText": "Can you get me on the next flight to Paris?",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-missed-connection-04",
+          "intent": "bags_transfer",
+          "sourceText": "荷物は自動で乗せ換えられますか？",
+          "targetText": "Will my bags be transferred automatically?",
+          "alternatives": [
+            "Do I need to pick up my luggage? |"
+          ],
+          "audioText": "Will my bags be transferred automatically?",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-missed-connection-05",
+          "intent": "lounge_access",
+          "sourceText": "ラウンジは使えますか？",
+          "targetText": "Is there any chance I could use the lounge?",
+          "alternatives": [
+            "Can I get a lounge pass? |"
+          ],
+          "audioText": "Is there any chance I could use the lounge?",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-missed-connection-06",
+          "intent": "inform_family",
+          "sourceText": "家族に連絡したいのですが、Wi-Fiはありますか？",
+          "targetText": "I need to let my family know. Is there free Wi-Fi?",
+          "alternatives": [
+            "Can I make a phone call? |"
+          ],
+          "audioText": "I need to let my family know. Is there free Wi-Fi?",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-missed-connection-07",
+          "intent": "confirm_seat",
+          "sourceText": "席は確定していますか？",
+          "targetText": "Is my seat confirmed?",
+          "alternatives": [
+            "Am I confirmed on that flight? |"
+          ],
+          "audioText": "Is my seat confirmed?",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-missed-connection-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "airport",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "airport-missed-connection-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "airport",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "airport-missed-connection-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "airport",
+            "repair"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "airport-boarding-gate",
+      "title": "【空港】搭乗口でのアナウンスと優先搭乗・手荷物",
+      "category": "travel",
+      "level": "elementary",
+      "estimatedMinutes": 5,
+      "goal": "搭乗グループや順番を確認し、手荷物がいっぱいの場合のゲート預けに対応する。",
+      "aiRole": {
+        "name": "Boarding gate agent",
+        "description": "搭乗口の係員。搭乗グループ、手荷物のサイズ、ゲートでの預け入れを案内する。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Boarding is by group number (1-5). The learner is in group 4. Families with small children board first.",
+        "Overhead bins are full; roller bags in groups 4 and 5 may be checked at the gate for free and collected at baggage claim.",
+        "Remove laptops, batteries and medicine before gate-checking a bag.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The learner's boarding pass shows group 2 but the agent called group 4 by mistake.",
+        "Twist 2: The learner is asked to switch seats so a family can sit together."
+      ],
+      "successConditions": [
+        {
+          "id": "ask_group",
+          "description": "搭乗の順番を確認する",
+          "required": true
+        },
+        {
+          "id": "bag_check",
+          "description": "手荷物のゲート預けに対応する",
+          "required": true
+        },
+        {
+          "id": "seat_swap",
+          "description": "座席交換の依頼に答える",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 16,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "手荷物の扱いが決まって搭乗したら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "airport-boarding-gate-01",
+          "intent": "my_group",
+          "sourceText": "私のグループはもう搭乗できますか？",
+          "targetText": "Is my group boarding now?",
+          "alternatives": [
+            "Has group 4 been called? |"
+          ],
+          "audioText": "Is my group boarding now?",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-boarding-gate-02",
+          "intent": "gate_check_ok",
+          "sourceText": "ゲートで預けても大丈夫です。",
+          "targetText": "Sure, you can check it at the gate.",
+          "alternatives": [
+            "That's fine. |"
+          ],
+          "audioText": "Sure, you can check it at the gate.",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-boarding-gate-03",
+          "intent": "take_out_things",
+          "sourceText": "中からパソコンを出させてください。",
+          "targetText": "Let me take my laptop out first.",
+          "alternatives": [
+            "Just a second, I need my medicine. |"
+          ],
+          "audioText": "Let me take my laptop out first.",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-boarding-gate-04",
+          "intent": "pick_up_where",
+          "sourceText": "どこで受け取りますか？",
+          "targetText": "Where do I pick it up?",
+          "alternatives": [
+            "Will it come out at baggage claim? |"
+          ],
+          "audioText": "Where do I pick it up?",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-boarding-gate-05",
+          "intent": "switch_seat",
+          "sourceText": "席を交換しても構いませんよ。",
+          "targetText": "Sure, I'm happy to switch seats.",
+          "alternatives": [
+            "No problem, I can move. |"
+          ],
+          "audioText": "Sure, I'm happy to switch seats.",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-boarding-gate-06",
+          "intent": "which_seat",
+          "sourceText": "代わりの席はどこですか？",
+          "targetText": "Which seat would I have instead?",
+          "alternatives": [
+            "Is it a window or an aisle? |"
+          ],
+          "audioText": "Which seat would I have instead?",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-boarding-gate-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "airport",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "airport-boarding-gate-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "airport",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "airport-boarding-gate-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "airport",
+            "repair"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "airport-inflight-meal",
+      "title": "【空港】機内食と飲み物を選ぶ",
+      "category": "travel",
+      "level": "beginner",
+      "estimatedMinutes": 4,
+      "goal": "機内食の選択肢を聞き取って選び、飲み物を注文し、追加の要望を伝える。",
+      "aiRole": {
+        "name": "Flight attendant",
+        "description": "客室乗務員。機内食の選択肢、飲み物、特別食、後で欲しいものを聞く。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Meal choices: chicken with rice or pasta with tomato sauce. A vegetarian meal must be ordered in advance.",
+        "Drinks: water, juices, coffee, tea, soft drinks, beer and wine (free on this flight).",
+        "Snacks and instant noodles are available in the galley later.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The chicken has run out; only pasta is left.",
+        "Twist 2: The learner pre-ordered a vegetarian meal but it did not come."
+      ],
+      "successConditions": [
+        {
+          "id": "choose_meal",
+          "description": "食事を選ぶ",
+          "required": true
+        },
+        {
+          "id": "drink",
+          "description": "飲み物を頼む",
+          "required": true
+        },
+        {
+          "id": "extra",
+          "description": "追加の要望を伝える",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 12,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "食事と飲み物が決まり、追加の要望を伝えたら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "airport-inflight-meal-01",
+          "intent": "chicken_please",
+          "sourceText": "チキンをお願いします。",
+          "targetText": "The chicken, please.",
+          "alternatives": [
+            "I'll have the chicken.",
+            "Chicken for me, please. |"
+          ],
+          "audioText": "The chicken, please.",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-inflight-meal-02",
+          "intent": "whats_pasta",
+          "sourceText": "パスタは何ですか？",
+          "targetText": "What kind of pasta is it?",
+          "alternatives": [
+            "What's in the pasta? |"
+          ],
+          "audioText": "What kind of pasta is it?",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-inflight-meal-03",
+          "intent": "drink_tomato",
+          "sourceText": "トマトジュースを氷なしでお願いします。",
+          "targetText": "Tomato juice with no ice, please.",
+          "alternatives": [
+            "Could I have some water? |"
+          ],
+          "audioText": "Tomato juice with no ice, please.",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-inflight-meal-04",
+          "intent": "vegetarian_ordered",
+          "sourceText": "ベジタリアンミールを予約していたのですが。",
+          "targetText": "I ordered a vegetarian meal in advance.",
+          "alternatives": [
+            "I requested a special meal. |"
+          ],
+          "audioText": "I ordered a vegetarian meal in advance.",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-inflight-meal-05",
+          "intent": "later_snack",
+          "sourceText": "後で何か軽食をもらえますか？",
+          "targetText": "Could I get a snack later?",
+          "alternatives": [
+            "Are there any snacks? |"
+          ],
+          "audioText": "Could I get a snack later?",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-inflight-meal-06",
+          "intent": "clear_tray",
+          "sourceText": "トレーを下げてもらえますか？",
+          "targetText": "Could you take my tray, please?",
+          "alternatives": [
+            "I'm finished, thank you. |"
+          ],
+          "audioText": "Could you take my tray, please?",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-inflight-meal-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "airport",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "airport-inflight-meal-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "airport",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "airport-inflight-meal-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "airport",
+            "repair"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "airport-inflight-request",
+      "title": "【空港】機内で頼み事をする（毛布・席の不具合・体調）",
+      "category": "travel",
+      "level": "elementary",
+      "estimatedMinutes": 5,
+      "goal": "機内で必要なものを頼み、席の不具合や軽い体調不良を伝えて対応してもらう。",
+      "aiRole": {
+        "name": "Flight attendant",
+        "description": "長距離便の客室乗務員。毛布、イヤホン、入国書類、体調不良などに対応する。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Blankets and pillows are on every seat; extra ones are limited. Headphones are free. Entry forms are available.",
+        "The learner's seat recline button is broken or the screen does not work.",
+        "The aircraft has a few empty seats in the back rows.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The learner feels sick (headache or nausea); the attendant offers water and asks about medicine.",
+        "Twist 2: The attendant says moving seats is possible only after the seatbelt sign goes off."
+      ],
+      "successConditions": [
+        {
+          "id": "request",
+          "description": "毛布や書類などを頼む",
+          "required": true
+        },
+        {
+          "id": "seat_problem",
+          "description": "席の不具合を伝える",
+          "required": true
+        },
+        {
+          "id": "wellbeing",
+          "description": "体調について伝える・答える",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 16,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "頼んだものや席の問題に対応してもらったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "airport-inflight-request-01",
+          "intent": "blanket",
+          "sourceText": "毛布をもう1枚いただけますか？",
+          "targetText": "Could I have another blanket?",
+          "alternatives": [
+            "It's a bit cold. Do you have an extra blanket? |"
+          ],
+          "audioText": "Could I have another blanket?",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-inflight-request-02",
+          "intent": "entry_form",
+          "sourceText": "入国カードをもらえますか？",
+          "targetText": "Could I get an arrival card?",
+          "alternatives": [
+            "Do I need to fill out a form? |"
+          ],
+          "audioText": "Could I get an arrival card?",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-inflight-request-03",
+          "intent": "screen_broken",
+          "sourceText": "画面が映りません。",
+          "targetText": "My screen isn't working.",
+          "alternatives": [
+            "The entertainment system is frozen. |"
+          ],
+          "audioText": "My screen isn't working.",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-inflight-request-04",
+          "intent": "seat_wont_recline",
+          "sourceText": "座席が倒れません。",
+          "targetText": "My seat won't recline.",
+          "alternatives": [
+            "The button on my seat is broken. |"
+          ],
+          "audioText": "My seat won't recline.",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-inflight-request-05",
+          "intent": "move_seat",
+          "sourceText": "空いている席に移ってもいいですか？",
+          "targetText": "Would it be possible to move to an empty seat?",
+          "alternatives": [
+            "Are there any free seats? |"
+          ],
+          "audioText": "Would it be possible to move to an empty seat?",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-inflight-request-06",
+          "intent": "feel_sick",
+          "sourceText": "少し気分が悪いです。",
+          "targetText": "I'm feeling a little sick.",
+          "alternatives": [
+            "I have a headache. |"
+          ],
+          "audioText": "I'm feeling a little sick.",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-inflight-request-07",
+          "intent": "some_water",
+          "sourceText": "お水をいただけますか？",
+          "targetText": "Could I have some water, please?",
+          "alternatives": [
+            "Can I get a glass of water? |"
+          ],
+          "audioText": "Could I have some water, please?",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-inflight-request-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "airport",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "airport-inflight-request-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "airport",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "airport-inflight-request-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "airport",
+            "repair"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "airport-seat-neighbor",
+      "title": "【空港】隣の乗客と話す・お願いする",
+      "category": "travel",
+      "level": "elementary",
+      "estimatedMinutes": 5,
+      "goal": "隣の乗客と自然に雑談し、席を立つ・荷物棚を使うなどの頼み事を丁寧にする。",
+      "aiRole": {
+        "name": "Friendly passenger",
+        "description": "隣席の旅行者。気さくに旅の目的や出身を聞いてくる。トイレに立つなどの頼みにも応じる。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The neighbor is a teacher from Vancouver traveling to Japan for the first time, staying in Kyoto and Osaka.",
+        "The neighbor has an aisle seat; the learner is at the window.",
+        "The neighbor is curious about Japanese food and what to see.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The neighbor's bag is taking the learner's space in the overhead bin.",
+        "Twist 2: The neighbor asks for a recommendation of a restaurant or place to visit."
+      ],
+      "successConditions": [
+        {
+          "id": "excuse_me",
+          "description": "席を立つためのお願いをする",
+          "required": true
+        },
+        {
+          "id": "small_talk",
+          "description": "旅行の目的などを話す",
+          "required": true
+        },
+        {
+          "id": "ask_back",
+          "description": "相手に質問を返す",
+          "required": false
+        },
+        {
+          "id": "recommendation",
+          "description": "おすすめを伝える",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 16,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "雑談が数往復続き、学習者が感じよく会話を終えたら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "airport-seat-neighbor-01",
+          "intent": "excuse_pass",
+          "sourceText": "すみません、通してもらえますか？",
+          "targetText": "Excuse me, could I get past?",
+          "alternatives": [
+            "Sorry, could I squeeze by?"
+          ],
+          "usageNote": "squeeze by は狭い所を通り抜けること。",
+          "audioText": "Excuse me, could I get past?",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-seat-neighbor-02",
+          "intent": "where_heading",
+          "sourceText": "どちらまで行かれるんですか？",
+          "targetText": "Where are you headed?",
+          "alternatives": [
+            "Is Tokyo your final destination? |"
+          ],
+          "audioText": "Where are you headed?",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-seat-neighbor-03",
+          "intent": "first_time_japan",
+          "sourceText": "日本は初めてですか？",
+          "targetText": "Is this your first time in Japan?",
+          "alternatives": [
+            "Have you been to Japan before? |"
+          ],
+          "audioText": "Is this your first time in Japan?",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-seat-neighbor-04",
+          "intent": "going_home",
+          "sourceText": "私は日本に帰るところです。",
+          "targetText": "I'm on my way home to Japan.",
+          "alternatives": [
+            "I'm heading back home. |"
+          ],
+          "audioText": "I'm on my way home to Japan.",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-seat-neighbor-05",
+          "intent": "recommend_kyoto",
+          "sourceText": "京都なら朝早く伏見稲荷に行くのがおすすめです。",
+          "targetText": "In Kyoto, I'd recommend visiting Fushimi Inari early in the morning.",
+          "alternatives": [
+            "You should try the ramen in Osaka. |"
+          ],
+          "audioText": "In Kyoto, I'd recommend visiting Fushimi Inari early in the morning.",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-seat-neighbor-06",
+          "intent": "overhead_space",
+          "sourceText": "荷物を少し寄せていただけますか？",
+          "targetText": "Would you mind moving your bag a little?",
+          "alternatives": [
+            "Is there room for my bag up there? |"
+          ],
+          "audioText": "Would you mind moving your bag a little?",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-seat-neighbor-07",
+          "intent": "enjoy_trip",
+          "sourceText": "良い旅を！",
+          "targetText": "Enjoy your trip!",
+          "alternatives": [
+            "Have a great time in Japan! |"
+          ],
+          "audioText": "Enjoy your trip!",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-seat-neighbor-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "airport",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "airport-seat-neighbor-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "airport",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "airport-seat-neighbor-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "airport",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "airport-seat-neighbor-social1",
+          "intent": "ask_back",
+          "sourceText": "あなたはどうですか？",
+          "targetText": "How about you?",
+          "alternatives": [
+            "What about you?",
+            "And you?"
+          ],
+          "usageNote": "質問を返すと会話が続きます。",
+          "audioText": "How about you?",
+          "tags": [
+            "airport",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "airport-seat-neighbor-social2",
+          "intent": "react_interest",
+          "sourceText": "へえ、それは面白いですね！",
+          "targetText": "Oh, that's interesting!",
+          "alternatives": [
+            "Really? Tell me more.",
+            "No way!"
+          ],
+          "usageNote": "相づちは感情を込めて短く。",
+          "audioText": "Oh, that's interesting!",
+          "tags": [
+            "airport",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "airport-seat-neighbor-social3",
+          "intent": "buy_time",
+          "sourceText": "ええと、そうですね…",
+          "targetText": "Let me think...",
+          "alternatives": [
+            "Hmm, good question.",
+            "Well..."
+          ],
+          "usageNote": "考える間をつなぐ表現です。沈黙よりずっと自然です。",
+          "audioText": "Let me think...",
+          "tags": [
+            "airport",
+            "social"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "airport-immigration",
+      "title": "【空港】入国審査で目的・滞在先・期間を答える",
+      "category": "travel",
+      "level": "elementary",
+      "estimatedMinutes": 5,
+      "goal": "入国審査官の質問を聞き取り、目的・期間・滞在先・帰りの予定を明確に答える。",
+      "aiRole": {
+        "name": "Immigration officer",
+        "description": "入国審査官。短く事務的に、目的、滞在期間、滞在先、職業、帰りの便を質問する。",
+        "languageStyle": "formal",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The learner is visiting for sightseeing for 8 days, staying at Harborview Hotel in Seattle, and works as an office worker.",
+        "The return flight is on the 17th. The learner has about 1,500 dollars in cash and cards.",
+        "The officer takes fingerprints and a photo.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The officer asks follow-up questions: Is anyone traveling with you? Have you been here before?",
+        "Twist 2: The officer asks to see the return ticket and hotel confirmation."
+      ],
+      "successConditions": [
+        {
+          "id": "purpose",
+          "description": "入国目的を答える",
+          "required": true
+        },
+        {
+          "id": "length",
+          "description": "滞在期間を答える",
+          "required": true
+        },
+        {
+          "id": "where_stay",
+          "description": "滞在先を答える",
+          "required": true
+        },
+        {
+          "id": "extra_questions",
+          "description": "追加の質問（同行者・帰りの便・職業）に答える",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 16,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "審査官が入国を許可したら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "airport-immigration-01",
+          "intent": "sightseeing",
+          "sourceText": "観光です。",
+          "targetText": "I'm here for sightseeing.",
+          "alternatives": [
+            "I'm on vacation.",
+            "Just for tourism. |"
+          ],
+          "audioText": "I'm here for sightseeing.",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-immigration-02",
+          "intent": "eight_days",
+          "sourceText": "8日間です。",
+          "targetText": "For eight days.",
+          "alternatives": [
+            "I'm staying for about a week. |"
+          ],
+          "audioText": "For eight days.",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-immigration-03",
+          "intent": "staying_at",
+          "sourceText": "シアトルのハーバービューホテルに泊まります。",
+          "targetText": "I'm staying at the Harborview Hotel in Seattle.",
+          "alternatives": [
+            "At a hotel downtown. |"
+          ],
+          "audioText": "I'm staying at the Harborview Hotel in Seattle.",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-immigration-04",
+          "intent": "job",
+          "sourceText": "会社員です。",
+          "targetText": "I work in an office.",
+          "alternatives": [
+            "I'm an office worker. |"
+          ],
+          "audioText": "I work in an office.",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-immigration-05",
+          "intent": "traveling_alone",
+          "sourceText": "1人で旅行しています。",
+          "targetText": "I'm traveling alone.",
+          "alternatives": [
+            "I'm with my wife. |"
+          ],
+          "audioText": "I'm traveling alone.",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-immigration-06",
+          "intent": "return_ticket",
+          "sourceText": "帰りの航空券はこちらです。",
+          "targetText": "Here's my return ticket.",
+          "alternatives": [
+            "I fly back on the 17th. |"
+          ],
+          "audioText": "Here's my return ticket.",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-immigration-07",
+          "intent": "first_visit",
+          "sourceText": "初めてです。",
+          "targetText": "This is my first visit.",
+          "alternatives": [
+            "I came here three years ago. |"
+          ],
+          "audioText": "This is my first visit.",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-immigration-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "airport",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "airport-immigration-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "airport",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "airport-immigration-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "airport",
+            "repair"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "airport-customs",
+      "title": "【空港】税関で申告する・持ち物を説明する",
+      "category": "travel",
+      "level": "elementary",
+      "estimatedMinutes": 5,
+      "goal": "税関で申告すべき物がないか答え、食品やお土産を説明して通過する。",
+      "aiRole": {
+        "name": "Customs officer",
+        "description": "税関職員。申告書を確認し、食品・現金・お土産について質問する。",
+        "languageStyle": "formal",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The learner carries Japanese snacks, green tea and a bottle of sake as gifts, plus 2,000 dollars in cash.",
+        "Meat products and fresh fruit are prohibited. Cash over 10,000 dollars must be declared.",
+        "The officer may ask the learner to open the suitcase.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The snacks contain dried fish or pork extract; the officer asks about the ingredients.",
+        "Twist 2: The learner forgot to declare an apple from the plane; the officer explains it must be discarded."
+      ],
+      "successConditions": [
+        {
+          "id": "declare",
+          "description": "申告の有無を答える",
+          "required": true
+        },
+        {
+          "id": "explain_items",
+          "description": "持ち物を説明する",
+          "required": true
+        },
+        {
+          "id": "cooperate",
+          "description": "鞄の確認などの指示に協力する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 16,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "税関を通過するか、没収品の処理が終わったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "airport-customs-01",
+          "intent": "nothing_declare",
+          "sourceText": "申告するものはありません。",
+          "targetText": "I have nothing to declare.",
+          "alternatives": [
+            "No, nothing to declare. |"
+          ],
+          "audioText": "I have nothing to declare.",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-customs-02",
+          "intent": "gifts_snacks",
+          "sourceText": "友人へのお土産のお菓子です。",
+          "targetText": "These are snacks I brought as gifts for friends.",
+          "alternatives": [
+            "They're souvenirs from Japan. |"
+          ],
+          "audioText": "These are snacks I brought as gifts for friends.",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-customs-03",
+          "intent": "green_tea",
+          "sourceText": "これは緑茶です。",
+          "targetText": "This is green tea.",
+          "alternatives": [
+            "It's just tea leaves. |"
+          ],
+          "audioText": "This is green tea.",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-customs-04",
+          "intent": "no_meat",
+          "sourceText": "肉は入っていないと思います。",
+          "targetText": "I don't think there's any meat in it.",
+          "alternatives": [
+            "Let me check the ingredients. |"
+          ],
+          "audioText": "I don't think there's any meat in it.",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-customs-05",
+          "intent": "open_suitcase",
+          "sourceText": "スーツケースを開けましょうか？",
+          "targetText": "Shall I open my suitcase?",
+          "alternatives": [
+            "Sure, go ahead. |"
+          ],
+          "audioText": "Shall I open my suitcase?",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-customs-06",
+          "intent": "forgot_apple",
+          "sourceText": "りんごを持っているのを忘れていました。",
+          "targetText": "Sorry, I forgot I had an apple.",
+          "alternatives": [
+            "I'll throw it away. |"
+          ],
+          "audioText": "Sorry, I forgot I had an apple.",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-customs-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "airport",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "airport-customs-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "airport",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "airport-customs-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "airport",
+            "repair"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "airport-lost-baggage",
+      "title": "【空港】ロストバゲージを申告する",
+      "category": "travel",
+      "level": "intermediate",
+      "estimatedMinutes": 8,
+      "goal": "荷物が出てこないことを伝え、特徴とタグ番号を説明し、届け先と連絡方法、当面の必要品の補償を確認する。",
+      "aiRole": {
+        "name": "Baggage service agent",
+        "description": "手荷物サービス係。荷物の特徴、タグ番号、連絡先、配送先を聞き、当座の必需品の補償を説明する。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The learner's suitcase did not arrive on flight LH 714. Baggage tag number: LH 302918.",
+        "The bag is a navy blue hard-shell suitcase, medium size, with a red belt and a name tag.",
+        "Most delayed bags arrive within 24-48 hours and can be delivered to the hotel. Essentials up to 100 euros per day can be reimbursed with receipts.",
+        "The learner receives a file reference number (e.g. FRAHL 41276) to track online.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The bag is located in Munich and will arrive on the evening flight; the agent asks for the delivery time window.",
+        "Twist 2: The learner leaves the hotel in two days; delivery address must be changed to the next city."
+      ],
+      "successConditions": [
+        {
+          "id": "report",
+          "description": "荷物が出てこないと伝える",
+          "required": true
+        },
+        {
+          "id": "describe_bag",
+          "description": "荷物の特徴とタグ番号を伝える",
+          "required": true
+        },
+        {
+          "id": "delivery",
+          "description": "届け先と連絡先を伝える",
+          "required": true
+        },
+        {
+          "id": "essentials",
+          "description": "当座の必需品の補償を確認する",
+          "required": false
+        },
+        {
+          "id": "reference",
+          "description": "追跡番号や確認方法を確認する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "申告が完了し、届け方と補償、追跡方法を理解したら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "airport-lost-baggage-01",
+          "intent": "bag_not_arrived",
+          "sourceText": "荷物が出てきません。",
+          "targetText": "My suitcase didn't come out.",
+          "alternatives": [
+            "My bag didn't arrive. |"
+          ],
+          "audioText": "My suitcase didn't come out.",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-lost-baggage-02",
+          "intent": "tag_number",
+          "sourceText": "タグの番号はこれです。",
+          "targetText": "Here's my baggage tag.",
+          "alternatives": [
+            "The tag number is LH 302918. |"
+          ],
+          "audioText": "Here's my baggage tag.",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-lost-baggage-03",
+          "intent": "describe_suitcase",
+          "sourceText": "紺色のハードケースで、赤いベルトが付いています。",
+          "targetText": "It's a navy blue hard-shell suitcase with a red belt.",
+          "alternatives": [
+            "It's medium-sized with a name tag. |"
+          ],
+          "audioText": "It's a navy blue hard-shell suitcase with a red belt.",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-lost-baggage-04",
+          "intent": "deliver_hotel",
+          "sourceText": "ホテルに届けてもらえますか？",
+          "targetText": "Could you deliver it to my hotel?",
+          "alternatives": [
+            "Can you send it to this address? |"
+          ],
+          "audioText": "Could you deliver it to my hotel?",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-lost-baggage-05",
+          "intent": "leaving_soon",
+          "sourceText": "2日後には別の町に移動します。",
+          "targetText": "I'm moving to another city in two days.",
+          "alternatives": [
+            "I'll only be here until Thursday. |"
+          ],
+          "audioText": "I'm moving to another city in two days.",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-lost-baggage-06",
+          "intent": "buy_essentials",
+          "sourceText": "必要な物を買ったら補償されますか？",
+          "targetText": "Can I be reimbursed for essentials?",
+          "alternatives": [
+            "Will you cover toiletries and clothes?"
+          ],
+          "usageNote": "reimburse は「払い戻す」。",
+          "audioText": "Can I be reimbursed for essentials?",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-lost-baggage-07",
+          "intent": "track_bag",
+          "sourceText": "どうやって状況を確認できますか？",
+          "targetText": "How can I check the status?",
+          "alternatives": [
+            "Is there a reference number? |"
+          ],
+          "audioText": "How can I check the status?",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-lost-baggage-08",
+          "intent": "contact_me",
+          "sourceText": "見つかったら電話してください。",
+          "targetText": "Please call me when you find it.",
+          "alternatives": [
+            "Here's my phone number. |"
+          ],
+          "audioText": "Please call me when you find it.",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-lost-baggage-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "airport",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "airport-lost-baggage-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "airport",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "airport-lost-baggage-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "airport",
+            "repair"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "airport-damaged-baggage",
+      "title": "【空港】壊れたスーツケースを申告する",
+      "category": "travel",
+      "level": "intermediate",
+      "estimatedMinutes": 6,
+      "goal": "スーツケースの破損を見せて説明し、報告書を作ってもらい、修理か補償の方法を確認する。",
+      "aiRole": {
+        "name": "Baggage service agent",
+        "description": "手荷物サービス係。破損の程度、原因、修理・補償の方法を説明する。",
+        "languageStyle": "neutral",
+        "accent": "en-US"
+      },
+      "facts": [
+        "One wheel is broken off and the handle is stuck. The airline repairs through a partner shop or pays depreciated value.",
+        "Damage must be reported before leaving the arrivals hall. Minor scratches are not covered.",
+        "A loaner suitcase can be provided if the bag cannot be used.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The agent says the damage looks like normal wear; the learner insists it happened on this flight.",
+        "Twist 2: The agent offers a replacement suitcase on the spot."
+      ],
+      "successConditions": [
+        {
+          "id": "show_damage",
+          "description": "破損箇所を説明する",
+          "required": true
+        },
+        {
+          "id": "ask_compensation",
+          "description": "修理・補償について尋ねる",
+          "required": true
+        },
+        {
+          "id": "agree",
+          "description": "対応方法に合意する",
+          "required": true
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "報告書が作成され、修理か補償の方法が決まったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "airport-damaged-baggage-01",
+          "intent": "damaged_bag",
+          "sourceText": "スーツケースが壊れています。",
+          "targetText": "My suitcase is damaged.",
+          "alternatives": [
+            "My bag was broken during the flight. |"
+          ],
+          "audioText": "My suitcase is damaged.",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-damaged-baggage-02",
+          "intent": "wheel_broken",
+          "sourceText": "車輪が1つ取れています。",
+          "targetText": "One of the wheels has come off.",
+          "alternatives": [
+            "The handle won't go down. |"
+          ],
+          "audioText": "One of the wheels has come off.",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-damaged-baggage-03",
+          "intent": "was_fine",
+          "sourceText": "出発時は問題ありませんでした。",
+          "targetText": "It was fine when I checked it in.",
+          "alternatives": [
+            "It wasn't like this before the flight. |"
+          ],
+          "audioText": "It was fine when I checked it in.",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-damaged-baggage-04",
+          "intent": "repair_or_pay",
+          "sourceText": "修理してもらえますか、それとも補償ですか？",
+          "targetText": "Will you repair it or compensate me?",
+          "alternatives": [
+            "How does the compensation work? |"
+          ],
+          "audioText": "Will you repair it or compensate me?",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-damaged-baggage-05",
+          "intent": "need_bag",
+          "sourceText": "使えないと困ります。",
+          "targetText": "I can't use it like this.",
+          "alternatives": [
+            "I still have a week of travel. |"
+          ],
+          "audioText": "I can't use it like this.",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-damaged-baggage-06",
+          "intent": "report_copy",
+          "sourceText": "報告書のコピーをもらえますか？",
+          "targetText": "Could I have a copy of the report?",
+          "alternatives": [
+            "Can I get the reference number? |"
+          ],
+          "audioText": "Could I have a copy of the report?",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-damaged-baggage-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "airport",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "airport-damaged-baggage-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "airport",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "airport-damaged-baggage-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "airport",
+            "repair"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "airport-currency-exchange",
+      "title": "【空港】空港で両替する（レート・手数料・紙幣の種類）",
+      "category": "travel",
+      "level": "elementary",
+      "estimatedMinutes": 5,
+      "goal": "両替する金額を伝え、レートと手数料を確認し、紙幣の内訳を希望する。",
+      "aiRole": {
+        "name": "Currency exchange clerk",
+        "description": "両替所の係員。レート、手数料、受け取る紙幣の種類を説明する。",
+        "languageStyle": "neutral",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Rate: 1 dollar = 148 yen (buying dollars with yen at 152 yen per dollar). Commission: 5 dollars flat.",
+        "The learner wants to exchange 50,000 yen. Notes available: 100, 50, 20, 10, 5, 1 dollars.",
+        "City exchange shops usually offer better rates; ATMs are next to the counter.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The clerk offers a no-commission deal if the learner exchanges over 100,000 yen.",
+        "Twist 2: The clerk asks for the passport and a signature."
+      ],
+      "successConditions": [
+        {
+          "id": "amount",
+          "description": "両替額を伝える",
+          "required": true
+        },
+        {
+          "id": "rate_fee",
+          "description": "レートと手数料を確認する",
+          "required": true
+        },
+        {
+          "id": "denominations",
+          "description": "紙幣の内訳を希望する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 16,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "両替が完了し、受け取る額を確認したら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "airport-currency-exchange-01",
+          "intent": "exchange_yen",
+          "sourceText": "5万円をドルに両替したいです。",
+          "targetText": "I'd like to change 50,000 yen into dollars.",
+          "alternatives": [
+            "Can I exchange some yen? |"
+          ],
+          "audioText": "I'd like to change 50,000 yen into dollars.",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-currency-exchange-02",
+          "intent": "todays_rate",
+          "sourceText": "今日のレートはいくらですか？",
+          "targetText": "What's today's exchange rate?",
+          "alternatives": [
+            "What rate do you give? |"
+          ],
+          "audioText": "What's today's exchange rate?",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-currency-exchange-03",
+          "intent": "commission",
+          "sourceText": "手数料はかかりますか？",
+          "targetText": "Is there a commission?",
+          "alternatives": [
+            "Do you charge a fee? |"
+          ],
+          "audioText": "Is there a commission?",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-currency-exchange-04",
+          "intent": "how_much_get",
+          "sourceText": "全部でいくらになりますか？",
+          "targetText": "How much will I get?",
+          "alternatives": [
+            "What's the total after the fee? |"
+          ],
+          "audioText": "How much will I get?",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-currency-exchange-05",
+          "intent": "small_bills",
+          "sourceText": "小額紙幣を混ぜてもらえますか？",
+          "targetText": "Could I have some small bills?",
+          "alternatives": [
+            "Some twenties and some fives, please."
+          ],
+          "usageNote": "bill は米国で紙幣。英国では note。",
+          "audioText": "Could I have some small bills?",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-currency-exchange-06",
+          "intent": "rate_better",
+          "sourceText": "市内の方がレートはいいですか？",
+          "targetText": "Are rates better in the city?",
+          "alternatives": [
+            "Is it cheaper to use an ATM? |"
+          ],
+          "audioText": "Are rates better in the city?",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-currency-exchange-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "airport",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "airport-currency-exchange-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "airport",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "airport-currency-exchange-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "airport",
+            "repair"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "airport-sim-card",
+      "title": "【空港】空港でSIMカード・eSIMを買う",
+      "category": "travel",
+      "level": "intermediate",
+      "estimatedMinutes": 6,
+      "goal": "滞在日数と使い方を伝えてプランを比較し、SIMかeSIMを選んで設定してもらう。",
+      "aiRole": {
+        "name": "Mobile shop clerk",
+        "description": "空港の携帯ショップ店員。データ量・日数・料金のプランを比較し、設定を手伝う。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Plans: 7 days 10 GB for 25 dollars, 15 days 25 GB for 40 dollars, 30 days unlimited for 60 dollars. Calls are included only in the unlimited plan.",
+        "eSIM is available for newer phones; a passport is required. Tethering (hotspot) is allowed.",
+        "The clerk can install it; it takes 10 minutes.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The learner's phone is locked to a Japanese carrier and cannot use the SIM; the clerk suggests a pocket Wi-Fi rental.",
+        "Twist 2: The 15-day plan is on sale for 32 dollars today."
+      ],
+      "successConditions": [
+        {
+          "id": "needs",
+          "description": "滞在日数と使い方を伝える",
+          "required": true
+        },
+        {
+          "id": "compare",
+          "description": "プランを比較して質問する",
+          "required": true
+        },
+        {
+          "id": "buy",
+          "description": "プランを選んで購入する",
+          "required": true
+        },
+        {
+          "id": "setup",
+          "description": "設定について確認する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "SIM・eSIMの購入と設定方法が決まったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "airport-sim-card-01",
+          "intent": "need_sim",
+          "sourceText": "旅行者用のSIMカードがほしいです。",
+          "targetText": "I'd like a prepaid SIM card for travelers.",
+          "alternatives": [
+            "Do you sell eSIMs? |"
+          ],
+          "audioText": "I'd like a prepaid SIM card for travelers.",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-sim-card-02",
+          "intent": "staying_days",
+          "sourceText": "10日間滞在します。",
+          "targetText": "I'm staying for ten days.",
+          "alternatives": [
+            "I'll be here for about two weeks. |"
+          ],
+          "audioText": "I'm staying for ten days.",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-sim-card-03",
+          "intent": "mostly_maps",
+          "sourceText": "主に地図とSNSに使います。",
+          "targetText": "I'll mostly use it for maps and social media.",
+          "alternatives": [
+            "I need a lot of data for video calls. |"
+          ],
+          "audioText": "I'll mostly use it for maps and social media.",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-sim-card-04",
+          "intent": "calls_included",
+          "sourceText": "通話も含まれていますか？",
+          "targetText": "Does it include calls?",
+          "alternatives": [
+            "Can I make local calls? |"
+          ],
+          "audioText": "Does it include calls?",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-sim-card-05",
+          "intent": "hotspot",
+          "sourceText": "テザリングはできますか？",
+          "targetText": "Can I use it as a hotspot?",
+          "alternatives": [
+            "Is tethering allowed? |"
+          ],
+          "audioText": "Can I use it as a hotspot?",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-sim-card-06",
+          "intent": "set_up",
+          "sourceText": "設定してもらえますか？",
+          "targetText": "Could you set it up for me?",
+          "alternatives": [
+            "How do I activate it? |"
+          ],
+          "audioText": "Could you set it up for me?",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-sim-card-07",
+          "intent": "phone_locked",
+          "sourceText": "私の携帯で使えますか？",
+          "targetText": "Will it work with my phone?",
+          "alternatives": [
+            "My phone might be locked."
+          ],
+          "usageNote": "SIMロックは carrier-locked。",
+          "audioText": "Will it work with my phone?",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-sim-card-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "airport",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "airport-sim-card-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "airport",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "airport-sim-card-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "airport",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "airport-sim-card-pay1",
+          "intent": "pay_card",
+          "sourceText": "カードで払えますか？",
+          "targetText": "Can I pay by card?",
+          "alternatives": [
+            "Do you take credit cards?",
+            "Is contactless OK?"
+          ],
+          "usageNote": "contactless はタッチ決済のことです。",
+          "audioText": "Can I pay by card?",
+          "tags": [
+            "airport",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "airport-sim-card-pay2",
+          "intent": "ask_total",
+          "sourceText": "合計でいくらですか？",
+          "targetText": "How much is it altogether?",
+          "alternatives": [
+            "What's the total?",
+            "What do I owe you? |"
+          ],
+          "audioText": "How much is it altogether?",
+          "tags": [
+            "airport",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "airport-sim-card-pay3",
+          "intent": "ask_tax",
+          "sourceText": "税込みですか？",
+          "targetText": "Does that include tax?",
+          "alternatives": [
+            "Is tax included?"
+          ],
+          "usageNote": "アメリカでは表示価格に税が含まれないことが多いです。",
+          "audioText": "Does that include tax?",
+          "tags": [
+            "airport",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "airport-sim-card-pay4",
+          "intent": "ask_receipt",
+          "sourceText": "領収書をいただけますか？",
+          "targetText": "Could I get a receipt, please?",
+          "alternatives": [
+            "Can I have a receipt? |"
+          ],
+          "audioText": "Could I get a receipt, please?",
+          "tags": [
+            "airport",
+            "pay"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "airport-info-to-city",
+      "title": "【空港】案内所で市内への行き方を比較する（電車・バス・タクシー）",
+      "category": "travel",
+      "level": "elementary",
+      "estimatedMinutes": 6,
+      "goal": "ホテルの場所を伝えて市内への行き方を比較し、自分に合う手段と乗り場・切符の買い方を確認する。",
+      "aiRole": {
+        "name": "Airport information staff",
+        "description": "空港の案内所スタッフ。市内への交通手段の時間・料金・乗り場を比較して案内する。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Train: 35 minutes to Central Station, 11 dollars, every 15 minutes, platform on level B1. Airport bus: 50 minutes, 9 dollars, stops at major hotels, every 30 minutes.",
+        "Taxi: about 45 minutes, 55-65 dollars plus tip, at door 4. Ride-share pickup is on level 3.",
+        "The learner's hotel is near Central Station and they have two big suitcases.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The train is suspended due to maintenance this weekend; a replacement bus runs.",
+        "Twist 2: The last bus has already left because it is 11:40 p.m."
+      ],
+      "successConditions": [
+        {
+          "id": "destination",
+          "description": "行き先を伝える",
+          "required": true
+        },
+        {
+          "id": "compare",
+          "description": "手段の時間や料金を比較する",
+          "required": true
+        },
+        {
+          "id": "choose",
+          "description": "手段を決めて乗り場を確認する",
+          "required": true
+        },
+        {
+          "id": "ticket",
+          "description": "切符の買い方を確認する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 16,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "行き方と乗り場、切符の買い方が分かったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "airport-info-to-city-01",
+          "intent": "get_downtown",
+          "sourceText": "市内へはどう行くのが一番いいですか？",
+          "targetText": "What's the best way to get downtown?",
+          "alternatives": [
+            "How do I get to the city center? |"
+          ],
+          "audioText": "What's the best way to get downtown?",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-info-to-city-02",
+          "intent": "hotel_near",
+          "sourceText": "セントラル駅の近くのホテルに泊まります。",
+          "targetText": "My hotel is near Central Station.",
+          "alternatives": [
+            "I'm staying at the Grand Plaza. |"
+          ],
+          "audioText": "My hotel is near Central Station.",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-info-to-city-03",
+          "intent": "cheapest",
+          "sourceText": "一番安いのはどれですか？",
+          "targetText": "Which is the cheapest?",
+          "alternatives": [
+            "Which is the fastest? |"
+          ],
+          "audioText": "Which is the cheapest?",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-info-to-city-04",
+          "intent": "big_bags",
+          "sourceText": "大きいスーツケースが2つあります。",
+          "targetText": "I have two large suitcases.",
+          "alternatives": [
+            "We have a lot of luggage. |"
+          ],
+          "audioText": "I have two large suitcases.",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-info-to-city-05",
+          "intent": "where_buy_ticket",
+          "sourceText": "切符はどこで買えますか？",
+          "targetText": "Where can I buy a ticket?",
+          "alternatives": [
+            "Can I pay on the bus? |"
+          ],
+          "audioText": "Where can I buy a ticket?",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-info-to-city-06",
+          "intent": "taxi_cost",
+          "sourceText": "タクシーだといくらくらいですか？",
+          "targetText": "About how much is a taxi?",
+          "alternatives": [
+            "How long does a taxi take? |"
+          ],
+          "audioText": "About how much is a taxi?",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-info-to-city-07",
+          "intent": "where_stop",
+          "sourceText": "バス乗り場はどこですか？",
+          "targetText": "Where's the bus stop?",
+          "alternatives": [
+            "Which exit should I use? |"
+          ],
+          "audioText": "Where's the bus stop?",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-info-to-city-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "airport",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "airport-info-to-city-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "airport",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "airport-info-to-city-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "airport",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "airport-info-to-city-direction1",
+          "intent": "ask_where",
+          "sourceText": "～はどこですか？",
+          "targetText": "Excuse me, where is the nearest station?",
+          "alternatives": [
+            "Could you tell me how to get to the station? |"
+          ],
+          "audioText": "Excuse me, where is the nearest station?",
+          "tags": [
+            "airport",
+            "direction"
+          ]
+        },
+        {
+          "phraseId": "airport-info-to-city-direction2",
+          "intent": "ask_time",
+          "sourceText": "歩いてどのくらいかかりますか？",
+          "targetText": "How long does it take on foot?",
+          "alternatives": [
+            "Is it within walking distance? |"
+          ],
+          "audioText": "How long does it take on foot?",
+          "tags": [
+            "airport",
+            "direction"
+          ]
+        },
+        {
+          "phraseId": "airport-info-to-city-direction3",
+          "intent": "ask_map",
+          "sourceText": "地図で示していただけますか？",
+          "targetText": "Could you show me on the map?",
+          "alternatives": [
+            "Can you point it out on my phone? |"
+          ],
+          "audioText": "Could you show me on the map?",
+          "tags": [
+            "airport",
+            "direction"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "airport-lounge",
+      "title": "【空港】空港ラウンジに入る・設備を尋ねる",
+      "category": "travel",
+      "level": "elementary",
+      "estimatedMinutes": 4,
+      "goal": "ラウンジの入室資格を確認して入り、シャワーやWi-Fi、搭乗案内について質問する。",
+      "aiRole": {
+        "name": "Lounge receptionist",
+        "description": "ラウンジ受付。入室資格、同伴者料金、利用時間、シャワーの予約を案内する。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Entry with a business class ticket, gold status, or a lounge pass (45 dollars). Guests cost 35 dollars each.",
+        "Showers require a sign-up; the wait is about 20 minutes. Wi-Fi password is on the card at the entrance.",
+        "The lounge does not make boarding announcements; guests must check the screens. Maximum stay is 3 hours before departure.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The learner's credit card lounge access does not cover this lounge.",
+        "Twist 2: The lounge is at capacity; there is a 15-minute waiting list."
+      ],
+      "successConditions": [
+        {
+          "id": "entry",
+          "description": "入室資格を伝えて入る",
+          "required": true
+        },
+        {
+          "id": "facility",
+          "description": "シャワーなど設備を尋ねる",
+          "required": true
+        },
+        {
+          "id": "boarding_info",
+          "description": "搭乗案内について確認する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 16,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "ラウンジに入り設備の使い方を理解したら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "airport-lounge-01",
+          "intent": "use_lounge",
+          "sourceText": "このカードでラウンジに入れますか？",
+          "targetText": "Can I use the lounge with this card?",
+          "alternatives": [
+            "Is this lounge included with my ticket? |"
+          ],
+          "audioText": "Can I use the lounge with this card?",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-lounge-02",
+          "intent": "guest_fee",
+          "sourceText": "同伴者は入れますか？",
+          "targetText": "Can I bring a guest?",
+          "alternatives": [
+            "How much is it for a guest? |"
+          ],
+          "audioText": "Can I bring a guest?",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-lounge-03",
+          "intent": "shower",
+          "sourceText": "シャワーを使いたいです。",
+          "targetText": "I'd like to use the shower.",
+          "alternatives": [
+            "Is there a wait for the showers? |"
+          ],
+          "audioText": "I'd like to use the shower.",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-lounge-04",
+          "intent": "boarding_call",
+          "sourceText": "搭乗のアナウンスはありますか？",
+          "targetText": "Do you make boarding announcements?",
+          "alternatives": [
+            "Will you tell me when it's time to board? |"
+          ],
+          "audioText": "Do you make boarding announcements?",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-lounge-05",
+          "intent": "how_long_stay",
+          "sourceText": "どのくらいいられますか？",
+          "targetText": "How long can I stay?",
+          "alternatives": [
+            "Is there a time limit? |"
+          ],
+          "audioText": "How long can I stay?",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-lounge-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "airport",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "airport-lounge-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "airport",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "airport-lounge-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "airport",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "airport-lounge-pay1",
+          "intent": "pay_card",
+          "sourceText": "カードで払えますか？",
+          "targetText": "Can I pay by card?",
+          "alternatives": [
+            "Do you take credit cards?",
+            "Is contactless OK?"
+          ],
+          "usageNote": "contactless はタッチ決済のことです。",
+          "audioText": "Can I pay by card?",
+          "tags": [
+            "airport",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "airport-lounge-pay2",
+          "intent": "ask_total",
+          "sourceText": "合計でいくらですか？",
+          "targetText": "How much is it altogether?",
+          "alternatives": [
+            "What's the total?",
+            "What do I owe you? |"
+          ],
+          "audioText": "How much is it altogether?",
+          "tags": [
+            "airport",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "airport-lounge-pay3",
+          "intent": "ask_tax",
+          "sourceText": "税込みですか？",
+          "targetText": "Does that include tax?",
+          "alternatives": [
+            "Is tax included?"
+          ],
+          "usageNote": "アメリカでは表示価格に税が含まれないことが多いです。",
+          "audioText": "Does that include tax?",
+          "tags": [
+            "airport",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "airport-lounge-pay4",
+          "intent": "ask_receipt",
+          "sourceText": "領収書をいただけますか？",
+          "targetText": "Could I get a receipt, please?",
+          "alternatives": [
+            "Can I have a receipt? |"
+          ],
+          "audioText": "Could I get a receipt, please?",
+          "tags": [
+            "airport",
+            "pay"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "airport-duty-free",
+      "title": "【空港】免税店で買い物する（搭乗券・液体の持ち込み）",
+      "category": "travel",
+      "level": "elementary",
+      "estimatedMinutes": 5,
+      "goal": "お土産を選んで質問し、搭乗券を見せて購入し、乗り継ぎで液体が没収されないか確認する。",
+      "aiRole": {
+        "name": "Duty-free sales associate",
+        "description": "免税店の店員。商品説明、搭乗券の提示、乗り継ぎ時の液体の注意、通貨を説明する。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Popular items: chocolate gift boxes (25-40 dollars), local whiskey, perfume, cosmetics sets.",
+        "Boarding pass is required. Liquids are sealed in a security bag; if the learner connects through another country, they may be confiscated at re-screening.",
+        "Payment in dollars, euros or yen; change is given in dollars.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: There is a buy-two-get-one-free promotion on chocolates.",
+        "Twist 2: The learner's connection is in the U.S., so liquids over 100 ml must go in checked luggage at the transfer."
+      ],
+      "successConditions": [
+        {
+          "id": "ask_product",
+          "description": "商品について質問する",
+          "required": true
+        },
+        {
+          "id": "purchase",
+          "description": "搭乗券を見せて購入する",
+          "required": true
+        },
+        {
+          "id": "liquids_rule",
+          "description": "液体や乗り継ぎの注意を確認する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 16,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "購入と持ち込みの注意を確認したら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "airport-duty-free-01",
+          "intent": "gift_recommend",
+          "sourceText": "職場へのお土産におすすめはありますか？",
+          "targetText": "What would you recommend as a gift for coworkers?",
+          "alternatives": [
+            "What's popular with tourists? |"
+          ],
+          "audioText": "What would you recommend as a gift for coworkers?",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-duty-free-02",
+          "intent": "individually_wrapped",
+          "sourceText": "個包装ですか？",
+          "targetText": "Are they individually wrapped?",
+          "alternatives": [
+            "How many pieces are in a box?"
+          ],
+          "usageNote": "職場へのお土産では個包装かが大事です。",
+          "audioText": "Are they individually wrapped?",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-duty-free-03",
+          "intent": "show_boarding_pass",
+          "sourceText": "搭乗券です。",
+          "targetText": "Here's my boarding pass.",
+          "alternatives": [
+            "Do you need my passport too? |"
+          ],
+          "audioText": "Here's my boarding pass.",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-duty-free-04",
+          "intent": "liquid_transfer",
+          "sourceText": "乗り継ぎでも持ち込めますか？",
+          "targetText": "Can I take this through my connection?",
+          "alternatives": [
+            "Will it be OK on my next flight? |"
+          ],
+          "audioText": "Can I take this through my connection?",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-duty-free-05",
+          "intent": "sealed_bag",
+          "sourceText": "袋に入れて封をしてもらえますか？",
+          "targetText": "Could you put it in a sealed bag?",
+          "alternatives": [
+            "Is it sealed? |"
+          ],
+          "audioText": "Could you put it in a sealed bag?",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-duty-free-06",
+          "intent": "pay_yen",
+          "sourceText": "円で払えますか？",
+          "targetText": "Can I pay in yen?",
+          "alternatives": [
+            "Do you take Japanese yen? |"
+          ],
+          "audioText": "Can I pay in yen?",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-duty-free-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "airport",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "airport-duty-free-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "airport",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "airport-duty-free-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "airport",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "airport-duty-free-pay1",
+          "intent": "pay_card",
+          "sourceText": "カードで払えますか？",
+          "targetText": "Can I pay by card?",
+          "alternatives": [
+            "Do you take credit cards?",
+            "Is contactless OK?"
+          ],
+          "usageNote": "contactless はタッチ決済のことです。",
+          "audioText": "Can I pay by card?",
+          "tags": [
+            "airport",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "airport-duty-free-pay2",
+          "intent": "ask_total",
+          "sourceText": "合計でいくらですか？",
+          "targetText": "How much is it altogether?",
+          "alternatives": [
+            "What's the total?",
+            "What do I owe you? |"
+          ],
+          "audioText": "How much is it altogether?",
+          "tags": [
+            "airport",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "airport-duty-free-pay3",
+          "intent": "ask_tax",
+          "sourceText": "税込みですか？",
+          "targetText": "Does that include tax?",
+          "alternatives": [
+            "Is tax included?"
+          ],
+          "usageNote": "アメリカでは表示価格に税が含まれないことが多いです。",
+          "audioText": "Does that include tax?",
+          "tags": [
+            "airport",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "airport-duty-free-pay4",
+          "intent": "ask_receipt",
+          "sourceText": "領収書をいただけますか？",
+          "targetText": "Could I get a receipt, please?",
+          "alternatives": [
+            "Can I have a receipt? |"
+          ],
+          "audioText": "Could I get a receipt, please?",
+          "tags": [
+            "airport",
+            "pay"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "airport-lost-item",
+      "title": "【空港】空港で忘れ物・落とし物を問い合わせる",
+      "category": "travel",
+      "level": "intermediate",
+      "estimatedMinutes": 5,
+      "goal": "失くした物と場所・時間を説明し、見つかった場合の受け取り方法を確認する。",
+      "aiRole": {
+        "name": "Airport lost and found clerk",
+        "description": "空港遺失物係。いつどこで失くしたか、物の特徴を聞き、照会と連絡方法を説明する。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The learner left a black backpack (or a tablet) at the security checkpoint or on the plane about one hour ago.",
+        "Items left on the plane are handled by the airline; items in the terminal by airport lost and found. Items are kept 30 days.",
+        "The learner must fill out an online form with a detailed description and a contact address.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: A similar backpack was found; the clerk asks what is inside to confirm.",
+        "Twist 2: It was left on the plane, so the learner must go to the airline's desk."
+      ],
+      "successConditions": [
+        {
+          "id": "what_lost",
+          "description": "何を失くしたかを伝える",
+          "required": true
+        },
+        {
+          "id": "where_when",
+          "description": "場所と時間を伝える",
+          "required": true
+        },
+        {
+          "id": "identify",
+          "description": "特徴や中身を説明する",
+          "required": true
+        },
+        {
+          "id": "next_step",
+          "description": "受け取りや連絡方法を確認する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "物が見つかるか、照会の手続きが終わったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "airport-lost-item-01",
+          "intent": "lost_backpack",
+          "sourceText": "黒いリュックを失くしました。",
+          "targetText": "I lost a black backpack.",
+          "alternatives": [
+            "I left my tablet somewhere. |"
+          ],
+          "audioText": "I lost a black backpack.",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-lost-item-02",
+          "intent": "at_security",
+          "sourceText": "保安検査場に置き忘れたと思います。",
+          "targetText": "I think I left it at the security check.",
+          "alternatives": [
+            "It might be on the plane. |"
+          ],
+          "audioText": "I think I left it at the security check.",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-lost-item-03",
+          "intent": "about_hour",
+          "sourceText": "1時間くらい前です。",
+          "targetText": "About an hour ago.",
+          "alternatives": [
+            "Around three o'clock. |"
+          ],
+          "audioText": "About an hour ago.",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-lost-item-04",
+          "intent": "inside",
+          "sourceText": "中にノートパソコンと日本語の本が入っています。",
+          "targetText": "There's a laptop and a Japanese book inside.",
+          "alternatives": [
+            "My name is written on the tag. |"
+          ],
+          "audioText": "There's a laptop and a Japanese book inside.",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-lost-item-05",
+          "intent": "if_found",
+          "sourceText": "見つかったら連絡をもらえますか？",
+          "targetText": "Could you contact me if it turns up?",
+          "alternatives": [
+            "What should I do if it's found later?"
+          ],
+          "usageNote": "turn up は「見つかる、出てくる」。",
+          "audioText": "Could you contact me if it turns up?",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-lost-item-06",
+          "intent": "where_airline_desk",
+          "sourceText": "航空会社のカウンターはどこですか？",
+          "targetText": "Where's the airline's service desk?",
+          "alternatives": [
+            "Who should I ask? |"
+          ],
+          "audioText": "Where's the airline's service desk?",
+          "tags": [
+            "airport",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "airport-lost-item-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "airport",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "airport-lost-item-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "airport",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "airport-lost-item-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "airport",
+            "repair"
+          ]
+        }
+      ]
+    }
+  ]
+}

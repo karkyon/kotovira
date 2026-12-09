@@ -1,0 +1,503 @@
+@pack travel-airport
+@version 2.0.0
+@title 旅行：空港・機内
+@desc チェックインカウンター、手荷物、保安検査、遅延・欠航の振替、乗り継ぎ、機内、入国審査、税関、ロストバゲージ、両替、SIM購入、空港から市内への移動まで。v1.0.0の乗り継ぎシーンを拡充しました。
+@category travel
+@prefix 空港
+@tags airport
+
+## airport-transfer
+title: 乗り継ぎ便のゲートと搭乗時刻を尋ねる（ゲート変更・時間が短い）
+level: beginner | 6
+role: Transfer desk agent | polite | 国際線乗り継ぎカウンターの係員。便名を聞き、ゲート・搭乗時刻・移動手段を案内する。乗り継ぎ時間が短い客には急ぐよう伝える。
+goal: 乗り継ぎ便の便名を伝え、ゲートと搭乗時刻、ゲートまでの行き方を確認する。
+fact: The user is connecting to flight NH 12 to Tokyo.
+fact: The flight leaves from gate 52 in Terminal C. Boarding starts at 13:20 and the gate closes at 13:45. It is now 12:50.
+fact: To reach Terminal C, take the Skytrain from level 2 (every 3 minutes, 5-minute ride), then walk about 8 minutes. Re-screening of carry-on bags is required.
+fact: The boarding pass for NH 12 was issued at the first airport; seat 34K.
+twist: The gate has just changed from 52 to 58; the agent tells the learner to check the screens.
+twist: The flight is delayed by 40 minutes; the agent offers a meal voucher.
+twist: The learner's boarding pass was not printed for the second flight; the agent prints it after checking the passport.
+cond: *gate | 乗り継ぎ便を伝えてゲートを知る
+cond: *boarding_time | 搭乗時刻を確認する
+cond: how_to_get | ゲートまでの行き方を確認する
+cond: *airport_done | お礼を言って会話を終える
+end: ゲートと搭乗時刻、行き方が確認できたら終了する。
+libs: repair, direction
+p: connecting_flight | 東京行きNH12便に乗り継ぎます。 | I'm connecting to flight NH 12 to Tokyo. | I have a connecting flight to Tokyo. / I'm transferring to NH 12. | 便名は N-H one-two と言います。
+p: which_gate | どのゲートに行けばいいですか？ | Which gate should I go to? | Where does my flight leave from? |
+p: boarding_time | 搭乗開始は何時ですか？ | What time does boarding start? | When does boarding begin? / When does the gate close? |
+p: how_to_terminal | ターミナルCへはどう行けばいいですか？ | How do I get to Terminal C? | Is Terminal C far from here? |
+p: enough_time | 間に合いますか？ | Will I make it in time? | Do I have enough time? | make it は「間に合う」。
+p: security_again | もう一度保安検査を受ける必要がありますか？ | Do I need to go through security again? | Do I have to re-check my bags? |
+p: gate_changed | ゲートが変わったんですか？ | Has the gate changed? | Is it still gate 52? |
+p: print_boarding | 2枚目の搭乗券をもらえますか？ | Could I get a boarding pass for my next flight? | I don't have a boarding pass for the second flight. |
+
+## airport-checkin-counter
+title: チェックインカウンターで手続きする（座席・手荷物・パスポート）
+level: beginner | 7
+role: Airline check-in agent | polite | 航空会社のチェックイン係。パスポート、預け荷物の数、危険物の確認、座席の希望、搭乗口と時刻を案内する。
+goal: パスポートを出してチェックインし、預け荷物と座席の希望を伝え、搭乗ゲートと時刻を確認する。
+fact: Flight UA 837 to Tokyo Narita, departing 11:05. The learner has one suitcase (21 kg) and one carry-on.
+fact: Free baggage allowance: two bags up to 23 kg each. Power banks and lighters must not be in checked baggage.
+fact: Window and aisle seats are available in row 41; exit row seats cost 59 dollars.
+fact: Boarding at gate G12 from 10:15.
+twist: The flight is overbooked; the agent asks if the learner would volunteer to take a later flight for a 400-dollar voucher.
+twist: The agent asks whether the learner packed the bag personally and whether anyone gave them anything to carry.
+twist: The suitcase is 24.5 kg, slightly overweight; the agent asks the learner to move some items.
+cond: *passport | パスポートを出してチェックインを頼む
+cond: *bags | 預け荷物の数と内容に答える
+cond: *seat | 座席の希望を伝える
+cond: gate_time | 搭乗ゲートと時刻を確認する
+cond: twist_response | 想定外の質問や提案に答える
+end: 搭乗券を受け取り、ゲートと時刻を確認したら終了。
+libs: repair
+p: checkin_flight | 成田行きの便のチェックインをお願いします。 | I'd like to check in for my flight to Narita. | Hi, checking in for UA 837. |
+p: here_passport | パスポートです。 | Here's my passport. | Here you are. |
+p: one_bag | 預ける荷物は1つです。 | I have one bag to check. | Just one suitcase to check in. | check は「預ける」。
+p: carry_on | これは機内に持ち込みます。 | I'll carry this one on board. | This is my carry-on. |
+p: window_seat | 窓側の席をお願いします。 | Could I have a window seat? | An aisle seat, please. | window seat / aisle seat（通路側）。
+p: sit_together | 連れと並びの席にできますか？ | Could we sit together? | Can we get seats next to each other? |
+p: packed_myself | はい、自分で詰めました。 | Yes, I packed it myself. | No one gave me anything to carry. |
+p: battery | モバイルバッテリーは手荷物に入れています。 | My power bank is in my carry-on. | Is a power bank OK in my carry-on? | モバイルバッテリーは power bank。
+p: gate_where | 搭乗口はどこですか？ | Which gate is it? | What time should I be at the gate? |
+p: volunteer | 次の便に変えたら補償はありますか？ | What would I get if I took a later flight? | When is the next flight? |
+
+## airport-overweight-baggage
+title: 荷物の重量オーバーを交渉する
+level: intermediate | 6
+role: Airline check-in agent | neutral | 規定に厳しいがある程度柔軟なチェックイン係。超過料金や詰め替えの選択肢を示す。
+goal: 重量超過を告げられ、料金を確認し、荷物の詰め替えや追加バッグなどの解決策を選ぶ。
+fact: The bag weighs 27 kg; the limit is 23 kg. Overweight fee (23-32 kg) is 100 dollars. A second bag costs 75 dollars.
+fact: Carry-on limit is 7 kg. The airline sells a foldable bag for 15 dollars at the next counter.
+fact: The agent may allow up to 1 kg over the limit with no fee.
+twist: The carry-on is also weighed and is 9 kg.
+twist: The agent suggests paying online now for a 20 percent discount.
+cond: *understand_fee | 超過と料金を理解する
+cond: *options | 他の方法を尋ねる
+cond: *decision | 料金を払うか詰め替えるかを決める
+end: 荷物が規定内になるか料金を支払うことが決まったら終了。
+libs: repair, pay
+p: how_much_over | 何キロオーバーですか？ | How much over is it? | By how many kilos? |
+p: fee_overweight | 超過料金はいくらですか？ | How much is the overweight fee? | What's the charge for that? |
+p: repack | 荷物を詰め替えてもいいですか？ | Can I move some things to my carry-on? | Let me repack my bag. |
+p: second_bag | 2つ目の荷物にした方が安いですか？ | Would it be cheaper to check a second bag? | What if I split it into two bags? |
+p: little_over | 少しだけなので大目に見てもらえませんか？ | It's only a little over. Could you let it go this time? | Is there any flexibility? | 強くは言わず、お願いする口調で。
+p: weigh_again | もう一度量ってもらえますか？ | Could you weigh it again? | Can I put it back on the scale? |
+p: pay_fee | わかりました、払います。 | OK, I'll pay the fee. | Fine, I'll just pay it. |
+
+## airport-security-check
+title: 保安検査で指示に従う・液体や電子機器
+level: beginner | 4
+role: Security officer | formal | 保安検査官。短い指示を出し、液体・電子機器・ポケットの中身について質問する。
+goal: 保安検査官の指示を聞き取り、液体や電子機器を出し、追加検査に落ち着いて対応する。
+fact: Liquids must be 100 ml or less per container, in one clear 1-liter bag. Laptops and tablets go in a separate tray.
+fact: Shoes and belts must be removed. Jackets go in the tray.
+fact: The learner has a 150 ml sunscreen and a bottle of water.
+twist: The bag is pulled aside for a manual check because of a metal item (an umbrella or a souvenir knife).
+twist: The officer asks the learner to step into the body scanner and raise their arms.
+cond: *follow_instructions | 指示を理解して行動する
+cond: *liquids | 液体について答える
+cond: extra_check | 追加検査に対応する
+end: 検査が終わり荷物を受け取ったら終了。
+p: take_off_shoes | 靴も脱ぎますか？ | Do I need to take off my shoes? | Should I remove my belt too? |
+p: laptop_out | パソコンは出した方がいいですか？ | Should I take my laptop out? | Does the tablet go in a separate tray? |
+p: only_sunscreen | 日焼け止めしか入っていません。 | It's just sunscreen. | There are only toiletries in there. |
+p: throw_away | 捨てても構いません。 | That's OK. You can throw it away. | I'll leave it, then. |
+p: is_okay | これは持ち込めますか？ | Can I take this on the plane? | Is this allowed? |
+p: open_bag | バッグを開けましょうか？ | Would you like me to open the bag? | Go ahead and check it. |
+p: done_go | もう行ってもいいですか？ | Can I go now? | Am I all set? | all set は「準備・手続き完了」。
+
+## airport-flight-delay
+title: 遅延のアナウンス後、係員に状況と補償を尋ねる
+level: intermediate | 6
+role: Gate agent | polite | 搭乗口の係員。遅延理由と見込み時刻、食事券、乗り継ぎへの影響を説明する。
+goal: 遅延の理由と新しい出発時刻を確認し、乗り継ぎへの影響や補償（食事券など）を交渉する。
+fact: Flight BA 7 to London is delayed due to a technical issue. New estimated departure: 16:40 (was 14:10).
+fact: Meal vouchers worth 15 pounds per passenger are given at the desk. Updates will be announced every 30 minutes.
+fact: The learner has a connecting train in London at 20:30.
+twist: The delay increases to 5 hours; the agent offers rebooking on a partner airline.
+twist: The learner's connection would be missed; the agent explains how to claim compensation later.
+cond: *ask_reason | 遅延の理由や新しい時刻を確認する
+cond: *explain_connection | 乗り継ぎ・予定への影響を伝える
+cond: compensation | 食事券や補償について尋ねる
+cond: *next_step | 次にどうするかを決める
+end: 新しい予定と補償の受け取り方を理解したら終了。
+libs: repair
+p: how_long_delay | どのくらい遅れますか？ | How long is the delay? | When are we expected to leave? |
+p: why_delayed | 遅延の理由は何ですか？ | What's the reason for the delay? | What's causing the delay? |
+p: miss_connection | 乗り継ぎに間に合わなくなります。 | I'm going to miss my connection. | I have a train to catch at 8:30. |
+p: meal_voucher | 食事券はもらえますか？ | Are you giving out meal vouchers? | Is there any compensation? |
+p: other_flight | 他の便に振り替えてもらえますか？ | Could you rebook me on another flight? | Is there an earlier flight on another airline? | rebook は「予約を取り直す」。
+p: claim_later | 後で補償を請求できますか？ | Can I claim compensation later? | How do I file a claim? |
+p: written_proof | 遅延証明をもらえますか？ | Could I get a delay certificate? | Can you give me something in writing? |
+
+## airport-flight-cancel
+title: 欠航で振替便とホテルを手配してもらう
+level: advanced | 8
+role: Airline service desk agent | polite | 欠航対応で忙しい係員。振替便の選択肢、ホテル・食事券、荷物の扱いを説明する。客の希望を聞いて妥協点を探る。
+goal: 欠航を受けて、振替便の選択肢を比較し、宿泊・食事の手配と荷物の扱いを確認して最善の案に合意する。
+fact: Flight AC 3 to Tokyo is canceled because of a snowstorm. Options: tomorrow 10:20 direct (economy only, middle seats), tomorrow 08:05 via Seoul arriving 3 hours later, or the day after direct.
+fact: The airline provides a hotel voucher (Airport Inn, shuttle every 20 minutes), dinner and breakfast vouchers.
+fact: Checked bags stay with the airline and will be transferred to the new flight.
+fact: If the learner books their own hotel, they can claim up to 150 dollars with receipts.
+twist: The learner has an important meeting; the agent can only offer the route via Seoul or a waitlist for the 10:20 flight.
+twist: The hotel voucher is for a hotel 30 minutes away; the learner negotiates a closer one.
+twist: The learner needs medicine from the checked bag; the agent explains how to retrieve it.
+cond: *explain_situation | 欠航で困っていることと事情を伝える
+cond: *compare_options | 振替便の選択肢を比較する質問をする
+cond: *choose_flight | 振替便を選ぶ
+cond: *accommodation | ホテル・食事の手配を確認する
+cond: baggage | 預け荷物の扱いを確認する
+end: 振替便とホテルが決まり、荷物と翌日の手順を確認したら終了。
+libs: repair
+p: flight_canceled | 東京行きが欠航になりました。どうすればいいですか？ | My flight to Tokyo was canceled. What should I do? | My flight got canceled. Can you help me? |
+p: next_available | 一番早い便は何ですか？ | What's the next available flight? | What are my options? |
+p: direct_preferred | 直行便の方がいいです。 | I'd prefer a direct flight. | I'd rather not connect through Seoul. |
+p: waitlist | キャンセル待ちに入れてもらえますか？ | Could you put me on the waitlist? | Is there a standby list? |
+p: hotel_tonight | 今夜のホテルは用意してもらえますか？ | Will the airline provide a hotel tonight? | Do I get a hotel voucher? |
+p: closer_hotel | もっと空港に近いホテルはありませんか？ | Is there a hotel closer to the airport? | That's quite far. Is there anything nearer? |
+p: my_bags | 預けた荷物はどうなりますか？ | What happens to my checked bags? | Can I get my suitcase back tonight? |
+p: medicine_bag | 預けた荷物に薬が入っています。 | My medication is in my checked bag. | I need something from my suitcase. |
+p: meeting_tomorrow | 明日大事な会議があるんです。 | I have an important meeting tomorrow afternoon. | I really need to be there by tomorrow evening. |
+
+## airport-missed-connection
+title: 乗り継ぎに間に合わず、次の便を交渉する
+level: intermediate | 7
+role: Transfer service agent | polite | 乗り継ぎ便を逃した客に対応する係員。振替便、荷物、食事券を手配する。
+goal: 前の便の遅れで乗り継ぎ便を逃したことを説明し、次の便の予約と荷物・待ち時間の過ごし方を確認する。
+fact: The learner's first flight from Bangkok arrived 70 minutes late; the connection to Paris (AF 171) left 20 minutes ago.
+fact: Next Paris flight: 19:45 today (seat available) or 22:30 (premium economy upgrade at no cost because economy is full).
+fact: The bags will be automatically rerouted. A lounge pass can be given for waits over 4 hours.
+twist: The 19:45 flight is full; the agent offers 22:30 with a lounge pass.
+twist: The learner's bags must be collected and re-checked because the airlines are not partners.
+cond: *explain | 何が起きたかを説明する
+cond: *rebook | 次の便を予約してもらう
+cond: bags | 荷物の扱いを確認する
+cond: waiting | 待ち時間の過ごし方（ラウンジ・食事）を確認する
+end: 新しい便と荷物の扱いが確定したら終了。
+libs: repair
+p: missed_connection | 乗り継ぎ便に乗り遅れてしまいました。 | I missed my connecting flight. | My connection already left. |
+p: first_flight_late | 最初の便が70分遅れたんです。 | My first flight was 70 minutes late. | The flight from Bangkok arrived late. |
+p: next_paris | 次のパリ行きに乗れますか？ | Can you get me on the next flight to Paris? | When's the next flight to Paris? |
+p: bags_transfer | 荷物は自動で乗せ換えられますか？ | Will my bags be transferred automatically? | Do I need to pick up my luggage? |
+p: lounge_access | ラウンジは使えますか？ | Is there any chance I could use the lounge? | Can I get a lounge pass? |
+p: inform_family | 家族に連絡したいのですが、Wi-Fiはありますか？ | I need to let my family know. Is there free Wi-Fi? | Can I make a phone call? |
+p: confirm_seat | 席は確定していますか？ | Is my seat confirmed? | Am I confirmed on that flight? |
+
+## airport-boarding-gate
+title: 搭乗口でのアナウンスと優先搭乗・手荷物
+level: elementary | 5
+role: Boarding gate agent | polite | 搭乗口の係員。搭乗グループ、手荷物のサイズ、ゲートでの預け入れを案内する。
+goal: 搭乗グループや順番を確認し、手荷物がいっぱいの場合のゲート預けに対応する。
+fact: Boarding is by group number (1-5). The learner is in group 4. Families with small children board first.
+fact: Overhead bins are full; roller bags in groups 4 and 5 may be checked at the gate for free and collected at baggage claim.
+fact: Remove laptops, batteries and medicine before gate-checking a bag.
+twist: The learner's boarding pass shows group 2 but the agent called group 4 by mistake.
+twist: The learner is asked to switch seats so a family can sit together.
+cond: *ask_group | 搭乗の順番を確認する
+cond: *bag_check | 手荷物のゲート預けに対応する
+cond: seat_swap | 座席交換の依頼に答える
+end: 手荷物の扱いが決まって搭乗したら終了。
+p: my_group | 私のグループはもう搭乗できますか？ | Is my group boarding now? | Has group 4 been called? |
+p: gate_check_ok | ゲートで預けても大丈夫です。 | Sure, you can check it at the gate. | That's fine. |
+p: take_out_things | 中からパソコンを出させてください。 | Let me take my laptop out first. | Just a second, I need my medicine. |
+p: pick_up_where | どこで受け取りますか？ | Where do I pick it up? | Will it come out at baggage claim? |
+p: switch_seat | 席を交換しても構いませんよ。 | Sure, I'm happy to switch seats. | No problem, I can move. |
+p: which_seat | 代わりの席はどこですか？ | Which seat would I have instead? | Is it a window or an aisle? |
+
+## airport-inflight-meal
+title: 機内食と飲み物を選ぶ
+level: beginner | 4
+role: Flight attendant | polite | 客室乗務員。機内食の選択肢、飲み物、特別食、後で欲しいものを聞く。
+goal: 機内食の選択肢を聞き取って選び、飲み物を注文し、追加の要望を伝える。
+fact: Meal choices: chicken with rice or pasta with tomato sauce. A vegetarian meal must be ordered in advance.
+fact: Drinks: water, juices, coffee, tea, soft drinks, beer and wine (free on this flight).
+fact: Snacks and instant noodles are available in the galley later.
+twist: The chicken has run out; only pasta is left.
+twist: The learner pre-ordered a vegetarian meal but it did not come.
+cond: *choose_meal | 食事を選ぶ
+cond: *drink | 飲み物を頼む
+cond: extra | 追加の要望を伝える
+end: 食事と飲み物が決まり、追加の要望を伝えたら終了。
+p: chicken_please | チキンをお願いします。 | The chicken, please. | I'll have the chicken. / Chicken for me, please. |
+p: whats_pasta | パスタは何ですか？ | What kind of pasta is it? | What's in the pasta? |
+p: drink_tomato | トマトジュースを氷なしでお願いします。 | Tomato juice with no ice, please. | Could I have some water? |
+p: vegetarian_ordered | ベジタリアンミールを予約していたのですが。 | I ordered a vegetarian meal in advance. | I requested a special meal. |
+p: later_snack | 後で何か軽食をもらえますか？ | Could I get a snack later? | Are there any snacks? |
+p: clear_tray | トレーを下げてもらえますか？ | Could you take my tray, please? | I'm finished, thank you. |
+
+## airport-inflight-request
+title: 機内で頼み事をする（毛布・席の不具合・体調）
+level: elementary | 5
+role: Flight attendant | polite | 長距離便の客室乗務員。毛布、イヤホン、入国書類、体調不良などに対応する。
+goal: 機内で必要なものを頼み、席の不具合や軽い体調不良を伝えて対応してもらう。
+fact: Blankets and pillows are on every seat; extra ones are limited. Headphones are free. Entry forms are available.
+fact: The learner's seat recline button is broken or the screen does not work.
+fact: The aircraft has a few empty seats in the back rows.
+twist: The learner feels sick (headache or nausea); the attendant offers water and asks about medicine.
+twist: The attendant says moving seats is possible only after the seatbelt sign goes off.
+cond: *request | 毛布や書類などを頼む
+cond: *seat_problem | 席の不具合を伝える
+cond: wellbeing | 体調について伝える・答える
+end: 頼んだものや席の問題に対応してもらったら終了。
+p: blanket | 毛布をもう1枚いただけますか？ | Could I have another blanket? | It's a bit cold. Do you have an extra blanket? |
+p: entry_form | 入国カードをもらえますか？ | Could I get an arrival card? | Do I need to fill out a form? |
+p: screen_broken | 画面が映りません。 | My screen isn't working. | The entertainment system is frozen. |
+p: seat_wont_recline | 座席が倒れません。 | My seat won't recline. | The button on my seat is broken. |
+p: move_seat | 空いている席に移ってもいいですか？ | Would it be possible to move to an empty seat? | Are there any free seats? |
+p: feel_sick | 少し気分が悪いです。 | I'm feeling a little sick. | I have a headache. |
+p: some_water | お水をいただけますか？ | Could I have some water, please? | Can I get a glass of water? |
+
+## airport-seat-neighbor
+title: 隣の乗客と話す・お願いする
+level: elementary | 5
+role: Friendly passenger | casual | 隣席の旅行者。気さくに旅の目的や出身を聞いてくる。トイレに立つなどの頼みにも応じる。
+goal: 隣の乗客と自然に雑談し、席を立つ・荷物棚を使うなどの頼み事を丁寧にする。
+fact: The neighbor is a teacher from Vancouver traveling to Japan for the first time, staying in Kyoto and Osaka.
+fact: The neighbor has an aisle seat; the learner is at the window.
+fact: The neighbor is curious about Japanese food and what to see.
+twist: The neighbor's bag is taking the learner's space in the overhead bin.
+twist: The neighbor asks for a recommendation of a restaurant or place to visit.
+cond: *excuse_me | 席を立つためのお願いをする
+cond: *small_talk | 旅行の目的などを話す
+cond: ask_back | 相手に質問を返す
+cond: recommendation | おすすめを伝える
+end: 雑談が数往復続き、学習者が感じよく会話を終えたら終了。
+libs: repair, social
+p: excuse_pass | すみません、通してもらえますか？ | Excuse me, could I get past? | Sorry, could I squeeze by? | squeeze by は狭い所を通り抜けること。
+p: where_heading | どちらまで行かれるんですか？ | Where are you headed? | Is Tokyo your final destination? |
+p: first_time_japan | 日本は初めてですか？ | Is this your first time in Japan? | Have you been to Japan before? |
+p: going_home | 私は日本に帰るところです。 | I'm on my way home to Japan. | I'm heading back home. |
+p: recommend_kyoto | 京都なら朝早く伏見稲荷に行くのがおすすめです。 | In Kyoto, I'd recommend visiting Fushimi Inari early in the morning. | You should try the ramen in Osaka. |
+p: overhead_space | 荷物を少し寄せていただけますか？ | Would you mind moving your bag a little? | Is there room for my bag up there? |
+p: enjoy_trip | 良い旅を！ | Enjoy your trip! | Have a great time in Japan! |
+
+## airport-immigration
+title: 入国審査で目的・滞在先・期間を答える
+level: elementary | 5
+role: Immigration officer | formal | 入国審査官。短く事務的に、目的、滞在期間、滞在先、職業、帰りの便を質問する。
+goal: 入国審査官の質問を聞き取り、目的・期間・滞在先・帰りの予定を明確に答える。
+fact: The learner is visiting for sightseeing for 8 days, staying at Harborview Hotel in Seattle, and works as an office worker.
+fact: The return flight is on the 17th. The learner has about 1,500 dollars in cash and cards.
+fact: The officer takes fingerprints and a photo.
+twist: The officer asks follow-up questions: Is anyone traveling with you? Have you been here before?
+twist: The officer asks to see the return ticket and hotel confirmation.
+cond: *purpose | 入国目的を答える
+cond: *length | 滞在期間を答える
+cond: *where_stay | 滞在先を答える
+cond: extra_questions | 追加の質問（同行者・帰りの便・職業）に答える
+end: 審査官が入国を許可したら終了。
+p: sightseeing | 観光です。 | I'm here for sightseeing. | I'm on vacation. / Just for tourism. |
+p: eight_days | 8日間です。 | For eight days. | I'm staying for about a week. |
+p: staying_at | シアトルのハーバービューホテルに泊まります。 | I'm staying at the Harborview Hotel in Seattle. | At a hotel downtown. |
+p: job | 会社員です。 | I work in an office. | I'm an office worker. |
+p: traveling_alone | 1人で旅行しています。 | I'm traveling alone. | I'm with my wife. |
+p: return_ticket | 帰りの航空券はこちらです。 | Here's my return ticket. | I fly back on the 17th. |
+p: first_visit | 初めてです。 | This is my first visit. | I came here three years ago. |
+
+## airport-customs
+title: 税関で申告する・持ち物を説明する
+level: elementary | 5
+role: Customs officer | formal | 税関職員。申告書を確認し、食品・現金・お土産について質問する。
+goal: 税関で申告すべき物がないか答え、食品やお土産を説明して通過する。
+fact: The learner carries Japanese snacks, green tea and a bottle of sake as gifts, plus 2,000 dollars in cash.
+fact: Meat products and fresh fruit are prohibited. Cash over 10,000 dollars must be declared.
+fact: The officer may ask the learner to open the suitcase.
+twist: The snacks contain dried fish or pork extract; the officer asks about the ingredients.
+twist: The learner forgot to declare an apple from the plane; the officer explains it must be discarded.
+cond: *declare | 申告の有無を答える
+cond: *explain_items | 持ち物を説明する
+cond: cooperate | 鞄の確認などの指示に協力する
+end: 税関を通過するか、没収品の処理が終わったら終了。
+p: nothing_declare | 申告するものはありません。 | I have nothing to declare. | No, nothing to declare. |
+p: gifts_snacks | 友人へのお土産のお菓子です。 | These are snacks I brought as gifts for friends. | They're souvenirs from Japan. |
+p: green_tea | これは緑茶です。 | This is green tea. | It's just tea leaves. |
+p: no_meat | 肉は入っていないと思います。 | I don't think there's any meat in it. | Let me check the ingredients. |
+p: open_suitcase | スーツケースを開けましょうか？ | Shall I open my suitcase? | Sure, go ahead. |
+p: forgot_apple | りんごを持っているのを忘れていました。 | Sorry, I forgot I had an apple. | I'll throw it away. |
+
+## airport-lost-baggage
+title: ロストバゲージを申告する
+level: intermediate | 8
+role: Baggage service agent | polite | 手荷物サービス係。荷物の特徴、タグ番号、連絡先、配送先を聞き、当座の必需品の補償を説明する。
+goal: 荷物が出てこないことを伝え、特徴とタグ番号を説明し、届け先と連絡方法、当面の必要品の補償を確認する。
+fact: The learner's suitcase did not arrive on flight LH 714. Baggage tag number: LH 302918.
+fact: The bag is a navy blue hard-shell suitcase, medium size, with a red belt and a name tag.
+fact: Most delayed bags arrive within 24-48 hours and can be delivered to the hotel. Essentials up to 100 euros per day can be reimbursed with receipts.
+fact: The learner receives a file reference number (e.g. FRAHL 41276) to track online.
+twist: The bag is located in Munich and will arrive on the evening flight; the agent asks for the delivery time window.
+twist: The learner leaves the hotel in two days; delivery address must be changed to the next city.
+cond: *report | 荷物が出てこないと伝える
+cond: *describe_bag | 荷物の特徴とタグ番号を伝える
+cond: *delivery | 届け先と連絡先を伝える
+cond: essentials | 当座の必需品の補償を確認する
+cond: reference | 追跡番号や確認方法を確認する
+end: 申告が完了し、届け方と補償、追跡方法を理解したら終了。
+libs: repair
+p: bag_not_arrived | 荷物が出てきません。 | My suitcase didn't come out. | My bag didn't arrive. |
+p: tag_number | タグの番号はこれです。 | Here's my baggage tag. | The tag number is LH 302918. |
+p: describe_suitcase | 紺色のハードケースで、赤いベルトが付いています。 | It's a navy blue hard-shell suitcase with a red belt. | It's medium-sized with a name tag. |
+p: deliver_hotel | ホテルに届けてもらえますか？ | Could you deliver it to my hotel? | Can you send it to this address? |
+p: leaving_soon | 2日後には別の町に移動します。 | I'm moving to another city in two days. | I'll only be here until Thursday. |
+p: buy_essentials | 必要な物を買ったら補償されますか？ | Can I be reimbursed for essentials? | Will you cover toiletries and clothes? | reimburse は「払い戻す」。
+p: track_bag | どうやって状況を確認できますか？ | How can I check the status? | Is there a reference number? |
+p: contact_me | 見つかったら電話してください。 | Please call me when you find it. | Here's my phone number. |
+
+## airport-damaged-baggage
+title: 壊れたスーツケースを申告する
+level: intermediate | 6
+role: Baggage service agent | neutral | 手荷物サービス係。破損の程度、原因、修理・補償の方法を説明する。
+goal: スーツケースの破損を見せて説明し、報告書を作ってもらい、修理か補償の方法を確認する。
+fact: One wheel is broken off and the handle is stuck. The airline repairs through a partner shop or pays depreciated value.
+fact: Damage must be reported before leaving the arrivals hall. Minor scratches are not covered.
+fact: A loaner suitcase can be provided if the bag cannot be used.
+twist: The agent says the damage looks like normal wear; the learner insists it happened on this flight.
+twist: The agent offers a replacement suitcase on the spot.
+cond: *show_damage | 破損箇所を説明する
+cond: *ask_compensation | 修理・補償について尋ねる
+cond: *agree | 対応方法に合意する
+end: 報告書が作成され、修理か補償の方法が決まったら終了。
+libs: repair
+p: damaged_bag | スーツケースが壊れています。 | My suitcase is damaged. | My bag was broken during the flight. |
+p: wheel_broken | 車輪が1つ取れています。 | One of the wheels has come off. | The handle won't go down. |
+p: was_fine | 出発時は問題ありませんでした。 | It was fine when I checked it in. | It wasn't like this before the flight. |
+p: repair_or_pay | 修理してもらえますか、それとも補償ですか？ | Will you repair it or compensate me? | How does the compensation work? |
+p: need_bag | 使えないと困ります。 | I can't use it like this. | I still have a week of travel. |
+p: report_copy | 報告書のコピーをもらえますか？ | Could I have a copy of the report? | Can I get the reference number? |
+
+## airport-currency-exchange
+title: 空港で両替する（レート・手数料・紙幣の種類）
+level: elementary | 5
+role: Currency exchange clerk | neutral | 両替所の係員。レート、手数料、受け取る紙幣の種類を説明する。
+goal: 両替する金額を伝え、レートと手数料を確認し、紙幣の内訳を希望する。
+fact: Rate: 1 dollar = 148 yen (buying dollars with yen at 152 yen per dollar). Commission: 5 dollars flat.
+fact: The learner wants to exchange 50,000 yen. Notes available: 100, 50, 20, 10, 5, 1 dollars.
+fact: City exchange shops usually offer better rates; ATMs are next to the counter.
+twist: The clerk offers a no-commission deal if the learner exchanges over 100,000 yen.
+twist: The clerk asks for the passport and a signature.
+cond: *amount | 両替額を伝える
+cond: *rate_fee | レートと手数料を確認する
+cond: denominations | 紙幣の内訳を希望する
+end: 両替が完了し、受け取る額を確認したら終了。
+libs: repair
+p: exchange_yen | 5万円をドルに両替したいです。 | I'd like to change 50,000 yen into dollars. | Can I exchange some yen? |
+p: todays_rate | 今日のレートはいくらですか？ | What's today's exchange rate? | What rate do you give? |
+p: commission | 手数料はかかりますか？ | Is there a commission? | Do you charge a fee? |
+p: how_much_get | 全部でいくらになりますか？ | How much will I get? | What's the total after the fee? |
+p: small_bills | 小額紙幣を混ぜてもらえますか？ | Could I have some small bills? | Some twenties and some fives, please. | bill は米国で紙幣。英国では note。
+p: rate_better | 市内の方がレートはいいですか？ | Are rates better in the city? | Is it cheaper to use an ATM? |
+
+## airport-sim-card
+title: 空港でSIMカード・eSIMを買う
+level: intermediate | 6
+role: Mobile shop clerk | casual | 空港の携帯ショップ店員。データ量・日数・料金のプランを比較し、設定を手伝う。
+goal: 滞在日数と使い方を伝えてプランを比較し、SIMかeSIMを選んで設定してもらう。
+fact: Plans: 7 days 10 GB for 25 dollars, 15 days 25 GB for 40 dollars, 30 days unlimited for 60 dollars. Calls are included only in the unlimited plan.
+fact: eSIM is available for newer phones; a passport is required. Tethering (hotspot) is allowed.
+fact: The clerk can install it; it takes 10 minutes.
+twist: The learner's phone is locked to a Japanese carrier and cannot use the SIM; the clerk suggests a pocket Wi-Fi rental.
+twist: The 15-day plan is on sale for 32 dollars today.
+cond: *needs | 滞在日数と使い方を伝える
+cond: *compare | プランを比較して質問する
+cond: *buy | プランを選んで購入する
+cond: setup | 設定について確認する
+end: SIM・eSIMの購入と設定方法が決まったら終了。
+libs: repair, pay
+p: need_sim | 旅行者用のSIMカードがほしいです。 | I'd like a prepaid SIM card for travelers. | Do you sell eSIMs? |
+p: staying_days | 10日間滞在します。 | I'm staying for ten days. | I'll be here for about two weeks. |
+p: mostly_maps | 主に地図とSNSに使います。 | I'll mostly use it for maps and social media. | I need a lot of data for video calls. |
+p: calls_included | 通話も含まれていますか？ | Does it include calls? | Can I make local calls? |
+p: hotspot | テザリングはできますか？ | Can I use it as a hotspot? | Is tethering allowed? |
+p: set_up | 設定してもらえますか？ | Could you set it up for me? | How do I activate it? |
+p: phone_locked | 私の携帯で使えますか？ | Will it work with my phone? | My phone might be locked. | SIMロックは carrier-locked。
+
+## airport-info-to-city
+title: 案内所で市内への行き方を比較する（電車・バス・タクシー）
+level: elementary | 6
+role: Airport information staff | polite | 空港の案内所スタッフ。市内への交通手段の時間・料金・乗り場を比較して案内する。
+goal: ホテルの場所を伝えて市内への行き方を比較し、自分に合う手段と乗り場・切符の買い方を確認する。
+fact: Train: 35 minutes to Central Station, 11 dollars, every 15 minutes, platform on level B1. Airport bus: 50 minutes, 9 dollars, stops at major hotels, every 30 minutes.
+fact: Taxi: about 45 minutes, 55-65 dollars plus tip, at door 4. Ride-share pickup is on level 3.
+fact: The learner's hotel is near Central Station and they have two big suitcases.
+twist: The train is suspended due to maintenance this weekend; a replacement bus runs.
+twist: The last bus has already left because it is 11:40 p.m.
+cond: *destination | 行き先を伝える
+cond: *compare | 手段の時間や料金を比較する
+cond: *choose | 手段を決めて乗り場を確認する
+cond: ticket | 切符の買い方を確認する
+end: 行き方と乗り場、切符の買い方が分かったら終了。
+libs: repair, direction
+p: get_downtown | 市内へはどう行くのが一番いいですか？ | What's the best way to get downtown? | How do I get to the city center? |
+p: hotel_near | セントラル駅の近くのホテルに泊まります。 | My hotel is near Central Station. | I'm staying at the Grand Plaza. |
+p: cheapest | 一番安いのはどれですか？ | Which is the cheapest? | Which is the fastest? |
+p: big_bags | 大きいスーツケースが2つあります。 | I have two large suitcases. | We have a lot of luggage. |
+p: where_buy_ticket | 切符はどこで買えますか？ | Where can I buy a ticket? | Can I pay on the bus? |
+p: taxi_cost | タクシーだといくらくらいですか？ | About how much is a taxi? | How long does a taxi take? |
+p: where_stop | バス乗り場はどこですか？ | Where's the bus stop? | Which exit should I use? |
+
+## airport-lounge
+title: 空港ラウンジに入る・設備を尋ねる
+level: elementary | 4
+role: Lounge receptionist | polite | ラウンジ受付。入室資格、同伴者料金、利用時間、シャワーの予約を案内する。
+goal: ラウンジの入室資格を確認して入り、シャワーやWi-Fi、搭乗案内について質問する。
+fact: Entry with a business class ticket, gold status, or a lounge pass (45 dollars). Guests cost 35 dollars each.
+fact: Showers require a sign-up; the wait is about 20 minutes. Wi-Fi password is on the card at the entrance.
+fact: The lounge does not make boarding announcements; guests must check the screens. Maximum stay is 3 hours before departure.
+twist: The learner's credit card lounge access does not cover this lounge.
+twist: The lounge is at capacity; there is a 15-minute waiting list.
+cond: *entry | 入室資格を伝えて入る
+cond: *facility | シャワーなど設備を尋ねる
+cond: boarding_info | 搭乗案内について確認する
+end: ラウンジに入り設備の使い方を理解したら終了。
+libs: repair, pay
+p: use_lounge | このカードでラウンジに入れますか？ | Can I use the lounge with this card? | Is this lounge included with my ticket? |
+p: guest_fee | 同伴者は入れますか？ | Can I bring a guest? | How much is it for a guest? |
+p: shower | シャワーを使いたいです。 | I'd like to use the shower. | Is there a wait for the showers? |
+p: boarding_call | 搭乗のアナウンスはありますか？ | Do you make boarding announcements? | Will you tell me when it's time to board? |
+p: how_long_stay | どのくらいいられますか？ | How long can I stay? | Is there a time limit? |
+
+## airport-duty-free
+title: 免税店で買い物する（搭乗券・液体の持ち込み）
+level: elementary | 5
+role: Duty-free sales associate | polite | 免税店の店員。商品説明、搭乗券の提示、乗り継ぎ時の液体の注意、通貨を説明する。
+goal: お土産を選んで質問し、搭乗券を見せて購入し、乗り継ぎで液体が没収されないか確認する。
+fact: Popular items: chocolate gift boxes (25-40 dollars), local whiskey, perfume, cosmetics sets.
+fact: Boarding pass is required. Liquids are sealed in a security bag; if the learner connects through another country, they may be confiscated at re-screening.
+fact: Payment in dollars, euros or yen; change is given in dollars.
+twist: There is a buy-two-get-one-free promotion on chocolates.
+twist: The learner's connection is in the U.S., so liquids over 100 ml must go in checked luggage at the transfer.
+cond: *ask_product | 商品について質問する
+cond: *purchase | 搭乗券を見せて購入する
+cond: liquids_rule | 液体や乗り継ぎの注意を確認する
+end: 購入と持ち込みの注意を確認したら終了。
+libs: repair, pay
+p: gift_recommend | 職場へのお土産におすすめはありますか？ | What would you recommend as a gift for coworkers? | What's popular with tourists? |
+p: individually_wrapped | 個包装ですか？ | Are they individually wrapped? | How many pieces are in a box? | 職場へのお土産では個包装かが大事です。
+p: show_boarding_pass | 搭乗券です。 | Here's my boarding pass. | Do you need my passport too? |
+p: liquid_transfer | 乗り継ぎでも持ち込めますか？ | Can I take this through my connection? | Will it be OK on my next flight? |
+p: sealed_bag | 袋に入れて封をしてもらえますか？ | Could you put it in a sealed bag? | Is it sealed? |
+p: pay_yen | 円で払えますか？ | Can I pay in yen? | Do you take Japanese yen? |
+
+## airport-lost-item
+title: 空港で忘れ物・落とし物を問い合わせる
+level: intermediate | 5
+role: Airport lost and found clerk | polite | 空港遺失物係。いつどこで失くしたか、物の特徴を聞き、照会と連絡方法を説明する。
+goal: 失くした物と場所・時間を説明し、見つかった場合の受け取り方法を確認する。
+fact: The learner left a black backpack (or a tablet) at the security checkpoint or on the plane about one hour ago.
+fact: Items left on the plane are handled by the airline; items in the terminal by airport lost and found. Items are kept 30 days.
+fact: The learner must fill out an online form with a detailed description and a contact address.
+twist: A similar backpack was found; the clerk asks what is inside to confirm.
+twist: It was left on the plane, so the learner must go to the airline's desk.
+cond: *what_lost | 何を失くしたかを伝える
+cond: *where_when | 場所と時間を伝える
+cond: *identify | 特徴や中身を説明する
+cond: next_step | 受け取りや連絡方法を確認する
+end: 物が見つかるか、照会の手続きが終わったら終了。
+libs: repair
+p: lost_backpack | 黒いリュックを失くしました。 | I lost a black backpack. | I left my tablet somewhere. |
+p: at_security | 保安検査場に置き忘れたと思います。 | I think I left it at the security check. | It might be on the plane. |
+p: about_hour | 1時間くらい前です。 | About an hour ago. | Around three o'clock. |
+p: inside | 中にノートパソコンと日本語の本が入っています。 | There's a laptop and a Japanese book inside. | My name is written on the tag. |
+p: if_found | 見つかったら連絡をもらえますか？ | Could you contact me if it turns up? | What should I do if it's found later? | turn up は「見つかる、出てくる」。
+p: where_airline_desk | 航空会社のカウンターはどこですか？ | Where's the airline's service desk? | Who should I ask? |

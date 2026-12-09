@@ -1,0 +1,5761 @@
+{
+  "schemaVersion": "1.0",
+  "packId": "travel-hotel-checkin",
+  "version": "2.0.0",
+  "language": "en-US",
+  "supportLanguage": "ja-JP",
+  "title": "旅行：ホテル（予約・チェックイン〜チェックアウト）",
+  "description": "ホテル滞在の全場面。チェックイン時のWi-Fi・朝食・プール/スパ・デポジット・部屋の希望・アップグレード、滞在中の依頼やトラブル、チェックアウトまで。v1.0.0のチェックインを大幅に拡充しました。",
+  "author": "Kotovira Scene Library",
+  "createdAt": "2026-12-09T00:00:00Z",
+  "scenarios": [
+    {
+      "scenarioId": "hotel-checkin-standard",
+      "title": "【ホテル】予約したホテルにチェックインする（Wi-Fi・朝食・プール・デポジット・部屋の希望）",
+      "category": "travel",
+      "level": "beginner",
+      "estimatedMinutes": 10,
+      "goal": "予約名・人数・泊数を伝えてチェックインし、デポジット・Wi-Fi・朝食・施設の案内を理解して、部屋の希望を伝える。",
+      "aiRole": {
+        "name": "Front desk staff",
+        "description": "港沿いのシティホテルのフロント係。予約確認、デポジット、Wi-Fi、朝食、プール・スパの案内を順に行い、部屋の希望も聞く。親切だが手続きは一つずつ確実に進める。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "User has a reservation under Arima. Two guests will stay for two nights (standard double room, city side).",
+        "Hotel: Harborview Hotel. Check-in from 3 p.m., check-out by 11 a.m.",
+        "A security deposit of 100 dollars per night is held on a credit card and released 3 to 7 business days after check-out. Cash deposit is possible but must be 300 dollars.",
+        "Wi-Fi network name: Harborview-Guest. Password: sunrise2026 (all lowercase). It is free. Premium high-speed Wi-Fi costs 9 dollars per day.",
+        "Breakfast is a buffet at The Terrace on the 2nd floor, 6:30 to 10:00 a.m. (until 10:30 on weekends). It is included for two people in this booking.",
+        "Rooftop pool and gym: 7 a.m. to 10 p.m., towels provided at the pool. The spa on the 3rd floor needs a reservation; guests get 10 percent off.",
+        "Room options the staff may offer: high floor or low floor, harbor view or city view, near or away from the elevator, twin or double.",
+        "Key cards also operate the elevator. Room number is decided by the staff (e.g. 1204 on the 12th floor).",
+        "If the learner asks for something unavailable, offer an alternative instead of a flat no.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: Good news: the hotel offers a complimentary upgrade to a harbor-view junior suite. The learner must accept or decline.",
+        "Twist 2: Breakfast is NOT included in this booking. It costs 25 dollars per person, or 40 dollars for two if added now.",
+        "Twist 3: The room is not ready yet (it is only 1:30 p.m.). Offer to store luggage and text the learner when it is ready.",
+        "Twist 4: The credit card for the deposit is declined once. Ask for another card or cash.",
+        "Twist 5: The staff mentions the pool is closed tomorrow morning for maintenance."
+      ],
+      "successConditions": [
+        {
+          "id": "reservation_name",
+          "description": "予約者名Arimaを伝える",
+          "required": true
+        },
+        {
+          "id": "guest_count",
+          "description": "宿泊人数2名を伝える",
+          "required": true
+        },
+        {
+          "id": "nights",
+          "description": "2泊であることを伝える",
+          "required": true
+        },
+        {
+          "id": "deposit",
+          "description": "デポジット（保証金）の支払い方法に答える",
+          "required": false
+        },
+        {
+          "id": "room_preference",
+          "description": "部屋の希望（高層階・眺め・静かな部屋など）を伝える",
+          "required": false
+        },
+        {
+          "id": "facility_question",
+          "description": "Wi-Fi・朝食・プールなど施設について一つ以上質問する",
+          "required": false
+        },
+        {
+          "id": "twist_response",
+          "description": "アップグレードや未準備など、想定外の提案に適切に返答する",
+          "required": false
+        },
+        {
+          "id": "checkin_complete",
+          "description": "チェックイン手続きが完了する",
+          "required": true
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 12,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "予約内容と支払いが確認され、AIが部屋番号と鍵を渡し、学習者が施設について少なくとも一つ確認したら終了する。"
+      },
+      "phrases": [
+        {
+          "phraseId": "hotel-checkin-standard-01",
+          "intent": "request_checkin",
+          "sourceText": "チェックインをお願いします。",
+          "targetText": "I'd like to check in, please.",
+          "alternatives": [
+            "I'm here to check in.",
+            "Hi, checking in, please."
+          ],
+          "usageNote": "フロントで最初に伝える丁寧な表現です。",
+          "audioText": "I'd like to check in, please.",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-checkin-standard-02",
+          "intent": "provide_reservation_name",
+          "sourceText": "Arimaの名前で予約しています。",
+          "targetText": "I have a reservation under the name Arima.",
+          "alternatives": [
+            "The reservation is under Arima.",
+            "It should be under Arima."
+          ],
+          "usageNote": "under the name + 名前 で予約名を伝えます。",
+          "audioText": "I have a reservation under the name Arima.",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-checkin-standard-03",
+          "intent": "provide_stay_details",
+          "sourceText": "2名で2泊です。",
+          "targetText": "It's for two guests for two nights.",
+          "alternatives": [
+            "There are two of us, and we're staying for two nights. |"
+          ],
+          "audioText": "It's for two guests for two nights.",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-checkin-standard-04",
+          "intent": "deposit_card",
+          "sourceText": "デポジットはこのカードでお願いします。",
+          "targetText": "Please put the deposit on this card.",
+          "alternatives": [
+            "You can use this card for the deposit."
+          ],
+          "usageNote": "deposit は保証金。チェックアウト後に返金・解除されます。",
+          "audioText": "Please put the deposit on this card.",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-checkin-standard-05",
+          "intent": "deposit_release",
+          "sourceText": "デポジットはいつ解除されますか？",
+          "targetText": "When will the deposit be released?",
+          "alternatives": [
+            "How long does it take to get the deposit back?"
+          ],
+          "usageNote": "release / refund のどちらも使われます。",
+          "audioText": "When will the deposit be released?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-checkin-standard-06",
+          "intent": "ask_wifi",
+          "sourceText": "Wi-Fiのパスワードを教えていただけますか？",
+          "targetText": "Could I have the Wi-Fi password, please?",
+          "alternatives": [
+            "What's the Wi-Fi password?",
+            "Is the Wi-Fi free? |"
+          ],
+          "audioText": "Could I have the Wi-Fi password, please?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-checkin-standard-07",
+          "intent": "ask_breakfast",
+          "sourceText": "朝食は何時から何時までですか？",
+          "targetText": "What time is breakfast served?",
+          "alternatives": [
+            "When does breakfast start and finish?",
+            "Where is breakfast? |"
+          ],
+          "audioText": "What time is breakfast served?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-checkin-standard-08",
+          "intent": "breakfast_included",
+          "sourceText": "朝食は料金に含まれていますか？",
+          "targetText": "Is breakfast included in my rate?",
+          "alternatives": [
+            "Does my booking include breakfast?"
+          ],
+          "usageNote": "rate は宿泊料金。",
+          "audioText": "Is breakfast included in my rate?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-checkin-standard-09",
+          "intent": "ask_pool",
+          "sourceText": "プールは何時まで使えますか？",
+          "targetText": "What are the pool hours?",
+          "alternatives": [
+            "Until what time is the pool open?",
+            "Do I need to bring a towel? |"
+          ],
+          "audioText": "What are the pool hours?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-checkin-standard-10",
+          "intent": "book_spa",
+          "sourceText": "スパの予約はここでできますか？",
+          "targetText": "Can I book the spa here?",
+          "alternatives": [
+            "How do I make a spa reservation? |"
+          ],
+          "audioText": "Can I book the spa here?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-checkin-standard-11",
+          "intent": "room_high_floor",
+          "sourceText": "できれば高い階の部屋がいいです。",
+          "targetText": "I'd prefer a room on a high floor, if possible.",
+          "alternatives": [
+            "Could we have a higher floor?"
+          ],
+          "usageNote": "if possible を付けると柔らかい依頼になります。",
+          "audioText": "I'd prefer a room on a high floor, if possible.",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-checkin-standard-12",
+          "intent": "room_quiet",
+          "sourceText": "エレベーターから離れた静かな部屋をお願いできますか？",
+          "targetText": "Could we have a quiet room away from the elevator?",
+          "alternatives": [
+            "We'd like a quiet room, please. |"
+          ],
+          "audioText": "Could we have a quiet room away from the elevator?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-checkin-standard-13",
+          "intent": "room_view",
+          "sourceText": "海側の部屋は空いていますか？",
+          "targetText": "Do you have a room with a harbor view?",
+          "alternatives": [
+            "Is a room with a view available? |"
+          ],
+          "audioText": "Do you have a room with a harbor view?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-checkin-standard-14",
+          "intent": "accept_upgrade",
+          "sourceText": "アップグレード、ありがとうございます！ぜひお願いします。",
+          "targetText": "That's great, thank you! We'd love the upgrade.",
+          "alternatives": [
+            "Wow, thanks a lot. Yes, please."
+          ],
+          "usageNote": "無料かどうか不安なら Is there any extra charge? と確認。",
+          "audioText": "That's great, thank you! We'd love the upgrade.",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-checkin-standard-15",
+          "intent": "ask_extra_charge",
+          "sourceText": "追加料金はかかりますか？",
+          "targetText": "Is there any extra charge for that?",
+          "alternatives": [
+            "Will that cost extra? |"
+          ],
+          "audioText": "Is there any extra charge for that?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-checkin-standard-16",
+          "intent": "room_not_ready",
+          "sourceText": "荷物を預かってもらえますか？",
+          "targetText": "Could you keep our luggage until the room is ready?",
+          "alternatives": [
+            "Can we leave our bags here? |"
+          ],
+          "audioText": "Could you keep our luggage until the room is ready?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-checkin-standard-17",
+          "intent": "ask_checkout_time",
+          "sourceText": "チェックアウトは何時ですか？",
+          "targetText": "What time is check-out?",
+          "alternatives": [
+            "When do we need to check out? |"
+          ],
+          "audioText": "What time is check-out?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-checkin-standard-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "hotel",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "hotel-checkin-standard-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "hotel",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "hotel-checkin-standard-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "hotel",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "hotel-checkin-standard-pay1",
+          "intent": "pay_card",
+          "sourceText": "カードで払えますか？",
+          "targetText": "Can I pay by card?",
+          "alternatives": [
+            "Do you take credit cards?",
+            "Is contactless OK?"
+          ],
+          "usageNote": "contactless はタッチ決済のことです。",
+          "audioText": "Can I pay by card?",
+          "tags": [
+            "hotel",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "hotel-checkin-standard-pay2",
+          "intent": "ask_total",
+          "sourceText": "合計でいくらですか？",
+          "targetText": "How much is it altogether?",
+          "alternatives": [
+            "What's the total?",
+            "What do I owe you? |"
+          ],
+          "audioText": "How much is it altogether?",
+          "tags": [
+            "hotel",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "hotel-checkin-standard-pay3",
+          "intent": "ask_tax",
+          "sourceText": "税込みですか？",
+          "targetText": "Does that include tax?",
+          "alternatives": [
+            "Is tax included?"
+          ],
+          "usageNote": "アメリカでは表示価格に税が含まれないことが多いです。",
+          "audioText": "Does that include tax?",
+          "tags": [
+            "hotel",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "hotel-checkin-standard-pay4",
+          "intent": "ask_receipt",
+          "sourceText": "領収書をいただけますか？",
+          "targetText": "Could I get a receipt, please?",
+          "alternatives": [
+            "Can I have a receipt? |"
+          ],
+          "audioText": "Could I get a receipt, please?",
+          "tags": [
+            "hotel",
+            "pay"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "hotel-early-checkin",
+      "title": "【ホテル】早めのチェックインを頼む・荷物を預ける",
+      "category": "travel",
+      "level": "elementary",
+      "estimatedMinutes": 6,
+      "goal": "予定より早く到着したことを伝え、早めに部屋に入れるか交渉し、無理なら荷物を預けて連絡方法を決める。",
+      "aiRole": {
+        "name": "Front desk clerk",
+        "description": "昼前の混雑時のフロント係。部屋の準備状況を確認し、有料の早期チェックインや荷物預かりを提案する。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "It is 10:40 a.m. Standard check-in is 3 p.m. The learner arrived early on an overnight flight.",
+        "Early check-in from noon costs 40 dollars; guaranteed early check-in at 10 a.m. would have needed to be booked in advance.",
+        "Luggage storage is free; the guest receives a numbered tag. The lounge on the 1st floor has showers guests can use before check-in.",
+        "The hotel can text or email the guest when the room is ready.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: A room becomes available right away at no charge because of a cancellation.",
+        "Twist 2: Only a different room type (twin instead of double) is ready now.",
+        "Twist 3: The hotel is fully booked; the room will be ready no earlier than 3 p.m."
+      ],
+      "successConditions": [
+        {
+          "id": "explain_early",
+          "description": "早く着いたこと・予約名を伝える",
+          "required": true
+        },
+        {
+          "id": "ask_early_checkin",
+          "description": "早めにチェックインできるか尋ねる",
+          "required": true
+        },
+        {
+          "id": "negotiate",
+          "description": "料金や部屋タイプについて判断を伝える",
+          "required": false
+        },
+        {
+          "id": "luggage_or_room",
+          "description": "荷物を預ける、または部屋に入る手続きを終える",
+          "required": true
+        },
+        {
+          "id": "contact_method",
+          "description": "部屋の準備ができた時の連絡方法を決める",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 16,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "学習者が部屋に入るか、荷物を預けて連絡方法が決まったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "hotel-early-checkin-01",
+          "intent": "arrived_early",
+          "sourceText": "少し早く着いてしまいました。",
+          "targetText": "We arrived a bit early.",
+          "alternatives": [
+            "We're a little early, I'm afraid."
+          ],
+          "usageNote": "I'm afraid は残念な内容を柔らかくします。",
+          "audioText": "We arrived a bit early.",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-early-checkin-02",
+          "intent": "ask_early_checkin",
+          "sourceText": "早めにチェックインすることはできますか？",
+          "targetText": "Is it possible to check in early?",
+          "alternatives": [
+            "Is there any chance we could check in now? |"
+          ],
+          "audioText": "Is it possible to check in early?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-early-checkin-03",
+          "intent": "overnight_flight",
+          "sourceText": "夜行便で着いたので、とても疲れています。",
+          "targetText": "We came on an overnight flight, so we're really tired.",
+          "alternatives": [
+            "We've been traveling all night. |"
+          ],
+          "audioText": "We came on an overnight flight, so we're really tired.",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-early-checkin-04",
+          "intent": "early_fee",
+          "sourceText": "早期チェックインはいくらですか？",
+          "targetText": "How much is the early check-in fee?",
+          "alternatives": [
+            "Is there a charge for early check-in? |"
+          ],
+          "audioText": "How much is the early check-in fee?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-early-checkin-05",
+          "intent": "accept_twin",
+          "sourceText": "ツインでも構いません。",
+          "targetText": "A twin room is fine with us.",
+          "alternatives": [
+            "We don't mind a twin. |"
+          ],
+          "audioText": "A twin room is fine with us.",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-early-checkin-06",
+          "intent": "store_bags",
+          "sourceText": "それまで荷物を預かってもらえますか？",
+          "targetText": "Could you hold our bags until then?",
+          "alternatives": [
+            "Can we leave our luggage here for now? |"
+          ],
+          "audioText": "Could you hold our bags until then?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-early-checkin-07",
+          "intent": "text_me",
+          "sourceText": "部屋の準備ができたらメッセージをもらえますか？",
+          "targetText": "Could you text me when the room is ready?",
+          "alternatives": [
+            "Can you send me an email when it's ready? |"
+          ],
+          "audioText": "Could you text me when the room is ready?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-early-checkin-08",
+          "intent": "ask_shower",
+          "sourceText": "どこかでシャワーを浴びられますか？",
+          "targetText": "Is there anywhere we can take a shower?",
+          "alternatives": [
+            "Do you have a place we could freshen up?"
+          ],
+          "usageNote": "freshen up は身支度を整えること。",
+          "audioText": "Is there anywhere we can take a shower?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-early-checkin-09",
+          "intent": "come_back",
+          "sourceText": "では3時ごろに戻ります。",
+          "targetText": "We'll come back around three, then.",
+          "alternatives": [
+            "We'll be back later this afternoon. |"
+          ],
+          "audioText": "We'll come back around three, then.",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-early-checkin-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "hotel",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "hotel-early-checkin-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "hotel",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "hotel-early-checkin-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "hotel",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "hotel-early-checkin-pay1",
+          "intent": "pay_card",
+          "sourceText": "カードで払えますか？",
+          "targetText": "Can I pay by card?",
+          "alternatives": [
+            "Do you take credit cards?",
+            "Is contactless OK?"
+          ],
+          "usageNote": "contactless はタッチ決済のことです。",
+          "audioText": "Can I pay by card?",
+          "tags": [
+            "hotel",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "hotel-early-checkin-pay2",
+          "intent": "ask_total",
+          "sourceText": "合計でいくらですか？",
+          "targetText": "How much is it altogether?",
+          "alternatives": [
+            "What's the total?",
+            "What do I owe you? |"
+          ],
+          "audioText": "How much is it altogether?",
+          "tags": [
+            "hotel",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "hotel-early-checkin-pay3",
+          "intent": "ask_tax",
+          "sourceText": "税込みですか？",
+          "targetText": "Does that include tax?",
+          "alternatives": [
+            "Is tax included?"
+          ],
+          "usageNote": "アメリカでは表示価格に税が含まれないことが多いです。",
+          "audioText": "Does that include tax?",
+          "tags": [
+            "hotel",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "hotel-early-checkin-pay4",
+          "intent": "ask_receipt",
+          "sourceText": "領収書をいただけますか？",
+          "targetText": "Could I get a receipt, please?",
+          "alternatives": [
+            "Can I have a receipt? |"
+          ],
+          "audioText": "Could I get a receipt, please?",
+          "tags": [
+            "hotel",
+            "pay"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "hotel-late-arrival-call",
+      "title": "【ホテル】到着が遅れることを電話で伝える",
+      "category": "travel",
+      "level": "elementary",
+      "estimatedMinutes": 5,
+      "goal": "電話で予約名と到着予定時刻を伝え、予約を取り消されないように依頼し、深夜の入館方法を確認する。",
+      "aiRole": {
+        "name": "Hotel reservations agent",
+        "description": "夜間担当の予約係。予約を確認し、遅着の場合の注意事項（予約保持、夜間入口）を伝える。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The learner's flight is delayed; new arrival time at the hotel is around 1 a.m.",
+        "Reservations are held until 6 p.m. unless the guest calls or the booking is guaranteed by credit card.",
+        "After midnight, the main entrance is locked; guests use the side entrance on Pine Street and press the night bell.",
+        "The front desk is staffed 24 hours. Late arrival does not reduce the room rate.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The booking is not guaranteed; the agent asks for a credit card number to guarantee it.",
+        "Twist 2: The agent offers a paid airport pickup for 55 dollars."
+      ],
+      "successConditions": [
+        {
+          "id": "phone_identify",
+          "description": "名前と予約を伝える",
+          "required": true
+        },
+        {
+          "id": "arrival_time",
+          "description": "遅れる理由と到着予定時刻を伝える",
+          "required": true
+        },
+        {
+          "id": "hold_room",
+          "description": "予約を保持してもらうよう頼む",
+          "required": true
+        },
+        {
+          "id": "night_entry",
+          "description": "深夜の入り方を確認する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 16,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "予約保持が確認され、深夜の入館方法を学習者が理解したら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "hotel-late-arrival-call-01",
+          "intent": "calling_late",
+          "sourceText": "到着が遅れることをお伝えしたくてお電話しました。",
+          "targetText": "I'm calling to let you know we'll be arriving late.",
+          "alternatives": [
+            "I wanted to let you know I'll be late tonight. |"
+          ],
+          "audioText": "I'm calling to let you know we'll be arriving late.",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-late-arrival-call-02",
+          "intent": "flight_delayed",
+          "sourceText": "飛行機が3時間遅れています。",
+          "targetText": "Our flight has been delayed by three hours.",
+          "alternatives": [
+            "Our flight is running about three hours late. |"
+          ],
+          "audioText": "Our flight has been delayed by three hours.",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-late-arrival-call-03",
+          "intent": "arrive_around",
+          "sourceText": "夜中の1時ごろに着くと思います。",
+          "targetText": "We should get there around 1 a.m.",
+          "alternatives": [
+            "We expect to arrive at about one in the morning. |"
+          ],
+          "audioText": "We should get there around 1 a.m.",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-late-arrival-call-04",
+          "intent": "keep_room",
+          "sourceText": "予約を取り消さないでいただけますか？",
+          "targetText": "Could you please hold the room for us?",
+          "alternatives": [
+            "Please don't cancel our reservation. |"
+          ],
+          "audioText": "Could you please hold the room for us?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-late-arrival-call-05",
+          "intent": "guarantee",
+          "sourceText": "カードで予約を保証できますか？",
+          "targetText": "Can I guarantee the booking with my card?",
+          "alternatives": [
+            "Do you need my card details?"
+          ],
+          "usageNote": "guarantee（保証）された予約は遅着でもキャンセルされません。",
+          "audioText": "Can I guarantee the booking with my card?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-late-arrival-call-06",
+          "intent": "night_entrance",
+          "sourceText": "夜中はどこから入ればいいですか？",
+          "targetText": "Which entrance should we use at night?",
+          "alternatives": [
+            "How do we get in after midnight? |"
+          ],
+          "audioText": "Which entrance should we use at night?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-late-arrival-call-07",
+          "intent": "front_desk_open",
+          "sourceText": "フロントは24時間開いていますか？",
+          "targetText": "Is the front desk open 24 hours?",
+          "alternatives": [
+            "Will someone be at the desk? |"
+          ],
+          "audioText": "Is the front desk open 24 hours?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-late-arrival-call-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "hotel",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "hotel-late-arrival-call-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "hotel",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "hotel-late-arrival-call-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "hotel",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "hotel-late-arrival-call-phone1",
+          "intent": "phone_open",
+          "sourceText": "もしもし、～の件でお電話しました。",
+          "targetText": "Hi, I'm calling about a reservation.",
+          "alternatives": [
+            "Hello, I'm calling to ask about something."
+          ],
+          "usageNote": "電話は最初に用件を言うと伝わりやすいです。",
+          "audioText": "Hi, I'm calling about a reservation.",
+          "tags": [
+            "hotel",
+            "phone"
+          ]
+        },
+        {
+          "phraseId": "hotel-late-arrival-call-phone2",
+          "intent": "spell_name",
+          "sourceText": "名前のスペルを言います。A-R-I-M-Aです。",
+          "targetText": "Let me spell my name. It's A-R-I-M-A.",
+          "alternatives": [
+            "That's A as in apple, R as in Robert..."
+          ],
+          "usageNote": "電話ではスペルの確認がよく求められます。",
+          "audioText": "Let me spell my name. It's A-R-I-M-A.",
+          "tags": [
+            "hotel",
+            "phone"
+          ]
+        },
+        {
+          "phraseId": "hotel-late-arrival-call-phone3",
+          "intent": "phone_hold",
+          "sourceText": "少々お待ちください。",
+          "targetText": "Just a moment, please.",
+          "alternatives": [
+            "Hold on a second. |"
+          ],
+          "audioText": "Just a moment, please.",
+          "tags": [
+            "hotel",
+            "phone"
+          ]
+        },
+        {
+          "phraseId": "hotel-late-arrival-call-phone4",
+          "intent": "phone_close",
+          "sourceText": "ありがとうございました。失礼します。",
+          "targetText": "Thank you for your help. Goodbye.",
+          "alternatives": [
+            "Thanks so much. Bye. |"
+          ],
+          "audioText": "Thank you for your help. Goodbye.",
+          "tags": [
+            "hotel",
+            "phone"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "hotel-no-reservation-found",
+      "title": "【ホテル】予約が見つからないと言われる",
+      "category": "travel",
+      "level": "intermediate",
+      "estimatedMinutes": 8,
+      "goal": "予約サイトの確認メールなどを示しながら状況を説明し、予約を見つけてもらうか代替の部屋を確保する。",
+      "aiRole": {
+        "name": "Front desk supervisor",
+        "description": "予約システムで見つからない予約を一緒に探すフロント主任。丁寧だが確認書類を求める。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The learner booked through an online travel site for 3 nights, confirmation number BK-48213.",
+        "The hotel cannot find the name at first. Possible causes: spelling, booked under a companion's name, wrong date, or wrong branch of the hotel chain.",
+        "If the booking really cannot be found, the hotel has a deluxe room available at 210 dollars per night (the booked rate was 165).",
+        "The supervisor will ask for the confirmation email and photo ID.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The name was entered as Arirna (a typing error). Once the learner spells it, it is found.",
+        "Twist 2: The booking is for next month by mistake. The learner must negotiate the same rate for tonight.",
+        "Twist 3: The booking is at the hotel's other branch downtown; the supervisor offers to call a taxi."
+      ],
+      "successConditions": [
+        {
+          "id": "explain_booking",
+          "description": "予約サイト・日程・確認番号を説明する",
+          "required": true
+        },
+        {
+          "id": "show_proof",
+          "description": "確認メールを見せる・名前のスペルを伝える",
+          "required": true
+        },
+        {
+          "id": "resolution",
+          "description": "予約発見か代替案について判断する",
+          "required": true
+        },
+        {
+          "id": "negotiate_rate",
+          "description": "料金や条件を交渉する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "予約が見つかる、または代替の部屋や移動方法が決まったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "hotel-no-reservation-found-01",
+          "intent": "booked_online",
+          "sourceText": "予約サイトで3泊予約しました。",
+          "targetText": "I booked three nights through a booking website.",
+          "alternatives": [
+            "I made the reservation online. |"
+          ],
+          "audioText": "I booked three nights through a booking website.",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-no-reservation-found-02",
+          "intent": "confirmation_number",
+          "sourceText": "確認番号はBK-48213です。",
+          "targetText": "My confirmation number is BK-48213.",
+          "alternatives": [
+            "Here's the confirmation number. |"
+          ],
+          "audioText": "My confirmation number is BK-48213.",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-no-reservation-found-03",
+          "intent": "show_email",
+          "sourceText": "確認メールがあります。見てください。",
+          "targetText": "I have the confirmation email right here.",
+          "alternatives": [
+            "Let me show you the confirmation on my phone. |"
+          ],
+          "audioText": "I have the confirmation email right here.",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-no-reservation-found-04",
+          "intent": "check_spelling",
+          "sourceText": "名前のスペルが違っているかもしれません。",
+          "targetText": "Maybe my name was misspelled.",
+          "alternatives": [
+            "Could you try a different spelling? |"
+          ],
+          "audioText": "Maybe my name was misspelled.",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-no-reservation-found-05",
+          "intent": "under_other_name",
+          "sourceText": "同行者の名前で予約されているかもしれません。",
+          "targetText": "It might be under my friend's name.",
+          "alternatives": [
+            "Could you check under the name Tanaka? |"
+          ],
+          "audioText": "It might be under my friend's name.",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-no-reservation-found-06",
+          "intent": "same_rate",
+          "sourceText": "同じ料金にしていただけませんか？",
+          "targetText": "Could you honor the same rate?",
+          "alternatives": [
+            "Would it be possible to keep the original price?"
+          ],
+          "usageNote": "honor the rate で「その料金を適用する」。",
+          "audioText": "Could you honor the same rate?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-no-reservation-found-07",
+          "intent": "not_my_fault",
+          "sourceText": "予約は確かにしました。",
+          "targetText": "I'm sure I made the booking.",
+          "alternatives": [
+            "I definitely booked this."
+          ],
+          "usageNote": "強く言い過ぎず、事実を落ち着いて伝えます。",
+          "audioText": "I'm sure I made the booking.",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-no-reservation-found-08",
+          "intent": "other_branch",
+          "sourceText": "別の支店ではありませんか？",
+          "targetText": "Could it be at a different branch?",
+          "alternatives": [
+            "Do you have another location in the city? |"
+          ],
+          "audioText": "Could it be at a different branch?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-no-reservation-found-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "hotel",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "hotel-no-reservation-found-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "hotel",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "hotel-no-reservation-found-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "hotel",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "hotel-no-reservation-found-pay1",
+          "intent": "pay_card",
+          "sourceText": "カードで払えますか？",
+          "targetText": "Can I pay by card?",
+          "alternatives": [
+            "Do you take credit cards?",
+            "Is contactless OK?"
+          ],
+          "usageNote": "contactless はタッチ決済のことです。",
+          "audioText": "Can I pay by card?",
+          "tags": [
+            "hotel",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "hotel-no-reservation-found-pay2",
+          "intent": "ask_total",
+          "sourceText": "合計でいくらですか？",
+          "targetText": "How much is it altogether?",
+          "alternatives": [
+            "What's the total?",
+            "What do I owe you? |"
+          ],
+          "audioText": "How much is it altogether?",
+          "tags": [
+            "hotel",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "hotel-no-reservation-found-pay3",
+          "intent": "ask_tax",
+          "sourceText": "税込みですか？",
+          "targetText": "Does that include tax?",
+          "alternatives": [
+            "Is tax included?"
+          ],
+          "usageNote": "アメリカでは表示価格に税が含まれないことが多いです。",
+          "audioText": "Does that include tax?",
+          "tags": [
+            "hotel",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "hotel-no-reservation-found-pay4",
+          "intent": "ask_receipt",
+          "sourceText": "領収書をいただけますか？",
+          "targetText": "Could I get a receipt, please?",
+          "alternatives": [
+            "Can I have a receipt? |"
+          ],
+          "audioText": "Could I get a receipt, please?",
+          "tags": [
+            "hotel",
+            "pay"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "hotel-walk-in",
+      "title": "【ホテル】予約なしで空室を尋ねる（料金・条件の比較）",
+      "category": "travel",
+      "level": "intermediate",
+      "estimatedMinutes": 7,
+      "goal": "今夜の空室と料金を尋ね、部屋タイプ・朝食・キャンセル条件を比較して決める。",
+      "aiRole": {
+        "name": "Night front desk clerk",
+        "description": "予約なしで来た客に空室・料金・条件を説明するフロント係。いくつかの選択肢を示す。",
+        "languageStyle": "neutral",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Tonight there are three options: standard queen 149 dollars, king with balcony 189 dollars, family room 229 dollars. Tax is 14 percent extra.",
+        "Breakfast can be added for 18 dollars per person. Parking is 25 dollars per night.",
+        "Walk-in rates are non-refundable after midnight.",
+        "The learner is traveling with one friend for one night, budget around 170 dollars.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: Only the king with balcony is left, but the clerk can discount it to 169 if the learner skips breakfast.",
+        "Twist 2: The hotel is full; the clerk calls a partner hotel nearby."
+      ],
+      "successConditions": [
+        {
+          "id": "ask_availability",
+          "description": "今夜空室があるか尋ねる",
+          "required": true
+        },
+        {
+          "id": "compare_options",
+          "description": "料金や部屋の違いを質問する",
+          "required": true
+        },
+        {
+          "id": "decide",
+          "description": "部屋を選ぶか断る",
+          "required": true
+        },
+        {
+          "id": "extras",
+          "description": "朝食・駐車場・キャンセル条件のいずれかを確認する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "学習者が部屋を決める、または別ホテルへ向かうことになったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "hotel-walk-in-01",
+          "intent": "any_rooms",
+          "sourceText": "今夜空いている部屋はありますか？",
+          "targetText": "Do you have any rooms available tonight?",
+          "alternatives": [
+            "Do you have a vacancy for tonight?"
+          ],
+          "usageNote": "vacancy は空室。看板の NO VACANCY は満室。",
+          "audioText": "Do you have any rooms available tonight?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-walk-in-02",
+          "intent": "just_one_night",
+          "sourceText": "2人で1泊です。",
+          "targetText": "Just one night for two people.",
+          "alternatives": [
+            "It's for two of us, one night. |"
+          ],
+          "audioText": "Just one night for two people.",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-walk-in-03",
+          "intent": "how_much_night",
+          "sourceText": "1泊いくらですか？",
+          "targetText": "How much is it per night?",
+          "alternatives": [
+            "What's the rate for tonight? |"
+          ],
+          "audioText": "How much is it per night?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-walk-in-04",
+          "intent": "difference",
+          "sourceText": "その2つの部屋は何が違いますか？",
+          "targetText": "What's the difference between those two rooms?",
+          "alternatives": [
+            "How is the king room different? |"
+          ],
+          "audioText": "What's the difference between those two rooms?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-walk-in-05",
+          "intent": "cheaper",
+          "sourceText": "もう少し安い部屋はありますか？",
+          "targetText": "Do you have anything a little cheaper?",
+          "alternatives": [
+            "Is there a less expensive option? |"
+          ],
+          "audioText": "Do you have anything a little cheaper?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-walk-in-06",
+          "intent": "tax_included",
+          "sourceText": "それは税込みですか？",
+          "targetText": "Is that with tax?",
+          "alternatives": [
+            "Does that include tax? |"
+          ],
+          "audioText": "Is that with tax?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-walk-in-07",
+          "intent": "refundable",
+          "sourceText": "キャンセルできますか？",
+          "targetText": "Is it refundable?",
+          "alternatives": [
+            "What's the cancellation policy? |"
+          ],
+          "audioText": "Is it refundable?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-walk-in-08",
+          "intent": "take_it",
+          "sourceText": "ではその部屋にします。",
+          "targetText": "OK, we'll take it.",
+          "alternatives": [
+            "That sounds good. We'll take that room. |"
+          ],
+          "audioText": "OK, we'll take it.",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-walk-in-09",
+          "intent": "look_first",
+          "sourceText": "部屋を見せていただけますか？",
+          "targetText": "Could I see the room first?",
+          "alternatives": [
+            "Would it be possible to take a look at the room? |"
+          ],
+          "audioText": "Could I see the room first?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-walk-in-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "hotel",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "hotel-walk-in-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "hotel",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "hotel-walk-in-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "hotel",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "hotel-walk-in-pay1",
+          "intent": "pay_card",
+          "sourceText": "カードで払えますか？",
+          "targetText": "Can I pay by card?",
+          "alternatives": [
+            "Do you take credit cards?",
+            "Is contactless OK?"
+          ],
+          "usageNote": "contactless はタッチ決済のことです。",
+          "audioText": "Can I pay by card?",
+          "tags": [
+            "hotel",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "hotel-walk-in-pay2",
+          "intent": "ask_total",
+          "sourceText": "合計でいくらですか？",
+          "targetText": "How much is it altogether?",
+          "alternatives": [
+            "What's the total?",
+            "What do I owe you? |"
+          ],
+          "audioText": "How much is it altogether?",
+          "tags": [
+            "hotel",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "hotel-walk-in-pay3",
+          "intent": "ask_tax",
+          "sourceText": "税込みですか？",
+          "targetText": "Does that include tax?",
+          "alternatives": [
+            "Is tax included?"
+          ],
+          "usageNote": "アメリカでは表示価格に税が含まれないことが多いです。",
+          "audioText": "Does that include tax?",
+          "tags": [
+            "hotel",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "hotel-walk-in-pay4",
+          "intent": "ask_receipt",
+          "sourceText": "領収書をいただけますか？",
+          "targetText": "Could I get a receipt, please?",
+          "alternatives": [
+            "Can I have a receipt? |"
+          ],
+          "audioText": "Could I get a receipt, please?",
+          "tags": [
+            "hotel",
+            "pay"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "hotel-upgrade-offer",
+      "title": "【ホテル】有料アップグレードを勧められる（断る・交渉する）",
+      "category": "travel",
+      "level": "intermediate",
+      "estimatedMinutes": 6,
+      "goal": "アップグレードの内容と料金を確認し、予算に応じて丁寧に断るか、条件を交渉して受け入れる。",
+      "aiRole": {
+        "name": "Front desk agent",
+        "description": "売上目標のあるフロント係。チェックイン時に有料アップグレードやパッケージを熱心に勧めてくる。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The learner booked a standard room for 3 nights.",
+        "Offer A: ocean-view room for 35 dollars more per night. Offer B: suite with lounge access for 80 dollars more per night (lounge includes breakfast, evening drinks).",
+        "The agent can lower Offer A to 25 dollars per night if pushed politely, or offer it for one night only.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The agent says the standard room is next to the ice machine, nudging the upgrade.",
+        "Twist 2: The agent offers a late check-out at 2 p.m. as a bonus if the learner upgrades."
+      ],
+      "successConditions": [
+        {
+          "id": "understand_offer",
+          "description": "アップグレードの内容を質問して理解する",
+          "required": true
+        },
+        {
+          "id": "ask_price",
+          "description": "総額を確認する",
+          "required": true
+        },
+        {
+          "id": "decision",
+          "description": "受けるか断るかを明確に伝える",
+          "required": true
+        },
+        {
+          "id": "negotiate",
+          "description": "値段や条件の交渉を試みる",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "学習者がアップグレードを受ける、または丁寧に断って手続きが進んだら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "hotel-upgrade-offer-01",
+          "intent": "whats_included",
+          "sourceText": "それには何が含まれていますか？",
+          "targetText": "What does that include?",
+          "alternatives": [
+            "What do I get with the suite? |"
+          ],
+          "audioText": "What does that include?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-upgrade-offer-02",
+          "intent": "total_extra",
+          "sourceText": "3泊で追加はいくらになりますか？",
+          "targetText": "How much extra would that be for three nights?",
+          "alternatives": [
+            "What would the total difference be? |"
+          ],
+          "audioText": "How much extra would that be for three nights?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-upgrade-offer-03",
+          "intent": "decline_politely",
+          "sourceText": "ありがとうございます。でも今の部屋で大丈夫です。",
+          "targetText": "Thanks, but I think we're fine with the room we booked.",
+          "alternatives": [
+            "That's kind of you, but I'll pass this time."
+          ],
+          "usageNote": "I'll pass は気軽な断り方。",
+          "audioText": "Thanks, but I think we're fine with the room we booked.",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-upgrade-offer-04",
+          "intent": "discount_ask",
+          "sourceText": "もう少しお安くなりませんか？",
+          "targetText": "Is there any way you could do a better price?",
+          "alternatives": [
+            "Could you do it for a little less? |"
+          ],
+          "audioText": "Is there any way you could do a better price?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-upgrade-offer-05",
+          "intent": "one_night_only",
+          "sourceText": "1泊だけアップグレードできますか？",
+          "targetText": "Could we upgrade for just one night?",
+          "alternatives": [
+            "What about only the first night? |"
+          ],
+          "audioText": "Could we upgrade for just one night?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-upgrade-offer-06",
+          "intent": "think_about",
+          "sourceText": "少し考えてもいいですか？",
+          "targetText": "Can I think about it for a moment?",
+          "alternatives": [
+            "Let me check with my partner. |"
+          ],
+          "audioText": "Can I think about it for a moment?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-upgrade-offer-07",
+          "intent": "quiet_standard",
+          "sourceText": "製氷機から離れた部屋はありますか？",
+          "targetText": "Do you have a standard room away from the ice machine?",
+          "alternatives": [
+            "Is there a quieter standard room? |"
+          ],
+          "audioText": "Do you have a standard room away from the ice machine?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-upgrade-offer-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "hotel",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "hotel-upgrade-offer-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "hotel",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "hotel-upgrade-offer-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "hotel",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "hotel-upgrade-offer-pay1",
+          "intent": "pay_card",
+          "sourceText": "カードで払えますか？",
+          "targetText": "Can I pay by card?",
+          "alternatives": [
+            "Do you take credit cards?",
+            "Is contactless OK?"
+          ],
+          "usageNote": "contactless はタッチ決済のことです。",
+          "audioText": "Can I pay by card?",
+          "tags": [
+            "hotel",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "hotel-upgrade-offer-pay2",
+          "intent": "ask_total",
+          "sourceText": "合計でいくらですか？",
+          "targetText": "How much is it altogether?",
+          "alternatives": [
+            "What's the total?",
+            "What do I owe you? |"
+          ],
+          "audioText": "How much is it altogether?",
+          "tags": [
+            "hotel",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "hotel-upgrade-offer-pay3",
+          "intent": "ask_tax",
+          "sourceText": "税込みですか？",
+          "targetText": "Does that include tax?",
+          "alternatives": [
+            "Is tax included?"
+          ],
+          "usageNote": "アメリカでは表示価格に税が含まれないことが多いです。",
+          "audioText": "Does that include tax?",
+          "tags": [
+            "hotel",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "hotel-upgrade-offer-pay4",
+          "intent": "ask_receipt",
+          "sourceText": "領収書をいただけますか？",
+          "targetText": "Could I get a receipt, please?",
+          "alternatives": [
+            "Can I have a receipt? |"
+          ],
+          "audioText": "Could I get a receipt, please?",
+          "tags": [
+            "hotel",
+            "pay"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "hotel-room-problem",
+      "title": "【ホテル】部屋の設備トラブルを電話で伝える（エアコン・お湯・テレビ）",
+      "category": "travel",
+      "level": "elementary",
+      "estimatedMinutes": 6,
+      "goal": "部屋番号と問題を具体的に伝え、修理か部屋の移動について合意する。",
+      "aiRole": {
+        "name": "Front desk on the phone",
+        "description": "夜のフロント係。故障を聞き取り、修理担当を送るか部屋の変更を提案する。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The learner is in room 718. Possible problems: air conditioner blowing warm air, no hot water in the shower, TV remote not working, toilet keeps running.",
+        "Maintenance can come in 15 to 30 minutes. A room change to 902 is possible but requires repacking.",
+        "The hotel offers a free drink voucher for the inconvenience if the guest seems upset.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: Maintenance is busy; the wait is about an hour, so the staff recommends a room change.",
+        "Twist 2: After the fix, the learner calls back because a second issue appears (the light in the bathroom flickers)."
+      ],
+      "successConditions": [
+        {
+          "id": "room_number",
+          "description": "部屋番号を伝える",
+          "required": true
+        },
+        {
+          "id": "describe_problem",
+          "description": "問題を具体的に説明する",
+          "required": true
+        },
+        {
+          "id": "agree_solution",
+          "description": "修理か部屋移動かを決める",
+          "required": true
+        },
+        {
+          "id": "timing",
+          "description": "来てもらう時間を確認する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 16,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "修理の手配か部屋移動が決まり、学習者がお礼を言ったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "hotel-room-problem-01",
+          "intent": "room_number",
+          "sourceText": "718号室です。",
+          "targetText": "This is room 718.",
+          "alternatives": [
+            "I'm calling from room 718."
+          ],
+          "usageNote": "部屋番号は seven-one-eight と一桁ずつ言うのが一般的。",
+          "audioText": "This is room 718.",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-room-problem-02",
+          "intent": "ac_broken",
+          "sourceText": "エアコンが温風しか出ません。",
+          "targetText": "The air conditioner is only blowing warm air.",
+          "alternatives": [
+            "The AC doesn't seem to be working."
+          ],
+          "usageNote": "AC は air conditioner の略。",
+          "audioText": "The air conditioner is only blowing warm air.",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-room-problem-03",
+          "intent": "no_hot_water",
+          "sourceText": "シャワーのお湯が出ません。",
+          "targetText": "There's no hot water in the shower.",
+          "alternatives": [
+            "The water won't get hot. |"
+          ],
+          "audioText": "There's no hot water in the shower.",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-room-problem-04",
+          "intent": "remote_broken",
+          "sourceText": "テレビのリモコンが動きません。",
+          "targetText": "The TV remote isn't working.",
+          "alternatives": [
+            "I can't turn on the TV. |"
+          ],
+          "audioText": "The TV remote isn't working.",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-room-problem-05",
+          "intent": "toilet_running",
+          "sourceText": "トイレの水が止まりません。",
+          "targetText": "The toilet keeps running.",
+          "alternatives": [
+            "The toilet won't stop flushing. |"
+          ],
+          "audioText": "The toilet keeps running.",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-room-problem-06",
+          "intent": "send_someone",
+          "sourceText": "誰か見に来ていただけますか？",
+          "targetText": "Could you send someone to take a look?",
+          "alternatives": [
+            "Can someone come and fix it? |"
+          ],
+          "audioText": "Could you send someone to take a look?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-room-problem-07",
+          "intent": "how_long",
+          "sourceText": "どのくらいかかりますか？",
+          "targetText": "How long will it take?",
+          "alternatives": [
+            "When can they come? |"
+          ],
+          "audioText": "How long will it take?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-room-problem-08",
+          "intent": "change_room",
+          "sourceText": "部屋を変えていただくことはできますか？",
+          "targetText": "Would it be possible to change rooms?",
+          "alternatives": [
+            "Could we move to another room? |"
+          ],
+          "audioText": "Would it be possible to change rooms?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-room-problem-09",
+          "intent": "tried_already",
+          "sourceText": "設定は一通り試しました。",
+          "targetText": "I've already tried all the settings.",
+          "alternatives": [
+            "I tried turning it off and on again. |"
+          ],
+          "audioText": "I've already tried all the settings.",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-room-problem-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "hotel",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "hotel-room-problem-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "hotel",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "hotel-room-problem-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "hotel",
+            "repair"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "hotel-noise-complaint",
+      "title": "【ホテル】隣の部屋がうるさいと苦情を伝える",
+      "category": "travel",
+      "level": "intermediate",
+      "estimatedMinutes": 6,
+      "goal": "夜遅くに騒音の状況を落ち着いて説明し、対応を求める。改善しなければ部屋の変更を依頼する。",
+      "aiRole": {
+        "name": "Night duty manager",
+        "description": "深夜の当直マネージャー。苦情を聞き、隣室への注意や部屋の変更を提案する。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "It is 11:45 p.m. The learner is in room 1510. The noise comes from a party in 1512 or from construction-like banging upstairs.",
+        "The manager can call the other room, send security, or move the learner to a quieter room on another floor.",
+        "The hotel has quiet hours from 10 p.m. to 7 a.m.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The manager calls the room, but 20 minutes later it is still noisy, and the learner calls again.",
+        "Twist 2: The only room available is a smaller one; the manager offers a breakfast voucher as compensation."
+      ],
+      "successConditions": [
+        {
+          "id": "explain_noise",
+          "description": "騒音の内容と時間・部屋を伝える",
+          "required": true
+        },
+        {
+          "id": "request_action",
+          "description": "対応してほしいと依頼する",
+          "required": true
+        },
+        {
+          "id": "follow_up",
+          "description": "改善しない場合に再度伝える・交渉する",
+          "required": false
+        },
+        {
+          "id": "resolution",
+          "description": "解決方法に合意する",
+          "required": true
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "隣室への注意・部屋変更・補償のいずれかで合意したら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "hotel-noise-complaint-01",
+          "intent": "very_loud",
+          "sourceText": "隣の部屋がとてもうるさくて眠れません。",
+          "targetText": "The room next door is really loud, and we can't sleep.",
+          "alternatives": [
+            "There's a lot of noise coming from next door. |"
+          ],
+          "audioText": "The room next door is really loud, and we can't sleep.",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-noise-complaint-02",
+          "intent": "since_when",
+          "sourceText": "1時間くらい続いています。",
+          "targetText": "It's been going on for about an hour.",
+          "alternatives": [
+            "It started around eleven. |"
+          ],
+          "audioText": "It's been going on for about an hour.",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-noise-complaint-03",
+          "intent": "please_ask",
+          "sourceText": "静かにするよう言っていただけますか？",
+          "targetText": "Could you ask them to keep it down?",
+          "alternatives": [
+            "Would you mind speaking to them?"
+          ],
+          "usageNote": "keep it down は「静かにする」。",
+          "audioText": "Could you ask them to keep it down?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-noise-complaint-04",
+          "intent": "still_noisy",
+          "sourceText": "まだうるさいです。",
+          "targetText": "It's still really noisy.",
+          "alternatives": [
+            "Nothing has changed, I'm afraid. |"
+          ],
+          "audioText": "It's still really noisy.",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-noise-complaint-05",
+          "intent": "move_us",
+          "sourceText": "静かな部屋に移していただけますか？",
+          "targetText": "Could you move us to a quieter room?",
+          "alternatives": [
+            "Is there another room available? |"
+          ],
+          "audioText": "Could you move us to a quieter room?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-noise-complaint-06",
+          "intent": "early_flight",
+          "sourceText": "明日早い便なんです。",
+          "targetText": "We have an early flight tomorrow.",
+          "alternatives": [
+            "We need to get up at five."
+          ],
+          "usageNote": "理由を添えると依頼が通りやすくなります。",
+          "audioText": "We have an early flight tomorrow.",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-noise-complaint-07",
+          "intent": "appreciate",
+          "sourceText": "すぐ対応していただき感謝します。",
+          "targetText": "Thank you for dealing with it so quickly.",
+          "alternatives": [
+            "I appreciate your help. |"
+          ],
+          "audioText": "Thank you for dealing with it so quickly.",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-noise-complaint-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "hotel",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "hotel-noise-complaint-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "hotel",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "hotel-noise-complaint-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "hotel",
+            "repair"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "hotel-room-service",
+      "title": "【ホテル】ルームサービスを注文する",
+      "category": "travel",
+      "level": "elementary",
+      "estimatedMinutes": 5,
+      "goal": "電話で料理と飲み物を注文し、量や調理の希望、到着時間と料金を確認する。",
+      "aiRole": {
+        "name": "Room service order taker",
+        "description": "ルームサービス係。メニューの説明、焼き加減やアレルギーの確認、到着時間を伝える。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Room service runs 24 hours. Menu: club sandwich 19 dollars, Caesar salad 15, cheeseburger 22, margherita pizza 21, pancakes 16, fresh orange juice 7, local beer 9.",
+        "A delivery charge of 5 dollars and an 18 percent service charge are added. Food arrives in 30 to 40 minutes.",
+        "The burger comes with fries or salad; steak doneness is asked. Gluten-free bread is available.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The kitchen has run out of pizza dough; suggest pasta instead.",
+        "Twist 2: The order taker asks if the learner wants anything else and mentions a dessert special."
+      ],
+      "successConditions": [
+        {
+          "id": "room_number",
+          "description": "部屋番号を伝える",
+          "required": true
+        },
+        {
+          "id": "order_food",
+          "description": "料理を注文する",
+          "required": true
+        },
+        {
+          "id": "order_drink",
+          "description": "飲み物を注文する",
+          "required": true
+        },
+        {
+          "id": "preference",
+          "description": "付け合わせ・焼き加減・アレルギーなどを伝える",
+          "required": false
+        },
+        {
+          "id": "confirm_time",
+          "description": "到着時間か総額を確認する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 16,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "注文内容と到着時間が確認されたら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "hotel-room-service-01",
+          "intent": "order_room_service",
+          "sourceText": "ルームサービスをお願いしたいのですが。",
+          "targetText": "I'd like to order room service, please.",
+          "alternatives": [
+            "Hi, I'd like to place an order. |"
+          ],
+          "audioText": "I'd like to order room service, please.",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-room-service-02",
+          "intent": "order_burger",
+          "sourceText": "チーズバーガーを1つお願いします。",
+          "targetText": "Could I get a cheeseburger, please?",
+          "alternatives": [
+            "I'll have the cheeseburger. |"
+          ],
+          "audioText": "Could I get a cheeseburger, please?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-room-service-03",
+          "intent": "fries_or_salad",
+          "sourceText": "ポテトでお願いします。",
+          "targetText": "With fries, please.",
+          "alternatives": [
+            "I'll have it with a salad instead. |"
+          ],
+          "audioText": "With fries, please.",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-room-service-04",
+          "intent": "medium",
+          "sourceText": "ミディアムでお願いします。",
+          "targetText": "Medium, please.",
+          "alternatives": [
+            "Medium-well, please."
+          ],
+          "usageNote": "焼き加減は rare / medium-rare / medium / medium-well / well-done。",
+          "audioText": "Medium, please.",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-room-service-05",
+          "intent": "allergy",
+          "sourceText": "ナッツアレルギーがあります。",
+          "targetText": "I'm allergic to nuts.",
+          "alternatives": [
+            "I have a nut allergy. |"
+          ],
+          "audioText": "I'm allergic to nuts.",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-room-service-06",
+          "intent": "two_juices",
+          "sourceText": "オレンジジュースを2つお願いします。",
+          "targetText": "And two orange juices, please.",
+          "alternatives": [
+            "Two fresh orange juices too. |"
+          ],
+          "audioText": "And two orange juices, please.",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-room-service-07",
+          "intent": "how_long_food",
+          "sourceText": "どのくらいで届きますか？",
+          "targetText": "How long will it take?",
+          "alternatives": [
+            "When will it arrive? |"
+          ],
+          "audioText": "How long will it take?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-room-service-08",
+          "intent": "charge_room",
+          "sourceText": "部屋につけてください。",
+          "targetText": "Please charge it to my room.",
+          "alternatives": [
+            "Can you put it on my room bill?"
+          ],
+          "usageNote": "charge to my room で部屋付け。",
+          "audioText": "Please charge it to my room.",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-room-service-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "hotel",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "hotel-room-service-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "hotel",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "hotel-room-service-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "hotel",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "hotel-room-service-pay1",
+          "intent": "pay_card",
+          "sourceText": "カードで払えますか？",
+          "targetText": "Can I pay by card?",
+          "alternatives": [
+            "Do you take credit cards?",
+            "Is contactless OK?"
+          ],
+          "usageNote": "contactless はタッチ決済のことです。",
+          "audioText": "Can I pay by card?",
+          "tags": [
+            "hotel",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "hotel-room-service-pay2",
+          "intent": "ask_total",
+          "sourceText": "合計でいくらですか？",
+          "targetText": "How much is it altogether?",
+          "alternatives": [
+            "What's the total?",
+            "What do I owe you? |"
+          ],
+          "audioText": "How much is it altogether?",
+          "tags": [
+            "hotel",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "hotel-room-service-pay3",
+          "intent": "ask_tax",
+          "sourceText": "税込みですか？",
+          "targetText": "Does that include tax?",
+          "alternatives": [
+            "Is tax included?"
+          ],
+          "usageNote": "アメリカでは表示価格に税が含まれないことが多いです。",
+          "audioText": "Does that include tax?",
+          "tags": [
+            "hotel",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "hotel-room-service-pay4",
+          "intent": "ask_receipt",
+          "sourceText": "領収書をいただけますか？",
+          "targetText": "Could I get a receipt, please?",
+          "alternatives": [
+            "Can I have a receipt? |"
+          ],
+          "audioText": "Could I get a receipt, please?",
+          "tags": [
+            "hotel",
+            "pay"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "hotel-housekeeping",
+      "title": "【ホテル】ハウスキーピングにタオルや清掃を頼む",
+      "category": "travel",
+      "level": "beginner",
+      "estimatedMinutes": 5,
+      "goal": "タオルやアメニティの追加、清掃の時間変更や不要の連絡を伝える。",
+      "aiRole": {
+        "name": "Housekeeping staff",
+        "description": "清掃係。廊下で声をかけられたり電話を受けたりして、清掃時間やアメニティの補充に対応する。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Housekeeping cleans rooms between 9 a.m. and 3 p.m. Guests can hang the Do Not Disturb sign or the Make Up Room sign.",
+        "Extra towels, pillows, blankets, toothbrushes and slippers are free. A baby crib and an iron are available on request.",
+        "To save water, towels are changed only if left on the floor (eco program).",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The learner wants no cleaning today but needs fresh towels.",
+        "Twist 2: The staff says the iron is already in use by another guest; it can be delivered in an hour."
+      ],
+      "successConditions": [
+        {
+          "id": "request_item",
+          "description": "追加のタオルなどを頼む",
+          "required": true
+        },
+        {
+          "id": "cleaning_time",
+          "description": "清掃の時間や不要を伝える",
+          "required": true
+        },
+        {
+          "id": "quantity",
+          "description": "数量や必要な時間を伝える",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 12,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "頼んだものと清掃の予定が確認されたら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "hotel-housekeeping-01",
+          "intent": "extra_towels",
+          "sourceText": "タオルを2枚追加でいただけますか？",
+          "targetText": "Could we have two extra towels, please?",
+          "alternatives": [
+            "Can I get some more towels? |"
+          ],
+          "audioText": "Could we have two extra towels, please?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-housekeeping-02",
+          "intent": "extra_pillow",
+          "sourceText": "枕をもう1つお願いします。",
+          "targetText": "Could I get an extra pillow?",
+          "alternatives": [
+            "Do you have a firmer pillow? |"
+          ],
+          "audioText": "Could I get an extra pillow?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-housekeeping-03",
+          "intent": "no_cleaning",
+          "sourceText": "今日は掃除は不要です。",
+          "targetText": "We don't need our room cleaned today.",
+          "alternatives": [
+            "You can skip our room today. |"
+          ],
+          "audioText": "We don't need our room cleaned today.",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-housekeeping-04",
+          "intent": "clean_later",
+          "sourceText": "2時以降に掃除してもらえますか？",
+          "targetText": "Could you clean the room after two?",
+          "alternatives": [
+            "Could you come back later? |"
+          ],
+          "audioText": "Could you clean the room after two?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-housekeeping-05",
+          "intent": "toothbrush",
+          "sourceText": "歯ブラシをもらえますか？",
+          "targetText": "Could I have a toothbrush?",
+          "alternatives": [
+            "Do you have toothpaste as well? |"
+          ],
+          "audioText": "Could I have a toothbrush?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-housekeeping-06",
+          "intent": "borrow_iron",
+          "sourceText": "アイロンを借りられますか？",
+          "targetText": "Can I borrow an iron?",
+          "alternatives": [
+            "Do you have an iron and ironing board? |"
+          ],
+          "audioText": "Can I borrow an iron?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-housekeeping-07",
+          "intent": "thanks_bring",
+          "sourceText": "部屋まで持ってきてもらえますか？",
+          "targetText": "Could you bring it to the room?",
+          "alternatives": [
+            "Could someone drop it off? |"
+          ],
+          "audioText": "Could you bring it to the room?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-housekeeping-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "hotel",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "hotel-housekeeping-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "hotel",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "hotel-housekeeping-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "hotel",
+            "repair"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "hotel-wakeup-call",
+      "title": "【ホテル】モーニングコールとタクシーを頼む",
+      "category": "travel",
+      "level": "beginner",
+      "estimatedMinutes": 4,
+      "goal": "翌朝のモーニングコールとタクシーを依頼し、時間を正確に確認する。",
+      "aiRole": {
+        "name": "Front desk operator",
+        "description": "夜のフロント。モーニングコールの時間、朝のタクシー手配、朝食の持ち帰りボックスの案内をする。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The learner has a 7:50 a.m. flight and wants a wake-up call at 4:30 and a taxi at 5:15.",
+        "Taxi to the airport takes about 35 minutes and costs around 45 dollars. An early breakfast box can be prepared for free.",
+        "Wake-up calls are automated; a second call can be set 10 minutes later.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The operator mishears 4:30 as 4:13; the learner must correct it.",
+        "Twist 2: The operator suggests the airport shuttle at 5:00 for 15 dollars instead of a taxi."
+      ],
+      "successConditions": [
+        {
+          "id": "wakeup_time",
+          "description": "モーニングコールの時間を伝える",
+          "required": true
+        },
+        {
+          "id": "taxi",
+          "description": "タクシーの時間を依頼する",
+          "required": true
+        },
+        {
+          "id": "confirm",
+          "description": "時間の聞き間違いがないか確認する",
+          "required": true
+        },
+        {
+          "id": "breakfast_box",
+          "description": "朝食ボックスなどの提案に答える",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 12,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "モーニングコールと送迎の時間が正しく確認されたら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "hotel-wakeup-call-01",
+          "intent": "wakeup_call",
+          "sourceText": "明朝4時半にモーニングコールをお願いします。",
+          "targetText": "Could I get a wake-up call at four thirty tomorrow morning?",
+          "alternatives": [
+            "I'd like a wake-up call at 4:30, please."
+          ],
+          "usageNote": "「モーニングコール」は和製英語。英語では wake-up call。",
+          "audioText": "Could I get a wake-up call at four thirty tomorrow morning?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-wakeup-call-02",
+          "intent": "taxi_book",
+          "sourceText": "5時15分にタクシーを予約していただけますか？",
+          "targetText": "Could you book a taxi for five fifteen?",
+          "alternatives": [
+            "Can you arrange a taxi to the airport at 5:15? |"
+          ],
+          "audioText": "Could you book a taxi for five fifteen?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-wakeup-call-03",
+          "intent": "correct_time",
+          "sourceText": "いいえ、4時13分ではなく4時30分です。",
+          "targetText": "No, not four thirteen, four thirty. Three-zero.",
+          "alternatives": [
+            "Sorry, I meant four-thirty."
+          ],
+          "usageNote": "thirty と thirteen の聞き間違いは定番です。",
+          "audioText": "No, not four thirteen, four thirty. Three-zero.",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-wakeup-call-04",
+          "intent": "second_call",
+          "sourceText": "10分後にもう一度お願いします。",
+          "targetText": "Could you call again ten minutes later?",
+          "alternatives": [
+            "Can I have a second call just in case? |"
+          ],
+          "audioText": "Could you call again ten minutes later?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-wakeup-call-05",
+          "intent": "breakfast_box",
+          "sourceText": "朝食を持ち帰り用に用意してもらえますか？",
+          "targetText": "Could you prepare a breakfast box for us?",
+          "alternatives": [
+            "Is a takeaway breakfast possible? |"
+          ],
+          "audioText": "Could you prepare a breakfast box for us?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-wakeup-call-06",
+          "intent": "airport_time",
+          "sourceText": "空港までどのくらいかかりますか？",
+          "targetText": "How long does it take to get to the airport?",
+          "alternatives": [
+            "How early should we leave? |"
+          ],
+          "audioText": "How long does it take to get to the airport?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-wakeup-call-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "hotel",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "hotel-wakeup-call-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "hotel",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "hotel-wakeup-call-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "hotel",
+            "repair"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "hotel-concierge-restaurant",
+      "title": "【ホテル】コンシェルジュにレストランを相談して予約してもらう",
+      "category": "travel",
+      "level": "intermediate",
+      "estimatedMinutes": 7,
+      "goal": "予算・料理の好み・人数・時間を伝えておすすめを聞き、予約を依頼する。",
+      "aiRole": {
+        "name": "Hotel concierge",
+        "description": "地元に詳しいコンシェルジュ。予算・好み・雰囲気を聞いて店を提案し、予約を代行する。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Recommendations: Marisco (seafood, 60-80 dollars per person, 10 min walk, ocean view), Nonna Lucia (Italian, family style, 35-45 dollars), Seoul Garden (Korean BBQ, lively), Green Leaf (vegetarian bistro).",
+        "Dress code: Marisco is smart casual (no shorts). Tonight Marisco only has a table at 6 p.m. or 9:15 p.m.",
+        "The concierge can book, print directions, and call a taxi. Tipping the concierge is optional.",
+        "The learner is with a partner, celebrating a birthday, and one person does not eat raw fish.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The preferred restaurant is fully booked; the concierge suggests a waiting list or another place.",
+        "Twist 2: The concierge asks if the restaurant should prepare a birthday dessert with a message."
+      ],
+      "successConditions": [
+        {
+          "id": "preferences",
+          "description": "料理の好み・予算・人数を伝える",
+          "required": true
+        },
+        {
+          "id": "ask_details",
+          "description": "場所・雰囲気・服装などを質問する",
+          "required": true
+        },
+        {
+          "id": "book",
+          "description": "店と時間を決めて予約を依頼する",
+          "required": true
+        },
+        {
+          "id": "special_request",
+          "description": "誕生日などの特別な希望を伝える",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "予約が確定し、場所や行き方を確認したら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "hotel-concierge-restaurant-01",
+          "intent": "recommend_place",
+          "sourceText": "この近くでおすすめのレストランはありますか？",
+          "targetText": "Could you recommend a good restaurant around here?",
+          "alternatives": [
+            "Where would you suggest for dinner tonight? |"
+          ],
+          "audioText": "Could you recommend a good restaurant around here?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-concierge-restaurant-02",
+          "intent": "local_food",
+          "sourceText": "地元の料理が食べたいです。",
+          "targetText": "We'd like to try some local food.",
+          "alternatives": [
+            "Somewhere with local specialties would be great. |"
+          ],
+          "audioText": "We'd like to try some local food.",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-concierge-restaurant-03",
+          "intent": "budget",
+          "sourceText": "予算は1人50ドルくらいです。",
+          "targetText": "Our budget is about fifty dollars per person.",
+          "alternatives": [
+            "Something mid-range, please. |"
+          ],
+          "audioText": "Our budget is about fifty dollars per person.",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-concierge-restaurant-04",
+          "intent": "no_raw_fish",
+          "sourceText": "1人は生魚が食べられません。",
+          "targetText": "One of us doesn't eat raw fish.",
+          "alternatives": [
+            "My partner can't have raw seafood. |"
+          ],
+          "audioText": "One of us doesn't eat raw fish.",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-concierge-restaurant-05",
+          "intent": "dress_code",
+          "sourceText": "ドレスコードはありますか？",
+          "targetText": "Is there a dress code?",
+          "alternatives": [
+            "Can I go in jeans? |"
+          ],
+          "audioText": "Is there a dress code?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-concierge-restaurant-06",
+          "intent": "book_for_us",
+          "sourceText": "7時に2名で予約していただけますか？",
+          "targetText": "Could you book a table for two at seven?",
+          "alternatives": [
+            "Would you make a reservation for us? |"
+          ],
+          "audioText": "Could you book a table for two at seven?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-concierge-restaurant-07",
+          "intent": "birthday",
+          "sourceText": "妻の誕生日なんです。",
+          "targetText": "It's my wife's birthday.",
+          "alternatives": [
+            "We're celebrating a birthday. |"
+          ],
+          "audioText": "It's my wife's birthday.",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-concierge-restaurant-08",
+          "intent": "dessert_message",
+          "sourceText": "デザートにメッセージを入れてもらえますか？",
+          "targetText": "Could they write a message on the dessert?",
+          "alternatives": [
+            "Is it possible to arrange a birthday dessert? |"
+          ],
+          "audioText": "Could they write a message on the dessert?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-concierge-restaurant-09",
+          "intent": "how_far",
+          "sourceText": "ここから遠いですか？",
+          "targetText": "Is it far from here?",
+          "alternatives": [
+            "Can we walk there? |"
+          ],
+          "audioText": "Is it far from here?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-concierge-restaurant-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "hotel",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "hotel-concierge-restaurant-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "hotel",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "hotel-concierge-restaurant-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "hotel",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "hotel-concierge-restaurant-direction1",
+          "intent": "ask_where",
+          "sourceText": "～はどこですか？",
+          "targetText": "Excuse me, where is the nearest station?",
+          "alternatives": [
+            "Could you tell me how to get to the station? |"
+          ],
+          "audioText": "Excuse me, where is the nearest station?",
+          "tags": [
+            "hotel",
+            "direction"
+          ]
+        },
+        {
+          "phraseId": "hotel-concierge-restaurant-direction2",
+          "intent": "ask_time",
+          "sourceText": "歩いてどのくらいかかりますか？",
+          "targetText": "How long does it take on foot?",
+          "alternatives": [
+            "Is it within walking distance? |"
+          ],
+          "audioText": "How long does it take on foot?",
+          "tags": [
+            "hotel",
+            "direction"
+          ]
+        },
+        {
+          "phraseId": "hotel-concierge-restaurant-direction3",
+          "intent": "ask_map",
+          "sourceText": "地図で示していただけますか？",
+          "targetText": "Could you show me on the map?",
+          "alternatives": [
+            "Can you point it out on my phone? |"
+          ],
+          "audioText": "Could you show me on the map?",
+          "tags": [
+            "hotel",
+            "direction"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "hotel-concierge-tour",
+      "title": "【ホテル】コンシェルジュに日帰りツアーを手配してもらう",
+      "category": "travel",
+      "level": "intermediate",
+      "estimatedMinutes": 7,
+      "goal": "翌日の日帰りツアーを比較して選び、集合時間・料金・持ち物を確認して申し込む。",
+      "aiRole": {
+        "name": "Hotel concierge",
+        "description": "ツアー手配に詳しいコンシェルジュ。日程・料金・集合場所・キャンセル規定を説明する。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Tours tomorrow: Coastal Wine Tour (8:30-17:00, 129 dollars, lunch included), Whale Watching (9:00-12:30, 89 dollars, may be canceled in high wind), City Highlights Bus (10:00-15:00, 59 dollars).",
+        "Pickup is at the hotel lobby 15 minutes before departure. Children under 12 get 30 percent off.",
+        "Free cancellation until 6 p.m. today. Bring a jacket and sunscreen for whale watching.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: Whale watching is sold out tomorrow but available the day after.",
+        "Twist 2: The wine tour requires guests to be 21 or over and to show ID."
+      ],
+      "successConditions": [
+        {
+          "id": "compare_tours",
+          "description": "ツアーの内容や時間を比較する質問をする",
+          "required": true
+        },
+        {
+          "id": "choose_tour",
+          "description": "ツアーと人数を決める",
+          "required": true
+        },
+        {
+          "id": "logistics",
+          "description": "集合時間・場所を確認する",
+          "required": true
+        },
+        {
+          "id": "policy",
+          "description": "キャンセル規定や持ち物を確認する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "ツアーの申し込みと集合情報の確認が済んだら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "hotel-concierge-tour-01",
+          "intent": "day_tours",
+          "sourceText": "明日の日帰りツアーにはどんなものがありますか？",
+          "targetText": "What kind of day tours are available tomorrow?",
+          "alternatives": [
+            "Are there any tours you'd recommend for tomorrow? |"
+          ],
+          "audioText": "What kind of day tours are available tomorrow?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-concierge-tour-02",
+          "intent": "whats_better",
+          "sourceText": "初めての人にはどちらがおすすめですか？",
+          "targetText": "Which one would you recommend for first-timers?",
+          "alternatives": [
+            "Which is more popular? |"
+          ],
+          "audioText": "Which one would you recommend for first-timers?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-concierge-tour-03",
+          "intent": "lunch_included",
+          "sourceText": "昼食は含まれていますか？",
+          "targetText": "Is lunch included?",
+          "alternatives": [
+            "Do we need to bring lunch? |"
+          ],
+          "audioText": "Is lunch included?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-concierge-tour-04",
+          "intent": "pickup",
+          "sourceText": "ホテルまで迎えに来てもらえますか？",
+          "targetText": "Is hotel pickup included?",
+          "alternatives": [
+            "Where do we meet? |"
+          ],
+          "audioText": "Is hotel pickup included?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-concierge-tour-05",
+          "intent": "what_to_bring",
+          "sourceText": "何を持っていけばいいですか？",
+          "targetText": "What should we bring?",
+          "alternatives": [
+            "Do we need anything special? |"
+          ],
+          "audioText": "What should we bring?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-concierge-tour-06",
+          "intent": "cancel_weather",
+          "sourceText": "天候で中止になったらどうなりますか？",
+          "targetText": "What happens if it's canceled because of the weather?",
+          "alternatives": [
+            "Do we get a refund if it's canceled? |"
+          ],
+          "audioText": "What happens if it's canceled because of the weather?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-concierge-tour-07",
+          "intent": "sign_up",
+          "sourceText": "2人分申し込みます。",
+          "targetText": "We'll sign up for two, please.",
+          "alternatives": [
+            "Please book two spots for us. |"
+          ],
+          "audioText": "We'll sign up for two, please.",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-concierge-tour-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "hotel",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "hotel-concierge-tour-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "hotel",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "hotel-concierge-tour-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "hotel",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "hotel-concierge-tour-pay1",
+          "intent": "pay_card",
+          "sourceText": "カードで払えますか？",
+          "targetText": "Can I pay by card?",
+          "alternatives": [
+            "Do you take credit cards?",
+            "Is contactless OK?"
+          ],
+          "usageNote": "contactless はタッチ決済のことです。",
+          "audioText": "Can I pay by card?",
+          "tags": [
+            "hotel",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "hotel-concierge-tour-pay2",
+          "intent": "ask_total",
+          "sourceText": "合計でいくらですか？",
+          "targetText": "How much is it altogether?",
+          "alternatives": [
+            "What's the total?",
+            "What do I owe you? |"
+          ],
+          "audioText": "How much is it altogether?",
+          "tags": [
+            "hotel",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "hotel-concierge-tour-pay3",
+          "intent": "ask_tax",
+          "sourceText": "税込みですか？",
+          "targetText": "Does that include tax?",
+          "alternatives": [
+            "Is tax included?"
+          ],
+          "usageNote": "アメリカでは表示価格に税が含まれないことが多いです。",
+          "audioText": "Does that include tax?",
+          "tags": [
+            "hotel",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "hotel-concierge-tour-pay4",
+          "intent": "ask_receipt",
+          "sourceText": "領収書をいただけますか？",
+          "targetText": "Could I get a receipt, please?",
+          "alternatives": [
+            "Can I have a receipt? |"
+          ],
+          "audioText": "Could I get a receipt, please?",
+          "tags": [
+            "hotel",
+            "pay"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "hotel-luggage-storage",
+      "title": "【ホテル】チェックアウト後に荷物を預ける・受け取る",
+      "category": "travel",
+      "level": "beginner",
+      "estimatedMinutes": 4,
+      "goal": "チェックアウト後に荷物を預け、受け取り時間と方法を確認する。後で札を見せて受け取る。",
+      "aiRole": {
+        "name": "Bell desk staff",
+        "description": "ベルデスク係。荷物の預かり札、受け取り時間、壊れ物の確認をする。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Luggage storage is free for guests on the day of check-out. The bell desk is open 6 a.m. to 11 p.m.",
+        "The guest receives a claim tag with a number (e.g. 47). Valuables and laptops should not be left.",
+        "Bags can also be sent to the airport by courier for 20 dollars per bag.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The learner lost the claim tag when coming back; ID and description of the bags are needed.",
+        "Twist 2: The bell desk will be closed when the learner returns at midnight; the night manager can help instead."
+      ],
+      "successConditions": [
+        {
+          "id": "store_bags",
+          "description": "荷物を預けたいと伝える",
+          "required": true
+        },
+        {
+          "id": "pickup_time",
+          "description": "受け取りの時間を伝える",
+          "required": true
+        },
+        {
+          "id": "valuables",
+          "description": "壊れ物・貴重品について答える",
+          "required": false
+        },
+        {
+          "id": "claim",
+          "description": "札を見せて（または失くした場合説明して）受け取る",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 12,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "預け入れと受け取りの方法が確認されたら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "hotel-luggage-storage-01",
+          "intent": "store_luggage",
+          "sourceText": "チェックアウト後、荷物を預かってもらえますか？",
+          "targetText": "Could you keep my luggage after I check out?",
+          "alternatives": [
+            "Can I leave my bags here until this evening? |"
+          ],
+          "audioText": "Could you keep my luggage after I check out?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-luggage-storage-02",
+          "intent": "number_of_bags",
+          "sourceText": "スーツケース2つと小さいバッグ1つです。",
+          "targetText": "Two suitcases and one small bag.",
+          "alternatives": [
+            "Just these three bags. |"
+          ],
+          "audioText": "Two suitcases and one small bag.",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-luggage-storage-03",
+          "intent": "pick_up_time",
+          "sourceText": "6時ごろ取りに来ます。",
+          "targetText": "I'll pick them up around six.",
+          "alternatives": [
+            "I'll be back at about six. |"
+          ],
+          "audioText": "I'll pick them up around six.",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-luggage-storage-04",
+          "intent": "fragile",
+          "sourceText": "壊れ物が入っています。",
+          "targetText": "There's something fragile inside.",
+          "alternatives": [
+            "Please be careful with this one. |"
+          ],
+          "audioText": "There's something fragile inside.",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-luggage-storage-05",
+          "intent": "claim_tag",
+          "sourceText": "札はこちらです。",
+          "targetText": "Here's my claim tag.",
+          "alternatives": [
+            "Here's the ticket. |"
+          ],
+          "audioText": "Here's my claim tag.",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-luggage-storage-06",
+          "intent": "lost_tag",
+          "sourceText": "札を失くしてしまいました。",
+          "targetText": "I'm afraid I lost the tag.",
+          "alternatives": [
+            "I can't find my ticket. |"
+          ],
+          "audioText": "I'm afraid I lost the tag.",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-luggage-storage-07",
+          "intent": "describe_bag",
+          "sourceText": "青いスーツケースで、黄色いタグが付いています。",
+          "targetText": "It's a blue suitcase with a yellow name tag.",
+          "alternatives": [
+            "It's the black one with wheels. |"
+          ],
+          "audioText": "It's a blue suitcase with a yellow name tag.",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-luggage-storage-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "hotel",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "hotel-luggage-storage-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "hotel",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "hotel-luggage-storage-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "hotel",
+            "repair"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "hotel-laundry",
+      "title": "【ホテル】ランドリーサービスを頼む（料金・仕上がり時間）",
+      "category": "travel",
+      "level": "elementary",
+      "estimatedMinutes": 5,
+      "goal": "洗濯物を出し、料金と仕上がり時間を確認する。急ぎの場合は特急を依頼する。",
+      "aiRole": {
+        "name": "Guest services",
+        "description": "ゲストサービス係。ランドリーの料金、仕上がり時間、急ぎの追加料金を説明する。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Regular laundry: put items in the bag with the form by 9 a.m., returned by 6 p.m. same day. Shirt 6 dollars, pants 8, dress 12.",
+        "Express service (4 hours) costs 50 percent extra. Dry cleaning is also available.",
+        "A self-service coin laundry is on the 4th floor: 3 dollars per wash, 2 per dry.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: It is already 11 a.m.; regular service will be returned tomorrow.",
+        "Twist 2: A delicate silk blouse requires dry cleaning only."
+      ],
+      "successConditions": [
+        {
+          "id": "request_laundry",
+          "description": "ランドリーを頼む",
+          "required": true
+        },
+        {
+          "id": "ask_time",
+          "description": "仕上がり時間を確認する",
+          "required": true
+        },
+        {
+          "id": "price_or_express",
+          "description": "料金や特急の有無を確認する",
+          "required": false
+        },
+        {
+          "id": "alternative",
+          "description": "セルフランドリーなどの代替案に答える",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 16,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "出し方・料金・仕上がり時間が確認されたら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "hotel-laundry-01",
+          "intent": "laundry_service",
+          "sourceText": "ランドリーサービスはありますか？",
+          "targetText": "Do you have a laundry service?",
+          "alternatives": [
+            "Can I get some clothes washed? |"
+          ],
+          "audioText": "Do you have a laundry service?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-laundry-02",
+          "intent": "ready_by",
+          "sourceText": "何時に仕上がりますか？",
+          "targetText": "When will it be ready?",
+          "alternatives": [
+            "Could I have it back by tonight? |"
+          ],
+          "audioText": "When will it be ready?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-laundry-03",
+          "intent": "express",
+          "sourceText": "急ぎでお願いできますか？",
+          "targetText": "Do you have an express service?",
+          "alternatives": [
+            "I need it back by this afternoon. |"
+          ],
+          "audioText": "Do you have an express service?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-laundry-04",
+          "intent": "dry_clean",
+          "sourceText": "これはドライクリーニングでお願いします。",
+          "targetText": "This one needs to be dry-cleaned.",
+          "alternatives": [
+            "Please dry-clean this blouse. |"
+          ],
+          "audioText": "This one needs to be dry-cleaned.",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-laundry-05",
+          "intent": "coin_laundry",
+          "sourceText": "コインランドリーはありますか？",
+          "targetText": "Is there a coin laundry in the hotel?",
+          "alternatives": [
+            "Where's the guest laundry room? |"
+          ],
+          "audioText": "Is there a coin laundry in the hotel?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-laundry-06",
+          "intent": "detergent",
+          "sourceText": "洗剤はどこで買えますか？",
+          "targetText": "Where can I get detergent?",
+          "alternatives": [
+            "Is detergent provided? |"
+          ],
+          "audioText": "Where can I get detergent?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-laundry-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "hotel",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "hotel-laundry-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "hotel",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "hotel-laundry-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "hotel",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "hotel-laundry-pay1",
+          "intent": "pay_card",
+          "sourceText": "カードで払えますか？",
+          "targetText": "Can I pay by card?",
+          "alternatives": [
+            "Do you take credit cards?",
+            "Is contactless OK?"
+          ],
+          "usageNote": "contactless はタッチ決済のことです。",
+          "audioText": "Can I pay by card?",
+          "tags": [
+            "hotel",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "hotel-laundry-pay2",
+          "intent": "ask_total",
+          "sourceText": "合計でいくらですか？",
+          "targetText": "How much is it altogether?",
+          "alternatives": [
+            "What's the total?",
+            "What do I owe you? |"
+          ],
+          "audioText": "How much is it altogether?",
+          "tags": [
+            "hotel",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "hotel-laundry-pay3",
+          "intent": "ask_tax",
+          "sourceText": "税込みですか？",
+          "targetText": "Does that include tax?",
+          "alternatives": [
+            "Is tax included?"
+          ],
+          "usageNote": "アメリカでは表示価格に税が含まれないことが多いです。",
+          "audioText": "Does that include tax?",
+          "tags": [
+            "hotel",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "hotel-laundry-pay4",
+          "intent": "ask_receipt",
+          "sourceText": "領収書をいただけますか？",
+          "targetText": "Could I get a receipt, please?",
+          "alternatives": [
+            "Can I have a receipt? |"
+          ],
+          "audioText": "Could I get a receipt, please?",
+          "tags": [
+            "hotel",
+            "pay"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "hotel-spa-booking",
+      "title": "【ホテル】スパ・マッサージを予約する",
+      "category": "travel",
+      "level": "intermediate",
+      "estimatedMinutes": 6,
+      "goal": "スパのメニューを聞いて選び、日時・人数を予約し、体の状態や希望を伝える。",
+      "aiRole": {
+        "name": "Spa receptionist",
+        "description": "ホテルスパの受付。メニュー、所要時間、施術の強さ、健康状態の確認、キャンセル規定を説明する。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Menu: Swedish massage 60 min 110 dollars, deep tissue 60 min 125, aromatherapy 90 min 165, couples massage 60 min 230 for two, facial 50 min 95. Guests get 10 percent off.",
+        "Please arrive 15 minutes early. Cancellation less than 4 hours before is charged 50 percent.",
+        "The therapist will ask about pressure (light, medium, firm), injuries, pregnancy and allergies to oils.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The requested time is full; only 11:30 a.m. or 7 p.m. are available.",
+        "Twist 2: The receptionist offers an upgrade to 90 minutes for 30 dollars more."
+      ],
+      "successConditions": [
+        {
+          "id": "choose_menu",
+          "description": "メニューを選ぶ",
+          "required": true
+        },
+        {
+          "id": "date_time",
+          "description": "日時と人数を予約する",
+          "required": true
+        },
+        {
+          "id": "health_info",
+          "description": "体の状態や希望（強さ・けが等）を伝える",
+          "required": true
+        },
+        {
+          "id": "policy",
+          "description": "到着時間やキャンセル規定を確認する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "予約内容と当日の注意事項を確認したら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "hotel-spa-booking-01",
+          "intent": "book_massage",
+          "sourceText": "マッサージの予約をしたいのですが。",
+          "targetText": "I'd like to book a massage.",
+          "alternatives": [
+            "Could I make an appointment for a massage? |"
+          ],
+          "audioText": "I'd like to book a massage.",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-spa-booking-02",
+          "intent": "recommend_treatment",
+          "sourceText": "肩こりにはどれがいいですか？",
+          "targetText": "Which treatment is good for stiff shoulders?",
+          "alternatives": [
+            "What would you recommend for back pain?"
+          ],
+          "usageNote": "肩こりは stiff shoulders。",
+          "audioText": "Which treatment is good for stiff shoulders?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-spa-booking-03",
+          "intent": "couple",
+          "sourceText": "2人一緒に受けられますか？",
+          "targetText": "Can we have a couples massage?",
+          "alternatives": [
+            "Can two of us go together? |"
+          ],
+          "audioText": "Can we have a couples massage?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-spa-booking-04",
+          "intent": "tomorrow_afternoon",
+          "sourceText": "明日の午後は空いていますか？",
+          "targetText": "Do you have anything tomorrow afternoon?",
+          "alternatives": [
+            "Is there an opening tomorrow?"
+          ],
+          "usageNote": "opening は予約の空き枠。",
+          "audioText": "Do you have anything tomorrow afternoon?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-spa-booking-05",
+          "intent": "pressure_medium",
+          "sourceText": "強さは普通でお願いします。",
+          "targetText": "Medium pressure, please.",
+          "alternatives": [
+            "Not too strong, please. |"
+          ],
+          "audioText": "Medium pressure, please.",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-spa-booking-06",
+          "intent": "injury",
+          "sourceText": "腰を痛めています。",
+          "targetText": "I have a lower back injury.",
+          "alternatives": [
+            "Please avoid my left knee. |"
+          ],
+          "audioText": "I have a lower back injury.",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-spa-booking-07",
+          "intent": "arrive_early",
+          "sourceText": "何分前に着けばいいですか？",
+          "targetText": "How early should I arrive?",
+          "alternatives": [
+            "Should I come a bit early? |"
+          ],
+          "audioText": "How early should I arrive?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-spa-booking-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "hotel",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "hotel-spa-booking-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "hotel",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "hotel-spa-booking-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "hotel",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "hotel-spa-booking-pay1",
+          "intent": "pay_card",
+          "sourceText": "カードで払えますか？",
+          "targetText": "Can I pay by card?",
+          "alternatives": [
+            "Do you take credit cards?",
+            "Is contactless OK?"
+          ],
+          "usageNote": "contactless はタッチ決済のことです。",
+          "audioText": "Can I pay by card?",
+          "tags": [
+            "hotel",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "hotel-spa-booking-pay2",
+          "intent": "ask_total",
+          "sourceText": "合計でいくらですか？",
+          "targetText": "How much is it altogether?",
+          "alternatives": [
+            "What's the total?",
+            "What do I owe you? |"
+          ],
+          "audioText": "How much is it altogether?",
+          "tags": [
+            "hotel",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "hotel-spa-booking-pay3",
+          "intent": "ask_tax",
+          "sourceText": "税込みですか？",
+          "targetText": "Does that include tax?",
+          "alternatives": [
+            "Is tax included?"
+          ],
+          "usageNote": "アメリカでは表示価格に税が含まれないことが多いです。",
+          "audioText": "Does that include tax?",
+          "tags": [
+            "hotel",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "hotel-spa-booking-pay4",
+          "intent": "ask_receipt",
+          "sourceText": "領収書をいただけますか？",
+          "targetText": "Could I get a receipt, please?",
+          "alternatives": [
+            "Can I have a receipt? |"
+          ],
+          "audioText": "Could I get a receipt, please?",
+          "tags": [
+            "hotel",
+            "pay"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "hotel-pool-gym",
+      "title": "【ホテル】プール・ジムの利用ルールを尋ねる",
+      "category": "travel",
+      "level": "beginner",
+      "estimatedMinutes": 4,
+      "goal": "プールとジムの利用時間、タオル、ルール（子ども・飲食・予約）を質問して理解する。",
+      "aiRole": {
+        "name": "Pool attendant",
+        "description": "屋上プールの係員。利用時間、タオル、子どもの利用、ジムの設備を案内する。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Rooftop pool: 7 a.m. to 10 p.m. Towels at the pool desk; show the room key. Children under 14 must be with an adult.",
+        "No glass bottles at the pool. Drinks can be ordered from the pool bar until 7 p.m. Cabanas cost 60 dollars per half day.",
+        "Gym is open 24 hours with the room key; there are treadmills, bikes, free weights. A yoga class runs at 7:30 a.m. on weekdays.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The pool is closing early today at 6 p.m. for a private event.",
+        "Twist 2: All sun loungers are taken; the attendant offers to put the learner on a waiting list."
+      ],
+      "successConditions": [
+        {
+          "id": "hours",
+          "description": "利用時間を確認する",
+          "required": true
+        },
+        {
+          "id": "towel_or_rule",
+          "description": "タオルやルールを質問する",
+          "required": true
+        },
+        {
+          "id": "facility",
+          "description": "ジムやカバナなど他の設備について質問する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 12,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "学習者が利用方法を理解してお礼を言ったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "hotel-pool-gym-01",
+          "intent": "pool_hours",
+          "sourceText": "プールは何時まで開いていますか？",
+          "targetText": "How late is the pool open?",
+          "alternatives": [
+            "What time does the pool close? |"
+          ],
+          "audioText": "How late is the pool open?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-pool-gym-02",
+          "intent": "get_towel",
+          "sourceText": "タオルはどこでもらえますか？",
+          "targetText": "Where can I get a towel?",
+          "alternatives": [
+            "Do you provide towels? |"
+          ],
+          "audioText": "Where can I get a towel?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-pool-gym-03",
+          "intent": "kids_allowed",
+          "sourceText": "子どもも使えますか？",
+          "targetText": "Are children allowed in the pool?",
+          "alternatives": [
+            "Is there an age limit? |"
+          ],
+          "audioText": "Are children allowed in the pool?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-pool-gym-04",
+          "intent": "sun_lounger",
+          "sourceText": "デッキチェアは空いていますか？",
+          "targetText": "Are there any sun loungers free?",
+          "alternatives": [
+            "Can I reserve a lounger?"
+          ],
+          "usageNote": "英米で lounger / deck chair。",
+          "audioText": "Are there any sun loungers free?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-pool-gym-05",
+          "intent": "order_drink_pool",
+          "sourceText": "ここで飲み物を注文できますか？",
+          "targetText": "Can I order drinks here?",
+          "alternatives": [
+            "Is there a pool bar? |"
+          ],
+          "audioText": "Can I order drinks here?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-pool-gym-06",
+          "intent": "gym_open",
+          "sourceText": "ジムは24時間使えますか？",
+          "targetText": "Is the gym open 24 hours?",
+          "alternatives": [
+            "Do I need my key card for the gym? |"
+          ],
+          "audioText": "Is the gym open 24 hours?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-pool-gym-07",
+          "intent": "yoga_class",
+          "sourceText": "ヨガのクラスに申し込みは必要ですか？",
+          "targetText": "Do I need to sign up for the yoga class?",
+          "alternatives": [
+            "Is the yoga class free? |"
+          ],
+          "audioText": "Do I need to sign up for the yoga class?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-pool-gym-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "hotel",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "hotel-pool-gym-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "hotel",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "hotel-pool-gym-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "hotel",
+            "repair"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "hotel-breakfast-buffet",
+      "title": "【ホテル】朝食会場で席・ルール・料理について話す",
+      "category": "travel",
+      "level": "beginner",
+      "estimatedMinutes": 5,
+      "goal": "部屋番号を伝えて席に着き、卵料理の注文や料理の場所、持ち出しの可否を尋ねる。",
+      "aiRole": {
+        "name": "Breakfast host",
+        "description": "朝食レストランの案内係。部屋番号の確認、席の案内、卵料理の注文、コーヒーなどを案内する。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Breakfast at The Terrace, 6:30-10:00. Guests give their room number. Terrace seats are available outside.",
+        "The egg station cooks omelets, fried eggs (sunny-side up or over easy), scrambled eggs. Coffee and tea are served at the table.",
+        "Gluten-free and vegan options are on the left counter. Taking food out of the restaurant is not allowed, except a piece of fruit.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The learner's breakfast is not included; the host asks whether to charge it to the room (28 dollars).",
+        "Twist 2: The terrace is full; there is a 10-minute wait."
+      ],
+      "successConditions": [
+        {
+          "id": "room_number",
+          "description": "部屋番号を伝える",
+          "required": true
+        },
+        {
+          "id": "seat",
+          "description": "席の希望を伝える",
+          "required": true
+        },
+        {
+          "id": "order_eggs",
+          "description": "卵料理や飲み物を注文する",
+          "required": true
+        },
+        {
+          "id": "question",
+          "description": "料理の場所やルールを質問する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 12,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "席に着いて注文が済み、学習者が質問を一つ以上したら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "hotel-breakfast-buffet-01",
+          "intent": "room_breakfast",
+          "sourceText": "1204号室です。",
+          "targetText": "Room 1204.",
+          "alternatives": [
+            "We're in room twelve-oh-four."
+          ],
+          "usageNote": "部屋番号の0は oh と読むことが多いです。",
+          "audioText": "Room 1204.",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-breakfast-buffet-02",
+          "intent": "table_terrace",
+          "sourceText": "テラス席は空いていますか？",
+          "targetText": "Can we sit on the terrace?",
+          "alternatives": [
+            "Is there a table outside? |"
+          ],
+          "audioText": "Can we sit on the terrace?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-breakfast-buffet-03",
+          "intent": "omelet",
+          "sourceText": "全部入りのオムレツをお願いします。",
+          "targetText": "Could I have an omelet with everything?",
+          "alternatives": [
+            "An omelet with cheese and ham, please. |"
+          ],
+          "audioText": "Could I have an omelet with everything?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-breakfast-buffet-04",
+          "intent": "sunny_side",
+          "sourceText": "目玉焼きを片面焼きで2つお願いします。",
+          "targetText": "Two eggs sunny-side up, please.",
+          "alternatives": [
+            "Two fried eggs, over easy."
+          ],
+          "usageNote": "sunny-side up は片面焼き、over easy は両面を軽く。",
+          "audioText": "Two eggs sunny-side up, please.",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-breakfast-buffet-05",
+          "intent": "coffee_refill",
+          "sourceText": "コーヒーのおかわりをもらえますか？",
+          "targetText": "Could I get a refill of coffee?",
+          "alternatives": [
+            "More coffee, please. |"
+          ],
+          "audioText": "Could I get a refill of coffee?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-breakfast-buffet-06",
+          "intent": "gluten_free",
+          "sourceText": "グルテンフリーの物はありますか？",
+          "targetText": "Do you have anything gluten-free?",
+          "alternatives": [
+            "Where are the vegan options? |"
+          ],
+          "audioText": "Do you have anything gluten-free?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-breakfast-buffet-07",
+          "intent": "take_fruit",
+          "sourceText": "果物を1つ持って行ってもいいですか？",
+          "targetText": "Is it OK if I take a banana with me?",
+          "alternatives": [
+            "Can I take some fruit to go? |"
+          ],
+          "audioText": "Is it OK if I take a banana with me?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-breakfast-buffet-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "hotel",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "hotel-breakfast-buffet-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "hotel",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "hotel-breakfast-buffet-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "hotel",
+            "repair"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "hotel-checkout-standard",
+      "title": "【ホテル】チェックアウトする（ミニバー・追加料金・領収書）",
+      "category": "travel",
+      "level": "elementary",
+      "estimatedMinutes": 7,
+      "goal": "チェックアウトを伝え、請求明細を確認して支払い、デポジットや領収書、空港への移動を確認する。",
+      "aiRole": {
+        "name": "Front desk cashier",
+        "description": "チェックアウト担当。ミニバー利用、追加料金、支払い方法、デポジット解除、荷物や交通の手配を確認する。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Guest Arima in room 1204, two nights. Room charges were prepaid online.",
+        "Bill extras: minibar 14 dollars (two sodas, one chocolate), room service 46 dollars, parking 50 dollars (two nights).",
+        "The deposit hold will be released in 3 to 7 business days. An itemized receipt can be emailed or printed.",
+        "Airport shuttle leaves at 30 minutes past each hour; 15 dollars per person.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: There is a minibar charge for a beer the learner did not drink; the learner must dispute it politely.",
+        "Twist 2: The cashier asks the learner to fill out a quick satisfaction survey for a free coffee voucher.",
+        "Twist 3: The card machine is down; only cash or a second card on file can be used."
+      ],
+      "successConditions": [
+        {
+          "id": "request_checkout",
+          "description": "チェックアウトを伝え、部屋番号を言う",
+          "required": true
+        },
+        {
+          "id": "review_bill",
+          "description": "請求内容を確認・質問する",
+          "required": true
+        },
+        {
+          "id": "payment",
+          "description": "支払い方法を伝えて支払う",
+          "required": true
+        },
+        {
+          "id": "receipt",
+          "description": "領収書の受け取り方法を伝える",
+          "required": false
+        },
+        {
+          "id": "transport",
+          "description": "空港への移動や荷物預かりについて確認する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 16,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "支払いと領収書の受け取り方法が決まり、学習者が挨拶したら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "hotel-checkout-standard-01",
+          "intent": "check_out",
+          "sourceText": "チェックアウトをお願いします。1204号室です。",
+          "targetText": "I'd like to check out, please. Room 1204.",
+          "alternatives": [
+            "Checking out, please. |"
+          ],
+          "audioText": "I'd like to check out, please. Room 1204.",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-checkout-standard-02",
+          "intent": "minibar_used",
+          "sourceText": "ミニバーのソーダを2本飲みました。",
+          "targetText": "We had two sodas from the minibar.",
+          "alternatives": [
+            "I used a few things from the minibar. |"
+          ],
+          "audioText": "We had two sodas from the minibar.",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-checkout-standard-03",
+          "intent": "didnt_have",
+          "sourceText": "このビールは飲んでいません。",
+          "targetText": "I didn't have this beer.",
+          "alternatives": [
+            "I think there's a mistake here. I didn't drink any beer. |"
+          ],
+          "audioText": "I didn't have this beer.",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-checkout-standard-04",
+          "intent": "what_is_charge",
+          "sourceText": "この料金は何ですか？",
+          "targetText": "What's this charge for?",
+          "alternatives": [
+            "Could you explain this item? |"
+          ],
+          "audioText": "What's this charge for?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-checkout-standard-05",
+          "intent": "itemized",
+          "sourceText": "明細をメールで送っていただけますか？",
+          "targetText": "Could you email me an itemized receipt?",
+          "alternatives": [
+            "Can I get a printed copy?"
+          ],
+          "usageNote": "itemized は「項目別の」。",
+          "audioText": "Could you email me an itemized receipt?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-checkout-standard-06",
+          "intent": "deposit_back",
+          "sourceText": "デポジットはいつ戻りますか？",
+          "targetText": "When will the deposit be released?",
+          "alternatives": [
+            "How long until the hold is removed? |"
+          ],
+          "audioText": "When will the deposit be released?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-checkout-standard-07",
+          "intent": "shuttle_time",
+          "sourceText": "空港行きのシャトルは何時ですか？",
+          "targetText": "What time is the next airport shuttle?",
+          "alternatives": [
+            "How often does the shuttle run? |"
+          ],
+          "audioText": "What time is the next airport shuttle?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-checkout-standard-08",
+          "intent": "enjoyed",
+          "sourceText": "快適に過ごせました。ありがとう。",
+          "targetText": "We really enjoyed our stay. Thank you.",
+          "alternatives": [
+            "Everything was great. |"
+          ],
+          "audioText": "We really enjoyed our stay. Thank you.",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-checkout-standard-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "hotel",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "hotel-checkout-standard-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "hotel",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "hotel-checkout-standard-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "hotel",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "hotel-checkout-standard-pay1",
+          "intent": "pay_card",
+          "sourceText": "カードで払えますか？",
+          "targetText": "Can I pay by card?",
+          "alternatives": [
+            "Do you take credit cards?",
+            "Is contactless OK?"
+          ],
+          "usageNote": "contactless はタッチ決済のことです。",
+          "audioText": "Can I pay by card?",
+          "tags": [
+            "hotel",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "hotel-checkout-standard-pay2",
+          "intent": "ask_total",
+          "sourceText": "合計でいくらですか？",
+          "targetText": "How much is it altogether?",
+          "alternatives": [
+            "What's the total?",
+            "What do I owe you? |"
+          ],
+          "audioText": "How much is it altogether?",
+          "tags": [
+            "hotel",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "hotel-checkout-standard-pay3",
+          "intent": "ask_tax",
+          "sourceText": "税込みですか？",
+          "targetText": "Does that include tax?",
+          "alternatives": [
+            "Is tax included?"
+          ],
+          "usageNote": "アメリカでは表示価格に税が含まれないことが多いです。",
+          "audioText": "Does that include tax?",
+          "tags": [
+            "hotel",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "hotel-checkout-standard-pay4",
+          "intent": "ask_receipt",
+          "sourceText": "領収書をいただけますか？",
+          "targetText": "Could I get a receipt, please?",
+          "alternatives": [
+            "Can I have a receipt? |"
+          ],
+          "audioText": "Could I get a receipt, please?",
+          "tags": [
+            "hotel",
+            "pay"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "hotel-late-checkout",
+      "title": "【ホテル】レイトチェックアウトを頼む",
+      "category": "travel",
+      "level": "elementary",
+      "estimatedMinutes": 4,
+      "goal": "出発が遅いことを伝え、レイトチェックアウトの可否と料金を交渉する。",
+      "aiRole": {
+        "name": "Front desk agent",
+        "description": "フロント係。翌日の予約状況を見ながらレイトチェックアウトの可否と料金を伝える。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Regular check-out is 11 a.m. 1 p.m. is free for loyalty members, 2 p.m. costs 30 dollars, 4 p.m. costs half a night (85 dollars).",
+        "The learner's flight is at 9 p.m.; the learner is not a loyalty member but can join for free now.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The hotel is fully booked tonight; only 12 p.m. is possible.",
+        "Twist 2: The agent suggests joining the free loyalty program to get 1 p.m. for free."
+      ],
+      "successConditions": [
+        {
+          "id": "ask_late",
+          "description": "レイトチェックアウトを頼む",
+          "required": true
+        },
+        {
+          "id": "reason",
+          "description": "理由（出発時間）を伝える",
+          "required": true
+        },
+        {
+          "id": "decide_time",
+          "description": "時間と料金に合意する",
+          "required": true
+        },
+        {
+          "id": "alternative",
+          "description": "会員登録や荷物預かりなどの提案に答える",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 16,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "チェックアウト時間と料金が確定したら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "hotel-late-checkout-01",
+          "intent": "late_checkout",
+          "sourceText": "レイトチェックアウトはできますか？",
+          "targetText": "Would it be possible to have a late check-out?",
+          "alternatives": [
+            "Could I check out a little later? |"
+          ],
+          "audioText": "Would it be possible to have a late check-out?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-late-checkout-02",
+          "intent": "flight_evening",
+          "sourceText": "飛行機が夜9時なんです。",
+          "targetText": "Our flight isn't until 9 p.m.",
+          "alternatives": [
+            "We don't leave until this evening. |"
+          ],
+          "audioText": "Our flight isn't until 9 p.m.",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-late-checkout-03",
+          "intent": "until_two",
+          "sourceText": "2時まで延ばせますか？",
+          "targetText": "Could we stay until two?",
+          "alternatives": [
+            "How about 2 p.m.? |"
+          ],
+          "audioText": "Could we stay until two?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-late-checkout-04",
+          "intent": "extra_fee_late",
+          "sourceText": "追加料金はいくらですか？",
+          "targetText": "How much would that cost?",
+          "alternatives": [
+            "Is there a fee? |"
+          ],
+          "audioText": "How much would that cost?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-late-checkout-05",
+          "intent": "join_program",
+          "sourceText": "会員登録すれば無料になりますか？",
+          "targetText": "If I join the membership, is it free?",
+          "alternatives": [
+            "How do I sign up for the program? |"
+          ],
+          "audioText": "If I join the membership, is it free?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-late-checkout-06",
+          "intent": "fine_twelve",
+          "sourceText": "では12時でお願いします。",
+          "targetText": "Twelve o'clock is fine, then.",
+          "alternatives": [
+            "OK, noon works. |"
+          ],
+          "audioText": "Twelve o'clock is fine, then.",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-late-checkout-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "hotel",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "hotel-late-checkout-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "hotel",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "hotel-late-checkout-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "hotel",
+            "repair"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "hotel-lost-item-call",
+      "title": "【ホテル】部屋に忘れ物をしたと電話する",
+      "category": "travel",
+      "level": "intermediate",
+      "estimatedMinutes": 6,
+      "goal": "宿泊日と部屋番号、忘れ物の特徴を伝えて探してもらい、受け取りや郵送の方法を決める。",
+      "aiRole": {
+        "name": "Lost and found staff",
+        "description": "ホテルの遺失物係。物の特徴を聞き、保管確認と送付方法・費用を説明する。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The learner stayed in room 815 last night and left a phone charger and a gray scarf (or a watch) in the room.",
+        "Found items are kept for 90 days. The hotel can mail items for shipping cost plus 10 dollars handling, paid by card.",
+        "International shipping to Japan takes 7 to 14 days; express courier takes 3 to 5 days for about 45 dollars.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: Only the charger was found; the scarf is not on the list yet. Staff promises to check with housekeeping and email back.",
+        "Twist 2: The learner is still in the city and can pick it up tomorrow; staff asks for ID at pickup."
+      ],
+      "successConditions": [
+        {
+          "id": "identify_stay",
+          "description": "名前・宿泊日・部屋番号を伝える",
+          "required": true
+        },
+        {
+          "id": "describe_item",
+          "description": "忘れ物の特徴を説明する",
+          "required": true
+        },
+        {
+          "id": "arrangement",
+          "description": "受け取りか郵送かを決める",
+          "required": true
+        },
+        {
+          "id": "contact",
+          "description": "連絡先や支払い方法を伝える",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "忘れ物の受け取り・送付方法が決まったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "hotel-lost-item-call-01",
+          "intent": "left_something",
+          "sourceText": "部屋に忘れ物をしてしまいました。",
+          "targetText": "I think I left something in my room.",
+          "alternatives": [
+            "I left my scarf behind. |"
+          ],
+          "audioText": "I think I left something in my room.",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-lost-item-call-02",
+          "intent": "stayed_room",
+          "sourceText": "昨夜815号室に泊まりました。",
+          "targetText": "I stayed in room 815 last night.",
+          "alternatives": [
+            "I checked out this morning from room 815. |"
+          ],
+          "audioText": "I stayed in room 815 last night.",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-lost-item-call-03",
+          "intent": "describe_scarf",
+          "sourceText": "グレーのウールのマフラーです。",
+          "targetText": "It's a gray wool scarf.",
+          "alternatives": [
+            "It's a white charger with a long cable. |"
+          ],
+          "audioText": "It's a gray wool scarf.",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-lost-item-call-04",
+          "intent": "where_left",
+          "sourceText": "たぶんベッドの横に置き忘れました。",
+          "targetText": "I probably left it next to the bed.",
+          "alternatives": [
+            "It might be in the closet. |"
+          ],
+          "audioText": "I probably left it next to the bed.",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-lost-item-call-05",
+          "intent": "send_japan",
+          "sourceText": "日本に送っていただけますか？",
+          "targetText": "Could you send it to Japan?",
+          "alternatives": [
+            "Can you mail it to my home address? |"
+          ],
+          "audioText": "Could you send it to Japan?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-lost-item-call-06",
+          "intent": "shipping_cost",
+          "sourceText": "送料はいくらですか？",
+          "targetText": "How much would the shipping be?",
+          "alternatives": [
+            "How long would it take? |"
+          ],
+          "audioText": "How much would the shipping be?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-lost-item-call-07",
+          "intent": "pick_up_tomorrow",
+          "sourceText": "明日取りに行きます。",
+          "targetText": "I'll come and pick it up tomorrow.",
+          "alternatives": [
+            "Can I collect it in the morning? |"
+          ],
+          "audioText": "I'll come and pick it up tomorrow.",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-lost-item-call-08",
+          "intent": "email_me",
+          "sourceText": "見つかったらメールで連絡をもらえますか？",
+          "targetText": "Could you email me if you find it?",
+          "alternatives": [
+            "Please let me know either way. |"
+          ],
+          "audioText": "Could you email me if you find it?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-lost-item-call-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "hotel",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "hotel-lost-item-call-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "hotel",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "hotel-lost-item-call-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "hotel",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "hotel-lost-item-call-phone1",
+          "intent": "phone_open",
+          "sourceText": "もしもし、～の件でお電話しました。",
+          "targetText": "Hi, I'm calling about a reservation.",
+          "alternatives": [
+            "Hello, I'm calling to ask about something."
+          ],
+          "usageNote": "電話は最初に用件を言うと伝わりやすいです。",
+          "audioText": "Hi, I'm calling about a reservation.",
+          "tags": [
+            "hotel",
+            "phone"
+          ]
+        },
+        {
+          "phraseId": "hotel-lost-item-call-phone2",
+          "intent": "spell_name",
+          "sourceText": "名前のスペルを言います。A-R-I-M-Aです。",
+          "targetText": "Let me spell my name. It's A-R-I-M-A.",
+          "alternatives": [
+            "That's A as in apple, R as in Robert..."
+          ],
+          "usageNote": "電話ではスペルの確認がよく求められます。",
+          "audioText": "Let me spell my name. It's A-R-I-M-A.",
+          "tags": [
+            "hotel",
+            "phone"
+          ]
+        },
+        {
+          "phraseId": "hotel-lost-item-call-phone3",
+          "intent": "phone_hold",
+          "sourceText": "少々お待ちください。",
+          "targetText": "Just a moment, please.",
+          "alternatives": [
+            "Hold on a second. |"
+          ],
+          "audioText": "Just a moment, please.",
+          "tags": [
+            "hotel",
+            "phone"
+          ]
+        },
+        {
+          "phraseId": "hotel-lost-item-call-phone4",
+          "intent": "phone_close",
+          "sourceText": "ありがとうございました。失礼します。",
+          "targetText": "Thank you for your help. Goodbye.",
+          "alternatives": [
+            "Thanks so much. Bye. |"
+          ],
+          "audioText": "Thank you for your help. Goodbye.",
+          "tags": [
+            "hotel",
+            "phone"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "hotel-vacation-rental",
+      "title": "【ホテル】民泊のホストと鍵の受け取り・ハウスルールを確認する",
+      "category": "travel",
+      "level": "intermediate",
+      "estimatedMinutes": 7,
+      "goal": "ホストに到着を伝えて鍵の受け取り方法を確認し、ハウスルールや設備の使い方、困ったときの連絡方法を理解する。",
+      "aiRole": {
+        "name": "Vacation rental host",
+        "description": "気さくな民泊ホスト。キーボックス、ゴミ出し、近隣への配慮、Wi-Fi、家電の使い方を説明する。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Host name: Megan. Apartment 3B. The key is in a lockbox by the door; code is 4-7-1-9.",
+        "House rules: no parties, quiet after 10 p.m., no shoes on the carpet, trash and recycling go to the bins in the back yard on Tuesday.",
+        "Wi-Fi: CozyNest-3B, password on the fridge. The washing machine is in the kitchen; the dryer takes 60 minutes.",
+        "Check-out at 10 a.m.: leave the key in the lockbox and start the dishwasher.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The lockbox code does not work; the host explains a backup key with the neighbor in 3A.",
+        "Twist 2: The host mentions the hot water takes a few minutes and the heater must be switched on."
+      ],
+      "successConditions": [
+        {
+          "id": "arrival",
+          "description": "到着したことを伝える",
+          "required": true
+        },
+        {
+          "id": "get_key",
+          "description": "鍵の受け取り方法を確認する",
+          "required": true
+        },
+        {
+          "id": "house_rules",
+          "description": "ハウスルールを理解して質問する",
+          "required": true
+        },
+        {
+          "id": "appliance",
+          "description": "家電やWi-Fiの使い方を質問する",
+          "required": false
+        },
+        {
+          "id": "contact_host",
+          "description": "困ったときの連絡方法を確認する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "鍵を受け取り、ルールと設備の使い方を理解したら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "hotel-vacation-rental-01",
+          "intent": "just_arrived",
+          "sourceText": "ちょうど着きました。",
+          "targetText": "Hi Megan, we just arrived.",
+          "alternatives": [
+            "We're outside the building now. |"
+          ],
+          "audioText": "Hi Megan, we just arrived.",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-vacation-rental-02",
+          "intent": "lockbox_code",
+          "sourceText": "暗証番号をもう一度教えてもらえますか？",
+          "targetText": "Could you send me the lockbox code again?",
+          "alternatives": [
+            "What's the code for the key box? |"
+          ],
+          "audioText": "Could you send me the lockbox code again?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-vacation-rental-03",
+          "intent": "code_not_working",
+          "sourceText": "番号が合わないみたいです。",
+          "targetText": "The code doesn't seem to work.",
+          "alternatives": [
+            "The lockbox won't open. |"
+          ],
+          "audioText": "The code doesn't seem to work.",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-vacation-rental-04",
+          "intent": "trash_day",
+          "sourceText": "ゴミは何曜日に出せばいいですか？",
+          "targetText": "Which day is trash day?",
+          "alternatives": [
+            "Where do we put the recycling? |"
+          ],
+          "audioText": "Which day is trash day?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-vacation-rental-05",
+          "intent": "washing_machine",
+          "sourceText": "洗濯機の使い方を教えてもらえますか？",
+          "targetText": "How do I use the washing machine?",
+          "alternatives": [
+            "Is there detergent? |"
+          ],
+          "audioText": "How do I use the washing machine?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-vacation-rental-06",
+          "intent": "hot_water",
+          "sourceText": "お湯が出ないんですが。",
+          "targetText": "The hot water isn't coming out.",
+          "alternatives": [
+            "How do I turn on the water heater? |"
+          ],
+          "audioText": "The hot water isn't coming out.",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-vacation-rental-07",
+          "intent": "checkout_instructions",
+          "sourceText": "チェックアウトの時は何をすればいいですか？",
+          "targetText": "What should we do when we check out?",
+          "alternatives": [
+            "Where should we leave the key? |"
+          ],
+          "audioText": "What should we do when we check out?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-vacation-rental-08",
+          "intent": "emergency_contact",
+          "sourceText": "夜中に何かあったらどうすればいいですか？",
+          "targetText": "What should we do if there's a problem at night?",
+          "alternatives": [
+            "Is it OK to call you late? |"
+          ],
+          "audioText": "What should we do if there's a problem at night?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-vacation-rental-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "hotel",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "hotel-vacation-rental-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "hotel",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "hotel-vacation-rental-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "hotel",
+            "repair"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "hotel-hostel-dorm",
+      "title": "【ホテル】ホステルのドミトリーにチェックインする",
+      "category": "travel",
+      "level": "elementary",
+      "estimatedMinutes": 6,
+      "goal": "ドミトリーのベッドにチェックインし、ロッカー・シャワー・キッチン・門限などの共用ルールを確認する。",
+      "aiRole": {
+        "name": "Hostel receptionist",
+        "description": "若いホステルの受付スタッフ。ベッド番号、ロッカー、シーツ、共用キッチン、イベントを説明する。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The learner booked a bed in a 6-bed mixed dorm for 3 nights, 32 dollars per night. Female-only dorms are 36 dollars.",
+        "Lockers are free but you need your own padlock (sold for 5 dollars). Sheets are included; towels rent for 2 dollars.",
+        "Shared kitchen open 7 a.m.-11 p.m.; label your food. No curfew; key card works 24 hours. Free walking tour at 10 a.m. and pub night on Friday.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The learner wants to switch to a female-only dorm; one bed is available for 4 dollars more.",
+        "Twist 2: The learner's bed is an upper bunk; the learner asks for a lower bunk."
+      ],
+      "successConditions": [
+        {
+          "id": "checkin_dorm",
+          "description": "予約名を伝えてチェックインする",
+          "required": true
+        },
+        {
+          "id": "locker_or_linen",
+          "description": "ロッカーやタオルについて確認する",
+          "required": true
+        },
+        {
+          "id": "rules",
+          "description": "共用スペースや門限などのルールを確認する",
+          "required": true
+        },
+        {
+          "id": "request",
+          "description": "ベッドや部屋の変更などの要望を伝える",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 16,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "ベッドが決まりルールを理解したら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "hotel-hostel-dorm-01",
+          "intent": "dorm_booking",
+          "sourceText": "ドミトリーのベッドを3泊予約しています。",
+          "targetText": "I booked a bed in a dorm for three nights.",
+          "alternatives": [
+            "I have a dorm reservation under Arima. |"
+          ],
+          "audioText": "I booked a bed in a dorm for three nights.",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-hostel-dorm-02",
+          "intent": "lower_bunk",
+          "sourceText": "下の段のベッドにできますか？",
+          "targetText": "Could I have a bottom bunk?",
+          "alternatives": [
+            "Is a lower bunk available?"
+          ],
+          "usageNote": "二段ベッドは bunk bed。",
+          "audioText": "Could I have a bottom bunk?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-hostel-dorm-03",
+          "intent": "female_dorm",
+          "sourceText": "女性専用の部屋に変えられますか？",
+          "targetText": "Can I switch to a female-only dorm?",
+          "alternatives": [
+            "Do you have a women-only room? |"
+          ],
+          "audioText": "Can I switch to a female-only dorm?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-hostel-dorm-04",
+          "intent": "padlock",
+          "sourceText": "南京錠は貸してもらえますか？",
+          "targetText": "Can I borrow a padlock?",
+          "alternatives": [
+            "Do you sell locks? |"
+          ],
+          "audioText": "Can I borrow a padlock?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-hostel-dorm-05",
+          "intent": "rent_towel",
+          "sourceText": "タオルを借りられますか？",
+          "targetText": "Can I rent a towel?",
+          "alternatives": [
+            "Are towels included? |"
+          ],
+          "audioText": "Can I rent a towel?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-hostel-dorm-06",
+          "intent": "curfew",
+          "sourceText": "門限はありますか？",
+          "targetText": "Is there a curfew?",
+          "alternatives": [
+            "Can I come back late at night? |"
+          ],
+          "audioText": "Is there a curfew?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-hostel-dorm-07",
+          "intent": "kitchen",
+          "sourceText": "キッチンは自由に使えますか？",
+          "targetText": "Can we use the kitchen?",
+          "alternatives": [
+            "Is there a place to cook? |"
+          ],
+          "audioText": "Can we use the kitchen?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-hostel-dorm-08",
+          "intent": "events",
+          "sourceText": "今夜何かイベントはありますか？",
+          "targetText": "Are there any events tonight?",
+          "alternatives": [
+            "Is the walking tour free? |"
+          ],
+          "audioText": "Are there any events tonight?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-hostel-dorm-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "hotel",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "hotel-hostel-dorm-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "hotel",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "hotel-hostel-dorm-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "hotel",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "hotel-hostel-dorm-pay1",
+          "intent": "pay_card",
+          "sourceText": "カードで払えますか？",
+          "targetText": "Can I pay by card?",
+          "alternatives": [
+            "Do you take credit cards?",
+            "Is contactless OK?"
+          ],
+          "usageNote": "contactless はタッチ決済のことです。",
+          "audioText": "Can I pay by card?",
+          "tags": [
+            "hotel",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "hotel-hostel-dorm-pay2",
+          "intent": "ask_total",
+          "sourceText": "合計でいくらですか？",
+          "targetText": "How much is it altogether?",
+          "alternatives": [
+            "What's the total?",
+            "What do I owe you? |"
+          ],
+          "audioText": "How much is it altogether?",
+          "tags": [
+            "hotel",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "hotel-hostel-dorm-pay3",
+          "intent": "ask_tax",
+          "sourceText": "税込みですか？",
+          "targetText": "Does that include tax?",
+          "alternatives": [
+            "Is tax included?"
+          ],
+          "usageNote": "アメリカでは表示価格に税が含まれないことが多いです。",
+          "audioText": "Does that include tax?",
+          "tags": [
+            "hotel",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "hotel-hostel-dorm-pay4",
+          "intent": "ask_receipt",
+          "sourceText": "領収書をいただけますか？",
+          "targetText": "Could I get a receipt, please?",
+          "alternatives": [
+            "Can I have a receipt? |"
+          ],
+          "audioText": "Could I get a receipt, please?",
+          "tags": [
+            "hotel",
+            "pay"
+          ]
+        }
+      ]
+    }
+  ]
+}

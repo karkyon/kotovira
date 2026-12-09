@@ -1,0 +1,34 @@
+# 共通フレーズ集。各シーンの libs: で指定（未指定なら repair のみ）。
+# p: intent | 日本語 | 英語 | 言い換え / 言い換え | 使い方メモ
+
+@lib repair
+p: ask_repeat | すみません、もう一度言っていただけますか？ | Sorry, could you say that again? | Could you repeat that, please? / Sorry, I didn't catch that. | 聞き返しは失礼ではありません。会話を止めないための基本表現です。
+p: ask_slowly | もう少しゆっくり話していただけますか？ | Could you speak a little more slowly, please? | Would you mind slowing down a little? | 早口のときは遠慮せず頼みましょう。
+p: confirm_number | 確認ですが、15ですか、50ですか？ | Just to confirm, did you say fifteen or fifty? | Was that fifteen, one-five? | teen と ty は聞き間違えやすいので、数字は必ず確認します。
+
+@lib pay
+p: pay_card | カードで払えますか？ | Can I pay by card? | Do you take credit cards? / Is contactless OK? | contactless はタッチ決済のことです。
+p: ask_total | 合計でいくらですか？ | How much is it altogether? | What's the total? / What do I owe you? |
+p: ask_tax | 税込みですか？ | Does that include tax? | Is tax included? | アメリカでは表示価格に税が含まれないことが多いです。
+p: ask_receipt | 領収書をいただけますか？ | Could I get a receipt, please? | Can I have a receipt? |
+
+@lib phone
+p: phone_open | もしもし、～の件でお電話しました。 | Hi, I'm calling about a reservation. | Hello, I'm calling to ask about something. | 電話は最初に用件を言うと伝わりやすいです。
+p: spell_name | 名前のスペルを言います。A-R-I-M-Aです。 | Let me spell my name. It's A-R-I-M-A. | That's A as in apple, R as in Robert... | 電話ではスペルの確認がよく求められます。
+p: phone_hold | 少々お待ちください。 | Just a moment, please. | Hold on a second. |
+p: phone_close | ありがとうございました。失礼します。 | Thank you for your help. Goodbye. | Thanks so much. Bye. |
+
+@lib direction
+p: ask_where | ～はどこですか？ | Excuse me, where is the nearest station? | Could you tell me how to get to the station? |
+p: ask_time | 歩いてどのくらいかかりますか？ | How long does it take on foot? | Is it within walking distance? |
+p: ask_map | 地図で示していただけますか？ | Could you show me on the map? | Can you point it out on my phone? |
+
+@lib polite
+p: thanks_help | ご親切にありがとうございます。 | Thank you, that's very kind of you. | I really appreciate your help. |
+p: excuse_me | すみません、ちょっとよろしいですか？ | Excuse me, do you have a moment? | Sorry to bother you, but... | 話しかけるときの前置きです。
+p: no_problem | 大丈夫です、問題ありません。 | That's fine, no problem. | That works for me. / No worries. |
+
+@lib social
+p: ask_back | あなたはどうですか？ | How about you? | What about you? / And you? | 質問を返すと会話が続きます。
+p: react_interest | へえ、それは面白いですね！ | Oh, that's interesting! | Really? Tell me more. / No way! | 相づちは感情を込めて短く。
+p: buy_time | ええと、そうですね… | Let me think... | Hmm, good question. / Well... | 考える間をつなぐ表現です。沈黙よりずっと自然です。

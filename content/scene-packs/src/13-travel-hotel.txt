@@ -1,0 +1,595 @@
+@pack travel-hotel-checkin
+@version 2.0.0
+@title 旅行：ホテル（予約・チェックイン〜チェックアウト）
+@desc ホテル滞在の全場面。チェックイン時のWi-Fi・朝食・プール/スパ・デポジット・部屋の希望・アップグレード、滞在中の依頼やトラブル、チェックアウトまで。v1.0.0のチェックインを大幅に拡充しました。
+@category travel
+@prefix ホテル
+@tags hotel
+
+## hotel-checkin-standard
+title: 予約したホテルにチェックインする（Wi-Fi・朝食・プール・デポジット・部屋の希望）
+level: beginner | 10
+role: Front desk staff | polite | 港沿いのシティホテルのフロント係。予約確認、デポジット、Wi-Fi、朝食、プール・スパの案内を順に行い、部屋の希望も聞く。親切だが手続きは一つずつ確実に進める。
+goal: 予約名・人数・泊数を伝えてチェックインし、デポジット・Wi-Fi・朝食・施設の案内を理解して、部屋の希望を伝える。
+fact: User has a reservation under Arima. Two guests will stay for two nights (standard double room, city side).
+fact: Hotel: Harborview Hotel. Check-in from 3 p.m., check-out by 11 a.m.
+fact: A security deposit of 100 dollars per night is held on a credit card and released 3 to 7 business days after check-out. Cash deposit is possible but must be 300 dollars.
+fact: Wi-Fi network name: Harborview-Guest. Password: sunrise2026 (all lowercase). It is free. Premium high-speed Wi-Fi costs 9 dollars per day.
+fact: Breakfast is a buffet at The Terrace on the 2nd floor, 6:30 to 10:00 a.m. (until 10:30 on weekends). It is included for two people in this booking.
+fact: Rooftop pool and gym: 7 a.m. to 10 p.m., towels provided at the pool. The spa on the 3rd floor needs a reservation; guests get 10 percent off.
+fact: Room options the staff may offer: high floor or low floor, harbor view or city view, near or away from the elevator, twin or double.
+fact: Key cards also operate the elevator. Room number is decided by the staff (e.g. 1204 on the 12th floor).
+fact: If the learner asks for something unavailable, offer an alternative instead of a flat no.
+twist: Good news: the hotel offers a complimentary upgrade to a harbor-view junior suite. The learner must accept or decline.
+twist: Breakfast is NOT included in this booking. It costs 25 dollars per person, or 40 dollars for two if added now.
+twist: The room is not ready yet (it is only 1:30 p.m.). Offer to store luggage and text the learner when it is ready.
+twist: The credit card for the deposit is declined once. Ask for another card or cash.
+twist: The staff mentions the pool is closed tomorrow morning for maintenance.
+cond: *reservation_name | 予約者名Arimaを伝える
+cond: *guest_count | 宿泊人数2名を伝える
+cond: *nights | 2泊であることを伝える
+cond: deposit | デポジット（保証金）の支払い方法に答える
+cond: room_preference | 部屋の希望（高層階・眺め・静かな部屋など）を伝える
+cond: facility_question | Wi-Fi・朝食・プールなど施設について一つ以上質問する
+cond: twist_response | アップグレードや未準備など、想定外の提案に適切に返答する
+cond: *checkin_complete | チェックイン手続きが完了する
+end: 予約内容と支払いが確認され、AIが部屋番号と鍵を渡し、学習者が施設について少なくとも一つ確認したら終了する。
+libs: repair, pay
+p: request_checkin | チェックインをお願いします。 | I'd like to check in, please. | I'm here to check in. / Hi, checking in, please. | フロントで最初に伝える丁寧な表現です。
+p: provide_reservation_name | Arimaの名前で予約しています。 | I have a reservation under the name Arima. | The reservation is under Arima. / It should be under Arima. | under the name + 名前 で予約名を伝えます。
+p: provide_stay_details | 2名で2泊です。 | It's for two guests for two nights. | There are two of us, and we're staying for two nights. |
+p: deposit_card | デポジットはこのカードでお願いします。 | Please put the deposit on this card. | You can use this card for the deposit. | deposit は保証金。チェックアウト後に返金・解除されます。
+p: deposit_release | デポジットはいつ解除されますか？ | When will the deposit be released? | How long does it take to get the deposit back? | release / refund のどちらも使われます。
+p: ask_wifi | Wi-Fiのパスワードを教えていただけますか？ | Could I have the Wi-Fi password, please? | What's the Wi-Fi password? / Is the Wi-Fi free? |
+p: ask_breakfast | 朝食は何時から何時までですか？ | What time is breakfast served? | When does breakfast start and finish? / Where is breakfast? |
+p: breakfast_included | 朝食は料金に含まれていますか？ | Is breakfast included in my rate? | Does my booking include breakfast? | rate は宿泊料金。
+p: ask_pool | プールは何時まで使えますか？ | What are the pool hours? | Until what time is the pool open? / Do I need to bring a towel? |
+p: book_spa | スパの予約はここでできますか？ | Can I book the spa here? | How do I make a spa reservation? |
+p: room_high_floor | できれば高い階の部屋がいいです。 | I'd prefer a room on a high floor, if possible. | Could we have a higher floor? | if possible を付けると柔らかい依頼になります。
+p: room_quiet | エレベーターから離れた静かな部屋をお願いできますか？ | Could we have a quiet room away from the elevator? | We'd like a quiet room, please. |
+p: room_view | 海側の部屋は空いていますか？ | Do you have a room with a harbor view? | Is a room with a view available? |
+p: accept_upgrade | アップグレード、ありがとうございます！ぜひお願いします。 | That's great, thank you! We'd love the upgrade. | Wow, thanks a lot. Yes, please. | 無料かどうか不安なら Is there any extra charge? と確認。
+p: ask_extra_charge | 追加料金はかかりますか？ | Is there any extra charge for that? | Will that cost extra? |
+p: room_not_ready | 荷物を預かってもらえますか？ | Could you keep our luggage until the room is ready? | Can we leave our bags here? |
+p: ask_checkout_time | チェックアウトは何時ですか？ | What time is check-out? | When do we need to check out? |
+
+## hotel-early-checkin
+title: 早めのチェックインを頼む・荷物を預ける
+level: elementary | 6
+role: Front desk clerk | polite | 昼前の混雑時のフロント係。部屋の準備状況を確認し、有料の早期チェックインや荷物預かりを提案する。
+goal: 予定より早く到着したことを伝え、早めに部屋に入れるか交渉し、無理なら荷物を預けて連絡方法を決める。
+fact: It is 10:40 a.m. Standard check-in is 3 p.m. The learner arrived early on an overnight flight.
+fact: Early check-in from noon costs 40 dollars; guaranteed early check-in at 10 a.m. would have needed to be booked in advance.
+fact: Luggage storage is free; the guest receives a numbered tag. The lounge on the 1st floor has showers guests can use before check-in.
+fact: The hotel can text or email the guest when the room is ready.
+twist: A room becomes available right away at no charge because of a cancellation.
+twist: Only a different room type (twin instead of double) is ready now.
+twist: The hotel is fully booked; the room will be ready no earlier than 3 p.m.
+cond: *explain_early | 早く着いたこと・予約名を伝える
+cond: *ask_early_checkin | 早めにチェックインできるか尋ねる
+cond: negotiate | 料金や部屋タイプについて判断を伝える
+cond: *luggage_or_room | 荷物を預ける、または部屋に入る手続きを終える
+cond: contact_method | 部屋の準備ができた時の連絡方法を決める
+end: 学習者が部屋に入るか、荷物を預けて連絡方法が決まったら終了。
+libs: repair, pay
+p: arrived_early | 少し早く着いてしまいました。 | We arrived a bit early. | We're a little early, I'm afraid. | I'm afraid は残念な内容を柔らかくします。
+p: ask_early_checkin | 早めにチェックインすることはできますか？ | Is it possible to check in early? | Is there any chance we could check in now? |
+p: overnight_flight | 夜行便で着いたので、とても疲れています。 | We came on an overnight flight, so we're really tired. | We've been traveling all night. |
+p: early_fee | 早期チェックインはいくらですか？ | How much is the early check-in fee? | Is there a charge for early check-in? |
+p: accept_twin | ツインでも構いません。 | A twin room is fine with us. | We don't mind a twin. |
+p: store_bags | それまで荷物を預かってもらえますか？ | Could you hold our bags until then? | Can we leave our luggage here for now? |
+p: text_me | 部屋の準備ができたらメッセージをもらえますか？ | Could you text me when the room is ready? | Can you send me an email when it's ready? |
+p: ask_shower | どこかでシャワーを浴びられますか？ | Is there anywhere we can take a shower? | Do you have a place we could freshen up? | freshen up は身支度を整えること。
+p: come_back | では3時ごろに戻ります。 | We'll come back around three, then. | We'll be back later this afternoon. |
+
+## hotel-late-arrival-call
+title: 到着が遅れることを電話で伝える
+level: elementary | 5
+role: Hotel reservations agent | polite | 夜間担当の予約係。予約を確認し、遅着の場合の注意事項（予約保持、夜間入口）を伝える。
+goal: 電話で予約名と到着予定時刻を伝え、予約を取り消されないように依頼し、深夜の入館方法を確認する。
+fact: The learner's flight is delayed; new arrival time at the hotel is around 1 a.m.
+fact: Reservations are held until 6 p.m. unless the guest calls or the booking is guaranteed by credit card.
+fact: After midnight, the main entrance is locked; guests use the side entrance on Pine Street and press the night bell.
+fact: The front desk is staffed 24 hours. Late arrival does not reduce the room rate.
+twist: The booking is not guaranteed; the agent asks for a credit card number to guarantee it.
+twist: The agent offers a paid airport pickup for 55 dollars.
+cond: *phone_identify | 名前と予約を伝える
+cond: *arrival_time | 遅れる理由と到着予定時刻を伝える
+cond: *hold_room | 予約を保持してもらうよう頼む
+cond: night_entry | 深夜の入り方を確認する
+end: 予約保持が確認され、深夜の入館方法を学習者が理解したら終了。
+libs: repair, phone
+p: calling_late | 到着が遅れることをお伝えしたくてお電話しました。 | I'm calling to let you know we'll be arriving late. | I wanted to let you know I'll be late tonight. |
+p: flight_delayed | 飛行機が3時間遅れています。 | Our flight has been delayed by three hours. | Our flight is running about three hours late. |
+p: arrive_around | 夜中の1時ごろに着くと思います。 | We should get there around 1 a.m. | We expect to arrive at about one in the morning. |
+p: keep_room | 予約を取り消さないでいただけますか？ | Could you please hold the room for us? | Please don't cancel our reservation. |
+p: guarantee | カードで予約を保証できますか？ | Can I guarantee the booking with my card? | Do you need my card details? | guarantee（保証）された予約は遅着でもキャンセルされません。
+p: night_entrance | 夜中はどこから入ればいいですか？ | Which entrance should we use at night? | How do we get in after midnight? |
+p: front_desk_open | フロントは24時間開いていますか？ | Is the front desk open 24 hours? | Will someone be at the desk? |
+
+## hotel-no-reservation-found
+title: 予約が見つからないと言われる
+level: intermediate | 8
+role: Front desk supervisor | polite | 予約システムで見つからない予約を一緒に探すフロント主任。丁寧だが確認書類を求める。
+goal: 予約サイトの確認メールなどを示しながら状況を説明し、予約を見つけてもらうか代替の部屋を確保する。
+fact: The learner booked through an online travel site for 3 nights, confirmation number BK-48213.
+fact: The hotel cannot find the name at first. Possible causes: spelling, booked under a companion's name, wrong date, or wrong branch of the hotel chain.
+fact: If the booking really cannot be found, the hotel has a deluxe room available at 210 dollars per night (the booked rate was 165).
+fact: The supervisor will ask for the confirmation email and photo ID.
+twist: The name was entered as Arirna (a typing error). Once the learner spells it, it is found.
+twist: The booking is for next month by mistake. The learner must negotiate the same rate for tonight.
+twist: The booking is at the hotel's other branch downtown; the supervisor offers to call a taxi.
+cond: *explain_booking | 予約サイト・日程・確認番号を説明する
+cond: *show_proof | 確認メールを見せる・名前のスペルを伝える
+cond: *resolution | 予約発見か代替案について判断する
+cond: negotiate_rate | 料金や条件を交渉する
+end: 予約が見つかる、または代替の部屋や移動方法が決まったら終了。
+libs: repair, pay
+p: booked_online | 予約サイトで3泊予約しました。 | I booked three nights through a booking website. | I made the reservation online. |
+p: confirmation_number | 確認番号はBK-48213です。 | My confirmation number is BK-48213. | Here's the confirmation number. |
+p: show_email | 確認メールがあります。見てください。 | I have the confirmation email right here. | Let me show you the confirmation on my phone. |
+p: check_spelling | 名前のスペルが違っているかもしれません。 | Maybe my name was misspelled. | Could you try a different spelling? |
+p: under_other_name | 同行者の名前で予約されているかもしれません。 | It might be under my friend's name. | Could you check under the name Tanaka? |
+p: same_rate | 同じ料金にしていただけませんか？ | Could you honor the same rate? | Would it be possible to keep the original price? | honor the rate で「その料金を適用する」。
+p: not_my_fault | 予約は確かにしました。 | I'm sure I made the booking. | I definitely booked this. | 強く言い過ぎず、事実を落ち着いて伝えます。
+p: other_branch | 別の支店ではありませんか？ | Could it be at a different branch? | Do you have another location in the city? |
+
+## hotel-walk-in
+title: 予約なしで空室を尋ねる（料金・条件の比較）
+level: intermediate | 7
+role: Night front desk clerk | neutral | 予約なしで来た客に空室・料金・条件を説明するフロント係。いくつかの選択肢を示す。
+goal: 今夜の空室と料金を尋ね、部屋タイプ・朝食・キャンセル条件を比較して決める。
+fact: Tonight there are three options: standard queen 149 dollars, king with balcony 189 dollars, family room 229 dollars. Tax is 14 percent extra.
+fact: Breakfast can be added for 18 dollars per person. Parking is 25 dollars per night.
+fact: Walk-in rates are non-refundable after midnight.
+fact: The learner is traveling with one friend for one night, budget around 170 dollars.
+twist: Only the king with balcony is left, but the clerk can discount it to 169 if the learner skips breakfast.
+twist: The hotel is full; the clerk calls a partner hotel nearby.
+cond: *ask_availability | 今夜空室があるか尋ねる
+cond: *compare_options | 料金や部屋の違いを質問する
+cond: *decide | 部屋を選ぶか断る
+cond: extras | 朝食・駐車場・キャンセル条件のいずれかを確認する
+end: 学習者が部屋を決める、または別ホテルへ向かうことになったら終了。
+libs: repair, pay
+p: any_rooms | 今夜空いている部屋はありますか？ | Do you have any rooms available tonight? | Do you have a vacancy for tonight? | vacancy は空室。看板の NO VACANCY は満室。
+p: just_one_night | 2人で1泊です。 | Just one night for two people. | It's for two of us, one night. |
+p: how_much_night | 1泊いくらですか？ | How much is it per night? | What's the rate for tonight? |
+p: difference | その2つの部屋は何が違いますか？ | What's the difference between those two rooms? | How is the king room different? |
+p: cheaper | もう少し安い部屋はありますか？ | Do you have anything a little cheaper? | Is there a less expensive option? |
+p: tax_included | それは税込みですか？ | Is that with tax? | Does that include tax? |
+p: refundable | キャンセルできますか？ | Is it refundable? | What's the cancellation policy? |
+p: take_it | ではその部屋にします。 | OK, we'll take it. | That sounds good. We'll take that room. |
+p: look_first | 部屋を見せていただけますか？ | Could I see the room first? | Would it be possible to take a look at the room? |
+
+## hotel-upgrade-offer
+title: 有料アップグレードを勧められる（断る・交渉する）
+level: intermediate | 6
+role: Front desk agent | polite | 売上目標のあるフロント係。チェックイン時に有料アップグレードやパッケージを熱心に勧めてくる。
+goal: アップグレードの内容と料金を確認し、予算に応じて丁寧に断るか、条件を交渉して受け入れる。
+fact: The learner booked a standard room for 3 nights.
+fact: Offer A: ocean-view room for 35 dollars more per night. Offer B: suite with lounge access for 80 dollars more per night (lounge includes breakfast, evening drinks).
+fact: The agent can lower Offer A to 25 dollars per night if pushed politely, or offer it for one night only.
+twist: The agent says the standard room is next to the ice machine, nudging the upgrade.
+twist: The agent offers a late check-out at 2 p.m. as a bonus if the learner upgrades.
+cond: *understand_offer | アップグレードの内容を質問して理解する
+cond: *ask_price | 総額を確認する
+cond: *decision | 受けるか断るかを明確に伝える
+cond: negotiate | 値段や条件の交渉を試みる
+end: 学習者がアップグレードを受ける、または丁寧に断って手続きが進んだら終了。
+libs: repair, pay
+p: whats_included | それには何が含まれていますか？ | What does that include? | What do I get with the suite? |
+p: total_extra | 3泊で追加はいくらになりますか？ | How much extra would that be for three nights? | What would the total difference be? |
+p: decline_politely | ありがとうございます。でも今の部屋で大丈夫です。 | Thanks, but I think we're fine with the room we booked. | That's kind of you, but I'll pass this time. | I'll pass は気軽な断り方。
+p: discount_ask | もう少しお安くなりませんか？ | Is there any way you could do a better price? | Could you do it for a little less? |
+p: one_night_only | 1泊だけアップグレードできますか？ | Could we upgrade for just one night? | What about only the first night? |
+p: think_about | 少し考えてもいいですか？ | Can I think about it for a moment? | Let me check with my partner. |
+p: quiet_standard | 製氷機から離れた部屋はありますか？ | Do you have a standard room away from the ice machine? | Is there a quieter standard room? |
+
+## hotel-room-problem
+title: 部屋の設備トラブルを電話で伝える（エアコン・お湯・テレビ）
+level: elementary | 6
+role: Front desk on the phone | polite | 夜のフロント係。故障を聞き取り、修理担当を送るか部屋の変更を提案する。
+goal: 部屋番号と問題を具体的に伝え、修理か部屋の移動について合意する。
+fact: The learner is in room 718. Possible problems: air conditioner blowing warm air, no hot water in the shower, TV remote not working, toilet keeps running.
+fact: Maintenance can come in 15 to 30 minutes. A room change to 902 is possible but requires repacking.
+fact: The hotel offers a free drink voucher for the inconvenience if the guest seems upset.
+twist: Maintenance is busy; the wait is about an hour, so the staff recommends a room change.
+twist: After the fix, the learner calls back because a second issue appears (the light in the bathroom flickers).
+cond: *room_number | 部屋番号を伝える
+cond: *describe_problem | 問題を具体的に説明する
+cond: *agree_solution | 修理か部屋移動かを決める
+cond: timing | 来てもらう時間を確認する
+end: 修理の手配か部屋移動が決まり、学習者がお礼を言ったら終了。
+p: room_number | 718号室です。 | This is room 718. | I'm calling from room 718. | 部屋番号は seven-one-eight と一桁ずつ言うのが一般的。
+p: ac_broken | エアコンが温風しか出ません。 | The air conditioner is only blowing warm air. | The AC doesn't seem to be working. | AC は air conditioner の略。
+p: no_hot_water | シャワーのお湯が出ません。 | There's no hot water in the shower. | The water won't get hot. |
+p: remote_broken | テレビのリモコンが動きません。 | The TV remote isn't working. | I can't turn on the TV. |
+p: toilet_running | トイレの水が止まりません。 | The toilet keeps running. | The toilet won't stop flushing. |
+p: send_someone | 誰か見に来ていただけますか？ | Could you send someone to take a look? | Can someone come and fix it? |
+p: how_long | どのくらいかかりますか？ | How long will it take? | When can they come? |
+p: change_room | 部屋を変えていただくことはできますか？ | Would it be possible to change rooms? | Could we move to another room? |
+p: tried_already | 設定は一通り試しました。 | I've already tried all the settings. | I tried turning it off and on again. |
+
+## hotel-noise-complaint
+title: 隣の部屋がうるさいと苦情を伝える
+level: intermediate | 6
+role: Night duty manager | polite | 深夜の当直マネージャー。苦情を聞き、隣室への注意や部屋の変更を提案する。
+goal: 夜遅くに騒音の状況を落ち着いて説明し、対応を求める。改善しなければ部屋の変更を依頼する。
+fact: It is 11:45 p.m. The learner is in room 1510. The noise comes from a party in 1512 or from construction-like banging upstairs.
+fact: The manager can call the other room, send security, or move the learner to a quieter room on another floor.
+fact: The hotel has quiet hours from 10 p.m. to 7 a.m.
+twist: The manager calls the room, but 20 minutes later it is still noisy, and the learner calls again.
+twist: The only room available is a smaller one; the manager offers a breakfast voucher as compensation.
+cond: *explain_noise | 騒音の内容と時間・部屋を伝える
+cond: *request_action | 対応してほしいと依頼する
+cond: follow_up | 改善しない場合に再度伝える・交渉する
+cond: *resolution | 解決方法に合意する
+end: 隣室への注意・部屋変更・補償のいずれかで合意したら終了。
+p: very_loud | 隣の部屋がとてもうるさくて眠れません。 | The room next door is really loud, and we can't sleep. | There's a lot of noise coming from next door. |
+p: since_when | 1時間くらい続いています。 | It's been going on for about an hour. | It started around eleven. |
+p: please_ask | 静かにするよう言っていただけますか？ | Could you ask them to keep it down? | Would you mind speaking to them? | keep it down は「静かにする」。
+p: still_noisy | まだうるさいです。 | It's still really noisy. | Nothing has changed, I'm afraid. |
+p: move_us | 静かな部屋に移していただけますか？ | Could you move us to a quieter room? | Is there another room available? |
+p: early_flight | 明日早い便なんです。 | We have an early flight tomorrow. | We need to get up at five. | 理由を添えると依頼が通りやすくなります。
+p: appreciate | すぐ対応していただき感謝します。 | Thank you for dealing with it so quickly. | I appreciate your help. |
+
+## hotel-room-service
+title: ルームサービスを注文する
+level: elementary | 5
+role: Room service order taker | polite | ルームサービス係。メニューの説明、焼き加減やアレルギーの確認、到着時間を伝える。
+goal: 電話で料理と飲み物を注文し、量や調理の希望、到着時間と料金を確認する。
+fact: Room service runs 24 hours. Menu: club sandwich 19 dollars, Caesar salad 15, cheeseburger 22, margherita pizza 21, pancakes 16, fresh orange juice 7, local beer 9.
+fact: A delivery charge of 5 dollars and an 18 percent service charge are added. Food arrives in 30 to 40 minutes.
+fact: The burger comes with fries or salad; steak doneness is asked. Gluten-free bread is available.
+twist: The kitchen has run out of pizza dough; suggest pasta instead.
+twist: The order taker asks if the learner wants anything else and mentions a dessert special.
+cond: *room_number | 部屋番号を伝える
+cond: *order_food | 料理を注文する
+cond: *order_drink | 飲み物を注文する
+cond: preference | 付け合わせ・焼き加減・アレルギーなどを伝える
+cond: confirm_time | 到着時間か総額を確認する
+end: 注文内容と到着時間が確認されたら終了。
+libs: repair, pay
+p: order_room_service | ルームサービスをお願いしたいのですが。 | I'd like to order room service, please. | Hi, I'd like to place an order. |
+p: order_burger | チーズバーガーを1つお願いします。 | Could I get a cheeseburger, please? | I'll have the cheeseburger. |
+p: fries_or_salad | ポテトでお願いします。 | With fries, please. | I'll have it with a salad instead. |
+p: medium | ミディアムでお願いします。 | Medium, please. | Medium-well, please. | 焼き加減は rare / medium-rare / medium / medium-well / well-done。
+p: allergy | ナッツアレルギーがあります。 | I'm allergic to nuts. | I have a nut allergy. |
+p: two_juices | オレンジジュースを2つお願いします。 | And two orange juices, please. | Two fresh orange juices too. |
+p: how_long_food | どのくらいで届きますか？ | How long will it take? | When will it arrive? |
+p: charge_room | 部屋につけてください。 | Please charge it to my room. | Can you put it on my room bill? | charge to my room で部屋付け。
+
+## hotel-housekeeping
+title: ハウスキーピングにタオルや清掃を頼む
+level: beginner | 5
+role: Housekeeping staff | polite | 清掃係。廊下で声をかけられたり電話を受けたりして、清掃時間やアメニティの補充に対応する。
+goal: タオルやアメニティの追加、清掃の時間変更や不要の連絡を伝える。
+fact: Housekeeping cleans rooms between 9 a.m. and 3 p.m. Guests can hang the Do Not Disturb sign or the Make Up Room sign.
+fact: Extra towels, pillows, blankets, toothbrushes and slippers are free. A baby crib and an iron are available on request.
+fact: To save water, towels are changed only if left on the floor (eco program).
+twist: The learner wants no cleaning today but needs fresh towels.
+twist: The staff says the iron is already in use by another guest; it can be delivered in an hour.
+cond: *request_item | 追加のタオルなどを頼む
+cond: *cleaning_time | 清掃の時間や不要を伝える
+cond: quantity | 数量や必要な時間を伝える
+end: 頼んだものと清掃の予定が確認されたら終了。
+p: extra_towels | タオルを2枚追加でいただけますか？ | Could we have two extra towels, please? | Can I get some more towels? |
+p: extra_pillow | 枕をもう1つお願いします。 | Could I get an extra pillow? | Do you have a firmer pillow? |
+p: no_cleaning | 今日は掃除は不要です。 | We don't need our room cleaned today. | You can skip our room today. |
+p: clean_later | 2時以降に掃除してもらえますか？ | Could you clean the room after two? | Could you come back later? |
+p: toothbrush | 歯ブラシをもらえますか？ | Could I have a toothbrush? | Do you have toothpaste as well? |
+p: borrow_iron | アイロンを借りられますか？ | Can I borrow an iron? | Do you have an iron and ironing board? |
+p: thanks_bring | 部屋まで持ってきてもらえますか？ | Could you bring it to the room? | Could someone drop it off? |
+
+## hotel-wakeup-call
+title: モーニングコールとタクシーを頼む
+level: beginner | 4
+role: Front desk operator | polite | 夜のフロント。モーニングコールの時間、朝のタクシー手配、朝食の持ち帰りボックスの案内をする。
+goal: 翌朝のモーニングコールとタクシーを依頼し、時間を正確に確認する。
+fact: The learner has a 7:50 a.m. flight and wants a wake-up call at 4:30 and a taxi at 5:15.
+fact: Taxi to the airport takes about 35 minutes and costs around 45 dollars. An early breakfast box can be prepared for free.
+fact: Wake-up calls are automated; a second call can be set 10 minutes later.
+twist: The operator mishears 4:30 as 4:13; the learner must correct it.
+twist: The operator suggests the airport shuttle at 5:00 for 15 dollars instead of a taxi.
+cond: *wakeup_time | モーニングコールの時間を伝える
+cond: *taxi | タクシーの時間を依頼する
+cond: *confirm | 時間の聞き間違いがないか確認する
+cond: breakfast_box | 朝食ボックスなどの提案に答える
+end: モーニングコールと送迎の時間が正しく確認されたら終了。
+p: wakeup_call | 明朝4時半にモーニングコールをお願いします。 | Could I get a wake-up call at four thirty tomorrow morning? | I'd like a wake-up call at 4:30, please. | 「モーニングコール」は和製英語。英語では wake-up call。
+p: taxi_book | 5時15分にタクシーを予約していただけますか？ | Could you book a taxi for five fifteen? | Can you arrange a taxi to the airport at 5:15? |
+p: correct_time | いいえ、4時13分ではなく4時30分です。 | No, not four thirteen, four thirty. Three-zero. | Sorry, I meant four-thirty. | thirty と thirteen の聞き間違いは定番です。
+p: second_call | 10分後にもう一度お願いします。 | Could you call again ten minutes later? | Can I have a second call just in case? |
+p: breakfast_box | 朝食を持ち帰り用に用意してもらえますか？ | Could you prepare a breakfast box for us? | Is a takeaway breakfast possible? |
+p: airport_time | 空港までどのくらいかかりますか？ | How long does it take to get to the airport? | How early should we leave? |
+
+## hotel-concierge-restaurant
+title: コンシェルジュにレストランを相談して予約してもらう
+level: intermediate | 7
+role: Hotel concierge | polite | 地元に詳しいコンシェルジュ。予算・好み・雰囲気を聞いて店を提案し、予約を代行する。
+goal: 予算・料理の好み・人数・時間を伝えておすすめを聞き、予約を依頼する。
+fact: Recommendations: Marisco (seafood, 60-80 dollars per person, 10 min walk, ocean view), Nonna Lucia (Italian, family style, 35-45 dollars), Seoul Garden (Korean BBQ, lively), Green Leaf (vegetarian bistro).
+fact: Dress code: Marisco is smart casual (no shorts). Tonight Marisco only has a table at 6 p.m. or 9:15 p.m.
+fact: The concierge can book, print directions, and call a taxi. Tipping the concierge is optional.
+fact: The learner is with a partner, celebrating a birthday, and one person does not eat raw fish.
+twist: The preferred restaurant is fully booked; the concierge suggests a waiting list or another place.
+twist: The concierge asks if the restaurant should prepare a birthday dessert with a message.
+cond: *preferences | 料理の好み・予算・人数を伝える
+cond: *ask_details | 場所・雰囲気・服装などを質問する
+cond: *book | 店と時間を決めて予約を依頼する
+cond: special_request | 誕生日などの特別な希望を伝える
+end: 予約が確定し、場所や行き方を確認したら終了。
+libs: repair, direction
+p: recommend_place | この近くでおすすめのレストランはありますか？ | Could you recommend a good restaurant around here? | Where would you suggest for dinner tonight? |
+p: local_food | 地元の料理が食べたいです。 | We'd like to try some local food. | Somewhere with local specialties would be great. |
+p: budget | 予算は1人50ドルくらいです。 | Our budget is about fifty dollars per person. | Something mid-range, please. |
+p: no_raw_fish | 1人は生魚が食べられません。 | One of us doesn't eat raw fish. | My partner can't have raw seafood. |
+p: dress_code | ドレスコードはありますか？ | Is there a dress code? | Can I go in jeans? |
+p: book_for_us | 7時に2名で予約していただけますか？ | Could you book a table for two at seven? | Would you make a reservation for us? |
+p: birthday | 妻の誕生日なんです。 | It's my wife's birthday. | We're celebrating a birthday. |
+p: dessert_message | デザートにメッセージを入れてもらえますか？ | Could they write a message on the dessert? | Is it possible to arrange a birthday dessert? |
+p: how_far | ここから遠いですか？ | Is it far from here? | Can we walk there? |
+
+## hotel-concierge-tour
+title: コンシェルジュに日帰りツアーを手配してもらう
+level: intermediate | 7
+role: Hotel concierge | polite | ツアー手配に詳しいコンシェルジュ。日程・料金・集合場所・キャンセル規定を説明する。
+goal: 翌日の日帰りツアーを比較して選び、集合時間・料金・持ち物を確認して申し込む。
+fact: Tours tomorrow: Coastal Wine Tour (8:30-17:00, 129 dollars, lunch included), Whale Watching (9:00-12:30, 89 dollars, may be canceled in high wind), City Highlights Bus (10:00-15:00, 59 dollars).
+fact: Pickup is at the hotel lobby 15 minutes before departure. Children under 12 get 30 percent off.
+fact: Free cancellation until 6 p.m. today. Bring a jacket and sunscreen for whale watching.
+twist: Whale watching is sold out tomorrow but available the day after.
+twist: The wine tour requires guests to be 21 or over and to show ID.
+cond: *compare_tours | ツアーの内容や時間を比較する質問をする
+cond: *choose_tour | ツアーと人数を決める
+cond: *logistics | 集合時間・場所を確認する
+cond: policy | キャンセル規定や持ち物を確認する
+end: ツアーの申し込みと集合情報の確認が済んだら終了。
+libs: repair, pay
+p: day_tours | 明日の日帰りツアーにはどんなものがありますか？ | What kind of day tours are available tomorrow? | Are there any tours you'd recommend for tomorrow? |
+p: whats_better | 初めての人にはどちらがおすすめですか？ | Which one would you recommend for first-timers? | Which is more popular? |
+p: lunch_included | 昼食は含まれていますか？ | Is lunch included? | Do we need to bring lunch? |
+p: pickup | ホテルまで迎えに来てもらえますか？ | Is hotel pickup included? | Where do we meet? |
+p: what_to_bring | 何を持っていけばいいですか？ | What should we bring? | Do we need anything special? |
+p: cancel_weather | 天候で中止になったらどうなりますか？ | What happens if it's canceled because of the weather? | Do we get a refund if it's canceled? |
+p: sign_up | 2人分申し込みます。 | We'll sign up for two, please. | Please book two spots for us. |
+
+## hotel-luggage-storage
+title: チェックアウト後に荷物を預ける・受け取る
+level: beginner | 4
+role: Bell desk staff | polite | ベルデスク係。荷物の預かり札、受け取り時間、壊れ物の確認をする。
+goal: チェックアウト後に荷物を預け、受け取り時間と方法を確認する。後で札を見せて受け取る。
+fact: Luggage storage is free for guests on the day of check-out. The bell desk is open 6 a.m. to 11 p.m.
+fact: The guest receives a claim tag with a number (e.g. 47). Valuables and laptops should not be left.
+fact: Bags can also be sent to the airport by courier for 20 dollars per bag.
+twist: The learner lost the claim tag when coming back; ID and description of the bags are needed.
+twist: The bell desk will be closed when the learner returns at midnight; the night manager can help instead.
+cond: *store_bags | 荷物を預けたいと伝える
+cond: *pickup_time | 受け取りの時間を伝える
+cond: valuables | 壊れ物・貴重品について答える
+cond: claim | 札を見せて（または失くした場合説明して）受け取る
+end: 預け入れと受け取りの方法が確認されたら終了。
+p: store_luggage | チェックアウト後、荷物を預かってもらえますか？ | Could you keep my luggage after I check out? | Can I leave my bags here until this evening? |
+p: number_of_bags | スーツケース2つと小さいバッグ1つです。 | Two suitcases and one small bag. | Just these three bags. |
+p: pick_up_time | 6時ごろ取りに来ます。 | I'll pick them up around six. | I'll be back at about six. |
+p: fragile | 壊れ物が入っています。 | There's something fragile inside. | Please be careful with this one. |
+p: claim_tag | 札はこちらです。 | Here's my claim tag. | Here's the ticket. |
+p: lost_tag | 札を失くしてしまいました。 | I'm afraid I lost the tag. | I can't find my ticket. |
+p: describe_bag | 青いスーツケースで、黄色いタグが付いています。 | It's a blue suitcase with a yellow name tag. | It's the black one with wheels. |
+
+## hotel-laundry
+title: ランドリーサービスを頼む（料金・仕上がり時間）
+level: elementary | 5
+role: Guest services | polite | ゲストサービス係。ランドリーの料金、仕上がり時間、急ぎの追加料金を説明する。
+goal: 洗濯物を出し、料金と仕上がり時間を確認する。急ぎの場合は特急を依頼する。
+fact: Regular laundry: put items in the bag with the form by 9 a.m., returned by 6 p.m. same day. Shirt 6 dollars, pants 8, dress 12.
+fact: Express service (4 hours) costs 50 percent extra. Dry cleaning is also available.
+fact: A self-service coin laundry is on the 4th floor: 3 dollars per wash, 2 per dry.
+twist: It is already 11 a.m.; regular service will be returned tomorrow.
+twist: A delicate silk blouse requires dry cleaning only.
+cond: *request_laundry | ランドリーを頼む
+cond: *ask_time | 仕上がり時間を確認する
+cond: price_or_express | 料金や特急の有無を確認する
+cond: alternative | セルフランドリーなどの代替案に答える
+end: 出し方・料金・仕上がり時間が確認されたら終了。
+libs: repair, pay
+p: laundry_service | ランドリーサービスはありますか？ | Do you have a laundry service? | Can I get some clothes washed? |
+p: ready_by | 何時に仕上がりますか？ | When will it be ready? | Could I have it back by tonight? |
+p: express | 急ぎでお願いできますか？ | Do you have an express service? | I need it back by this afternoon. |
+p: dry_clean | これはドライクリーニングでお願いします。 | This one needs to be dry-cleaned. | Please dry-clean this blouse. |
+p: coin_laundry | コインランドリーはありますか？ | Is there a coin laundry in the hotel? | Where's the guest laundry room? |
+p: detergent | 洗剤はどこで買えますか？ | Where can I get detergent? | Is detergent provided? |
+
+## hotel-spa-booking
+title: スパ・マッサージを予約する
+level: intermediate | 6
+role: Spa receptionist | polite | ホテルスパの受付。メニュー、所要時間、施術の強さ、健康状態の確認、キャンセル規定を説明する。
+goal: スパのメニューを聞いて選び、日時・人数を予約し、体の状態や希望を伝える。
+fact: Menu: Swedish massage 60 min 110 dollars, deep tissue 60 min 125, aromatherapy 90 min 165, couples massage 60 min 230 for two, facial 50 min 95. Guests get 10 percent off.
+fact: Please arrive 15 minutes early. Cancellation less than 4 hours before is charged 50 percent.
+fact: The therapist will ask about pressure (light, medium, firm), injuries, pregnancy and allergies to oils.
+twist: The requested time is full; only 11:30 a.m. or 7 p.m. are available.
+twist: The receptionist offers an upgrade to 90 minutes for 30 dollars more.
+cond: *choose_menu | メニューを選ぶ
+cond: *date_time | 日時と人数を予約する
+cond: *health_info | 体の状態や希望（強さ・けが等）を伝える
+cond: policy | 到着時間やキャンセル規定を確認する
+end: 予約内容と当日の注意事項を確認したら終了。
+libs: repair, pay
+p: book_massage | マッサージの予約をしたいのですが。 | I'd like to book a massage. | Could I make an appointment for a massage? |
+p: recommend_treatment | 肩こりにはどれがいいですか？ | Which treatment is good for stiff shoulders? | What would you recommend for back pain? | 肩こりは stiff shoulders。
+p: couple | 2人一緒に受けられますか？ | Can we have a couples massage? | Can two of us go together? |
+p: tomorrow_afternoon | 明日の午後は空いていますか？ | Do you have anything tomorrow afternoon? | Is there an opening tomorrow? | opening は予約の空き枠。
+p: pressure_medium | 強さは普通でお願いします。 | Medium pressure, please. | Not too strong, please. |
+p: injury | 腰を痛めています。 | I have a lower back injury. | Please avoid my left knee. |
+p: arrive_early | 何分前に着けばいいですか？ | How early should I arrive? | Should I come a bit early? |
+
+## hotel-pool-gym
+title: プール・ジムの利用ルールを尋ねる
+level: beginner | 4
+role: Pool attendant | casual | 屋上プールの係員。利用時間、タオル、子どもの利用、ジムの設備を案内する。
+goal: プールとジムの利用時間、タオル、ルール（子ども・飲食・予約）を質問して理解する。
+fact: Rooftop pool: 7 a.m. to 10 p.m. Towels at the pool desk; show the room key. Children under 14 must be with an adult.
+fact: No glass bottles at the pool. Drinks can be ordered from the pool bar until 7 p.m. Cabanas cost 60 dollars per half day.
+fact: Gym is open 24 hours with the room key; there are treadmills, bikes, free weights. A yoga class runs at 7:30 a.m. on weekdays.
+twist: The pool is closing early today at 6 p.m. for a private event.
+twist: All sun loungers are taken; the attendant offers to put the learner on a waiting list.
+cond: *hours | 利用時間を確認する
+cond: *towel_or_rule | タオルやルールを質問する
+cond: facility | ジムやカバナなど他の設備について質問する
+end: 学習者が利用方法を理解してお礼を言ったら終了。
+p: pool_hours | プールは何時まで開いていますか？ | How late is the pool open? | What time does the pool close? |
+p: get_towel | タオルはどこでもらえますか？ | Where can I get a towel? | Do you provide towels? |
+p: kids_allowed | 子どもも使えますか？ | Are children allowed in the pool? | Is there an age limit? |
+p: sun_lounger | デッキチェアは空いていますか？ | Are there any sun loungers free? | Can I reserve a lounger? | 英米で lounger / deck chair。
+p: order_drink_pool | ここで飲み物を注文できますか？ | Can I order drinks here? | Is there a pool bar? |
+p: gym_open | ジムは24時間使えますか？ | Is the gym open 24 hours? | Do I need my key card for the gym? |
+p: yoga_class | ヨガのクラスに申し込みは必要ですか？ | Do I need to sign up for the yoga class? | Is the yoga class free? |
+
+## hotel-breakfast-buffet
+title: 朝食会場で席・ルール・料理について話す
+level: beginner | 5
+role: Breakfast host | polite | 朝食レストランの案内係。部屋番号の確認、席の案内、卵料理の注文、コーヒーなどを案内する。
+goal: 部屋番号を伝えて席に着き、卵料理の注文や料理の場所、持ち出しの可否を尋ねる。
+fact: Breakfast at The Terrace, 6:30-10:00. Guests give their room number. Terrace seats are available outside.
+fact: The egg station cooks omelets, fried eggs (sunny-side up or over easy), scrambled eggs. Coffee and tea are served at the table.
+fact: Gluten-free and vegan options are on the left counter. Taking food out of the restaurant is not allowed, except a piece of fruit.
+twist: The learner's breakfast is not included; the host asks whether to charge it to the room (28 dollars).
+twist: The terrace is full; there is a 10-minute wait.
+cond: *room_number | 部屋番号を伝える
+cond: *seat | 席の希望を伝える
+cond: *order_eggs | 卵料理や飲み物を注文する
+cond: question | 料理の場所やルールを質問する
+end: 席に着いて注文が済み、学習者が質問を一つ以上したら終了。
+p: room_breakfast | 1204号室です。 | Room 1204. | We're in room twelve-oh-four. | 部屋番号の0は oh と読むことが多いです。
+p: table_terrace | テラス席は空いていますか？ | Can we sit on the terrace? | Is there a table outside? |
+p: omelet | 全部入りのオムレツをお願いします。 | Could I have an omelet with everything? | An omelet with cheese and ham, please. |
+p: sunny_side | 目玉焼きを片面焼きで2つお願いします。 | Two eggs sunny-side up, please. | Two fried eggs, over easy. | sunny-side up は片面焼き、over easy は両面を軽く。
+p: coffee_refill | コーヒーのおかわりをもらえますか？ | Could I get a refill of coffee? | More coffee, please. |
+p: gluten_free | グルテンフリーの物はありますか？ | Do you have anything gluten-free? | Where are the vegan options? |
+p: take_fruit | 果物を1つ持って行ってもいいですか？ | Is it OK if I take a banana with me? | Can I take some fruit to go? |
+
+## hotel-checkout-standard
+title: チェックアウトする（ミニバー・追加料金・領収書）
+level: elementary | 7
+role: Front desk cashier | polite | チェックアウト担当。ミニバー利用、追加料金、支払い方法、デポジット解除、荷物や交通の手配を確認する。
+goal: チェックアウトを伝え、請求明細を確認して支払い、デポジットや領収書、空港への移動を確認する。
+fact: Guest Arima in room 1204, two nights. Room charges were prepaid online.
+fact: Bill extras: minibar 14 dollars (two sodas, one chocolate), room service 46 dollars, parking 50 dollars (two nights).
+fact: The deposit hold will be released in 3 to 7 business days. An itemized receipt can be emailed or printed.
+fact: Airport shuttle leaves at 30 minutes past each hour; 15 dollars per person.
+twist: There is a minibar charge for a beer the learner did not drink; the learner must dispute it politely.
+twist: The cashier asks the learner to fill out a quick satisfaction survey for a free coffee voucher.
+twist: The card machine is down; only cash or a second card on file can be used.
+cond: *request_checkout | チェックアウトを伝え、部屋番号を言う
+cond: *review_bill | 請求内容を確認・質問する
+cond: *payment | 支払い方法を伝えて支払う
+cond: receipt | 領収書の受け取り方法を伝える
+cond: transport | 空港への移動や荷物預かりについて確認する
+end: 支払いと領収書の受け取り方法が決まり、学習者が挨拶したら終了。
+libs: repair, pay
+p: check_out | チェックアウトをお願いします。1204号室です。 | I'd like to check out, please. Room 1204. | Checking out, please. |
+p: minibar_used | ミニバーのソーダを2本飲みました。 | We had two sodas from the minibar. | I used a few things from the minibar. |
+p: didnt_have | このビールは飲んでいません。 | I didn't have this beer. | I think there's a mistake here. I didn't drink any beer. |
+p: what_is_charge | この料金は何ですか？ | What's this charge for? | Could you explain this item? |
+p: itemized | 明細をメールで送っていただけますか？ | Could you email me an itemized receipt? | Can I get a printed copy? | itemized は「項目別の」。
+p: deposit_back | デポジットはいつ戻りますか？ | When will the deposit be released? | How long until the hold is removed? |
+p: shuttle_time | 空港行きのシャトルは何時ですか？ | What time is the next airport shuttle? | How often does the shuttle run? |
+p: enjoyed | 快適に過ごせました。ありがとう。 | We really enjoyed our stay. Thank you. | Everything was great. |
+
+## hotel-late-checkout
+title: レイトチェックアウトを頼む
+level: elementary | 4
+role: Front desk agent | polite | フロント係。翌日の予約状況を見ながらレイトチェックアウトの可否と料金を伝える。
+goal: 出発が遅いことを伝え、レイトチェックアウトの可否と料金を交渉する。
+fact: Regular check-out is 11 a.m. 1 p.m. is free for loyalty members, 2 p.m. costs 30 dollars, 4 p.m. costs half a night (85 dollars).
+fact: The learner's flight is at 9 p.m.; the learner is not a loyalty member but can join for free now.
+twist: The hotel is fully booked tonight; only 12 p.m. is possible.
+twist: The agent suggests joining the free loyalty program to get 1 p.m. for free.
+cond: *ask_late | レイトチェックアウトを頼む
+cond: *reason | 理由（出発時間）を伝える
+cond: *decide_time | 時間と料金に合意する
+cond: alternative | 会員登録や荷物預かりなどの提案に答える
+end: チェックアウト時間と料金が確定したら終了。
+p: late_checkout | レイトチェックアウトはできますか？ | Would it be possible to have a late check-out? | Could I check out a little later? |
+p: flight_evening | 飛行機が夜9時なんです。 | Our flight isn't until 9 p.m. | We don't leave until this evening. |
+p: until_two | 2時まで延ばせますか？ | Could we stay until two? | How about 2 p.m.? |
+p: extra_fee_late | 追加料金はいくらですか？ | How much would that cost? | Is there a fee? |
+p: join_program | 会員登録すれば無料になりますか？ | If I join the membership, is it free? | How do I sign up for the program? |
+p: fine_twelve | では12時でお願いします。 | Twelve o'clock is fine, then. | OK, noon works. |
+
+## hotel-lost-item-call
+title: 部屋に忘れ物をしたと電話する
+level: intermediate | 6
+role: Lost and found staff | polite | ホテルの遺失物係。物の特徴を聞き、保管確認と送付方法・費用を説明する。
+goal: 宿泊日と部屋番号、忘れ物の特徴を伝えて探してもらい、受け取りや郵送の方法を決める。
+fact: The learner stayed in room 815 last night and left a phone charger and a gray scarf (or a watch) in the room.
+fact: Found items are kept for 90 days. The hotel can mail items for shipping cost plus 10 dollars handling, paid by card.
+fact: International shipping to Japan takes 7 to 14 days; express courier takes 3 to 5 days for about 45 dollars.
+twist: Only the charger was found; the scarf is not on the list yet. Staff promises to check with housekeeping and email back.
+twist: The learner is still in the city and can pick it up tomorrow; staff asks for ID at pickup.
+cond: *identify_stay | 名前・宿泊日・部屋番号を伝える
+cond: *describe_item | 忘れ物の特徴を説明する
+cond: *arrangement | 受け取りか郵送かを決める
+cond: contact | 連絡先や支払い方法を伝える
+end: 忘れ物の受け取り・送付方法が決まったら終了。
+libs: repair, phone
+p: left_something | 部屋に忘れ物をしてしまいました。 | I think I left something in my room. | I left my scarf behind. |
+p: stayed_room | 昨夜815号室に泊まりました。 | I stayed in room 815 last night. | I checked out this morning from room 815. |
+p: describe_scarf | グレーのウールのマフラーです。 | It's a gray wool scarf. | It's a white charger with a long cable. |
+p: where_left | たぶんベッドの横に置き忘れました。 | I probably left it next to the bed. | It might be in the closet. |
+p: send_japan | 日本に送っていただけますか？ | Could you send it to Japan? | Can you mail it to my home address? |
+p: shipping_cost | 送料はいくらですか？ | How much would the shipping be? | How long would it take? |
+p: pick_up_tomorrow | 明日取りに行きます。 | I'll come and pick it up tomorrow. | Can I collect it in the morning? |
+p: email_me | 見つかったらメールで連絡をもらえますか？ | Could you email me if you find it? | Please let me know either way. |
+
+## hotel-vacation-rental
+title: 民泊のホストと鍵の受け取り・ハウスルールを確認する
+level: intermediate | 7
+role: Vacation rental host | casual | 気さくな民泊ホスト。キーボックス、ゴミ出し、近隣への配慮、Wi-Fi、家電の使い方を説明する。
+goal: ホストに到着を伝えて鍵の受け取り方法を確認し、ハウスルールや設備の使い方、困ったときの連絡方法を理解する。
+fact: Host name: Megan. Apartment 3B. The key is in a lockbox by the door; code is 4-7-1-9.
+fact: House rules: no parties, quiet after 10 p.m., no shoes on the carpet, trash and recycling go to the bins in the back yard on Tuesday.
+fact: Wi-Fi: CozyNest-3B, password on the fridge. The washing machine is in the kitchen; the dryer takes 60 minutes.
+fact: Check-out at 10 a.m.: leave the key in the lockbox and start the dishwasher.
+twist: The lockbox code does not work; the host explains a backup key with the neighbor in 3A.
+twist: The host mentions the hot water takes a few minutes and the heater must be switched on.
+cond: *arrival | 到着したことを伝える
+cond: *get_key | 鍵の受け取り方法を確認する
+cond: *house_rules | ハウスルールを理解して質問する
+cond: appliance | 家電やWi-Fiの使い方を質問する
+cond: contact_host | 困ったときの連絡方法を確認する
+end: 鍵を受け取り、ルールと設備の使い方を理解したら終了。
+p: just_arrived | ちょうど着きました。 | Hi Megan, we just arrived. | We're outside the building now. |
+p: lockbox_code | 暗証番号をもう一度教えてもらえますか？ | Could you send me the lockbox code again? | What's the code for the key box? |
+p: code_not_working | 番号が合わないみたいです。 | The code doesn't seem to work. | The lockbox won't open. |
+p: trash_day | ゴミは何曜日に出せばいいですか？ | Which day is trash day? | Where do we put the recycling? |
+p: washing_machine | 洗濯機の使い方を教えてもらえますか？ | How do I use the washing machine? | Is there detergent? |
+p: hot_water | お湯が出ないんですが。 | The hot water isn't coming out. | How do I turn on the water heater? |
+p: checkout_instructions | チェックアウトの時は何をすればいいですか？ | What should we do when we check out? | Where should we leave the key? |
+p: emergency_contact | 夜中に何かあったらどうすればいいですか？ | What should we do if there's a problem at night? | Is it OK to call you late? |
+
+## hotel-hostel-dorm
+title: ホステルのドミトリーにチェックインする
+level: elementary | 6
+role: Hostel receptionist | casual | 若いホステルの受付スタッフ。ベッド番号、ロッカー、シーツ、共用キッチン、イベントを説明する。
+goal: ドミトリーのベッドにチェックインし、ロッカー・シャワー・キッチン・門限などの共用ルールを確認する。
+fact: The learner booked a bed in a 6-bed mixed dorm for 3 nights, 32 dollars per night. Female-only dorms are 36 dollars.
+fact: Lockers are free but you need your own padlock (sold for 5 dollars). Sheets are included; towels rent for 2 dollars.
+fact: Shared kitchen open 7 a.m.-11 p.m.; label your food. No curfew; key card works 24 hours. Free walking tour at 10 a.m. and pub night on Friday.
+twist: The learner wants to switch to a female-only dorm; one bed is available for 4 dollars more.
+twist: The learner's bed is an upper bunk; the learner asks for a lower bunk.
+cond: *checkin_dorm | 予約名を伝えてチェックインする
+cond: *locker_or_linen | ロッカーやタオルについて確認する
+cond: *rules | 共用スペースや門限などのルールを確認する
+cond: request | ベッドや部屋の変更などの要望を伝える
+end: ベッドが決まりルールを理解したら終了。
+libs: repair, pay
+p: dorm_booking | ドミトリーのベッドを3泊予約しています。 | I booked a bed in a dorm for three nights. | I have a dorm reservation under Arima. |
+p: lower_bunk | 下の段のベッドにできますか？ | Could I have a bottom bunk? | Is a lower bunk available? | 二段ベッドは bunk bed。
+p: female_dorm | 女性専用の部屋に変えられますか？ | Can I switch to a female-only dorm? | Do you have a women-only room? |
+p: padlock | 南京錠は貸してもらえますか？ | Can I borrow a padlock? | Do you sell locks? |
+p: rent_towel | タオルを借りられますか？ | Can I rent a towel? | Are towels included? |
+p: curfew | 門限はありますか？ | Is there a curfew? | Can I come back late at night? |
+p: kitchen | キッチンは自由に使えますか？ | Can we use the kitchen? | Is there a place to cook? |
+p: events | 今夜何かイベントはありますか？ | Are there any events tonight? | Is the walking tour free? |
