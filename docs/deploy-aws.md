@@ -1,5 +1,21 @@
 # AWS デプロイ手順（個人MVP：EC2 1台 + Docker Compose）
 
+## 最短手順（AWS CloudShell で1コマンド）
+AWSコンソール右上の CloudShell アイコン（`>_`）を開き、リージョンを東京にして次を実行します。
+```bash
+curl -fsSL https://raw.githubusercontent.com/karkyon/kotovira/feature/app-mvp/deploy/aws/deploy.sh -o deploy.sh && bash deploy.sh
+```
+最初にログイン用メール・パスワード・表示名・OpenAIキー（任意）を聞かれ、あとは自動で
+S3バックアップ → IAMロール → セキュリティグループ（443/80のみ）→ Elastic IP → EC2（Ubuntu 24.04 arm64 / t4g.small）→
+HTTPS証明書（Let's Encrypt IPアドレス証明書）→ Docker起動 → 日次バックアップ設定 まで進み、最後に URL を表示します（10〜20分）。
+秘密情報は SSM Parameter Store（SecureString）に保存され、GitやCloudShellの画面には残りません。
+
+- 後から OpenAI キーを設定: `deploy/aws/set-openai-key.sh`
+- すべて削除: `deploy/aws/teardown.sh`（S3バックアップは残す）
+- インスタンスタイプ変更: `INSTANCE_TYPE=t4g.micro bash deploy.sh`
+
+以下は同じ内容を手作業で行う場合の手順です。
+
 設計書 8章に沿った手順です。`<...>` は環境ごとの値です。AWSアカウントの無料枠・クレジットは Billing 画面で必ず確認してください。
 
 ## 0. 事前確認（AWSコンソール）
