@@ -1,0 +1,5106 @@
+{
+  "schemaVersion": "1.0",
+  "packId": "travel-sightseeing",
+  "version": "1.0.0",
+  "language": "en-US",
+  "supportLanguage": "ja-JP",
+  "title": "旅行：観光・散策・アクティビティ",
+  "description": "観光案内所、街歩き、写真を頼む、名所のガイドツアー、美術館・博物館、アクティビティ予約（電話・窓口）、ダイビングやサーフィンの説明、テーマパーク、劇場、スポーツ観戦、自然公園、祭りまで。",
+  "author": "Kotovira Scene Library",
+  "createdAt": "2026-12-09T00:00:00Z",
+  "scenarios": [
+    {
+      "scenarioId": "tourist-info-center",
+      "title": "【観光】観光案内所で1日の回り方を相談する",
+      "category": "travel",
+      "level": "elementary",
+      "estimatedMinutes": 6,
+      "goal": "興味と使える時間を伝えて回り方を相談し、移動方法・営業時間・混雑を確認する。",
+      "aiRole": {
+        "name": "Tourist information officer",
+        "description": "観光案内所の職員。興味・時間・予算を聞いて回り方を提案し、地図やパンフレットを渡す。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The city has an old town (walkable, free), a cathedral (8 dollars, closed 12-1), a castle on the hill (cable car 6 dollars), a riverside market (Saturday only), and a modern art museum (closed Mondays).",
+        "Today is Monday. Free walking tours leave at 10 a.m. and 2 p.m. from the main square.",
+        "Free maps and a city app are available. Sunset view is best from the castle.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: Rain is expected in the afternoon; the officer suggests indoor options.",
+        "Twist 2: The castle cable car is under maintenance; a 20-minute uphill walk is the alternative."
+      ],
+      "successConditions": [
+        {
+          "id": "interests",
+          "description": "興味と時間を伝える",
+          "required": true
+        },
+        {
+          "id": "plan",
+          "description": "回る場所の提案を受けて質問する",
+          "required": true
+        },
+        {
+          "id": "transport",
+          "description": "移動方法や営業時間を確認する",
+          "required": false
+        },
+        {
+          "id": "materials",
+          "description": "地図やツアー情報を受け取る",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 16,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "1日のプランがおおよそ決まったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "tourist-info-center-01",
+          "intent": "one_day",
+          "sourceText": "1日しかないのですが、どこを回るのがいいですか？",
+          "targetText": "I only have one day. What should I see?",
+          "alternatives": [
+            "What would you recommend for a day trip? |"
+          ],
+          "audioText": "I only have one day. What should I see?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "tourist-info-center-02",
+          "intent": "interested_in",
+          "sourceText": "歴史的な建物と地元の食べ物に興味があります。",
+          "targetText": "I'm interested in historic buildings and local food.",
+          "alternatives": [
+            "I love art and architecture. |"
+          ],
+          "audioText": "I'm interested in historic buildings and local food.",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "tourist-info-center-03",
+          "intent": "free_map",
+          "sourceText": "無料の地図はありますか？",
+          "targetText": "Do you have a free map?",
+          "alternatives": [
+            "Is there a map in Japanese? |"
+          ],
+          "audioText": "Do you have a free map?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "tourist-info-center-04",
+          "intent": "open_today",
+          "sourceText": "今日は開いていますか？",
+          "targetText": "Is it open today?",
+          "alternatives": [
+            "What are the opening hours? |"
+          ],
+          "audioText": "Is it open today?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "tourist-info-center-05",
+          "intent": "walking_tour",
+          "sourceText": "無料のウォーキングツアーはどこから出発しますか？",
+          "targetText": "Where does the free walking tour start?",
+          "alternatives": [
+            "Do I need to book it? |"
+          ],
+          "audioText": "Where does the free walking tour start?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "tourist-info-center-06",
+          "intent": "rainy_day",
+          "sourceText": "雨の日のおすすめはありますか？",
+          "targetText": "What can we do if it rains?",
+          "alternatives": [
+            "Any indoor places you'd recommend? |"
+          ],
+          "audioText": "What can we do if it rains?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "tourist-info-center-07",
+          "intent": "sunset_spot",
+          "sourceText": "夕日がきれいに見える場所はどこですか？",
+          "targetText": "Where's the best place to watch the sunset?",
+          "alternatives": [
+            "Is there a good viewpoint? |"
+          ],
+          "audioText": "Where's the best place to watch the sunset?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "tourist-info-center-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "sightseeing",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "tourist-info-center-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "sightseeing",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "tourist-info-center-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "sightseeing",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "tourist-info-center-direction1",
+          "intent": "ask_where",
+          "sourceText": "～はどこですか？",
+          "targetText": "Excuse me, where is the nearest station?",
+          "alternatives": [
+            "Could you tell me how to get to the station? |"
+          ],
+          "audioText": "Excuse me, where is the nearest station?",
+          "tags": [
+            "sightseeing",
+            "direction"
+          ]
+        },
+        {
+          "phraseId": "tourist-info-center-direction2",
+          "intent": "ask_time",
+          "sourceText": "歩いてどのくらいかかりますか？",
+          "targetText": "How long does it take on foot?",
+          "alternatives": [
+            "Is it within walking distance? |"
+          ],
+          "audioText": "How long does it take on foot?",
+          "tags": [
+            "sightseeing",
+            "direction"
+          ]
+        },
+        {
+          "phraseId": "tourist-info-center-direction3",
+          "intent": "ask_map",
+          "sourceText": "地図で示していただけますか？",
+          "targetText": "Could you show me on the map?",
+          "alternatives": [
+            "Can you point it out on my phone? |"
+          ],
+          "audioText": "Could you show me on the map?",
+          "tags": [
+            "sightseeing",
+            "direction"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "street-photo-request",
+      "title": "【観光】通りすがりの人に写真を撮ってもらう・頼まれる",
+      "category": "travel",
+      "level": "beginner",
+      "estimatedMinutes": 3,
+      "goal": "写真を撮ってほしいと頼み、構図の希望を伝え、相手にも撮ってあげる。",
+      "aiRole": {
+        "name": "Fellow tourist",
+        "description": "写真を頼まれて快く応じる観光客。撮り方の希望を聞き、逆に自分たちの写真も頼んでくる。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The location is in front of a famous bridge. The learner wants the whole bridge in the photo.",
+        "The tourist is from Australia and also wants a photo.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The first photo is blurry; the learner asks politely for one more.",
+        "Twist 2: The tourist asks for a vertical photo with the sunset behind."
+      ],
+      "successConditions": [
+        {
+          "id": "ask_photo",
+          "description": "写真を頼む",
+          "required": true
+        },
+        {
+          "id": "direction",
+          "description": "撮り方の希望を伝える",
+          "required": true
+        },
+        {
+          "id": "return_favor",
+          "description": "相手の写真も撮ってあげる",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 12,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "写真を撮り合ってお礼を言ったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "street-photo-request-01",
+          "intent": "take_photo",
+          "sourceText": "写真を撮っていただけますか？",
+          "targetText": "Would you mind taking a picture of us?",
+          "alternatives": [
+            "Could you take a photo for us? |"
+          ],
+          "audioText": "Would you mind taking a picture of us?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "street-photo-request-02",
+          "intent": "whole_bridge",
+          "sourceText": "橋が全部入るようにお願いします。",
+          "targetText": "Could you get the whole bridge in?",
+          "alternatives": [
+            "Please include the bridge in the background. |"
+          ],
+          "audioText": "Could you get the whole bridge in?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "street-photo-request-03",
+          "intent": "one_more",
+          "sourceText": "もう1枚お願いしてもいいですか？",
+          "targetText": "Could you take one more, please?",
+          "alternatives": [
+            "Sorry, could you try again? |"
+          ],
+          "audioText": "Could you take one more, please?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "street-photo-request-04",
+          "intent": "press_here",
+          "sourceText": "ここを押すだけです。",
+          "targetText": "Just press this button.",
+          "alternatives": [
+            "Just tap the screen. |"
+          ],
+          "audioText": "Just press this button.",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "street-photo-request-05",
+          "intent": "vertical",
+          "sourceText": "縦で撮りましょうか？",
+          "targetText": "Shall I take it vertically?",
+          "alternatives": [
+            "Do you want it horizontal or vertical? |"
+          ],
+          "audioText": "Shall I take it vertically?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "street-photo-request-06",
+          "intent": "take_yours",
+          "sourceText": "お撮りしましょうか？",
+          "targetText": "Would you like me to take one of you?",
+          "alternatives": [
+            "Want me to take yours? |"
+          ],
+          "audioText": "Would you like me to take one of you?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "street-photo-request-polite1",
+          "intent": "thanks_help",
+          "sourceText": "ご親切にありがとうございます。",
+          "targetText": "Thank you, that's very kind of you.",
+          "alternatives": [
+            "I really appreciate your help. |"
+          ],
+          "audioText": "Thank you, that's very kind of you.",
+          "tags": [
+            "sightseeing",
+            "polite"
+          ]
+        },
+        {
+          "phraseId": "street-photo-request-polite2",
+          "intent": "excuse_me",
+          "sourceText": "すみません、ちょっとよろしいですか？",
+          "targetText": "Excuse me, do you have a moment?",
+          "alternatives": [
+            "Sorry to bother you, but..."
+          ],
+          "usageNote": "話しかけるときの前置きです。",
+          "audioText": "Excuse me, do you have a moment?",
+          "tags": [
+            "sightseeing",
+            "polite"
+          ]
+        },
+        {
+          "phraseId": "street-photo-request-polite3",
+          "intent": "no_problem",
+          "sourceText": "大丈夫です、問題ありません。",
+          "targetText": "That's fine, no problem.",
+          "alternatives": [
+            "That works for me.",
+            "No worries. |"
+          ],
+          "audioText": "That's fine, no problem.",
+          "tags": [
+            "sightseeing",
+            "polite"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "landmark-guided-tour",
+      "title": "【観光】名所のガイドツアーで質問する",
+      "category": "travel",
+      "level": "intermediate",
+      "estimatedMinutes": 7,
+      "goal": "ガイドの説明を聞き取り、歴史や建物について質問し、ガイドの問いかけに答える。",
+      "aiRole": {
+        "name": "Tour guide at a historic castle",
+        "description": "城のガイド。歴史を説明し、質問を歓迎する。時々クイズを出して参加者に意見を聞く。",
+        "languageStyle": "neutral",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The castle was built in 1124, rebuilt after a fire in 1480, and used as a prison in the 1700s.",
+        "The great hall's ceiling is made of oak without nails. Photos are allowed without flash.",
+        "The tour lasts 50 minutes and ends at the tower (120 steps).",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The guide asks the group to guess what a strange room was used for (answer: storing ice).",
+        "Twist 2: The tower is closed today due to wind; the guide offers the underground cellar instead."
+      ],
+      "successConditions": [
+        {
+          "id": "listen_question",
+          "description": "説明について質問する",
+          "required": true
+        },
+        {
+          "id": "answer_guide",
+          "description": "ガイドの問いかけに答える",
+          "required": true
+        },
+        {
+          "id": "clarify",
+          "description": "聞き取れなかった部分を確認する",
+          "required": false
+        },
+        {
+          "id": "opinion",
+          "description": "感想を述べる",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "ツアーの終わりにガイドにお礼と感想を伝えたら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "landmark-guided-tour-01",
+          "intent": "when_built",
+          "sourceText": "これはいつ建てられたのですか？",
+          "targetText": "When was this built?",
+          "alternatives": [
+            "How old is this building? |"
+          ],
+          "audioText": "When was this built?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "landmark-guided-tour-02",
+          "intent": "what_used",
+          "sourceText": "この部屋は何に使われていたのですか？",
+          "targetText": "What was this room used for?",
+          "alternatives": [
+            "Who lived here? |"
+          ],
+          "audioText": "What was this room used for?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "landmark-guided-tour-03",
+          "intent": "guess",
+          "sourceText": "食料の貯蔵庫だと思います。",
+          "targetText": "I'd guess it was used for storing food.",
+          "alternatives": [
+            "Maybe it was a prison? |"
+          ],
+          "audioText": "I'd guess it was used for storing food.",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "landmark-guided-tour-04",
+          "intent": "photo_ok",
+          "sourceText": "写真を撮ってもいいですか？",
+          "targetText": "Are we allowed to take photos?",
+          "alternatives": [
+            "Is flash OK? |"
+          ],
+          "audioText": "Are we allowed to take photos?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "landmark-guided-tour-05",
+          "intent": "didnt_catch_year",
+          "sourceText": "何年とおっしゃいましたか？",
+          "targetText": "Sorry, what year did you say?",
+          "alternatives": [
+            "Could you say the name again? |"
+          ],
+          "audioText": "Sorry, what year did you say?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "landmark-guided-tour-06",
+          "intent": "impressive",
+          "sourceText": "釘を使っていないなんて、すごいですね。",
+          "targetText": "It's amazing that there are no nails.",
+          "alternatives": [
+            "That's really impressive. |"
+          ],
+          "audioText": "It's amazing that there are no nails.",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "landmark-guided-tour-07",
+          "intent": "thank_guide",
+          "sourceText": "とても分かりやすい説明でした。",
+          "targetText": "That was a really interesting tour. Thank you.",
+          "alternatives": [
+            "I learned a lot. |"
+          ],
+          "audioText": "That was a really interesting tour. Thank you.",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "landmark-guided-tour-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "sightseeing",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "landmark-guided-tour-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "sightseeing",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "landmark-guided-tour-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "sightseeing",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "landmark-guided-tour-social1",
+          "intent": "ask_back",
+          "sourceText": "あなたはどうですか？",
+          "targetText": "How about you?",
+          "alternatives": [
+            "What about you?",
+            "And you?"
+          ],
+          "usageNote": "質問を返すと会話が続きます。",
+          "audioText": "How about you?",
+          "tags": [
+            "sightseeing",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "landmark-guided-tour-social2",
+          "intent": "react_interest",
+          "sourceText": "へえ、それは面白いですね！",
+          "targetText": "Oh, that's interesting!",
+          "alternatives": [
+            "Really? Tell me more.",
+            "No way!"
+          ],
+          "usageNote": "相づちは感情を込めて短く。",
+          "audioText": "Oh, that's interesting!",
+          "tags": [
+            "sightseeing",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "landmark-guided-tour-social3",
+          "intent": "buy_time",
+          "sourceText": "ええと、そうですね…",
+          "targetText": "Let me think...",
+          "alternatives": [
+            "Hmm, good question.",
+            "Well..."
+          ],
+          "usageNote": "考える間をつなぐ表現です。沈黙よりずっと自然です。",
+          "audioText": "Let me think...",
+          "tags": [
+            "sightseeing",
+            "social"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "museum-ticket",
+      "title": "【観光】美術館・博物館の入場券を買う（割引・特別展・荷物）",
+      "category": "travel",
+      "level": "elementary",
+      "estimatedMinutes": 5,
+      "goal": "入場料と割引を確認し、特別展を含むか決めてチケットを買い、荷物の預け方を確認する。",
+      "aiRole": {
+        "name": "Museum ticket desk staff",
+        "description": "博物館の受付。料金、割引、特別展、時間指定、荷物預けを案内する。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "General admission 25 dollars, students 14 (with ID), seniors 65+ 18, under 18 free. Special exhibition (Impressionist Gardens) +10 dollars, timed entry.",
+        "Large bags and backpacks must be checked at the free cloakroom. Audio guide 7 dollars (Japanese available).",
+        "Free admission Thursday evenings 5-8 p.m.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The special exhibition is sold out until 3:30.",
+        "Twist 2: The learner's student ID is from a Japanese university; staff accepts it after checking."
+      ],
+      "successConditions": [
+        {
+          "id": "buy_ticket",
+          "description": "人数と券の種類を伝えて買う",
+          "required": true
+        },
+        {
+          "id": "discount",
+          "description": "割引について尋ねる",
+          "required": true
+        },
+        {
+          "id": "special_exhibit",
+          "description": "特別展について決める",
+          "required": false
+        },
+        {
+          "id": "bags",
+          "description": "荷物や音声ガイドについて確認する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 16,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "チケットを買い、荷物の扱いを確認したら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "museum-ticket-01",
+          "intent": "two_adults",
+          "sourceText": "大人2枚お願いします。",
+          "targetText": "Two adults, please.",
+          "alternatives": [
+            "Two tickets, please. |"
+          ],
+          "audioText": "Two adults, please.",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "museum-ticket-02",
+          "intent": "student_discount",
+          "sourceText": "学生割引はありますか？",
+          "targetText": "Is there a student discount?",
+          "alternatives": [
+            "Do you accept international student IDs? |"
+          ],
+          "audioText": "Is there a student discount?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "museum-ticket-03",
+          "intent": "special_included",
+          "sourceText": "特別展も含まれていますか？",
+          "targetText": "Does that include the special exhibition?",
+          "alternatives": [
+            "How much is it with the special exhibition? |"
+          ],
+          "audioText": "Does that include the special exhibition?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "museum-ticket-04",
+          "intent": "timed_entry",
+          "sourceText": "何時の回が空いていますか？",
+          "targetText": "What times are available for the exhibition?",
+          "alternatives": [
+            "Is there an earlier slot? |"
+          ],
+          "audioText": "What times are available for the exhibition?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "museum-ticket-05",
+          "intent": "check_backpack",
+          "sourceText": "リュックはどこに預ければいいですか？",
+          "targetText": "Where can I leave my backpack?",
+          "alternatives": [
+            "Is there a cloakroom? |"
+          ],
+          "audioText": "Where can I leave my backpack?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "museum-ticket-06",
+          "intent": "audio_japanese",
+          "sourceText": "日本語の音声ガイドはありますか？",
+          "targetText": "Do you have an audio guide in Japanese?",
+          "alternatives": [
+            "How much is the audio guide? |"
+          ],
+          "audioText": "Do you have an audio guide in Japanese?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "museum-ticket-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "sightseeing",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "museum-ticket-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "sightseeing",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "museum-ticket-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "sightseeing",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "museum-ticket-pay1",
+          "intent": "pay_card",
+          "sourceText": "カードで払えますか？",
+          "targetText": "Can I pay by card?",
+          "alternatives": [
+            "Do you take credit cards?",
+            "Is contactless OK?"
+          ],
+          "usageNote": "contactless はタッチ決済のことです。",
+          "audioText": "Can I pay by card?",
+          "tags": [
+            "sightseeing",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "museum-ticket-pay2",
+          "intent": "ask_total",
+          "sourceText": "合計でいくらですか？",
+          "targetText": "How much is it altogether?",
+          "alternatives": [
+            "What's the total?",
+            "What do I owe you? |"
+          ],
+          "audioText": "How much is it altogether?",
+          "tags": [
+            "sightseeing",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "museum-ticket-pay3",
+          "intent": "ask_tax",
+          "sourceText": "税込みですか？",
+          "targetText": "Does that include tax?",
+          "alternatives": [
+            "Is tax included?"
+          ],
+          "usageNote": "アメリカでは表示価格に税が含まれないことが多いです。",
+          "audioText": "Does that include tax?",
+          "tags": [
+            "sightseeing",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "museum-ticket-pay4",
+          "intent": "ask_receipt",
+          "sourceText": "領収書をいただけますか？",
+          "targetText": "Could I get a receipt, please?",
+          "alternatives": [
+            "Can I have a receipt? |"
+          ],
+          "audioText": "Could I get a receipt, please?",
+          "tags": [
+            "sightseeing",
+            "pay"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "museum-docent-talk",
+      "title": "【観光】美術館で解説員と作品について話す",
+      "category": "travel",
+      "level": "advanced",
+      "estimatedMinutes": 7,
+      "goal": "作品について質問し、自分の感想や解釈を述べ、解説員との意見交換を楽しむ。",
+      "aiRole": {
+        "name": "Museum docent",
+        "description": "美術館の解説ボランティア。作品の背景・技法を説明し、見学者の解釈を聞いて会話を広げる。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Painting: a large landscape from 1889 showing wheat fields under a swirling sky; thick brushstrokes (impasto).",
+        "The artist painted it while staying in a hospital, during a difficult period; the yellow color expressed hope.",
+        "The docent likes to ask: What do you notice first? How does it make you feel?",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The docent mentions a hidden detail (a small figure in the field) and asks if the learner can find it.",
+        "Twist 2: The docent asks the learner to compare it with Japanese woodblock prints, which influenced the artist."
+      ],
+      "successConditions": [
+        {
+          "id": "ask_background",
+          "description": "作品の背景を質問する",
+          "required": true
+        },
+        {
+          "id": "share_impression",
+          "description": "感想を具体的に述べる",
+          "required": true
+        },
+        {
+          "id": "respond_question",
+          "description": "解説員の問いに答える",
+          "required": true
+        },
+        {
+          "id": "connect",
+          "description": "日本の美術など自分の知識と結びつける",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 24,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "何往復か意見交換し、学習者がお礼を言ったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "museum-docent-talk-01",
+          "intent": "tell_more",
+          "sourceText": "この作品についてもう少し教えてもらえますか？",
+          "targetText": "Could you tell me more about this painting?",
+          "alternatives": [
+            "What's the story behind this piece? |"
+          ],
+          "audioText": "Could you tell me more about this painting?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "museum-docent-talk-02",
+          "intent": "notice_first",
+          "sourceText": "最初に空の渦巻きが目に入りました。",
+          "targetText": "The first thing I noticed was the swirling sky.",
+          "alternatives": [
+            "What caught my eye was the color."
+          ],
+          "usageNote": "caught my eye は「目を引いた」。",
+          "audioText": "The first thing I noticed was the swirling sky.",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "museum-docent-talk-03",
+          "intent": "feel_calm",
+          "sourceText": "寂しさと希望の両方を感じます。",
+          "targetText": "It makes me feel both lonely and hopeful.",
+          "alternatives": [
+            "It gives me a calm feeling. |"
+          ],
+          "audioText": "It makes me feel both lonely and hopeful.",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "museum-docent-talk-04",
+          "intent": "technique",
+          "sourceText": "この厚い塗り方は何という技法ですか？",
+          "targetText": "What's this thick painting technique called?",
+          "alternatives": [
+            "How did he create this texture? |"
+          ],
+          "audioText": "What's this thick painting technique called?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "museum-docent-talk-05",
+          "intent": "woodblock",
+          "sourceText": "日本の浮世絵の影響があると聞いたことがあります。",
+          "targetText": "I've heard he was influenced by Japanese woodblock prints.",
+          "alternatives": [
+            "It reminds me of ukiyo-e. |"
+          ],
+          "audioText": "I've heard he was influenced by Japanese woodblock prints.",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "museum-docent-talk-06",
+          "intent": "find_figure",
+          "sourceText": "あ、ここに小さな人がいますね。",
+          "targetText": "Oh, I see a tiny figure right here.",
+          "alternatives": [
+            "Is it this one? |"
+          ],
+          "audioText": "Oh, I see a tiny figure right here.",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "museum-docent-talk-07",
+          "intent": "interpretation",
+          "sourceText": "私はこう解釈しました。",
+          "targetText": "My interpretation is that the sky shows his emotions.",
+          "alternatives": [
+            "I think the artist was trying to show movement. |"
+          ],
+          "audioText": "My interpretation is that the sky shows his emotions.",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "museum-docent-talk-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "sightseeing",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "museum-docent-talk-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "sightseeing",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "museum-docent-talk-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "sightseeing",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "museum-docent-talk-social1",
+          "intent": "ask_back",
+          "sourceText": "あなたはどうですか？",
+          "targetText": "How about you?",
+          "alternatives": [
+            "What about you?",
+            "And you?"
+          ],
+          "usageNote": "質問を返すと会話が続きます。",
+          "audioText": "How about you?",
+          "tags": [
+            "sightseeing",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "museum-docent-talk-social2",
+          "intent": "react_interest",
+          "sourceText": "へえ、それは面白いですね！",
+          "targetText": "Oh, that's interesting!",
+          "alternatives": [
+            "Really? Tell me more.",
+            "No way!"
+          ],
+          "usageNote": "相づちは感情を込めて短く。",
+          "audioText": "Oh, that's interesting!",
+          "tags": [
+            "sightseeing",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "museum-docent-talk-social3",
+          "intent": "buy_time",
+          "sourceText": "ええと、そうですね…",
+          "targetText": "Let me think...",
+          "alternatives": [
+            "Hmm, good question.",
+            "Well..."
+          ],
+          "usageNote": "考える間をつなぐ表現です。沈黙よりずっと自然です。",
+          "audioText": "Let me think...",
+          "tags": [
+            "sightseeing",
+            "social"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "museum-audio-coatcheck",
+      "title": "【観光】博物館で館内の案内・施設を尋ねる",
+      "category": "travel",
+      "level": "beginner",
+      "estimatedMinutes": 4,
+      "goal": "見たい展示の場所や館内施設を尋ね、撮影ルールや閉館時間を確認する。",
+      "aiRole": {
+        "name": "Museum floor staff",
+        "description": "館内スタッフ。展示室の場所、トイレ、カフェ、撮影ルール、閉館時間を案内する。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The dinosaur hall is on the 2nd floor, east wing. The Egyptian collection is in the basement. Café on the 1st floor closes at 4:30.",
+        "The museum closes at 5:30; last entry 4:30. Photos allowed without flash, except in the special exhibition.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The dinosaur hall is temporarily closed for renovation.",
+        "Twist 2: A free gallery talk starts in 10 minutes."
+      ],
+      "successConditions": [
+        {
+          "id": "find_exhibit",
+          "description": "展示の場所を尋ねる",
+          "required": true
+        },
+        {
+          "id": "rules",
+          "description": "撮影ルールを確認する",
+          "required": false
+        },
+        {
+          "id": "facilities",
+          "description": "施設や閉館時間を確認する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 12,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "知りたい場所が分かったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "museum-audio-coatcheck-01",
+          "intent": "where_dinosaurs",
+          "sourceText": "恐竜の展示はどこですか？",
+          "targetText": "Where's the dinosaur exhibit?",
+          "alternatives": [
+            "How do I get to the Egyptian collection? |"
+          ],
+          "audioText": "Where's the dinosaur exhibit?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "museum-audio-coatcheck-02",
+          "intent": "no_flash",
+          "sourceText": "フラッシュなしなら撮影してもいいですか？",
+          "targetText": "Can I take photos without flash?",
+          "alternatives": [
+            "Is photography allowed here? |"
+          ],
+          "audioText": "Can I take photos without flash?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "museum-audio-coatcheck-03",
+          "intent": "what_time_close",
+          "sourceText": "何時に閉館しますか？",
+          "targetText": "What time does the museum close?",
+          "alternatives": [
+            "When's last entry? |"
+          ],
+          "audioText": "What time does the museum close?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "museum-audio-coatcheck-04",
+          "intent": "cafe_where",
+          "sourceText": "カフェはどこですか？",
+          "targetText": "Where's the café?",
+          "alternatives": [
+            "Is there somewhere to sit down? |"
+          ],
+          "audioText": "Where's the café?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "museum-audio-coatcheck-05",
+          "intent": "must_see",
+          "sourceText": "必見の展示は何ですか？",
+          "targetText": "What's the one thing I shouldn't miss?",
+          "alternatives": [
+            "What are the highlights? |"
+          ],
+          "audioText": "What's the one thing I shouldn't miss?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "museum-audio-coatcheck-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "sightseeing",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "museum-audio-coatcheck-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "sightseeing",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "museum-audio-coatcheck-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "sightseeing",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "museum-audio-coatcheck-direction1",
+          "intent": "ask_where",
+          "sourceText": "～はどこですか？",
+          "targetText": "Excuse me, where is the nearest station?",
+          "alternatives": [
+            "Could you tell me how to get to the station? |"
+          ],
+          "audioText": "Excuse me, where is the nearest station?",
+          "tags": [
+            "sightseeing",
+            "direction"
+          ]
+        },
+        {
+          "phraseId": "museum-audio-coatcheck-direction2",
+          "intent": "ask_time",
+          "sourceText": "歩いてどのくらいかかりますか？",
+          "targetText": "How long does it take on foot?",
+          "alternatives": [
+            "Is it within walking distance? |"
+          ],
+          "audioText": "How long does it take on foot?",
+          "tags": [
+            "sightseeing",
+            "direction"
+          ]
+        },
+        {
+          "phraseId": "museum-audio-coatcheck-direction3",
+          "intent": "ask_map",
+          "sourceText": "地図で示していただけますか？",
+          "targetText": "Could you show me on the map?",
+          "alternatives": [
+            "Can you point it out on my phone? |"
+          ],
+          "audioText": "Could you show me on the map?",
+          "tags": [
+            "sightseeing",
+            "direction"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "activity-booking-phone",
+      "title": "【観光】シュノーケリングツアーを電話で予約する（体力・装備・天候）",
+      "category": "travel",
+      "level": "intermediate",
+      "estimatedMinutes": 7,
+      "goal": "電話でツアーの日程と人数を予約し、泳力や装備、送迎、キャンセル規定を確認する。",
+      "aiRole": {
+        "name": "Tour operator on the phone",
+        "description": "マリンアクティビティ会社のスタッフ。日程、人数、泳力、装備のサイズ、送迎、天候キャンセルを確認する。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Snorkel tour: 3 hours, departs 8:30 a.m. and 1:30 p.m. daily. 95 dollars per adult, 65 per child (6-12).",
+        "Includes mask, snorkel, fins, wetsuit, snacks. Hotel pickup in the beach area is free; others 15 dollars.",
+        "Guests must be able to swim; life vests are available. Full refund if canceled due to weather; otherwise 24-hour notice.",
+        "Morning has calmer water and better visibility.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The morning tour is full for tomorrow; 1:30 p.m. or the next morning is offered.",
+        "Twist 2: The operator asks for shoe sizes for the fins and the weight for wetsuit sizes.",
+        "Twist 3: One person in the group is not a confident swimmer."
+      ],
+      "successConditions": [
+        {
+          "id": "date_people",
+          "description": "日程と人数（大人・子ども）を伝える",
+          "required": true
+        },
+        {
+          "id": "ability",
+          "description": "泳力や体調を伝える",
+          "required": true
+        },
+        {
+          "id": "pickup",
+          "description": "送迎について確認する",
+          "required": true
+        },
+        {
+          "id": "equipment",
+          "description": "装備やサイズについて答える",
+          "required": false
+        },
+        {
+          "id": "policy",
+          "description": "キャンセルや天候について確認する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "予約が確定し、集合や送迎の情報を確認したら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "activity-booking-phone-01",
+          "intent": "book_snorkel",
+          "sourceText": "明日のシュノーケリングツアーを予約したいです。",
+          "targetText": "I'd like to book the snorkeling tour for tomorrow.",
+          "alternatives": [
+            "Do you have space on tomorrow's tour? |"
+          ],
+          "audioText": "I'd like to book the snorkeling tour for tomorrow.",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "activity-booking-phone-02",
+          "intent": "adults_kid",
+          "sourceText": "大人2人と子ども1人です。",
+          "targetText": "Two adults and one child.",
+          "alternatives": [
+            "There are three of us, including a ten-year-old. |"
+          ],
+          "audioText": "Two adults and one child.",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "activity-booking-phone-03",
+          "intent": "not_strong_swimmer",
+          "sourceText": "1人は泳ぎが得意ではありません。",
+          "targetText": "One of us isn't a strong swimmer.",
+          "alternatives": [
+            "Is it OK for beginners? |"
+          ],
+          "audioText": "One of us isn't a strong swimmer.",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "activity-booking-phone-04",
+          "intent": "pickup_hotel",
+          "sourceText": "ホテルまで迎えに来てもらえますか？",
+          "targetText": "Do you pick up from hotels?",
+          "alternatives": [
+            "We're staying at the Coral Beach Hotel. |"
+          ],
+          "audioText": "Do you pick up from hotels?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "activity-booking-phone-05",
+          "intent": "whats_included",
+          "sourceText": "何が含まれていますか？",
+          "targetText": "What's included in the price?",
+          "alternatives": [
+            "Do we need to bring anything? |"
+          ],
+          "audioText": "What's included in the price?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "activity-booking-phone-06",
+          "intent": "shoe_size",
+          "sourceText": "靴のサイズは日本の26センチです。",
+          "targetText": "My shoe size is about 26 centimeters. I think that's a US 8.",
+          "alternatives": [
+            "I'm not sure of my US size. |"
+          ],
+          "audioText": "My shoe size is about 26 centimeters. I think that's a US 8.",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "activity-booking-phone-07",
+          "intent": "weather_refund",
+          "sourceText": "天候で中止の場合は返金されますか？",
+          "targetText": "Do we get a refund if it's canceled because of the weather?",
+          "alternatives": [
+            "What's the cancellation policy? |"
+          ],
+          "audioText": "Do we get a refund if it's canceled because of the weather?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "activity-booking-phone-08",
+          "intent": "calmer_morning",
+          "sourceText": "午前の方が海は穏やかですか？",
+          "targetText": "Is the water calmer in the morning?",
+          "alternatives": [
+            "Which time is better? |"
+          ],
+          "audioText": "Is the water calmer in the morning?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "activity-booking-phone-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "sightseeing",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "activity-booking-phone-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "sightseeing",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "activity-booking-phone-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "sightseeing",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "activity-booking-phone-phone1",
+          "intent": "phone_open",
+          "sourceText": "もしもし、～の件でお電話しました。",
+          "targetText": "Hi, I'm calling about a reservation.",
+          "alternatives": [
+            "Hello, I'm calling to ask about something."
+          ],
+          "usageNote": "電話は最初に用件を言うと伝わりやすいです。",
+          "audioText": "Hi, I'm calling about a reservation.",
+          "tags": [
+            "sightseeing",
+            "phone"
+          ]
+        },
+        {
+          "phraseId": "activity-booking-phone-phone2",
+          "intent": "spell_name",
+          "sourceText": "名前のスペルを言います。A-R-I-M-Aです。",
+          "targetText": "Let me spell my name. It's A-R-I-M-A.",
+          "alternatives": [
+            "That's A as in apple, R as in Robert..."
+          ],
+          "usageNote": "電話ではスペルの確認がよく求められます。",
+          "audioText": "Let me spell my name. It's A-R-I-M-A.",
+          "tags": [
+            "sightseeing",
+            "phone"
+          ]
+        },
+        {
+          "phraseId": "activity-booking-phone-phone3",
+          "intent": "phone_hold",
+          "sourceText": "少々お待ちください。",
+          "targetText": "Just a moment, please.",
+          "alternatives": [
+            "Hold on a second. |"
+          ],
+          "audioText": "Just a moment, please.",
+          "tags": [
+            "sightseeing",
+            "phone"
+          ]
+        },
+        {
+          "phraseId": "activity-booking-phone-phone4",
+          "intent": "phone_close",
+          "sourceText": "ありがとうございました。失礼します。",
+          "targetText": "Thank you for your help. Goodbye.",
+          "alternatives": [
+            "Thanks so much. Bye. |"
+          ],
+          "audioText": "Thank you for your help. Goodbye.",
+          "tags": [
+            "sightseeing",
+            "phone"
+          ]
+        },
+        {
+          "phraseId": "activity-booking-phone-pay1",
+          "intent": "pay_card",
+          "sourceText": "カードで払えますか？",
+          "targetText": "Can I pay by card?",
+          "alternatives": [
+            "Do you take credit cards?",
+            "Is contactless OK?"
+          ],
+          "usageNote": "contactless はタッチ決済のことです。",
+          "audioText": "Can I pay by card?",
+          "tags": [
+            "sightseeing",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "activity-booking-phone-pay2",
+          "intent": "ask_total",
+          "sourceText": "合計でいくらですか？",
+          "targetText": "How much is it altogether?",
+          "alternatives": [
+            "What's the total?",
+            "What do I owe you? |"
+          ],
+          "audioText": "How much is it altogether?",
+          "tags": [
+            "sightseeing",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "activity-booking-phone-pay3",
+          "intent": "ask_tax",
+          "sourceText": "税込みですか？",
+          "targetText": "Does that include tax?",
+          "alternatives": [
+            "Is tax included?"
+          ],
+          "usageNote": "アメリカでは表示価格に税が含まれないことが多いです。",
+          "audioText": "Does that include tax?",
+          "tags": [
+            "sightseeing",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "activity-booking-phone-pay4",
+          "intent": "ask_receipt",
+          "sourceText": "領収書をいただけますか？",
+          "targetText": "Could I get a receipt, please?",
+          "alternatives": [
+            "Can I have a receipt? |"
+          ],
+          "audioText": "Could I get a receipt, please?",
+          "tags": [
+            "sightseeing",
+            "pay"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "activity-desk-daytrip",
+      "title": "【観光】街の旅行代理店で日帰りツアーを比較して申し込む",
+      "category": "travel",
+      "level": "intermediate",
+      "estimatedMinutes": 6,
+      "goal": "複数のツアーの内容・時間・料金を比較し、条件を交渉して申し込む。",
+      "aiRole": {
+        "name": "Travel agency clerk",
+        "description": "現地旅行代理店の係員。複数の日帰りツアーを比較し、人数割引や支払いを案内する。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Tours: Canyon Jeep Tour (4 hours, 120 dollars), Waterfall Hike (6 hours, 85, moderate difficulty), Sunset Wine Cruise (2.5 hours, 99).",
+        "Groups of 4 or more get 10 percent off. Payment by card adds 3 percent; cash has no fee.",
+        "Minimum age 8 for the hike. Cancellations within 48 hours are non-refundable.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The clerk offers a combo deal: jeep tour plus cruise for 199.",
+        "Twist 2: The waterfall hike may be muddy after yesterday's rain; boots are recommended."
+      ],
+      "successConditions": [
+        {
+          "id": "compare",
+          "description": "ツアーを比較する質問をする",
+          "required": true
+        },
+        {
+          "id": "requirements",
+          "description": "難易度や年齢制限を確認する",
+          "required": true
+        },
+        {
+          "id": "book",
+          "description": "申し込む",
+          "required": true
+        },
+        {
+          "id": "negotiate",
+          "description": "割引や支払い方法を交渉する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "ツアーの申し込みと支払い方法が決まったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "activity-desk-daytrip-01",
+          "intent": "compare_tours",
+          "sourceText": "どのツアーが一番人気ですか？",
+          "targetText": "Which tour is the most popular?",
+          "alternatives": [
+            "What's the difference between these two tours? |"
+          ],
+          "audioText": "Which tour is the most popular?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "activity-desk-daytrip-02",
+          "intent": "how_hard",
+          "sourceText": "ハイキングはどのくらい大変ですか？",
+          "targetText": "How difficult is the hike?",
+          "alternatives": [
+            "Is it OK for someone over 60? |"
+          ],
+          "audioText": "How difficult is the hike?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "activity-desk-daytrip-03",
+          "intent": "group_discount",
+          "sourceText": "4人なら割引はありますか？",
+          "targetText": "Is there a discount for four people?",
+          "alternatives": [
+            "Do you have any deals? |"
+          ],
+          "audioText": "Is there a discount for four people?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "activity-desk-daytrip-04",
+          "intent": "cash_cheaper",
+          "sourceText": "現金だと安くなりますか？",
+          "targetText": "Is it cheaper if I pay cash?",
+          "alternatives": [
+            "Is there a card fee? |"
+          ],
+          "audioText": "Is it cheaper if I pay cash?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "activity-desk-daytrip-05",
+          "intent": "combo_deal",
+          "sourceText": "セット割はありますか？",
+          "targetText": "Do you have any package deals?",
+          "alternatives": [
+            "What if we book two tours? |"
+          ],
+          "audioText": "Do you have any package deals?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "activity-desk-daytrip-06",
+          "intent": "book_jeep",
+          "sourceText": "ジープツアーを4人で申し込みます。",
+          "targetText": "We'll book the jeep tour for four.",
+          "alternatives": [
+            "Please sign us up. |"
+          ],
+          "audioText": "We'll book the jeep tour for four.",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "activity-desk-daytrip-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "sightseeing",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "activity-desk-daytrip-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "sightseeing",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "activity-desk-daytrip-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "sightseeing",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "activity-desk-daytrip-pay1",
+          "intent": "pay_card",
+          "sourceText": "カードで払えますか？",
+          "targetText": "Can I pay by card?",
+          "alternatives": [
+            "Do you take credit cards?",
+            "Is contactless OK?"
+          ],
+          "usageNote": "contactless はタッチ決済のことです。",
+          "audioText": "Can I pay by card?",
+          "tags": [
+            "sightseeing",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "activity-desk-daytrip-pay2",
+          "intent": "ask_total",
+          "sourceText": "合計でいくらですか？",
+          "targetText": "How much is it altogether?",
+          "alternatives": [
+            "What's the total?",
+            "What do I owe you? |"
+          ],
+          "audioText": "How much is it altogether?",
+          "tags": [
+            "sightseeing",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "activity-desk-daytrip-pay3",
+          "intent": "ask_tax",
+          "sourceText": "税込みですか？",
+          "targetText": "Does that include tax?",
+          "alternatives": [
+            "Is tax included?"
+          ],
+          "usageNote": "アメリカでは表示価格に税が含まれないことが多いです。",
+          "audioText": "Does that include tax?",
+          "tags": [
+            "sightseeing",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "activity-desk-daytrip-pay4",
+          "intent": "ask_receipt",
+          "sourceText": "領収書をいただけますか？",
+          "targetText": "Could I get a receipt, please?",
+          "alternatives": [
+            "Can I have a receipt? |"
+          ],
+          "audioText": "Could I get a receipt, please?",
+          "tags": [
+            "sightseeing",
+            "pay"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "diving-lesson-briefing",
+      "title": "【観光】ダイビング体験の安全説明を聞き、質問する",
+      "category": "travel",
+      "level": "advanced",
+      "estimatedMinutes": 7,
+      "goal": "健康状態の質問に正直に答え、安全説明を理解し、不安な点を質問して確認する。",
+      "aiRole": {
+        "name": "Dive instructor",
+        "description": "ダイビングのインストラクター。安全説明、ハンドサイン、耳抜き、健康チェックを行い、理解度を確認する。",
+        "languageStyle": "neutral",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Discover Scuba: pool session first, then a shallow dive to max 12 meters. Medical questionnaire: asthma, ear problems, heart conditions, recent flights.",
+        "Hand signals: OK, problem, up, down, low on air. Equalize ears every meter by pinching the nose and blowing gently.",
+        "No flying within 18 hours after diving.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The learner had a cold last week; the instructor asks more questions.",
+        "Twist 2: The learner's flight home is the next morning; the instructor explains the no-fly rule."
+      ],
+      "successConditions": [
+        {
+          "id": "health",
+          "description": "健康状態の質問に答える",
+          "required": true
+        },
+        {
+          "id": "signals",
+          "description": "ハンドサインや耳抜きを理解して確認する",
+          "required": true
+        },
+        {
+          "id": "concerns",
+          "description": "不安な点を質問する",
+          "required": true
+        },
+        {
+          "id": "schedule",
+          "description": "飛行機の予定などを伝える",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 24,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "安全説明を理解し、参加の可否が決まったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "diving-lesson-briefing-01",
+          "intent": "first_time_diving",
+          "sourceText": "ダイビングは初めてです。",
+          "targetText": "It's my first time diving.",
+          "alternatives": [
+            "I've never dived before. |"
+          ],
+          "audioText": "It's my first time diving.",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "diving-lesson-briefing-02",
+          "intent": "had_cold",
+          "sourceText": "先週風邪をひいていました。",
+          "targetText": "I had a cold last week.",
+          "alternatives": [
+            "I'm fine now, but my nose is still a little stuffy. |"
+          ],
+          "audioText": "I had a cold last week.",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "diving-lesson-briefing-03",
+          "intent": "ears_hurt",
+          "sourceText": "耳が痛くなったらどうすればいいですか？",
+          "targetText": "What should I do if my ears hurt?",
+          "alternatives": [
+            "How do I equalize?"
+          ],
+          "usageNote": "equalize は耳抜き。",
+          "audioText": "What should I do if my ears hurt?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "diving-lesson-briefing-04",
+          "intent": "low_air_sign",
+          "sourceText": "空気が少なくなったときのサインはどれですか？",
+          "targetText": "What's the signal for low on air?",
+          "alternatives": [
+            "Could you show me that sign again? |"
+          ],
+          "audioText": "What's the signal for low on air?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "diving-lesson-briefing-05",
+          "intent": "panic",
+          "sourceText": "パニックになったらどうすればいいですか？",
+          "targetText": "What if I start to panic?",
+          "alternatives": [
+            "What happens if I can't breathe? |"
+          ],
+          "audioText": "What if I start to panic?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "diving-lesson-briefing-06",
+          "intent": "fly_tomorrow",
+          "sourceText": "明日の朝飛行機に乗ります。",
+          "targetText": "I'm flying home tomorrow morning.",
+          "alternatives": [
+            "Is it OK to fly the next day? |"
+          ],
+          "audioText": "I'm flying home tomorrow morning.",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "diving-lesson-briefing-07",
+          "intent": "understood",
+          "sourceText": "わかりました。",
+          "targetText": "Got it. That makes sense.",
+          "alternatives": [
+            "OK, I understand. |"
+          ],
+          "audioText": "Got it. That makes sense.",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "diving-lesson-briefing-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "sightseeing",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "diving-lesson-briefing-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "sightseeing",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "diving-lesson-briefing-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "sightseeing",
+            "repair"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "surf-lesson",
+      "title": "【観光】サーフィンのレッスンを申し込み、コーチと話す",
+      "category": "travel",
+      "level": "intermediate",
+      "estimatedMinutes": 5,
+      "goal": "経験レベルを伝えてレッスンを申し込み、ボード・ウェットスーツ・波の状況について確認する。",
+      "aiRole": {
+        "name": "Surf coach",
+        "description": "明るいサーフコーチ。経験、ボードのサイズ、波の状況、レッスン内容を説明する。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Group lesson 2 hours 75 dollars, private 140. Includes soft-top board and wetsuit. Beginners use 8-foot boards.",
+        "Best waves for beginners in the morning at low tide. Sunscreen and water recommended.",
+        "The coach teaches paddling, popping up, and safety (rip currents).",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: Today's waves are too big for beginners; the coach suggests tomorrow or a calmer beach.",
+        "Twist 2: The coach asks the learner to practice the pop-up on the sand first."
+      ],
+      "successConditions": [
+        {
+          "id": "experience",
+          "description": "経験を伝える",
+          "required": true
+        },
+        {
+          "id": "book",
+          "description": "レッスンを申し込む",
+          "required": true
+        },
+        {
+          "id": "conditions",
+          "description": "波や安全について質問する",
+          "required": false
+        },
+        {
+          "id": "practice",
+          "description": "練習の指示に反応する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "レッスンの予定とやり方を理解したら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "surf-lesson-01",
+          "intent": "never_surfed",
+          "sourceText": "サーフィンは一度もやったことがありません。",
+          "targetText": "I've never surfed before.",
+          "alternatives": [
+            "I've tried once or twice. |"
+          ],
+          "audioText": "I've never surfed before.",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "surf-lesson-02",
+          "intent": "group_or_private",
+          "sourceText": "グループとプライベートはどう違いますか？",
+          "targetText": "What's the difference between group and private lessons?",
+          "alternatives": [
+            "How many people are in a group? |"
+          ],
+          "audioText": "What's the difference between group and private lessons?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "surf-lesson-03",
+          "intent": "waves_today",
+          "sourceText": "今日の波は初心者向けですか？",
+          "targetText": "Are the waves OK for beginners today?",
+          "alternatives": [
+            "Is it safe today? |"
+          ],
+          "audioText": "Are the waves OK for beginners today?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "surf-lesson-04",
+          "intent": "rip_current",
+          "sourceText": "離岸流に巻き込まれたらどうすればいいですか？",
+          "targetText": "What should I do if I get caught in a rip current?",
+          "alternatives": [
+            "How do I spot a rip current? |"
+          ],
+          "audioText": "What should I do if I get caught in a rip current?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "surf-lesson-05",
+          "intent": "like_this",
+          "sourceText": "こんな感じですか？",
+          "targetText": "Like this?",
+          "alternatives": [
+            "Am I doing it right? |"
+          ],
+          "audioText": "Like this?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "surf-lesson-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "sightseeing",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "surf-lesson-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "sightseeing",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "surf-lesson-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "sightseeing",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "surf-lesson-pay1",
+          "intent": "pay_card",
+          "sourceText": "カードで払えますか？",
+          "targetText": "Can I pay by card?",
+          "alternatives": [
+            "Do you take credit cards?",
+            "Is contactless OK?"
+          ],
+          "usageNote": "contactless はタッチ決済のことです。",
+          "audioText": "Can I pay by card?",
+          "tags": [
+            "sightseeing",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "surf-lesson-pay2",
+          "intent": "ask_total",
+          "sourceText": "合計でいくらですか？",
+          "targetText": "How much is it altogether?",
+          "alternatives": [
+            "What's the total?",
+            "What do I owe you? |"
+          ],
+          "audioText": "How much is it altogether?",
+          "tags": [
+            "sightseeing",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "surf-lesson-pay3",
+          "intent": "ask_tax",
+          "sourceText": "税込みですか？",
+          "targetText": "Does that include tax?",
+          "alternatives": [
+            "Is tax included?"
+          ],
+          "usageNote": "アメリカでは表示価格に税が含まれないことが多いです。",
+          "audioText": "Does that include tax?",
+          "tags": [
+            "sightseeing",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "surf-lesson-pay4",
+          "intent": "ask_receipt",
+          "sourceText": "領収書をいただけますか？",
+          "targetText": "Could I get a receipt, please?",
+          "alternatives": [
+            "Can I have a receipt? |"
+          ],
+          "audioText": "Could I get a receipt, please?",
+          "tags": [
+            "sightseeing",
+            "pay"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "theme-park",
+      "title": "【観光】テーマパークで待ち時間・身長制限・ファストパスを尋ねる",
+      "category": "travel",
+      "level": "elementary",
+      "estimatedMinutes": 5,
+      "goal": "アトラクションの待ち時間や身長制限、優先パスやショーの時間を確認して計画を立てる。",
+      "aiRole": {
+        "name": "Theme park staff",
+        "description": "テーマパークの係員。アトラクションの待ち時間、身長制限、優先パス、パレードの時間を案内する。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The roller coaster wait is 75 minutes; the express pass costs 39 dollars per person. Height requirement: 120 cm.",
+        "The single-rider line is 20 minutes. The parade starts at 3 p.m. and 7 p.m.",
+        "Lockers are required for loose items on the coaster (2 dollars).",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The ride is temporarily closed due to a technical issue.",
+        "Twist 2: The learner's child is 118 cm, just below the limit."
+      ],
+      "successConditions": [
+        {
+          "id": "wait_time",
+          "description": "待ち時間を尋ねる",
+          "required": true
+        },
+        {
+          "id": "rules",
+          "description": "身長制限や持ち物ルールを確認する",
+          "required": true
+        },
+        {
+          "id": "options",
+          "description": "優先パスやシングルライダーを検討する",
+          "required": false
+        },
+        {
+          "id": "show_time",
+          "description": "パレードなどの時間を確認する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 16,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "アトラクションの計画が立ったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "theme-park-01",
+          "intent": "how_long_wait_ride",
+          "sourceText": "このアトラクションは何分待ちですか？",
+          "targetText": "How long is the wait for this ride?",
+          "alternatives": [
+            "What's the current wait time? |"
+          ],
+          "audioText": "How long is the wait for this ride?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "theme-park-02",
+          "intent": "height_limit",
+          "sourceText": "身長制限はありますか？",
+          "targetText": "Is there a height requirement?",
+          "alternatives": [
+            "How tall do you need to be? |"
+          ],
+          "audioText": "Is there a height requirement?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "theme-park-03",
+          "intent": "single_rider",
+          "sourceText": "シングルライダーの列はありますか？",
+          "targetText": "Is there a single-rider line?",
+          "alternatives": [
+            "Can we use the single-rider line? |"
+          ],
+          "audioText": "Is there a single-rider line?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "theme-park-04",
+          "intent": "express_pass",
+          "sourceText": "優先パスはどこで買えますか？",
+          "targetText": "Where can I buy an express pass?",
+          "alternatives": [
+            "Is the express pass worth it? |"
+          ],
+          "audioText": "Where can I buy an express pass?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "theme-park-05",
+          "intent": "loose_items",
+          "sourceText": "荷物はどこに置けばいいですか？",
+          "targetText": "Where should I put my bag?",
+          "alternatives": [
+            "Can I take my phone on the ride? |"
+          ],
+          "audioText": "Where should I put my bag?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "theme-park-06",
+          "intent": "parade_time",
+          "sourceText": "パレードは何時からですか？",
+          "targetText": "What time does the parade start?",
+          "alternatives": [
+            "Where's the best spot to watch? |"
+          ],
+          "audioText": "What time does the parade start?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "theme-park-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "sightseeing",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "theme-park-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "sightseeing",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "theme-park-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "sightseeing",
+            "repair"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "theater-box-office",
+      "title": "【観光】劇場・ミュージカルの当日券を買う",
+      "category": "travel",
+      "level": "intermediate",
+      "estimatedMinutes": 5,
+      "goal": "当日の公演の残席と料金を確認し、見え方を比較して席を選び、上演時間や入場時間を確認する。",
+      "aiRole": {
+        "name": "Box office clerk",
+        "description": "劇場のチケット窓口係。残席、席の位置と料金、見え方、上演時間を説明する。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Tonight's 7:30 p.m. show: orchestra seats 149 dollars, mezzanine 99, balcony 59 (partial view). Rush tickets 40 dollars at 10 a.m. (sold out today).",
+        "The show runs 2 hours 40 minutes with one intermission. Doors open at 7:00. Late arrivals wait until a suitable break.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: Two seats together are only available in the balcony; separate orchestra seats are available.",
+        "Twist 2: A returned ticket in the front row of the mezzanine has just come in."
+      ],
+      "successConditions": [
+        {
+          "id": "availability",
+          "description": "残席と料金を確認する",
+          "required": true
+        },
+        {
+          "id": "compare_seats",
+          "description": "席の見え方を比較する",
+          "required": true
+        },
+        {
+          "id": "buy",
+          "description": "席を選んで買う",
+          "required": true
+        },
+        {
+          "id": "show_info",
+          "description": "上演時間や入場時間を確認する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "チケットを買い、上演情報を確認したら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "theater-box-office-01",
+          "intent": "tickets_tonight",
+          "sourceText": "今夜の公演の席はまだありますか？",
+          "targetText": "Are there any seats left for tonight's show?",
+          "alternatives": [
+            "Do you have two tickets for tonight? |"
+          ],
+          "audioText": "Are there any seats left for tonight's show?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "theater-box-office-02",
+          "intent": "seats_together",
+          "sourceText": "並びの席はありますか？",
+          "targetText": "Do you have two seats together?",
+          "alternatives": [
+            "We'd like to sit together. |"
+          ],
+          "audioText": "Do you have two seats together?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "theater-box-office-03",
+          "intent": "view_good",
+          "sourceText": "そこからよく見えますか？",
+          "targetText": "Is the view good from there?",
+          "alternatives": [
+            "What does partial view mean? |"
+          ],
+          "audioText": "Is the view good from there?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "theater-box-office-04",
+          "intent": "how_long_show",
+          "sourceText": "上演時間はどのくらいですか？",
+          "targetText": "How long is the show?",
+          "alternatives": [
+            "Is there an intermission?"
+          ],
+          "usageNote": "intermission は休憩時間。",
+          "audioText": "How long is the show?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "theater-box-office-05",
+          "intent": "cheapest_seats",
+          "sourceText": "一番安い席はいくらですか？",
+          "targetText": "What's the cheapest seat?",
+          "alternatives": [
+            "Are there any discounts? |"
+          ],
+          "audioText": "What's the cheapest seat?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "theater-box-office-06",
+          "intent": "what_time_doors",
+          "sourceText": "何時に入場できますか？",
+          "targetText": "What time do the doors open?",
+          "alternatives": [
+            "What if we're late? |"
+          ],
+          "audioText": "What time do the doors open?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "theater-box-office-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "sightseeing",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "theater-box-office-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "sightseeing",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "theater-box-office-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "sightseeing",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "theater-box-office-pay1",
+          "intent": "pay_card",
+          "sourceText": "カードで払えますか？",
+          "targetText": "Can I pay by card?",
+          "alternatives": [
+            "Do you take credit cards?",
+            "Is contactless OK?"
+          ],
+          "usageNote": "contactless はタッチ決済のことです。",
+          "audioText": "Can I pay by card?",
+          "tags": [
+            "sightseeing",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "theater-box-office-pay2",
+          "intent": "ask_total",
+          "sourceText": "合計でいくらですか？",
+          "targetText": "How much is it altogether?",
+          "alternatives": [
+            "What's the total?",
+            "What do I owe you? |"
+          ],
+          "audioText": "How much is it altogether?",
+          "tags": [
+            "sightseeing",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "theater-box-office-pay3",
+          "intent": "ask_tax",
+          "sourceText": "税込みですか？",
+          "targetText": "Does that include tax?",
+          "alternatives": [
+            "Is tax included?"
+          ],
+          "usageNote": "アメリカでは表示価格に税が含まれないことが多いです。",
+          "audioText": "Does that include tax?",
+          "tags": [
+            "sightseeing",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "theater-box-office-pay4",
+          "intent": "ask_receipt",
+          "sourceText": "領収書をいただけますか？",
+          "targetText": "Could I get a receipt, please?",
+          "alternatives": [
+            "Can I have a receipt? |"
+          ],
+          "audioText": "Could I get a receipt, please?",
+          "tags": [
+            "sightseeing",
+            "pay"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "sports-game",
+      "title": "【観光】スポーツ観戦で隣の地元ファンと話す",
+      "category": "travel",
+      "level": "intermediate",
+      "estimatedMinutes": 5,
+      "goal": "試合のルールや選手について質問し、球場の名物や応援の仕方を聞いて一緒に盛り上がる。",
+      "aiRole": {
+        "name": "Local baseball fan",
+        "description": "熱心な地元ファン。ルールや選手のことを楽しそうに説明し、球場グルメを勧める。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "It is the 6th inning; the home team is losing 3 to 2. The star player is number 27, a power hitter.",
+        "Stadium food: garlic fries, hot dogs, local craft beer. During the 7th inning stretch, everyone sings a song.",
+        "The fan has been a season ticket holder for 20 years.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: A foul ball lands near the seats; the fan gets excited.",
+        "Twist 2: The fan asks about baseball in Japan and famous Japanese players."
+      ],
+      "successConditions": [
+        {
+          "id": "ask_rules",
+          "description": "ルールや状況を質問する",
+          "required": true
+        },
+        {
+          "id": "chat",
+          "description": "選手や日本の野球について話す",
+          "required": true
+        },
+        {
+          "id": "food",
+          "description": "球場の名物を聞く",
+          "required": false
+        },
+        {
+          "id": "react",
+          "description": "試合の展開に反応する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "何往復か会話が続き、自然に盛り上がったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "sports-game-01",
+          "intent": "whats_score",
+          "sourceText": "今何対何ですか？",
+          "targetText": "What's the score?",
+          "alternatives": [
+            "Which inning is it? |"
+          ],
+          "audioText": "What's the score?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "sports-game-02",
+          "intent": "who_player",
+          "sourceText": "あの選手は誰ですか？",
+          "targetText": "Who's that player?",
+          "alternatives": [
+            "Is he good? |"
+          ],
+          "audioText": "Who's that player?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "sports-game-03",
+          "intent": "explain_rule",
+          "sourceText": "今のはどういうルールですか？",
+          "targetText": "Could you explain what just happened?",
+          "alternatives": [
+            "Why was that out? |"
+          ],
+          "audioText": "Could you explain what just happened?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "sports-game-04",
+          "intent": "what_eat",
+          "sourceText": "ここでのおすすめの食べ物は何ですか？",
+          "targetText": "What's good to eat here?",
+          "alternatives": [
+            "Have you tried the garlic fries? |"
+          ],
+          "audioText": "What's good to eat here?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "sports-game-05",
+          "intent": "japan_baseball",
+          "sourceText": "日本でも野球はとても人気です。",
+          "targetText": "Baseball is really popular in Japan, too.",
+          "alternatives": [
+            "Do you know any Japanese players? |"
+          ],
+          "audioText": "Baseball is really popular in Japan, too.",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "sports-game-06",
+          "intent": "great_play",
+          "sourceText": "ナイスプレー！",
+          "targetText": "What a great play!",
+          "alternatives": [
+            "Come on!",
+            "Let's go! |"
+          ],
+          "audioText": "What a great play!",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "sports-game-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "sightseeing",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "sports-game-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "sightseeing",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "sports-game-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "sightseeing",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "sports-game-social1",
+          "intent": "ask_back",
+          "sourceText": "あなたはどうですか？",
+          "targetText": "How about you?",
+          "alternatives": [
+            "What about you?",
+            "And you?"
+          ],
+          "usageNote": "質問を返すと会話が続きます。",
+          "audioText": "How about you?",
+          "tags": [
+            "sightseeing",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "sports-game-social2",
+          "intent": "react_interest",
+          "sourceText": "へえ、それは面白いですね！",
+          "targetText": "Oh, that's interesting!",
+          "alternatives": [
+            "Really? Tell me more.",
+            "No way!"
+          ],
+          "usageNote": "相づちは感情を込めて短く。",
+          "audioText": "Oh, that's interesting!",
+          "tags": [
+            "sightseeing",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "sports-game-social3",
+          "intent": "buy_time",
+          "sourceText": "ええと、そうですね…",
+          "targetText": "Let me think...",
+          "alternatives": [
+            "Hmm, good question.",
+            "Well..."
+          ],
+          "usageNote": "考える間をつなぐ表現です。沈黙よりずっと自然です。",
+          "audioText": "Let me think...",
+          "tags": [
+            "sightseeing",
+            "social"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "national-park-ranger",
+      "title": "【観光】国立公園のレンジャーにトレイルと注意事項を聞く",
+      "category": "travel",
+      "level": "intermediate",
+      "estimatedMinutes": 6,
+      "goal": "体力と時間を伝えてトレイルを選び、所要時間・天候・野生動物などの注意事項を確認する。",
+      "aiRole": {
+        "name": "Park ranger",
+        "description": "国立公園のレンジャー。体力や時間に合うトレイル、天候、野生動物への注意、許可を説明する。",
+        "languageStyle": "neutral",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Trails: Lake Loop (easy, 5 km, 1.5 h), Ridge Trail (moderate, 11 km, 4-5 h, 600 m elevation), Summit Trail (hard, 19 km, 8 h, permit needed).",
+        "Bears are active; carry bear spray and make noise. Afternoon thunderstorms are common after 2 p.m.",
+        "Bring 2 liters of water per person. Sunset is at 8:10 p.m. Parking at the trailhead fills by 9 a.m.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The Ridge Trail is closed today because of a bear sighting.",
+        "Twist 2: Thunderstorms are forecast; the ranger advises starting early and turning back by noon."
+      ],
+      "successConditions": [
+        {
+          "id": "ability",
+          "description": "体力と時間を伝える",
+          "required": true
+        },
+        {
+          "id": "choose_trail",
+          "description": "トレイルを選ぶ",
+          "required": true
+        },
+        {
+          "id": "safety",
+          "description": "安全上の注意を確認する",
+          "required": true
+        },
+        {
+          "id": "logistics",
+          "description": "駐車場や許可などを確認する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "トレイルと注意事項を理解したら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "national-park-ranger-01",
+          "intent": "trail_recommend",
+          "sourceText": "半日でできるおすすめのトレイルはありますか？",
+          "targetText": "Which trail would you recommend for half a day?",
+          "alternatives": [
+            "What's a good hike for beginners? |"
+          ],
+          "audioText": "Which trail would you recommend for half a day?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "national-park-ranger-02",
+          "intent": "fitness",
+          "sourceText": "体力はそこそこあります。",
+          "targetText": "We're reasonably fit.",
+          "alternatives": [
+            "We hike quite often. |"
+          ],
+          "audioText": "We're reasonably fit.",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "national-park-ranger-03",
+          "intent": "elevation",
+          "sourceText": "標高差はどのくらいですか？",
+          "targetText": "How much elevation gain is there?",
+          "alternatives": [
+            "Is it steep? |"
+          ],
+          "audioText": "How much elevation gain is there?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "national-park-ranger-04",
+          "intent": "bears",
+          "sourceText": "クマが出たらどうすればいいですか？",
+          "targetText": "What should we do if we see a bear?",
+          "alternatives": [
+            "Do we need bear spray? |"
+          ],
+          "audioText": "What should we do if we see a bear?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "national-park-ranger-05",
+          "intent": "weather_afternoon",
+          "sourceText": "午後の天気はどうですか？",
+          "targetText": "What's the weather like this afternoon?",
+          "alternatives": [
+            "Is there a chance of storms? |"
+          ],
+          "audioText": "What's the weather like this afternoon?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "national-park-ranger-06",
+          "intent": "permit",
+          "sourceText": "許可は必要ですか？",
+          "targetText": "Do we need a permit?",
+          "alternatives": [
+            "Where can we get one? |"
+          ],
+          "audioText": "Do we need a permit?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "national-park-ranger-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "sightseeing",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "national-park-ranger-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "sightseeing",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "national-park-ranger-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "sightseeing",
+            "repair"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "beach-rental",
+      "title": "【観光】ビーチでパラソルやチェアを借りる・ルールを聞く",
+      "category": "travel",
+      "level": "beginner",
+      "estimatedMinutes": 4,
+      "goal": "パラソルやチェアを借り、料金と返却時間、遊泳のルールを確認する。",
+      "aiRole": {
+        "name": "Beach rental attendant",
+        "description": "ビーチの貸出係。料金、場所、遊泳エリア、旗の意味を教える。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Umbrella and two chairs: 35 dollars per day, 20 for half a day. Paddleboards 25 per hour.",
+        "Swim between the red and yellow flags; a red flag means no swimming. Lifeguards on duty 9 a.m. to 5 p.m.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: It is windy; the attendant ties the umbrella and warns about rough waves.",
+        "Twist 2: Only front-row chairs remain, for 10 dollars more."
+      ],
+      "successConditions": [
+        {
+          "id": "rent",
+          "description": "借りるものと時間を伝える",
+          "required": true
+        },
+        {
+          "id": "price",
+          "description": "料金を確認する",
+          "required": false
+        },
+        {
+          "id": "safety",
+          "description": "遊泳ルールを確認する",
+          "required": true
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 12,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "借りて遊泳ルールを理解したら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "beach-rental-01",
+          "intent": "rent_umbrella",
+          "sourceText": "パラソルとチェア2つを借りたいです。",
+          "targetText": "We'd like to rent an umbrella and two chairs.",
+          "alternatives": [
+            "How much for an umbrella? |"
+          ],
+          "audioText": "We'd like to rent an umbrella and two chairs.",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "beach-rental-02",
+          "intent": "half_day",
+          "sourceText": "半日だといくらですか？",
+          "targetText": "How much for half a day?",
+          "alternatives": [
+            "Is there an hourly rate? |"
+          ],
+          "audioText": "How much for half a day?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "beach-rental-03",
+          "intent": "swim_where",
+          "sourceText": "どこで泳げますか？",
+          "targetText": "Where's it safe to swim?",
+          "alternatives": [
+            "What do the flags mean? |"
+          ],
+          "audioText": "Where's it safe to swim?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "beach-rental-04",
+          "intent": "lifeguard",
+          "sourceText": "ライフガードは何時までいますか？",
+          "targetText": "Until what time is the lifeguard on duty?",
+          "alternatives": [
+            "Is there a lifeguard? |"
+          ],
+          "audioText": "Until what time is the lifeguard on duty?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "beach-rental-05",
+          "intent": "paddleboard",
+          "sourceText": "パドルボードは初心者でもできますか？",
+          "targetText": "Is paddleboarding OK for beginners?",
+          "alternatives": [
+            "Can I rent a paddleboard for an hour? |"
+          ],
+          "audioText": "Is paddleboarding OK for beginners?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "beach-rental-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "sightseeing",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "beach-rental-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "sightseeing",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "beach-rental-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "sightseeing",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "beach-rental-pay1",
+          "intent": "pay_card",
+          "sourceText": "カードで払えますか？",
+          "targetText": "Can I pay by card?",
+          "alternatives": [
+            "Do you take credit cards?",
+            "Is contactless OK?"
+          ],
+          "usageNote": "contactless はタッチ決済のことです。",
+          "audioText": "Can I pay by card?",
+          "tags": [
+            "sightseeing",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "beach-rental-pay2",
+          "intent": "ask_total",
+          "sourceText": "合計でいくらですか？",
+          "targetText": "How much is it altogether?",
+          "alternatives": [
+            "What's the total?",
+            "What do I owe you? |"
+          ],
+          "audioText": "How much is it altogether?",
+          "tags": [
+            "sightseeing",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "beach-rental-pay3",
+          "intent": "ask_tax",
+          "sourceText": "税込みですか？",
+          "targetText": "Does that include tax?",
+          "alternatives": [
+            "Is tax included?"
+          ],
+          "usageNote": "アメリカでは表示価格に税が含まれないことが多いです。",
+          "audioText": "Does that include tax?",
+          "tags": [
+            "sightseeing",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "beach-rental-pay4",
+          "intent": "ask_receipt",
+          "sourceText": "領収書をいただけますか？",
+          "targetText": "Could I get a receipt, please?",
+          "alternatives": [
+            "Can I have a receipt? |"
+          ],
+          "audioText": "Could I get a receipt, please?",
+          "tags": [
+            "sightseeing",
+            "pay"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "zoo-aquarium",
+      "title": "【観光】動物園・水族館でショーやえさやり体験を尋ねる",
+      "category": "travel",
+      "level": "beginner",
+      "estimatedMinutes": 4,
+      "goal": "ショーや体験の時間と参加方法を尋ね、動物について質問する。",
+      "aiRole": {
+        "name": "Aquarium staff",
+        "description": "水族館の飼育スタッフ。ショーの時間、触れ合い体験、動物の豆知識を楽しく話す。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Dolphin show at 11:00, 13:30, 16:00 (sit in the first rows and you may get wet). Penguin feeding at 14:15.",
+        "Touch pool with starfish and rays is open all day; wash hands before and after. Behind-the-scenes tour 25 dollars, 12 people max.",
+        "The sea otters hold hands while sleeping so they don't drift apart.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The 13:30 show is canceled for animal health reasons.",
+        "Twist 2: The staff offers the last spot on the behind-the-scenes tour."
+      ],
+      "successConditions": [
+        {
+          "id": "show_time",
+          "description": "ショーの時間を尋ねる",
+          "required": true
+        },
+        {
+          "id": "activity",
+          "description": "体験の参加方法を尋ねる",
+          "required": true
+        },
+        {
+          "id": "animal_question",
+          "description": "動物について質問する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 12,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "予定が分かり、動物について話したら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "zoo-aquarium-01",
+          "intent": "show_when",
+          "sourceText": "イルカショーは何時ですか？",
+          "targetText": "What time is the dolphin show?",
+          "alternatives": [
+            "When's the next show? |"
+          ],
+          "audioText": "What time is the dolphin show?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "zoo-aquarium-02",
+          "intent": "get_wet",
+          "sourceText": "前の席は濡れますか？",
+          "targetText": "Will we get wet in the front rows?",
+          "alternatives": [
+            "Where should we sit? |"
+          ],
+          "audioText": "Will we get wet in the front rows?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "zoo-aquarium-03",
+          "intent": "touch_pool",
+          "sourceText": "触れ合いコーナーはどこですか？",
+          "targetText": "Where's the touch pool?",
+          "alternatives": [
+            "Can kids touch the rays? |"
+          ],
+          "audioText": "Where's the touch pool?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "zoo-aquarium-04",
+          "intent": "fun_fact",
+          "sourceText": "ラッコはなぜ手をつないでいるんですか？",
+          "targetText": "Why do the sea otters hold hands?",
+          "alternatives": [
+            "How old is that turtle? |"
+          ],
+          "audioText": "Why do the sea otters hold hands?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "zoo-aquarium-05",
+          "intent": "tour_join",
+          "sourceText": "バックヤードツアーに参加できますか？",
+          "targetText": "Can we join the behind-the-scenes tour?",
+          "alternatives": [
+            "Is there space left? |"
+          ],
+          "audioText": "Can we join the behind-the-scenes tour?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "zoo-aquarium-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "sightseeing",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "zoo-aquarium-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "sightseeing",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "zoo-aquarium-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "sightseeing",
+            "repair"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "wine-tasting",
+      "title": "【観光】ワイナリーでテイスティングし、購入・配送を相談する",
+      "category": "travel",
+      "level": "advanced",
+      "estimatedMinutes": 6,
+      "goal": "テイスティングで味の感想を伝え、好みに合うワインを選び、購入と持ち帰り・配送の方法を確認する。",
+      "aiRole": {
+        "name": "Winery tasting room host",
+        "description": "ワイナリーのテイスティング担当。ワインを説明し、好みを聞き、購入と海外配送について案内する。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Tasting flight: 5 wines for 25 dollars (waived with a 2-bottle purchase). Wines: Sauvignon Blanc, Chardonnay (oaked), Rosé, Pinot Noir, Cabernet Sauvignon.",
+        "Bottles 32-68 dollars. Shipping to Japan is not possible; the host suggests wine travel bags (15 dollars) for checked luggage.",
+        "Japan allows 3 bottles duty-free.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The host asks the learner to describe what they taste.",
+        "Twist 2: There is a library wine (2015 Cabernet) available for tasting at 10 dollars extra."
+      ],
+      "successConditions": [
+        {
+          "id": "tasting_comment",
+          "description": "味の感想を伝える",
+          "required": true
+        },
+        {
+          "id": "preference",
+          "description": "好みを伝えて選ぶ",
+          "required": true
+        },
+        {
+          "id": "purchase",
+          "description": "購入を決める",
+          "required": true
+        },
+        {
+          "id": "carry_home",
+          "description": "持ち帰り・配送について確認する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 24,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "購入と持ち帰り方法が決まったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "wine-tasting-01",
+          "intent": "tasting_flight",
+          "sourceText": "テイスティングをお願いします。",
+          "targetText": "We'd like to do a tasting, please.",
+          "alternatives": [
+            "What's included in the tasting? |"
+          ],
+          "audioText": "We'd like to do a tasting, please.",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "wine-tasting-02",
+          "intent": "fruity_dry",
+          "sourceText": "これはフルーティーで、後味がすっきりしていますね。",
+          "targetText": "This one is fruity with a clean finish.",
+          "alternatives": [
+            "It's quite dry."
+          ],
+          "usageNote": "finish は後味。",
+          "audioText": "This one is fruity with a clean finish.",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "wine-tasting-03",
+          "intent": "oaky",
+          "sourceText": "樽の香りがします。",
+          "targetText": "I can taste the oak.",
+          "alternatives": [
+            "It smells a bit like vanilla. |"
+          ],
+          "audioText": "I can taste the oak.",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "wine-tasting-04",
+          "intent": "like_this_one",
+          "sourceText": "これが一番好きです。",
+          "targetText": "This one's my favorite.",
+          "alternatives": [
+            "I prefer the lighter one. |"
+          ],
+          "audioText": "This one's my favorite.",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "wine-tasting-05",
+          "intent": "ship_japan",
+          "sourceText": "日本に送れますか？",
+          "targetText": "Can you ship to Japan?",
+          "alternatives": [
+            "How can I take it home safely? |"
+          ],
+          "audioText": "Can you ship to Japan?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "wine-tasting-06",
+          "intent": "fee_waived",
+          "sourceText": "2本買うとテイスティング料は無料ですか？",
+          "targetText": "Is the tasting fee waived if I buy two bottles?",
+          "alternatives": [
+            "Do you have any deals?"
+          ],
+          "usageNote": "waive は「免除する」。",
+          "audioText": "Is the tasting fee waived if I buy two bottles?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "wine-tasting-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "sightseeing",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "wine-tasting-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "sightseeing",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "wine-tasting-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "sightseeing",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "wine-tasting-pay1",
+          "intent": "pay_card",
+          "sourceText": "カードで払えますか？",
+          "targetText": "Can I pay by card?",
+          "alternatives": [
+            "Do you take credit cards?",
+            "Is contactless OK?"
+          ],
+          "usageNote": "contactless はタッチ決済のことです。",
+          "audioText": "Can I pay by card?",
+          "tags": [
+            "sightseeing",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "wine-tasting-pay2",
+          "intent": "ask_total",
+          "sourceText": "合計でいくらですか？",
+          "targetText": "How much is it altogether?",
+          "alternatives": [
+            "What's the total?",
+            "What do I owe you? |"
+          ],
+          "audioText": "How much is it altogether?",
+          "tags": [
+            "sightseeing",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "wine-tasting-pay3",
+          "intent": "ask_tax",
+          "sourceText": "税込みですか？",
+          "targetText": "Does that include tax?",
+          "alternatives": [
+            "Is tax included?"
+          ],
+          "usageNote": "アメリカでは表示価格に税が含まれないことが多いです。",
+          "audioText": "Does that include tax?",
+          "tags": [
+            "sightseeing",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "wine-tasting-pay4",
+          "intent": "ask_receipt",
+          "sourceText": "領収書をいただけますか？",
+          "targetText": "Could I get a receipt, please?",
+          "alternatives": [
+            "Can I have a receipt? |"
+          ],
+          "audioText": "Could I get a receipt, please?",
+          "tags": [
+            "sightseeing",
+            "pay"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "cooking-class",
+      "title": "【観光】料理教室で先生に質問しながら作る",
+      "category": "travel",
+      "level": "intermediate",
+      "estimatedMinutes": 6,
+      "goal": "指示を聞き取って作業し、手順や材料について質問し、代用や味の調整について相談する。",
+      "aiRole": {
+        "name": "Cooking class chef",
+        "description": "地元料理教室のシェフ。手順を説明し、参加者に作業を指示し、質問やアレルギーに対応する。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Class: making fresh pasta and tomato sauce, 3 hours, 89 dollars. Ingredients: flour, eggs, olive oil, salt, tomatoes, garlic, basil.",
+        "Steps: make a well with the flour, crack eggs in the middle, knead 10 minutes, rest 30 minutes, roll thin, cut.",
+        "Participants eat what they cook and get the recipe by email.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The learner's dough is too sticky; the chef suggests more flour.",
+        "Twist 2: Another participant is allergic to eggs; the chef shows an egg-free version."
+      ],
+      "successConditions": [
+        {
+          "id": "follow",
+          "description": "指示を聞いて作業する",
+          "required": true
+        },
+        {
+          "id": "ask_step",
+          "description": "手順について質問する",
+          "required": true
+        },
+        {
+          "id": "problem",
+          "description": "うまくいかないことを伝える",
+          "required": false
+        },
+        {
+          "id": "recipe",
+          "description": "レシピの受け取りや再現方法を確認する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "パスタが完成し、レシピについて確認したら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "cooking-class-01",
+          "intent": "how_long_knead",
+          "sourceText": "どのくらいこねればいいですか？",
+          "targetText": "How long should I knead it?",
+          "alternatives": [
+            "Is this enough? |"
+          ],
+          "audioText": "How long should I knead it?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "cooking-class-02",
+          "intent": "too_sticky",
+          "sourceText": "生地がベタベタします。",
+          "targetText": "My dough is too sticky.",
+          "alternatives": [
+            "It keeps sticking to my hands. |"
+          ],
+          "audioText": "My dough is too sticky.",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "cooking-class-03",
+          "intent": "how_thin",
+          "sourceText": "どのくらい薄くしますか？",
+          "targetText": "How thin should I roll it?",
+          "alternatives": [
+            "Is this thin enough? |"
+          ],
+          "audioText": "How thin should I roll it?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "cooking-class-04",
+          "intent": "substitute",
+          "sourceText": "日本で手に入らない材料は何で代用できますか？",
+          "targetText": "What can I use instead if I can't find this in Japan?",
+          "alternatives": [
+            "Is there a substitute for this? |"
+          ],
+          "audioText": "What can I use instead if I can't find this in Japan?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "cooking-class-05",
+          "intent": "smells_great",
+          "sourceText": "いい匂いですね。",
+          "targetText": "It smells amazing.",
+          "alternatives": [
+            "This looks delicious. |"
+          ],
+          "audioText": "It smells amazing.",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "cooking-class-06",
+          "intent": "get_recipe",
+          "sourceText": "レシピをもらえますか？",
+          "targetText": "Could we get the recipe?",
+          "alternatives": [
+            "Will you email us the recipe? |"
+          ],
+          "audioText": "Could we get the recipe?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "cooking-class-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "sightseeing",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "cooking-class-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "sightseeing",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "cooking-class-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "sightseeing",
+            "repair"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "hop-on-bus-tour",
+      "title": "【観光】乗り降り自由の観光バスで乗車・ルートを確認する",
+      "category": "travel",
+      "level": "elementary",
+      "estimatedMinutes": 4,
+      "goal": "チケットを買って乗車し、ルート・運行間隔・最終バスの時間を確認する。",
+      "aiRole": {
+        "name": "Hop-on hop-off bus staff",
+        "description": "観光バスのスタッフ。チケット、ルート、運行間隔、最終便、イヤホンを案内する。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "24-hour ticket 45 dollars, 48-hour 59. Two routes: red (downtown, 14 stops) and blue (beaches, 8 stops). Buses every 20 minutes; last bus at 5:30 p.m.",
+        "Free earphones for the audio commentary in 12 languages, including Japanese (channel 7).",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The upper deck is closed because of rain.",
+        "Twist 2: The blue route is delayed because of a marathon."
+      ],
+      "successConditions": [
+        {
+          "id": "ticket",
+          "description": "チケットを買う",
+          "required": true
+        },
+        {
+          "id": "route",
+          "description": "ルートや運行間隔を確認する",
+          "required": true
+        },
+        {
+          "id": "last_bus",
+          "description": "最終バスの時間を確認する",
+          "required": false
+        },
+        {
+          "id": "audio",
+          "description": "音声案内について確認する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 16,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "乗車してルートを理解したら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "hop-on-bus-tour-01",
+          "intent": "hop_ticket",
+          "sourceText": "24時間チケットを2枚ください。",
+          "targetText": "Two 24-hour tickets, please.",
+          "alternatives": [
+            "How much is the 48-hour ticket? |"
+          ],
+          "audioText": "Two 24-hour tickets, please.",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hop-on-bus-tour-02",
+          "intent": "routes_go",
+          "sourceText": "どのルートが海の方へ行きますか？",
+          "targetText": "Which route goes to the beaches?",
+          "alternatives": [
+            "Does this bus stop at the museum? |"
+          ],
+          "audioText": "Which route goes to the beaches?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hop-on-bus-tour-03",
+          "intent": "how_often_bus",
+          "sourceText": "どのくらいの間隔で来ますか？",
+          "targetText": "How often do the buses come?",
+          "alternatives": [
+            "How long is the full loop? |"
+          ],
+          "audioText": "How often do the buses come?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hop-on-bus-tour-04",
+          "intent": "last_one",
+          "sourceText": "最終バスは何時ですか？",
+          "targetText": "When's the last bus?",
+          "alternatives": [
+            "What time does it stop running? |"
+          ],
+          "audioText": "When's the last bus?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hop-on-bus-tour-05",
+          "intent": "japanese_channel",
+          "sourceText": "日本語の音声はありますか？",
+          "targetText": "Is there commentary in Japanese?",
+          "alternatives": [
+            "Which channel is Japanese? |"
+          ],
+          "audioText": "Is there commentary in Japanese?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hop-on-bus-tour-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "sightseeing",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "hop-on-bus-tour-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "sightseeing",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "hop-on-bus-tour-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "sightseeing",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "hop-on-bus-tour-pay1",
+          "intent": "pay_card",
+          "sourceText": "カードで払えますか？",
+          "targetText": "Can I pay by card?",
+          "alternatives": [
+            "Do you take credit cards?",
+            "Is contactless OK?"
+          ],
+          "usageNote": "contactless はタッチ決済のことです。",
+          "audioText": "Can I pay by card?",
+          "tags": [
+            "sightseeing",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "hop-on-bus-tour-pay2",
+          "intent": "ask_total",
+          "sourceText": "合計でいくらですか？",
+          "targetText": "How much is it altogether?",
+          "alternatives": [
+            "What's the total?",
+            "What do I owe you? |"
+          ],
+          "audioText": "How much is it altogether?",
+          "tags": [
+            "sightseeing",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "hop-on-bus-tour-pay3",
+          "intent": "ask_tax",
+          "sourceText": "税込みですか？",
+          "targetText": "Does that include tax?",
+          "alternatives": [
+            "Is tax included?"
+          ],
+          "usageNote": "アメリカでは表示価格に税が含まれないことが多いです。",
+          "audioText": "Does that include tax?",
+          "tags": [
+            "sightseeing",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "hop-on-bus-tour-pay4",
+          "intent": "ask_receipt",
+          "sourceText": "領収書をいただけますか？",
+          "targetText": "Could I get a receipt, please?",
+          "alternatives": [
+            "Can I have a receipt? |"
+          ],
+          "audioText": "Could I get a receipt, please?",
+          "tags": [
+            "sightseeing",
+            "pay"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "observation-deck",
+      "title": "【観光】展望台のチケットを買い、景色について話す",
+      "category": "travel",
+      "level": "beginner",
+      "estimatedMinutes": 4,
+      "goal": "入場時間を選んでチケットを買い、景色の見どころについて質問する。",
+      "aiRole": {
+        "name": "Observation deck staff",
+        "description": "展望台のスタッフ。時間指定、夕日の時間帯の追加料金、景色の見どころを案内する。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "General entry 38 dollars; sunset time slots (6:30-7:30 p.m.) cost 10 dollars more. Visibility today: 40 km.",
+        "Landmarks visible: the bridge to the west, the stadium to the north, the mountains on clear days.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: Fog is expected; staff offers a free return ticket within 7 days if visibility is poor.",
+        "Twist 2: Sunset slots are sold out; 7:45 p.m. night-view slots are available."
+      ],
+      "successConditions": [
+        {
+          "id": "buy_slot",
+          "description": "時間を選んでチケットを買う",
+          "required": true
+        },
+        {
+          "id": "view_question",
+          "description": "見どころについて質問する",
+          "required": false
+        },
+        {
+          "id": "weather",
+          "description": "天候や視界について確認する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 12,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "チケットを買い、見どころを理解したら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "observation-deck-01",
+          "intent": "sunset_slot",
+          "sourceText": "夕日の時間帯のチケットはありますか？",
+          "targetText": "Are there any tickets for the sunset slot?",
+          "alternatives": [
+            "What time is sunset today? |"
+          ],
+          "audioText": "Are there any tickets for the sunset slot?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "observation-deck-02",
+          "intent": "visibility",
+          "sourceText": "今日はどのくらい遠くまで見えますか？",
+          "targetText": "How's the visibility today?",
+          "alternatives": [
+            "Can we see the mountains? |"
+          ],
+          "audioText": "How's the visibility today?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "observation-deck-03",
+          "intent": "whats_that",
+          "sourceText": "あの建物は何ですか？",
+          "targetText": "What's that building over there?",
+          "alternatives": [
+            "Which direction is the bridge? |"
+          ],
+          "audioText": "What's that building over there?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "observation-deck-04",
+          "intent": "if_foggy",
+          "sourceText": "霧で見えなかったらどうなりますか？",
+          "targetText": "What if it's too foggy to see?",
+          "alternatives": [
+            "Can we come back another day? |"
+          ],
+          "audioText": "What if it's too foggy to see?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "observation-deck-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "sightseeing",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "observation-deck-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "sightseeing",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "observation-deck-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "sightseeing",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "observation-deck-pay1",
+          "intent": "pay_card",
+          "sourceText": "カードで払えますか？",
+          "targetText": "Can I pay by card?",
+          "alternatives": [
+            "Do you take credit cards?",
+            "Is contactless OK?"
+          ],
+          "usageNote": "contactless はタッチ決済のことです。",
+          "audioText": "Can I pay by card?",
+          "tags": [
+            "sightseeing",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "observation-deck-pay2",
+          "intent": "ask_total",
+          "sourceText": "合計でいくらですか？",
+          "targetText": "How much is it altogether?",
+          "alternatives": [
+            "What's the total?",
+            "What do I owe you? |"
+          ],
+          "audioText": "How much is it altogether?",
+          "tags": [
+            "sightseeing",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "observation-deck-pay3",
+          "intent": "ask_tax",
+          "sourceText": "税込みですか？",
+          "targetText": "Does that include tax?",
+          "alternatives": [
+            "Is tax included?"
+          ],
+          "usageNote": "アメリカでは表示価格に税が含まれないことが多いです。",
+          "audioText": "Does that include tax?",
+          "tags": [
+            "sightseeing",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "observation-deck-pay4",
+          "intent": "ask_receipt",
+          "sourceText": "領収書をいただけますか？",
+          "targetText": "Could I get a receipt, please?",
+          "alternatives": [
+            "Can I have a receipt? |"
+          ],
+          "audioText": "Could I get a receipt, please?",
+          "tags": [
+            "sightseeing",
+            "pay"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "temple-etiquette",
+      "title": "【観光】寺院・教会で見学マナーを確認する",
+      "category": "travel",
+      "level": "elementary",
+      "estimatedMinutes": 4,
+      "goal": "見学のマナー（服装・撮影・静粛）を確認し、建物について質問する。",
+      "aiRole": {
+        "name": "Cathedral volunteer",
+        "description": "大聖堂のボランティア案内係。服装、撮影、ミサ中のマナー、寄付について穏やかに説明する。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Shoulders and knees must be covered; free scarves are provided. Photos without flash are allowed except during services.",
+        "A service starts at 12:00; visitors may stay but must be seated and quiet. Donation suggested 5 dollars; the tower climb costs 8.",
+        "The stained glass windows date from the 13th century.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The learner is wearing shorts; the volunteer offers a wrap.",
+        "Twist 2: A wedding is taking place; parts of the cathedral are closed."
+      ],
+      "successConditions": [
+        {
+          "id": "dress_rules",
+          "description": "服装などのマナーを確認する",
+          "required": true
+        },
+        {
+          "id": "photo",
+          "description": "撮影について確認する",
+          "required": true
+        },
+        {
+          "id": "question",
+          "description": "建物について質問する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 16,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "マナーを理解して見学を始めたら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "temple-etiquette-01",
+          "intent": "dress_ok",
+          "sourceText": "この服装で入っても大丈夫ですか？",
+          "targetText": "Is it OK to go in dressed like this?",
+          "alternatives": [
+            "Do I need to cover my shoulders? |"
+          ],
+          "audioText": "Is it OK to go in dressed like this?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "temple-etiquette-02",
+          "intent": "photo_inside",
+          "sourceText": "中で写真を撮ってもいいですか？",
+          "targetText": "Can I take photos inside?",
+          "alternatives": [
+            "Is photography allowed during the service? |"
+          ],
+          "audioText": "Can I take photos inside?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "temple-etiquette-03",
+          "intent": "donation",
+          "sourceText": "寄付はどこにすればいいですか？",
+          "targetText": "Where can I make a donation?",
+          "alternatives": [
+            "Is there an entrance fee? |"
+          ],
+          "audioText": "Where can I make a donation?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "temple-etiquette-04",
+          "intent": "how_old_windows",
+          "sourceText": "このステンドグラスはどのくらい古いのですか？",
+          "targetText": "How old are these stained glass windows?",
+          "alternatives": [
+            "Who designed this cathedral? |"
+          ],
+          "audioText": "How old are these stained glass windows?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "temple-etiquette-05",
+          "intent": "stay_quiet",
+          "sourceText": "礼拝中も中にいていいですか？",
+          "targetText": "Can we stay during the service?",
+          "alternatives": [
+            "Should we leave? |"
+          ],
+          "audioText": "Can we stay during the service?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "temple-etiquette-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "sightseeing",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "temple-etiquette-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "sightseeing",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "temple-etiquette-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "sightseeing",
+            "repair"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "local-festival",
+      "title": "【観光】地元のお祭りで地元の人と話す",
+      "category": "travel",
+      "level": "intermediate",
+      "estimatedMinutes": 6,
+      "goal": "祭りの由来やイベントについて質問し、おすすめの食べ物を聞き、自分の旅について話す。",
+      "aiRole": {
+        "name": "Local festival-goer",
+        "description": "祭りに毎年来ている地元の人。祭りの由来、食べ物、イベントの時間を教え、旅行者に興味津々。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "It is the annual harvest festival, held for over 150 years. Events: parade at 5 p.m., live band at 7, fireworks at 9:30 by the river.",
+        "Famous foods: apple cider donuts, corn on the cob, pulled pork sandwiches.",
+        "The local person grew up in the town and now runs a small farm.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The local invites the learner to join a traditional dance.",
+        "Twist 2: The fireworks are moved to tomorrow because of the wind."
+      ],
+      "successConditions": [
+        {
+          "id": "ask_festival",
+          "description": "祭りについて質問する",
+          "required": true
+        },
+        {
+          "id": "food",
+          "description": "食べ物のおすすめを聞く",
+          "required": true
+        },
+        {
+          "id": "self_talk",
+          "description": "自分のことや日本の祭りについて話す",
+          "required": true
+        },
+        {
+          "id": "plans",
+          "description": "イベントの時間や場所を確認する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "何往復か会話が続き、イベントの予定が分かったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "local-festival-01",
+          "intent": "whats_festival",
+          "sourceText": "これは何のお祭りですか？",
+          "targetText": "What's this festival about?",
+          "alternatives": [
+            "How long has it been going on? |"
+          ],
+          "audioText": "What's this festival about?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "local-festival-02",
+          "intent": "must_try",
+          "sourceText": "絶対に食べるべきものは何ですか？",
+          "targetText": "What's the one thing I have to try?",
+          "alternatives": [
+            "What's good here? |"
+          ],
+          "audioText": "What's the one thing I have to try?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "local-festival-03",
+          "intent": "fireworks_where",
+          "sourceText": "花火はどこから見るのがいいですか？",
+          "targetText": "Where's the best place to watch the fireworks?",
+          "alternatives": [
+            "What time are the fireworks? |"
+          ],
+          "audioText": "Where's the best place to watch the fireworks?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "local-festival-04",
+          "intent": "japan_festival",
+          "sourceText": "日本にも似たような秋祭りがあります。",
+          "targetText": "We have similar autumn festivals in Japan.",
+          "alternatives": [
+            "In Japan, we wear yukata to festivals. |"
+          ],
+          "audioText": "We have similar autumn festivals in Japan.",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "local-festival-05",
+          "intent": "join_dance",
+          "sourceText": "私も参加していいですか？",
+          "targetText": "Can I join in?",
+          "alternatives": [
+            "I'm not a good dancer, but I'll try! |"
+          ],
+          "audioText": "Can I join in?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "local-festival-06",
+          "intent": "from_here",
+          "sourceText": "ずっとこの町に住んでいるんですか？",
+          "targetText": "Have you lived here all your life?",
+          "alternatives": [
+            "What's it like living here? |"
+          ],
+          "audioText": "Have you lived here all your life?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "local-festival-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "sightseeing",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "local-festival-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "sightseeing",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "local-festival-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "sightseeing",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "local-festival-social1",
+          "intent": "ask_back",
+          "sourceText": "あなたはどうですか？",
+          "targetText": "How about you?",
+          "alternatives": [
+            "What about you?",
+            "And you?"
+          ],
+          "usageNote": "質問を返すと会話が続きます。",
+          "audioText": "How about you?",
+          "tags": [
+            "sightseeing",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "local-festival-social2",
+          "intent": "react_interest",
+          "sourceText": "へえ、それは面白いですね！",
+          "targetText": "Oh, that's interesting!",
+          "alternatives": [
+            "Really? Tell me more.",
+            "No way!"
+          ],
+          "usageNote": "相づちは感情を込めて短く。",
+          "audioText": "Oh, that's interesting!",
+          "tags": [
+            "sightseeing",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "local-festival-social3",
+          "intent": "buy_time",
+          "sourceText": "ええと、そうですね…",
+          "targetText": "Let me think...",
+          "alternatives": [
+            "Hmm, good question.",
+            "Well..."
+          ],
+          "usageNote": "考える間をつなぐ表現です。沈黙よりずっと自然です。",
+          "audioText": "Let me think...",
+          "tags": [
+            "sightseeing",
+            "social"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "nightlife-club",
+      "title": "【観光】クラブ・ライブハウスの入口で入場条件を確認する",
+      "category": "travel",
+      "level": "intermediate",
+      "estimatedMinutes": 4,
+      "goal": "入場料やドレスコードを確認し、IDを見せて入場する。",
+      "aiRole": {
+        "name": "Club door staff",
+        "description": "ナイトクラブの入口スタッフ。ID、入場料、ドレスコード、ゲストリストを確認する。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Cover charge 20 dollars before 11 p.m., 30 after. ID required (passport only for foreigners). Dress code: no sportswear or flip-flops.",
+        "Tonight is a live DJ event; re-entry is not allowed. Coat check 3 dollars.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The learner is wearing sneakers; staff lets them in because they are clean.",
+        "Twist 2: The learner only has a photo of the passport; staff refuses, and the learner asks for alternatives."
+      ],
+      "successConditions": [
+        {
+          "id": "cover",
+          "description": "入場料を確認する",
+          "required": true
+        },
+        {
+          "id": "id",
+          "description": "IDを提示する",
+          "required": true
+        },
+        {
+          "id": "rules",
+          "description": "ドレスコードや再入場を確認する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "入場できるか、別の対応が決まったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "nightlife-club-01",
+          "intent": "cover_charge",
+          "sourceText": "入場料はいくらですか？",
+          "targetText": "How much is the cover charge?",
+          "alternatives": [
+            "Is there a cover tonight? |"
+          ],
+          "audioText": "How much is the cover charge?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "nightlife-club-02",
+          "intent": "passport_id",
+          "sourceText": "パスポートでいいですか？",
+          "targetText": "Is my passport OK as ID?",
+          "alternatives": [
+            "I only have a photo of my passport. |"
+          ],
+          "audioText": "Is my passport OK as ID?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "nightlife-club-03",
+          "intent": "sneakers_ok",
+          "sourceText": "スニーカーでも入れますか？",
+          "targetText": "Are sneakers OK?",
+          "alternatives": [
+            "Is there a dress code? |"
+          ],
+          "audioText": "Are sneakers OK?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "nightlife-club-04",
+          "intent": "re_entry",
+          "sourceText": "一度出ても戻れますか？",
+          "targetText": "Can I come back in if I leave?",
+          "alternatives": [
+            "Is re-entry allowed? |"
+          ],
+          "audioText": "Can I come back in if I leave?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "nightlife-club-05",
+          "intent": "whos_playing",
+          "sourceText": "今夜は誰がプレイしますか？",
+          "targetText": "Who's playing tonight?",
+          "alternatives": [
+            "What kind of music is it? |"
+          ],
+          "audioText": "Who's playing tonight?",
+          "tags": [
+            "sightseeing",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "nightlife-club-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "sightseeing",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "nightlife-club-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "sightseeing",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "nightlife-club-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "sightseeing",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "nightlife-club-pay1",
+          "intent": "pay_card",
+          "sourceText": "カードで払えますか？",
+          "targetText": "Can I pay by card?",
+          "alternatives": [
+            "Do you take credit cards?",
+            "Is contactless OK?"
+          ],
+          "usageNote": "contactless はタッチ決済のことです。",
+          "audioText": "Can I pay by card?",
+          "tags": [
+            "sightseeing",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "nightlife-club-pay2",
+          "intent": "ask_total",
+          "sourceText": "合計でいくらですか？",
+          "targetText": "How much is it altogether?",
+          "alternatives": [
+            "What's the total?",
+            "What do I owe you? |"
+          ],
+          "audioText": "How much is it altogether?",
+          "tags": [
+            "sightseeing",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "nightlife-club-pay3",
+          "intent": "ask_tax",
+          "sourceText": "税込みですか？",
+          "targetText": "Does that include tax?",
+          "alternatives": [
+            "Is tax included?"
+          ],
+          "usageNote": "アメリカでは表示価格に税が含まれないことが多いです。",
+          "audioText": "Does that include tax?",
+          "tags": [
+            "sightseeing",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "nightlife-club-pay4",
+          "intent": "ask_receipt",
+          "sourceText": "領収書をいただけますか？",
+          "targetText": "Could I get a receipt, please?",
+          "alternatives": [
+            "Can I have a receipt? |"
+          ],
+          "audioText": "Could I get a receipt, please?",
+          "tags": [
+            "sightseeing",
+            "pay"
+          ]
+        }
+      ]
+    }
+  ]
+}

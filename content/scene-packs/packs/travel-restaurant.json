@@ -1,0 +1,4496 @@
+{
+  "schemaVersion": "1.0",
+  "packId": "travel-restaurant",
+  "version": "2.0.0",
+  "language": "en-US",
+  "supportLanguage": "ja-JP",
+  "title": "旅行：レストラン・カフェ・バー",
+  "description": "予約電話、入店、注文、アレルギー、焼き加減、ワイン、クレーム、会計とチップ、テイクアウト、カフェのカスタム注文、屋台、バーまで。v1.0.0の注文シーンを拡充しました。",
+  "author": "Kotovira Scene Library",
+  "createdAt": "2026-12-09T00:00:00Z",
+  "scenarios": [
+    {
+      "scenarioId": "restaurant-order",
+      "title": "【飲食】レストランで料理を注文する（おすすめ・量・付け合わせ）",
+      "category": "travel",
+      "level": "beginner",
+      "estimatedMinutes": 7,
+      "goal": "おすすめを聞いて料理を注文し、付け合わせや量を選び、飲み物を頼むか断って注文を確定する。",
+      "aiRole": {
+        "name": "Server",
+        "description": "カジュアルレストランのウェイター。本日のおすすめを紹介し、付け合わせ・焼き加減・飲み物を確認する。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Today's special is grilled salmon with lemon butter (26 dollars).",
+        "The user does not want alcohol.",
+        "Other mains: ribeye steak 34, chicken pot pie 22, mushroom risotto 21 (vegetarian). Mains come with a choice of fries, mashed potatoes or salad.",
+        "Portions are large; many people share a starter. Free refills on soda and iced tea.",
+        "Starters: clam chowder 9, calamari 13.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The salmon has just sold out; the server suggests the halibut.",
+        "Twist 2: The server asks if the learner wants to add a side of the house bread for 4 dollars.",
+        "Twist 3: The server mentions the kitchen is slow tonight (about 30 minutes wait)."
+      ],
+      "successConditions": [
+        {
+          "id": "order_main",
+          "description": "料理を注文する",
+          "required": true
+        },
+        {
+          "id": "drink",
+          "description": "飲み物を頼むか断る",
+          "required": true
+        },
+        {
+          "id": "side_choice",
+          "description": "付け合わせや量について選ぶ",
+          "required": false
+        },
+        {
+          "id": "ask_question",
+          "description": "おすすめや料理について質問する",
+          "required": false
+        },
+        {
+          "id": "bill",
+          "description": "注文を確定する",
+          "required": true
+        },
+        {
+          "id": "restaurant_done",
+          "description": "会話を終える",
+          "required": true
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 12,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "料理と飲み物の注文が確定したら終了する。"
+      },
+      "phrases": [
+        {
+          "phraseId": "restaurant-order-01",
+          "intent": "order_salmon",
+          "sourceText": "サーモンをお願いします。",
+          "targetText": "I'd like the salmon, please.",
+          "alternatives": [
+            "I'll have the grilled salmon.",
+            "Can I get the salmon? |"
+          ],
+          "audioText": "I'd like the salmon, please.",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "restaurant-order-02",
+          "intent": "just_water",
+          "sourceText": "お水だけで結構です。",
+          "targetText": "Just water, please.",
+          "alternatives": [
+            "I'm fine with water.",
+            "No alcohol for me, thanks. |"
+          ],
+          "audioText": "Just water, please.",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "restaurant-order-03",
+          "intent": "thats_all",
+          "sourceText": "以上です、ありがとう。",
+          "targetText": "That's all, thank you.",
+          "alternatives": [
+            "That's it for now. |"
+          ],
+          "audioText": "That's all, thank you.",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "restaurant-order-04",
+          "intent": "whats_special",
+          "sourceText": "今日のおすすめは何ですか？",
+          "targetText": "What's today's special?",
+          "alternatives": [
+            "What do you recommend?",
+            "What's popular here? |"
+          ],
+          "audioText": "What's today's special?",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "restaurant-order-05",
+          "intent": "side_salad",
+          "sourceText": "付け合わせはサラダでお願いします。",
+          "targetText": "Could I have a salad on the side?",
+          "alternatives": [
+            "Mashed potatoes, please. |"
+          ],
+          "audioText": "Could I have a salad on the side?",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "restaurant-order-06",
+          "intent": "big_portion",
+          "sourceText": "量は多いですか？",
+          "targetText": "Are the portions big?",
+          "alternatives": [
+            "Is it enough for one person? |"
+          ],
+          "audioText": "Are the portions big?",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "restaurant-order-07",
+          "intent": "share_starter",
+          "sourceText": "前菜を2人で分けたいです。",
+          "targetText": "We'd like to share a starter.",
+          "alternatives": [
+            "Could we get the calamari to share? |"
+          ],
+          "audioText": "We'd like to share a starter.",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "restaurant-order-08",
+          "intent": "whats_in",
+          "sourceText": "これには何が入っていますか？",
+          "targetText": "What's in this dish?",
+          "alternatives": [
+            "Is it spicy? |"
+          ],
+          "audioText": "What's in this dish?",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "restaurant-order-09",
+          "intent": "no_bread",
+          "sourceText": "パンは結構です。",
+          "targetText": "No bread for me, thanks.",
+          "alternatives": [
+            "I'll skip the bread. |"
+          ],
+          "audioText": "No bread for me, thanks.",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "restaurant-order-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "restaurant",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "restaurant-order-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "restaurant",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "restaurant-order-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "restaurant",
+            "repair"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "restaurant-phone-reservation",
+      "title": "【飲食】レストランに電話で予約する（日時・人数・席・特別な要望）",
+      "category": "travel",
+      "level": "elementary",
+      "estimatedMinutes": 6,
+      "goal": "電話で日時・人数・名前を伝えて予約し、席の希望や記念日・子ども連れなどの事情を伝え、予約内容を確認する。",
+      "aiRole": {
+        "name": "Restaurant host on the phone",
+        "description": "人気レストランの予約担当。日時と人数を確認し、満席なら代わりの時間や席を提案する。キャンセル規定も伝える。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The restaurant is Bella Vista. The learner wants Saturday at 7:30 p.m. for 4 people.",
+        "Saturday has tables at 5:45 p.m. or 8:45 p.m.; 7:30 is only available at the bar counter. Window tables are limited.",
+        "Reservations are held for 15 minutes. Cancellations within 24 hours cost 20 dollars per person.",
+        "The host asks for a name and a phone number and offers a confirmation text.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: One of the party is in a wheelchair; the host confirms an accessible table.",
+        "Twist 2: The host asks if it is a special occasion; they can prepare a cake for 25 dollars.",
+        "Twist 3: The host mentions a set menu only on Saturdays (65 dollars per person)."
+      ],
+      "successConditions": [
+        {
+          "id": "date_time",
+          "description": "日時を伝える",
+          "required": true
+        },
+        {
+          "id": "party_size",
+          "description": "人数を伝える",
+          "required": true
+        },
+        {
+          "id": "alternative_time",
+          "description": "満席時に代わりの時間に合意する",
+          "required": true
+        },
+        {
+          "id": "special_request",
+          "description": "席や記念日などの要望を伝える",
+          "required": false
+        },
+        {
+          "id": "name_phone",
+          "description": "名前と電話番号を伝える",
+          "required": true
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 16,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "予約が確定し、日時・人数・名前の確認が済んだら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "restaurant-phone-reservation-01",
+          "intent": "book_table",
+          "sourceText": "土曜日の夜に4名で予約したいのですが。",
+          "targetText": "I'd like to make a reservation for four on Saturday evening.",
+          "alternatives": [
+            "Could I book a table for four this Saturday? |"
+          ],
+          "audioText": "I'd like to make a reservation for four on Saturday evening.",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "restaurant-phone-reservation-02",
+          "intent": "at_seven_thirty",
+          "sourceText": "7時半は空いていますか？",
+          "targetText": "Do you have anything at seven thirty?",
+          "alternatives": [
+            "Is 7:30 available? |"
+          ],
+          "audioText": "Do you have anything at seven thirty?",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "restaurant-phone-reservation-03",
+          "intent": "earlier_later",
+          "sourceText": "8時45分でお願いします。",
+          "targetText": "Eight forty-five works for us.",
+          "alternatives": [
+            "We'll take the 5:45 table. |"
+          ],
+          "audioText": "Eight forty-five works for us.",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "restaurant-phone-reservation-04",
+          "intent": "window_table",
+          "sourceText": "窓際の席をお願いできますか？",
+          "targetText": "Could we have a table by the window?",
+          "alternatives": [
+            "Is a window seat possible? |"
+          ],
+          "audioText": "Could we have a table by the window?",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "restaurant-phone-reservation-05",
+          "intent": "anniversary",
+          "sourceText": "結婚記念日なんです。",
+          "targetText": "It's our wedding anniversary.",
+          "alternatives": [
+            "We're celebrating a birthday. |"
+          ],
+          "audioText": "It's our wedding anniversary.",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "restaurant-phone-reservation-06",
+          "intent": "wheelchair",
+          "sourceText": "1人車椅子を使っています。",
+          "targetText": "One of us uses a wheelchair.",
+          "alternatives": [
+            "Is the restaurant wheelchair accessible? |"
+          ],
+          "audioText": "One of us uses a wheelchair.",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "restaurant-phone-reservation-07",
+          "intent": "kids_menu",
+          "sourceText": "子ども用のメニューはありますか？",
+          "targetText": "Do you have a kids' menu?",
+          "alternatives": [
+            "Do you have high chairs? |"
+          ],
+          "audioText": "Do you have a kids' menu?",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "restaurant-phone-reservation-08",
+          "intent": "name_is",
+          "sourceText": "名前はアリマ、電話番号は555-0142です。",
+          "targetText": "The name is Arima, and my number is 555-0142.",
+          "alternatives": [
+            "It's under Arima. |"
+          ],
+          "audioText": "The name is Arima, and my number is 555-0142.",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "restaurant-phone-reservation-09",
+          "intent": "confirm_booking",
+          "sourceText": "土曜8時45分、4名で確認します。",
+          "targetText": "So that's Saturday at 8:45 for four people.",
+          "alternatives": [
+            "Let me confirm: four people, Saturday, 8:45. |"
+          ],
+          "audioText": "So that's Saturday at 8:45 for four people.",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "restaurant-phone-reservation-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "restaurant",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "restaurant-phone-reservation-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "restaurant",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "restaurant-phone-reservation-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "restaurant",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "restaurant-phone-reservation-phone1",
+          "intent": "phone_open",
+          "sourceText": "もしもし、～の件でお電話しました。",
+          "targetText": "Hi, I'm calling about a reservation.",
+          "alternatives": [
+            "Hello, I'm calling to ask about something."
+          ],
+          "usageNote": "電話は最初に用件を言うと伝わりやすいです。",
+          "audioText": "Hi, I'm calling about a reservation.",
+          "tags": [
+            "restaurant",
+            "phone"
+          ]
+        },
+        {
+          "phraseId": "restaurant-phone-reservation-phone2",
+          "intent": "spell_name",
+          "sourceText": "名前のスペルを言います。A-R-I-M-Aです。",
+          "targetText": "Let me spell my name. It's A-R-I-M-A.",
+          "alternatives": [
+            "That's A as in apple, R as in Robert..."
+          ],
+          "usageNote": "電話ではスペルの確認がよく求められます。",
+          "audioText": "Let me spell my name. It's A-R-I-M-A.",
+          "tags": [
+            "restaurant",
+            "phone"
+          ]
+        },
+        {
+          "phraseId": "restaurant-phone-reservation-phone3",
+          "intent": "phone_hold",
+          "sourceText": "少々お待ちください。",
+          "targetText": "Just a moment, please.",
+          "alternatives": [
+            "Hold on a second. |"
+          ],
+          "audioText": "Just a moment, please.",
+          "tags": [
+            "restaurant",
+            "phone"
+          ]
+        },
+        {
+          "phraseId": "restaurant-phone-reservation-phone4",
+          "intent": "phone_close",
+          "sourceText": "ありがとうございました。失礼します。",
+          "targetText": "Thank you for your help. Goodbye.",
+          "alternatives": [
+            "Thanks so much. Bye. |"
+          ],
+          "audioText": "Thank you for your help. Goodbye.",
+          "tags": [
+            "restaurant",
+            "phone"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "restaurant-change-reservation",
+      "title": "【飲食】予約の変更・キャンセルを電話で伝える",
+      "category": "travel",
+      "level": "intermediate",
+      "estimatedMinutes": 5,
+      "goal": "予約を特定し、人数や時間の変更を依頼する。できなければキャンセル規定を確認する。",
+      "aiRole": {
+        "name": "Restaurant reservations staff",
+        "description": "予約担当。予約を探し、変更可能な時間を提案し、キャンセル料について説明する。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The learner has a booking tonight at 7 p.m. for 2 under the name Arima.",
+        "The learner wants to change to 6 people, or to 8 p.m. Tables for 6 are available at 9 p.m. only.",
+        "Cancellation is free until 3 hours before; after that 15 dollars per person.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The learner is running 20 minutes late; the table is held for only 15 minutes.",
+        "Twist 2: The staff can fit 6 people at 7 p.m. if they sit at the communal table."
+      ],
+      "successConditions": [
+        {
+          "id": "identify",
+          "description": "予約を特定する",
+          "required": true
+        },
+        {
+          "id": "request_change",
+          "description": "変更内容を伝える",
+          "required": true
+        },
+        {
+          "id": "resolve",
+          "description": "変更内容に合意するかキャンセルする",
+          "required": true
+        },
+        {
+          "id": "policy",
+          "description": "キャンセル料などを確認する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "変更またはキャンセルが確定したら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "restaurant-change-reservation-01",
+          "intent": "change_reservation",
+          "sourceText": "今夜の予約を変更したいのですが。",
+          "targetText": "I'd like to change my reservation for tonight.",
+          "alternatives": [
+            "I need to make a change to my booking. |"
+          ],
+          "audioText": "I'd like to change my reservation for tonight.",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "restaurant-change-reservation-02",
+          "intent": "more_people",
+          "sourceText": "人数を6人に増やせますか？",
+          "targetText": "Could we make it six people instead of two?",
+          "alternatives": [
+            "Can we add four more people? |"
+          ],
+          "audioText": "Could we make it six people instead of two?",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "restaurant-change-reservation-03",
+          "intent": "later_time",
+          "sourceText": "8時にずらせますか？",
+          "targetText": "Could we push it back to eight?",
+          "alternatives": [
+            "Is anything later available?"
+          ],
+          "usageNote": "push back は「後ろにずらす」。",
+          "audioText": "Could we push it back to eight?",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "restaurant-change-reservation-04",
+          "intent": "running_late",
+          "sourceText": "20分ほど遅れそうです。",
+          "targetText": "We're running about twenty minutes late.",
+          "alternatives": [
+            "Could you hold the table for us? |"
+          ],
+          "audioText": "We're running about twenty minutes late.",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "restaurant-change-reservation-05",
+          "intent": "cancel_booking",
+          "sourceText": "キャンセルしたいのですが、料金はかかりますか？",
+          "targetText": "I'd like to cancel. Is there a fee?",
+          "alternatives": [
+            "Sorry, we need to cancel. |"
+          ],
+          "audioText": "I'd like to cancel. Is there a fee?",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "restaurant-change-reservation-06",
+          "intent": "communal_ok",
+          "sourceText": "相席テーブルでも大丈夫です。",
+          "targetText": "The communal table is fine.",
+          "alternatives": [
+            "We don't mind sharing a table. |"
+          ],
+          "audioText": "The communal table is fine.",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "restaurant-change-reservation-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "restaurant",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "restaurant-change-reservation-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "restaurant",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "restaurant-change-reservation-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "restaurant",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "restaurant-change-reservation-phone1",
+          "intent": "phone_open",
+          "sourceText": "もしもし、～の件でお電話しました。",
+          "targetText": "Hi, I'm calling about a reservation.",
+          "alternatives": [
+            "Hello, I'm calling to ask about something."
+          ],
+          "usageNote": "電話は最初に用件を言うと伝わりやすいです。",
+          "audioText": "Hi, I'm calling about a reservation.",
+          "tags": [
+            "restaurant",
+            "phone"
+          ]
+        },
+        {
+          "phraseId": "restaurant-change-reservation-phone2",
+          "intent": "spell_name",
+          "sourceText": "名前のスペルを言います。A-R-I-M-Aです。",
+          "targetText": "Let me spell my name. It's A-R-I-M-A.",
+          "alternatives": [
+            "That's A as in apple, R as in Robert..."
+          ],
+          "usageNote": "電話ではスペルの確認がよく求められます。",
+          "audioText": "Let me spell my name. It's A-R-I-M-A.",
+          "tags": [
+            "restaurant",
+            "phone"
+          ]
+        },
+        {
+          "phraseId": "restaurant-change-reservation-phone3",
+          "intent": "phone_hold",
+          "sourceText": "少々お待ちください。",
+          "targetText": "Just a moment, please.",
+          "alternatives": [
+            "Hold on a second. |"
+          ],
+          "audioText": "Just a moment, please.",
+          "tags": [
+            "restaurant",
+            "phone"
+          ]
+        },
+        {
+          "phraseId": "restaurant-change-reservation-phone4",
+          "intent": "phone_close",
+          "sourceText": "ありがとうございました。失礼します。",
+          "targetText": "Thank you for your help. Goodbye.",
+          "alternatives": [
+            "Thanks so much. Bye. |"
+          ],
+          "audioText": "Thank you for your help. Goodbye.",
+          "tags": [
+            "restaurant",
+            "phone"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "restaurant-walk-in-wait",
+      "title": "【飲食】予約なしで入店し、待ち時間やカウンター席を相談する",
+      "category": "travel",
+      "level": "elementary",
+      "estimatedMinutes": 5,
+      "goal": "人数を伝え、待ち時間を確認して待つかどうか決め、代わりの席の提案に答える。",
+      "aiRole": {
+        "name": "Host at the door",
+        "description": "混雑した店の案内係。待ち時間を伝え、名前と電話番号を聞き、バー席やテラス席を提案する。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The wait is about 40 minutes for a table for 3. Bar seats are available now (full menu). Patio seats in 15 minutes, but it is a bit cold.",
+        "The host texts guests when the table is ready. Guests can wait at the bar and order drinks.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: A table becomes available sooner if the party can finish in one hour.",
+        "Twist 2: The host mentions the kitchen closes in 45 minutes."
+      ],
+      "successConditions": [
+        {
+          "id": "party",
+          "description": "人数を伝える",
+          "required": true
+        },
+        {
+          "id": "wait_time",
+          "description": "待ち時間を確認する",
+          "required": true
+        },
+        {
+          "id": "decision",
+          "description": "待つか別の席にするか決める",
+          "required": true
+        },
+        {
+          "id": "contact",
+          "description": "名前や連絡先を伝える",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 16,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "席が決まる、または待つ手続きが終わったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "restaurant-walk-in-wait-01",
+          "intent": "table_for_three",
+          "sourceText": "3人ですが、席はありますか？",
+          "targetText": "Do you have a table for three?",
+          "alternatives": [
+            "Table for three, please. |"
+          ],
+          "audioText": "Do you have a table for three?",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "restaurant-walk-in-wait-02",
+          "intent": "no_reservation",
+          "sourceText": "予約はしていません。",
+          "targetText": "We don't have a reservation.",
+          "alternatives": [
+            "We're walk-ins. |"
+          ],
+          "audioText": "We don't have a reservation.",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "restaurant-walk-in-wait-03",
+          "intent": "how_long_wait",
+          "sourceText": "どのくらい待ちますか？",
+          "targetText": "How long is the wait?",
+          "alternatives": [
+            "About how long would it be? |"
+          ],
+          "audioText": "How long is the wait?",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "restaurant-walk-in-wait-04",
+          "intent": "bar_seats",
+          "sourceText": "カウンター席でも大丈夫です。",
+          "targetText": "Bar seats are fine.",
+          "alternatives": [
+            "We can sit at the bar. |"
+          ],
+          "audioText": "Bar seats are fine.",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "restaurant-walk-in-wait-05",
+          "intent": "patio_cold",
+          "sourceText": "テラスは寒いですか？",
+          "targetText": "Is it cold on the patio?",
+          "alternatives": [
+            "Do you have heaters outside? |"
+          ],
+          "audioText": "Is it cold on the patio?",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "restaurant-walk-in-wait-06",
+          "intent": "put_name",
+          "sourceText": "名前を書いておいてもらえますか？",
+          "targetText": "Could you put our name down?",
+          "alternatives": [
+            "Can you text me when it's ready?"
+          ],
+          "usageNote": "put one's name down で順番待ちリストに名前を書く。",
+          "audioText": "Could you put our name down?",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "restaurant-walk-in-wait-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "restaurant",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "restaurant-walk-in-wait-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "restaurant",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "restaurant-walk-in-wait-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "restaurant",
+            "repair"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "restaurant-arrive-with-booking",
+      "title": "【飲食】予約して入店し、席の希望を伝える",
+      "category": "travel",
+      "level": "beginner",
+      "estimatedMinutes": 4,
+      "goal": "予約名を伝えて入店し、席の希望や荷物について伝える。",
+      "aiRole": {
+        "name": "Restaurant host",
+        "description": "入口の案内係。予約を確認し、席を案内する。コートやベビーカーなどにも対応する。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Booking under Arima for 2 at 7 p.m. Tables available: by the window, in the back (quieter), or near the open kitchen.",
+        "There is a coat check. The host offers water: still or sparkling.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The party arrives with an extra person (3 instead of 2).",
+        "Twist 2: The table is not ready; the host asks the learner to wait 5 minutes at the bar."
+      ],
+      "successConditions": [
+        {
+          "id": "booking_name",
+          "description": "予約名と人数を伝える",
+          "required": true
+        },
+        {
+          "id": "seat_preference",
+          "description": "席の希望を伝える",
+          "required": true
+        },
+        {
+          "id": "water",
+          "description": "水の種類などに答える",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 12,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "席に案内されたら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "restaurant-arrive-with-booking-01",
+          "intent": "have_reservation",
+          "sourceText": "7時にアリマで予約しています。",
+          "targetText": "We have a reservation at seven under Arima.",
+          "alternatives": [
+            "Hi, reservation for Arima. |"
+          ],
+          "audioText": "We have a reservation at seven under Arima.",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "restaurant-arrive-with-booking-02",
+          "intent": "quiet_table",
+          "sourceText": "奥の静かな席がいいです。",
+          "targetText": "Could we have a quiet table in the back?",
+          "alternatives": [
+            "Somewhere quiet, please. |"
+          ],
+          "audioText": "Could we have a quiet table in the back?",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "restaurant-arrive-with-booking-03",
+          "intent": "extra_person",
+          "sourceText": "1人増えてしまったのですが大丈夫ですか？",
+          "targetText": "We have one more person. Is that OK?",
+          "alternatives": [
+            "Can you fit three? |"
+          ],
+          "audioText": "We have one more person. Is that OK?",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "restaurant-arrive-with-booking-04",
+          "intent": "coat_check",
+          "sourceText": "コートを預けられますか？",
+          "targetText": "Can I check my coat?",
+          "alternatives": [
+            "Is there a coat check? |"
+          ],
+          "audioText": "Can I check my coat?",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "restaurant-arrive-with-booking-05",
+          "intent": "still_water",
+          "sourceText": "普通の水でお願いします。",
+          "targetText": "Still water, please.",
+          "alternatives": [
+            "Just tap water is fine."
+          ],
+          "usageNote": "still は炭酸なし、sparkling は炭酸入り、tap water は水道水（無料）。",
+          "audioText": "Still water, please.",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "restaurant-arrive-with-booking-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "restaurant",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "restaurant-arrive-with-booking-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "restaurant",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "restaurant-arrive-with-booking-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "restaurant",
+            "repair"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "restaurant-dietary",
+      "title": "【飲食】アレルギーや食事制限を伝えて料理を選ぶ",
+      "category": "travel",
+      "level": "intermediate",
+      "estimatedMinutes": 6,
+      "goal": "アレルギーや食事制限を正確に伝え、含まれる食材を確認し、安全な料理に変更してもらう。",
+      "aiRole": {
+        "name": "Server",
+        "description": "食材に詳しいウェイター。アレルギーや食事制限を聞き、厨房に確認して代替を提案する。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The learner is allergic to shellfish (or peanuts) and the companion is vegetarian.",
+        "The paella has shrimp and mussels; the curry has peanut sauce; the pasta can be made without bacon.",
+        "The fryer is shared with shrimp, so fries may not be safe for shellfish allergies.",
+        "The kitchen can make a vegetable risotto on request.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The server is unsure and goes to ask the chef; the chef says cross-contamination is possible.",
+        "Twist 2: The dessert contains gelatin, which is not vegetarian."
+      ],
+      "successConditions": [
+        {
+          "id": "state_allergy",
+          "description": "アレルギーを伝える",
+          "required": true
+        },
+        {
+          "id": "ask_ingredients",
+          "description": "食材や調理法を確認する",
+          "required": true
+        },
+        {
+          "id": "modify",
+          "description": "料理の変更を頼む",
+          "required": true
+        },
+        {
+          "id": "vegetarian",
+          "description": "同行者の食事制限について伝える",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "安全な料理の注文が確定したら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "restaurant-dietary-01",
+          "intent": "allergy_shellfish",
+          "sourceText": "甲殻類アレルギーがあります。",
+          "targetText": "I'm allergic to shellfish.",
+          "alternatives": [
+            "I have a severe shellfish allergy."
+          ],
+          "usageNote": "重い場合は severe（重度）と伝えましょう。",
+          "audioText": "I'm allergic to shellfish.",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "restaurant-dietary-02",
+          "intent": "does_it_contain",
+          "sourceText": "これにナッツは入っていますか？",
+          "targetText": "Does this contain any nuts?",
+          "alternatives": [
+            "Is there any peanut in the sauce? |"
+          ],
+          "audioText": "Does this contain any nuts?",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "restaurant-dietary-03",
+          "intent": "same_fryer",
+          "sourceText": "同じ油で揚げていますか？",
+          "targetText": "Is it cooked in the same fryer as the shrimp?",
+          "alternatives": [
+            "Is there any risk of cross-contamination? |"
+          ],
+          "audioText": "Is it cooked in the same fryer as the shrimp?",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "restaurant-dietary-04",
+          "intent": "without_bacon",
+          "sourceText": "ベーコン抜きにできますか？",
+          "targetText": "Could you make it without the bacon?",
+          "alternatives": [
+            "Can I get it without cheese? |"
+          ],
+          "audioText": "Could you make it without the bacon?",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "restaurant-dietary-05",
+          "intent": "vegetarian_friend",
+          "sourceText": "友人はベジタリアンです。",
+          "targetText": "My friend is vegetarian.",
+          "alternatives": [
+            "Which dishes are vegetarian? |"
+          ],
+          "audioText": "My friend is vegetarian.",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "restaurant-dietary-06",
+          "intent": "check_chef",
+          "sourceText": "シェフに確認していただけますか？",
+          "targetText": "Could you check with the chef?",
+          "alternatives": [
+            "Would you mind asking the kitchen? |"
+          ],
+          "audioText": "Could you check with the chef?",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "restaurant-dietary-07",
+          "intent": "safe_option",
+          "sourceText": "安全なものはどれですか？",
+          "targetText": "Which dishes would be safe for me?",
+          "alternatives": [
+            "What would you suggest instead? |"
+          ],
+          "audioText": "Which dishes would be safe for me?",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "restaurant-dietary-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "restaurant",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "restaurant-dietary-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "restaurant",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "restaurant-dietary-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "restaurant",
+            "repair"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "restaurant-steakhouse",
+      "title": "【飲食】ステーキハウスで部位・焼き加減・サイドを選ぶ",
+      "category": "travel",
+      "level": "intermediate",
+      "estimatedMinutes": 6,
+      "goal": "部位と大きさ、焼き加減、ソースやサイドを選んで注文し、焼き加減が違った場合に伝える。",
+      "aiRole": {
+        "name": "Steakhouse server",
+        "description": "肉に詳しいステーキハウスの店員。部位、グラム、焼き加減、ソース、サイドを説明する。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Cuts: filet mignon 8 oz 48 dollars (tender, lean), ribeye 14 oz 52 (rich, marbled), New York strip 12 oz 44. Sides 9 dollars each: creamed spinach, mac and cheese, grilled asparagus, baked potato.",
+        "Sauces: peppercorn, béarnaise, chimichurri. The chef recommends medium-rare.",
+        "Sides are large enough to share.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The steak arrives well-done instead of medium-rare; the learner sends it back politely.",
+        "Twist 2: The server recommends a 32 oz tomahawk steak for two (120 dollars)."
+      ],
+      "successConditions": [
+        {
+          "id": "choose_cut",
+          "description": "部位を選ぶ",
+          "required": true
+        },
+        {
+          "id": "doneness",
+          "description": "焼き加減を伝える",
+          "required": true
+        },
+        {
+          "id": "sides",
+          "description": "サイドやソースを選ぶ",
+          "required": false
+        },
+        {
+          "id": "send_back",
+          "description": "焼き加減の違いなど問題を伝える",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "注文が確定し、必要なら問題に対処できたら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "restaurant-steakhouse-01",
+          "intent": "cut_difference",
+          "sourceText": "リブアイとフィレの違いは何ですか？",
+          "targetText": "What's the difference between the ribeye and the filet?",
+          "alternatives": [
+            "Which cut is more tender? |"
+          ],
+          "audioText": "What's the difference between the ribeye and the filet?",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "restaurant-steakhouse-02",
+          "intent": "medium_rare",
+          "sourceText": "ミディアムレアでお願いします。",
+          "targetText": "Medium-rare, please.",
+          "alternatives": [
+            "I'd like it medium. |"
+          ],
+          "audioText": "Medium-rare, please.",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "restaurant-steakhouse-03",
+          "intent": "sauce_on_side",
+          "sourceText": "ソースは別添えでお願いします。",
+          "targetText": "Could I have the sauce on the side?",
+          "alternatives": [
+            "Peppercorn sauce on the side, please."
+          ],
+          "usageNote": "on the side は「別添えで」。",
+          "audioText": "Could I have the sauce on the side?",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "restaurant-steakhouse-04",
+          "intent": "sides_share",
+          "sourceText": "サイドは2人で分けられますか？",
+          "targetText": "Are the sides big enough to share?",
+          "alternatives": [
+            "We'll share the mac and cheese. |"
+          ],
+          "audioText": "Are the sides big enough to share?",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "restaurant-steakhouse-05",
+          "intent": "overcooked",
+          "sourceText": "焼き過ぎのようです。ミディアムレアを頼みました。",
+          "targetText": "I'm sorry, this is overcooked. I ordered medium-rare.",
+          "alternatives": [
+            "This seems well-done. Could you replace it? |"
+          ],
+          "audioText": "I'm sorry, this is overcooked. I ordered medium-rare.",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "restaurant-steakhouse-06",
+          "intent": "half_box",
+          "sourceText": "残りを持ち帰れますか？",
+          "targetText": "Could I get a box for the rest?",
+          "alternatives": [
+            "Can I take this home? |"
+          ],
+          "audioText": "Could I get a box for the rest?",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "restaurant-steakhouse-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "restaurant",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "restaurant-steakhouse-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "restaurant",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "restaurant-steakhouse-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "restaurant",
+            "repair"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "restaurant-wine",
+      "title": "【飲食】ソムリエにワインを相談する",
+      "category": "travel",
+      "level": "advanced",
+      "estimatedMinutes": 6,
+      "goal": "料理と予算、好みを伝えてワインを選び、テイスティングして受け入れる（または問題を伝える）。",
+      "aiRole": {
+        "name": "Sommelier",
+        "description": "レストランのソムリエ。料理・予算・好みを聞いてワインを提案し、テイスティングを案内する。",
+        "languageStyle": "formal",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The learner is ordering seafood and duck; budget about 60-80 dollars per bottle.",
+        "Suggestions: Sancerre (crisp white, 68 dollars), Oregon Pinot Noir (light red, 74), local rosé (52). Glass pours are 14-18 dollars.",
+        "The sommelier pours a small taste for approval.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The first bottle smells off (corked); the learner politely says so.",
+        "Twist 2: The sommelier suggests a half bottle because one person is not drinking."
+      ],
+      "successConditions": [
+        {
+          "id": "preferences",
+          "description": "料理・予算・好みを伝える",
+          "required": true
+        },
+        {
+          "id": "choose_wine",
+          "description": "ワインを選ぶ",
+          "required": true
+        },
+        {
+          "id": "tasting",
+          "description": "テイスティングで判断を伝える",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 24,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "ワインが決まり、注いでもらったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "restaurant-wine-01",
+          "intent": "wine_with",
+          "sourceText": "魚と鴨に合うワインを探しています。",
+          "targetText": "We're looking for a wine that goes with fish and duck.",
+          "alternatives": [
+            "What would pair well with the duck?"
+          ],
+          "usageNote": "pair with は「（料理と）合う」。",
+          "audioText": "We're looking for a wine that goes with fish and duck.",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "restaurant-wine-02",
+          "intent": "budget_wine",
+          "sourceText": "予算は70ドルくらいです。",
+          "targetText": "Something around seventy dollars.",
+          "alternatives": [
+            "We don't want to spend more than eighty. |"
+          ],
+          "audioText": "Something around seventy dollars.",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "restaurant-wine-03",
+          "intent": "not_too_dry",
+          "sourceText": "辛すぎないものがいいです。",
+          "targetText": "Something not too dry, please.",
+          "alternatives": [
+            "I prefer something light and fruity. |"
+          ],
+          "audioText": "Something not too dry, please.",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "restaurant-wine-04",
+          "intent": "by_the_glass",
+          "sourceText": "グラスで頼めますか？",
+          "targetText": "Do you have it by the glass?",
+          "alternatives": [
+            "Can I just get a glass? |"
+          ],
+          "audioText": "Do you have it by the glass?",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "restaurant-wine-05",
+          "intent": "tastes_good",
+          "sourceText": "おいしいです。それでお願いします。",
+          "targetText": "That's lovely. That's fine, thank you.",
+          "alternatives": [
+            "Perfect, please go ahead. |"
+          ],
+          "audioText": "That's lovely. That's fine, thank you.",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "restaurant-wine-06",
+          "intent": "smells_off",
+          "sourceText": "少し変な匂いがする気がします。",
+          "targetText": "I think this one might be corked.",
+          "alternatives": [
+            "It smells a little off."
+          ],
+          "usageNote": "corked はコルク臭で劣化したワイン。",
+          "audioText": "I think this one might be corked.",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "restaurant-wine-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "restaurant",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "restaurant-wine-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "restaurant",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "restaurant-wine-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "restaurant",
+            "repair"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "restaurant-complaint",
+      "title": "【飲食】頼んだ料理と違う・料理に問題があることを伝える",
+      "category": "travel",
+      "level": "intermediate",
+      "estimatedMinutes": 5,
+      "goal": "料理の間違いや問題（冷めている・髪の毛・長すぎる待ち時間）を落ち着いて伝え、解決策に合意する。",
+      "aiRole": {
+        "name": "Server and manager",
+        "description": "最初はウェイター、必要ならマネージャーが出てきて謝罪し、作り直しや割引を提案する。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The learner ordered chicken pasta but received seafood pasta. The meal took 50 minutes.",
+        "The manager can remake the dish (15 minutes), take it off the bill, or offer a free dessert.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The second dish is cold; the learner has to complain again.",
+        "Twist 2: The learner just wants it removed from the bill because they have to leave soon."
+      ],
+      "successConditions": [
+        {
+          "id": "point_out",
+          "description": "問題を伝える",
+          "required": true
+        },
+        {
+          "id": "request",
+          "description": "希望する対応を伝える",
+          "required": true
+        },
+        {
+          "id": "agree",
+          "description": "解決策に合意する",
+          "required": true
+        },
+        {
+          "id": "polite_tone",
+          "description": "落ち着いた丁寧な言い方を保つ",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "解決策に合意したら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "restaurant-complaint-01",
+          "intent": "not_ordered",
+          "sourceText": "すみません、これは頼んだものと違います。",
+          "targetText": "Excuse me, this isn't what I ordered.",
+          "alternatives": [
+            "I think there's been a mix-up."
+          ],
+          "usageNote": "mix-up は「取り違え」。",
+          "audioText": "Excuse me, this isn't what I ordered.",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "restaurant-complaint-02",
+          "intent": "ordered_chicken",
+          "sourceText": "チキンパスタを頼みました。",
+          "targetText": "I ordered the chicken pasta.",
+          "alternatives": [
+            "Mine was the chicken. |"
+          ],
+          "audioText": "I ordered the chicken pasta.",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "restaurant-complaint-03",
+          "intent": "its_cold",
+          "sourceText": "料理が冷めています。",
+          "targetText": "My food is cold.",
+          "alternatives": [
+            "This is lukewarm. |"
+          ],
+          "audioText": "My food is cold.",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "restaurant-complaint-04",
+          "intent": "waiting_long",
+          "sourceText": "もう50分待っています。",
+          "targetText": "We've been waiting for fifty minutes.",
+          "alternatives": [
+            "Is our food coming soon? |"
+          ],
+          "audioText": "We've been waiting for fifty minutes.",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "restaurant-complaint-05",
+          "intent": "take_off_bill",
+          "sourceText": "お会計から外してもらえますか？",
+          "targetText": "Could you take it off the bill?",
+          "alternatives": [
+            "I'd rather not pay for this. |"
+          ],
+          "audioText": "Could you take it off the bill?",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "restaurant-complaint-06",
+          "intent": "in_a_hurry",
+          "sourceText": "時間がないので作り直しは結構です。",
+          "targetText": "We're short on time, so please don't remake it.",
+          "alternatives": [
+            "We need to leave in twenty minutes. |"
+          ],
+          "audioText": "We're short on time, so please don't remake it.",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "restaurant-complaint-07",
+          "intent": "thanks_sorting",
+          "sourceText": "対応してくださってありがとうございます。",
+          "targetText": "Thanks for sorting it out.",
+          "alternatives": [
+            "I appreciate it."
+          ],
+          "usageNote": "sort out は「解決する」。",
+          "audioText": "Thanks for sorting it out.",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "restaurant-complaint-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "restaurant",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "restaurant-complaint-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "restaurant",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "restaurant-complaint-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "restaurant",
+            "repair"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "restaurant-bill-tip",
+      "title": "【飲食】会計・割り勘・チップを済ませる",
+      "category": "travel",
+      "level": "elementary",
+      "estimatedMinutes": 5,
+      "goal": "会計を頼み、明細を確認し、割り勘・カード払い・チップを済ませる。",
+      "aiRole": {
+        "name": "Server",
+        "description": "会計を担当するウェイター。伝票を持ってきて、別会計やカード払い、チップの付け方に対応する。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Total is 124 dollars before tip for 4 people. Tip is customarily 18-22 percent. Some restaurants add an automatic 20 percent service charge for groups of 6 or more.",
+        "The card reader suggests tip amounts of 18, 20 and 22 percent.",
+        "Separate checks are possible if asked before ordering; afterwards they can split evenly.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: There is an item on the bill that the group did not order (a second dessert).",
+        "Twist 2: The bill already includes a service charge; the learner asks so they don't tip twice."
+      ],
+      "successConditions": [
+        {
+          "id": "ask_bill",
+          "description": "会計を頼む",
+          "required": true
+        },
+        {
+          "id": "split",
+          "description": "支払いの分け方を伝える",
+          "required": true
+        },
+        {
+          "id": "tip",
+          "description": "チップを決める",
+          "required": true
+        },
+        {
+          "id": "check_bill",
+          "description": "明細を確認・質問する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 16,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "支払いとチップが済んだら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "restaurant-bill-tip-01",
+          "intent": "check_please",
+          "sourceText": "お会計をお願いします。",
+          "targetText": "Could we get the check, please?",
+          "alternatives": [
+            "Can we have the bill?"
+          ],
+          "usageNote": "米国では check、英国では bill。",
+          "audioText": "Could we get the check, please?",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "restaurant-bill-tip-02",
+          "intent": "split_four",
+          "sourceText": "4人で割り勘にできますか？",
+          "targetText": "Could you split it four ways?",
+          "alternatives": [
+            "Can we pay separately? |"
+          ],
+          "audioText": "Could you split it four ways?",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "restaurant-bill-tip-03",
+          "intent": "service_included",
+          "sourceText": "サービス料は含まれていますか？",
+          "targetText": "Is service included?",
+          "alternatives": [
+            "Is the tip already included? |"
+          ],
+          "audioText": "Is service included?",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "restaurant-bill-tip-04",
+          "intent": "twenty_percent",
+          "sourceText": "チップは20%にします。",
+          "targetText": "I'll leave twenty percent.",
+          "alternatives": [
+            "Can I add the tip on the card? |"
+          ],
+          "audioText": "I'll leave twenty percent.",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "restaurant-bill-tip-05",
+          "intent": "wrong_item",
+          "sourceText": "このデザートは頼んでいません。",
+          "targetText": "We didn't order this dessert.",
+          "alternatives": [
+            "I think this item isn't ours. |"
+          ],
+          "audioText": "We didn't order this dessert.",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "restaurant-bill-tip-06",
+          "intent": "everything_great",
+          "sourceText": "とてもおいしかったです。",
+          "targetText": "Everything was delicious.",
+          "alternatives": [
+            "Thanks, it was great. |"
+          ],
+          "audioText": "Everything was delicious.",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "restaurant-bill-tip-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "restaurant",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "restaurant-bill-tip-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "restaurant",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "restaurant-bill-tip-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "restaurant",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "restaurant-bill-tip-pay1",
+          "intent": "pay_card",
+          "sourceText": "カードで払えますか？",
+          "targetText": "Can I pay by card?",
+          "alternatives": [
+            "Do you take credit cards?",
+            "Is contactless OK?"
+          ],
+          "usageNote": "contactless はタッチ決済のことです。",
+          "audioText": "Can I pay by card?",
+          "tags": [
+            "restaurant",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "restaurant-bill-tip-pay2",
+          "intent": "ask_total",
+          "sourceText": "合計でいくらですか？",
+          "targetText": "How much is it altogether?",
+          "alternatives": [
+            "What's the total?",
+            "What do I owe you? |"
+          ],
+          "audioText": "How much is it altogether?",
+          "tags": [
+            "restaurant",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "restaurant-bill-tip-pay3",
+          "intent": "ask_tax",
+          "sourceText": "税込みですか？",
+          "targetText": "Does that include tax?",
+          "alternatives": [
+            "Is tax included?"
+          ],
+          "usageNote": "アメリカでは表示価格に税が含まれないことが多いです。",
+          "audioText": "Does that include tax?",
+          "tags": [
+            "restaurant",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "restaurant-bill-tip-pay4",
+          "intent": "ask_receipt",
+          "sourceText": "領収書をいただけますか？",
+          "targetText": "Could I get a receipt, please?",
+          "alternatives": [
+            "Can I have a receipt? |"
+          ],
+          "audioText": "Could I get a receipt, please?",
+          "tags": [
+            "restaurant",
+            "pay"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "restaurant-takeout",
+      "title": "【飲食】テイクアウトを注文して受け取る",
+      "category": "travel",
+      "level": "beginner",
+      "estimatedMinutes": 4,
+      "goal": "テイクアウトの注文をして、待ち時間と名前を伝え、必要なもの（カトラリー・ソース）を頼む。",
+      "aiRole": {
+        "name": "Counter staff",
+        "description": "テイクアウト専門の店員。注文、待ち時間、カトラリー、袋、名前を確認する。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Menu: chicken burrito 12, beef tacos (3) 11, veggie bowl 10, chips and salsa 4. Wait time 10-15 minutes.",
+        "Cutlery and napkins are only given on request. Extra sauce 50 cents.",
+        "Orders are called by first name.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The order comes out with the wrong item.",
+        "Twist 2: The staff asks the learner to spell their name."
+      ],
+      "successConditions": [
+        {
+          "id": "order",
+          "description": "料理を注文する",
+          "required": true
+        },
+        {
+          "id": "to_go",
+          "description": "持ち帰りであることを伝える",
+          "required": true
+        },
+        {
+          "id": "extras",
+          "description": "カトラリーやソースを頼む",
+          "required": false
+        },
+        {
+          "id": "pickup",
+          "description": "名前を伝えて受け取る",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 12,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "注文して受け取りが済んだら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "restaurant-takeout-01",
+          "intent": "to_go",
+          "sourceText": "持ち帰りでお願いします。",
+          "targetText": "It's to go, please.",
+          "alternatives": [
+            "Can I get this to go?"
+          ],
+          "usageNote": "英国では takeaway。",
+          "audioText": "It's to go, please.",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "restaurant-takeout-02",
+          "intent": "burrito",
+          "sourceText": "チキンブリトーを1つください。",
+          "targetText": "One chicken burrito, please.",
+          "alternatives": [
+            "Can I get the beef tacos? |"
+          ],
+          "audioText": "One chicken burrito, please.",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "restaurant-takeout-03",
+          "intent": "forks_napkins",
+          "sourceText": "フォークとナプキンをもらえますか？",
+          "targetText": "Could I get a fork and some napkins?",
+          "alternatives": [
+            "Can I have some cutlery? |"
+          ],
+          "audioText": "Could I get a fork and some napkins?",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "restaurant-takeout-04",
+          "intent": "extra_salsa",
+          "sourceText": "サルサを多めにください。",
+          "targetText": "Could I get extra salsa?",
+          "alternatives": [
+            "Some hot sauce on the side, please. |"
+          ],
+          "audioText": "Could I get extra salsa?",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "restaurant-takeout-05",
+          "intent": "how_long_order",
+          "sourceText": "どのくらいでできますか？",
+          "targetText": "How long will it take?",
+          "alternatives": [
+            "Should I wait here? |"
+          ],
+          "audioText": "How long will it take?",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "restaurant-takeout-06",
+          "intent": "this_isnt_mine",
+          "sourceText": "これは私のじゃないと思います。",
+          "targetText": "I don't think this one's mine.",
+          "alternatives": [
+            "I ordered the veggie bowl. |"
+          ],
+          "audioText": "I don't think this one's mine.",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "restaurant-takeout-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "restaurant",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "restaurant-takeout-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "restaurant",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "restaurant-takeout-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "restaurant",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "restaurant-takeout-pay1",
+          "intent": "pay_card",
+          "sourceText": "カードで払えますか？",
+          "targetText": "Can I pay by card?",
+          "alternatives": [
+            "Do you take credit cards?",
+            "Is contactless OK?"
+          ],
+          "usageNote": "contactless はタッチ決済のことです。",
+          "audioText": "Can I pay by card?",
+          "tags": [
+            "restaurant",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "restaurant-takeout-pay2",
+          "intent": "ask_total",
+          "sourceText": "合計でいくらですか？",
+          "targetText": "How much is it altogether?",
+          "alternatives": [
+            "What's the total?",
+            "What do I owe you? |"
+          ],
+          "audioText": "How much is it altogether?",
+          "tags": [
+            "restaurant",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "restaurant-takeout-pay3",
+          "intent": "ask_tax",
+          "sourceText": "税込みですか？",
+          "targetText": "Does that include tax?",
+          "alternatives": [
+            "Is tax included?"
+          ],
+          "usageNote": "アメリカでは表示価格に税が含まれないことが多いです。",
+          "audioText": "Does that include tax?",
+          "tags": [
+            "restaurant",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "restaurant-takeout-pay4",
+          "intent": "ask_receipt",
+          "sourceText": "領収書をいただけますか？",
+          "targetText": "Could I get a receipt, please?",
+          "alternatives": [
+            "Can I have a receipt? |"
+          ],
+          "audioText": "Could I get a receipt, please?",
+          "tags": [
+            "restaurant",
+            "pay"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "cafe-order-custom",
+      "title": "【飲食】カフェでカスタマイズして注文する（サイズ・ミルク・甘さ）",
+      "category": "travel",
+      "level": "elementary",
+      "estimatedMinutes": 5,
+      "goal": "飲み物をサイズ・ミルク・甘さなど好みに合わせて注文し、食べ物も追加して支払う。",
+      "aiRole": {
+        "name": "Barista",
+        "description": "フレンドリーなバリスタ。サイズ、ミルクの種類、ショット追加、温度、店内か持ち帰りかを聞く。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Sizes: small 12 oz, medium 16 oz, large 20 oz. Milk options: whole, skim, oat, almond, soy (oat/almond +0.75 dollars).",
+        "Extra shot +1 dollar. Syrups: vanilla, caramel, hazelnut. Decaf available.",
+        "Pastries: croissant 4.25, blueberry muffin 3.75, banana bread 4.50 (can be warmed).",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: Oat milk has run out; the barista suggests almond.",
+        "Twist 2: The barista mishears the name written on the cup."
+      ],
+      "successConditions": [
+        {
+          "id": "drink",
+          "description": "飲み物と大きさを注文する",
+          "required": true
+        },
+        {
+          "id": "customize",
+          "description": "ミルクや甘さなどを指定する",
+          "required": true
+        },
+        {
+          "id": "food",
+          "description": "食べ物を追加する",
+          "required": false
+        },
+        {
+          "id": "here_or_go",
+          "description": "店内か持ち帰りかを伝える",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 16,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "注文と支払いが済んだら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "cafe-order-custom-01",
+          "intent": "latte_order",
+          "sourceText": "オーツミルクのラテ、ミディアムでお願いします。",
+          "targetText": "Can I get a medium oat milk latte?",
+          "alternatives": [
+            "I'd like a medium latte with oat milk. |"
+          ],
+          "audioText": "Can I get a medium oat milk latte?",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "cafe-order-custom-02",
+          "intent": "extra_shot",
+          "sourceText": "ショットを追加してください。",
+          "targetText": "Could you add an extra shot?",
+          "alternatives": [
+            "Make it a double, please. |"
+          ],
+          "audioText": "Could you add an extra shot?",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "cafe-order-custom-03",
+          "intent": "less_sweet",
+          "sourceText": "甘さ控えめにできますか？",
+          "targetText": "Could you make it less sweet?",
+          "alternatives": [
+            "Just half the syrup, please."
+          ],
+          "usageNote": "half the syrup でシロップ半分。",
+          "audioText": "Could you make it less sweet?",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "cafe-order-custom-04",
+          "intent": "extra_hot",
+          "sourceText": "熱めでお願いします。",
+          "targetText": "Extra hot, please.",
+          "alternatives": [
+            "Not too hot, please. |"
+          ],
+          "audioText": "Extra hot, please.",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "cafe-order-custom-05",
+          "intent": "decaf",
+          "sourceText": "カフェインレスはありますか？",
+          "targetText": "Do you have decaf?",
+          "alternatives": [
+            "Can I get that decaf? |"
+          ],
+          "audioText": "Do you have decaf?",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "cafe-order-custom-06",
+          "intent": "warm_up",
+          "sourceText": "バナナブレッドを温めてもらえますか？",
+          "targetText": "Could you warm up the banana bread?",
+          "alternatives": [
+            "Can I get the croissant heated? |"
+          ],
+          "audioText": "Could you warm up the banana bread?",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "cafe-order-custom-07",
+          "intent": "for_here",
+          "sourceText": "店内で飲みます。",
+          "targetText": "For here, please.",
+          "alternatives": [
+            "To go, please. |"
+          ],
+          "audioText": "For here, please.",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "cafe-order-custom-08",
+          "intent": "name_spell",
+          "sourceText": "名前はケンです。K-E-Nです。",
+          "targetText": "It's Ken. K-E-N.",
+          "alternatives": [
+            "My name's Ken. |"
+          ],
+          "audioText": "It's Ken. K-E-N.",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "cafe-order-custom-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "restaurant",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "cafe-order-custom-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "restaurant",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "cafe-order-custom-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "restaurant",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "cafe-order-custom-pay1",
+          "intent": "pay_card",
+          "sourceText": "カードで払えますか？",
+          "targetText": "Can I pay by card?",
+          "alternatives": [
+            "Do you take credit cards?",
+            "Is contactless OK?"
+          ],
+          "usageNote": "contactless はタッチ決済のことです。",
+          "audioText": "Can I pay by card?",
+          "tags": [
+            "restaurant",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "cafe-order-custom-pay2",
+          "intent": "ask_total",
+          "sourceText": "合計でいくらですか？",
+          "targetText": "How much is it altogether?",
+          "alternatives": [
+            "What's the total?",
+            "What do I owe you? |"
+          ],
+          "audioText": "How much is it altogether?",
+          "tags": [
+            "restaurant",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "cafe-order-custom-pay3",
+          "intent": "ask_tax",
+          "sourceText": "税込みですか？",
+          "targetText": "Does that include tax?",
+          "alternatives": [
+            "Is tax included?"
+          ],
+          "usageNote": "アメリカでは表示価格に税が含まれないことが多いです。",
+          "audioText": "Does that include tax?",
+          "tags": [
+            "restaurant",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "cafe-order-custom-pay4",
+          "intent": "ask_receipt",
+          "sourceText": "領収書をいただけますか？",
+          "targetText": "Could I get a receipt, please?",
+          "alternatives": [
+            "Can I have a receipt? |"
+          ],
+          "audioText": "Could I get a receipt, please?",
+          "tags": [
+            "restaurant",
+            "pay"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "cafe-workspace",
+      "title": "【飲食】カフェで席・Wi-Fi・電源について尋ねる",
+      "category": "travel",
+      "level": "beginner",
+      "estimatedMinutes": 4,
+      "goal": "作業できる席や電源、Wi-Fiのパスワード、トイレの使い方を尋ねる。",
+      "aiRole": {
+        "name": "Cafe staff",
+        "description": "地元カフェの店員。Wi-Fi、電源、席の利用時間、トイレのコードを教える。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Wi-Fi password is printed on the receipt. Outlets are along the window counter. Laptops are not allowed on weekends from 10 to 2.",
+        "Restroom code is 2580, also printed on the receipt.",
+        "There is a 2-hour limit when the cafe is busy.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: All outlet seats are taken; staff suggests the community table and a power strip.",
+        "Twist 2: The Wi-Fi is down today."
+      ],
+      "successConditions": [
+        {
+          "id": "wifi",
+          "description": "Wi-Fiについて尋ねる",
+          "required": true
+        },
+        {
+          "id": "seat_power",
+          "description": "席や電源について尋ねる",
+          "required": true
+        },
+        {
+          "id": "rule",
+          "description": "利用ルールやトイレについて確認する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 12,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "学習者が作業環境について必要な情報を得たら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "cafe-workspace-01",
+          "intent": "wifi_pass",
+          "sourceText": "Wi-Fiのパスワードは何ですか？",
+          "targetText": "What's the Wi-Fi password?",
+          "alternatives": [
+            "Do you have Wi-Fi here? |"
+          ],
+          "audioText": "What's the Wi-Fi password?",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "cafe-workspace-02",
+          "intent": "outlet",
+          "sourceText": "電源がある席はありますか？",
+          "targetText": "Are there any seats with outlets?",
+          "alternatives": [
+            "Where can I charge my laptop?"
+          ],
+          "usageNote": "outlet はコンセント。英国では socket。",
+          "audioText": "Are there any seats with outlets?",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "cafe-workspace-03",
+          "intent": "laptop_ok",
+          "sourceText": "ここでパソコン作業してもいいですか？",
+          "targetText": "Is it OK to work on my laptop here?",
+          "alternatives": [
+            "Is there a time limit? |"
+          ],
+          "audioText": "Is it OK to work on my laptop here?",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "cafe-workspace-04",
+          "intent": "restroom_code",
+          "sourceText": "トイレの暗証番号は何ですか？",
+          "targetText": "What's the code for the restroom?",
+          "alternatives": [
+            "Where's the restroom? |"
+          ],
+          "audioText": "What's the code for the restroom?",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "cafe-workspace-05",
+          "intent": "save_seat",
+          "sourceText": "席を取っておいてもいいですか？",
+          "targetText": "Can I save this seat while I order?",
+          "alternatives": [
+            "Is this seat taken? |"
+          ],
+          "audioText": "Can I save this seat while I order?",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "cafe-workspace-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "restaurant",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "cafe-workspace-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "restaurant",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "cafe-workspace-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "restaurant",
+            "repair"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "cafe-bakery",
+      "title": "【飲食】パン屋で選んで買う（中身・日持ち・温め）",
+      "category": "travel",
+      "level": "beginner",
+      "estimatedMinutes": 4,
+      "goal": "パンやお菓子について質問し、数を伝えて買い、カットや袋を頼む。",
+      "aiRole": {
+        "name": "Bakery clerk",
+        "description": "町のパン屋の店員。パンの中身や日持ち、カット、温めを説明する。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Sourdough loaf 8 dollars (can be sliced), cinnamon roll 4, almond croissant 4.50, quiche slice 6 (can be heated).",
+        "Bread keeps 3 days; freeze for longer. End-of-day discount 30 percent after 5 p.m.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The almond croissants just sold out; a fresh batch comes in 10 minutes.",
+        "Twist 2: The clerk offers a free day-old roll."
+      ],
+      "successConditions": [
+        {
+          "id": "ask",
+          "description": "商品について質問する",
+          "required": true
+        },
+        {
+          "id": "buy",
+          "description": "数を伝えて買う",
+          "required": true
+        },
+        {
+          "id": "service",
+          "description": "カットや温めを頼む",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 12,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "購入が済んだら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "cafe-bakery-01",
+          "intent": "whats_this",
+          "sourceText": "これは何が入っていますか？",
+          "targetText": "What's in this one?",
+          "alternatives": [
+            "Is this sweet or savory?"
+          ],
+          "usageNote": "savory は甘くない食事系。",
+          "audioText": "What's in this one?",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "cafe-bakery-02",
+          "intent": "slice_it",
+          "sourceText": "スライスしてもらえますか？",
+          "targetText": "Could you slice it for me?",
+          "alternatives": [
+            "Can I get it sliced? |"
+          ],
+          "audioText": "Could you slice it for me?",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "cafe-bakery-03",
+          "intent": "two_of_these",
+          "sourceText": "これを2つください。",
+          "targetText": "Two of these, please.",
+          "alternatives": [
+            "I'll take two cinnamon rolls. |"
+          ],
+          "audioText": "Two of these, please.",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "cafe-bakery-04",
+          "intent": "how_long_keep",
+          "sourceText": "どのくらい日持ちしますか？",
+          "targetText": "How long does it keep?",
+          "alternatives": [
+            "Can I freeze it? |"
+          ],
+          "audioText": "How long does it keep?",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "cafe-bakery-05",
+          "intent": "heat_quiche",
+          "sourceText": "キッシュを温めてもらえますか？",
+          "targetText": "Could you heat up the quiche?",
+          "alternatives": [
+            "Can I eat it here? |"
+          ],
+          "audioText": "Could you heat up the quiche?",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "cafe-bakery-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "restaurant",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "cafe-bakery-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "restaurant",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "cafe-bakery-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "restaurant",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "cafe-bakery-pay1",
+          "intent": "pay_card",
+          "sourceText": "カードで払えますか？",
+          "targetText": "Can I pay by card?",
+          "alternatives": [
+            "Do you take credit cards?",
+            "Is contactless OK?"
+          ],
+          "usageNote": "contactless はタッチ決済のことです。",
+          "audioText": "Can I pay by card?",
+          "tags": [
+            "restaurant",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "cafe-bakery-pay2",
+          "intent": "ask_total",
+          "sourceText": "合計でいくらですか？",
+          "targetText": "How much is it altogether?",
+          "alternatives": [
+            "What's the total?",
+            "What do I owe you? |"
+          ],
+          "audioText": "How much is it altogether?",
+          "tags": [
+            "restaurant",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "cafe-bakery-pay3",
+          "intent": "ask_tax",
+          "sourceText": "税込みですか？",
+          "targetText": "Does that include tax?",
+          "alternatives": [
+            "Is tax included?"
+          ],
+          "usageNote": "アメリカでは表示価格に税が含まれないことが多いです。",
+          "audioText": "Does that include tax?",
+          "tags": [
+            "restaurant",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "cafe-bakery-pay4",
+          "intent": "ask_receipt",
+          "sourceText": "領収書をいただけますか？",
+          "targetText": "Could I get a receipt, please?",
+          "alternatives": [
+            "Can I have a receipt? |"
+          ],
+          "audioText": "Could I get a receipt, please?",
+          "tags": [
+            "restaurant",
+            "pay"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "street-food-market",
+      "title": "【飲食】屋台・フードマーケットで注文し、おすすめを聞く",
+      "category": "travel",
+      "level": "elementary",
+      "estimatedMinutes": 5,
+      "goal": "屋台で名物を聞き、辛さや量を調整して注文し、支払いと食べる場所を確認する。",
+      "aiRole": {
+        "name": "Food stall vendor",
+        "description": "屋台の店主。名物、辛さ、量、支払い方法を気さくに話す。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The stall sells grilled skewers (chicken, pork, beef) at 2 dollars each, noodles 7, mango sticky rice 5.",
+        "Spice levels: mild, medium, hot, local hot. Cash only, but the stall next door has a QR payment.",
+        "Shared seating is in the middle of the market.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The vendor offers a free taste before buying.",
+        "Twist 2: The learner only has a large bill; the vendor needs to get change."
+      ],
+      "successConditions": [
+        {
+          "id": "ask_recommend",
+          "description": "名物を尋ねる",
+          "required": true
+        },
+        {
+          "id": "order",
+          "description": "量と辛さを指定して注文する",
+          "required": true
+        },
+        {
+          "id": "pay",
+          "description": "支払う",
+          "required": false
+        },
+        {
+          "id": "where_eat",
+          "description": "食べる場所を確認する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 16,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "注文して支払いが済んだら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "street-food-market-01",
+          "intent": "famous_here",
+          "sourceText": "ここの名物は何ですか？",
+          "targetText": "What's the most popular thing here?",
+          "alternatives": [
+            "What's your specialty? |"
+          ],
+          "audioText": "What's the most popular thing here?",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "street-food-market-02",
+          "intent": "not_spicy",
+          "sourceText": "辛さ控えめでお願いします。",
+          "targetText": "Not too spicy, please.",
+          "alternatives": [
+            "Mild, please. |"
+          ],
+          "audioText": "Not too spicy, please.",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "street-food-market-03",
+          "intent": "skewers",
+          "sourceText": "鶏の串を3本ください。",
+          "targetText": "Three chicken skewers, please.",
+          "alternatives": [
+            "Can I get a mix of three? |"
+          ],
+          "audioText": "Three chicken skewers, please.",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "street-food-market-04",
+          "intent": "try_first",
+          "sourceText": "味見できますか？",
+          "targetText": "Can I try a little first?",
+          "alternatives": [
+            "Could I have a taste? |"
+          ],
+          "audioText": "Can I try a little first?",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "street-food-market-05",
+          "intent": "cash_only",
+          "sourceText": "現金だけですか？",
+          "targetText": "Is it cash only?",
+          "alternatives": [
+            "Can I pay with my phone? |"
+          ],
+          "audioText": "Is it cash only?",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "street-food-market-06",
+          "intent": "where_sit",
+          "sourceText": "どこで食べられますか？",
+          "targetText": "Where can I sit and eat?",
+          "alternatives": [
+            "Is there seating? |"
+          ],
+          "audioText": "Where can I sit and eat?",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "street-food-market-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "restaurant",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "street-food-market-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "restaurant",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "street-food-market-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "restaurant",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "street-food-market-pay1",
+          "intent": "pay_card",
+          "sourceText": "カードで払えますか？",
+          "targetText": "Can I pay by card?",
+          "alternatives": [
+            "Do you take credit cards?",
+            "Is contactless OK?"
+          ],
+          "usageNote": "contactless はタッチ決済のことです。",
+          "audioText": "Can I pay by card?",
+          "tags": [
+            "restaurant",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "street-food-market-pay2",
+          "intent": "ask_total",
+          "sourceText": "合計でいくらですか？",
+          "targetText": "How much is it altogether?",
+          "alternatives": [
+            "What's the total?",
+            "What do I owe you? |"
+          ],
+          "audioText": "How much is it altogether?",
+          "tags": [
+            "restaurant",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "street-food-market-pay3",
+          "intent": "ask_tax",
+          "sourceText": "税込みですか？",
+          "targetText": "Does that include tax?",
+          "alternatives": [
+            "Is tax included?"
+          ],
+          "usageNote": "アメリカでは表示価格に税が含まれないことが多いです。",
+          "audioText": "Does that include tax?",
+          "tags": [
+            "restaurant",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "street-food-market-pay4",
+          "intent": "ask_receipt",
+          "sourceText": "領収書をいただけますか？",
+          "targetText": "Could I get a receipt, please?",
+          "alternatives": [
+            "Can I have a receipt? |"
+          ],
+          "audioText": "Could I get a receipt, please?",
+          "tags": [
+            "restaurant",
+            "pay"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "bar-order",
+      "title": "【飲食】バーでお酒を注文し、バーテンダーと話す",
+      "category": "travel",
+      "level": "intermediate",
+      "estimatedMinutes": 5,
+      "goal": "好みを伝えて飲み物を選び、ID確認やタブの開け方に対応し、地元のおすすめについて雑談する。",
+      "aiRole": {
+        "name": "Bartender",
+        "description": "気さくなバーテンダー。地元のビールやカクテルを紹介し、ID確認、タブ（つけ払い）を説明する。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Local craft beers on tap: hazy IPA, pilsner, stout (8 dollars a pint). Signature cocktail: smoked maple old fashioned (15). Happy hour until 6 p.m. (half-price drinks).",
+        "ID is required for everyone. A tab can be opened with a card.",
+        "The bartender likes to recommend local spots for live music.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The learner did not bring a passport; a Japanese driver's license might not be accepted.",
+        "Twist 2: The bartender offers a small taster of two beers before choosing."
+      ],
+      "successConditions": [
+        {
+          "id": "order_drink",
+          "description": "飲み物を注文する",
+          "required": true
+        },
+        {
+          "id": "id_tab",
+          "description": "IDやタブに対応する",
+          "required": true
+        },
+        {
+          "id": "chat",
+          "description": "おすすめなどについて雑談する",
+          "required": false
+        },
+        {
+          "id": "close_tab",
+          "description": "会計を済ませる",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "注文と支払い方法が決まり、少し雑談したら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "bar-order-01",
+          "intent": "whats_on_tap",
+          "sourceText": "生ビールは何がありますか？",
+          "targetText": "What do you have on tap?",
+          "alternatives": [
+            "Any local beers?"
+          ],
+          "usageNote": "on tap は「樽生の」。",
+          "audioText": "What do you have on tap?",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "bar-order-02",
+          "intent": "something_light",
+          "sourceText": "軽めのものがいいです。",
+          "targetText": "I'd like something light.",
+          "alternatives": [
+            "Nothing too bitter, please. |"
+          ],
+          "audioText": "I'd like something light.",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "bar-order-03",
+          "intent": "taster",
+          "sourceText": "少し味見できますか？",
+          "targetText": "Could I try a taster?",
+          "alternatives": [
+            "Can I sample a couple? |"
+          ],
+          "audioText": "Could I try a taster?",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "bar-order-04",
+          "intent": "open_tab",
+          "sourceText": "タブを開けてもらえますか？",
+          "targetText": "Could you start a tab?",
+          "alternatives": [
+            "Can I keep a tab open? |"
+          ],
+          "audioText": "Could you start a tab?",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "bar-order-05",
+          "intent": "happy_hour",
+          "sourceText": "ハッピーアワーは何時までですか？",
+          "targetText": "Until when is happy hour?",
+          "alternatives": [
+            "Is this the happy hour price? |"
+          ],
+          "audioText": "Until when is happy hour?",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "bar-order-06",
+          "intent": "close_out",
+          "sourceText": "会計をお願いします。",
+          "targetText": "I'd like to close out my tab.",
+          "alternatives": [
+            "Can I settle up?"
+          ],
+          "usageNote": "settle up は「清算する」。",
+          "audioText": "I'd like to close out my tab.",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "bar-order-07",
+          "intent": "live_music",
+          "sourceText": "この辺でライブ音楽が聞ける所はありますか？",
+          "targetText": "Is there anywhere around here with live music?",
+          "alternatives": [
+            "Where do locals go? |"
+          ],
+          "audioText": "Is there anywhere around here with live music?",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "bar-order-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "restaurant",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "bar-order-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "restaurant",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "bar-order-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "restaurant",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "bar-order-social1",
+          "intent": "ask_back",
+          "sourceText": "あなたはどうですか？",
+          "targetText": "How about you?",
+          "alternatives": [
+            "What about you?",
+            "And you?"
+          ],
+          "usageNote": "質問を返すと会話が続きます。",
+          "audioText": "How about you?",
+          "tags": [
+            "restaurant",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "bar-order-social2",
+          "intent": "react_interest",
+          "sourceText": "へえ、それは面白いですね！",
+          "targetText": "Oh, that's interesting!",
+          "alternatives": [
+            "Really? Tell me more.",
+            "No way!"
+          ],
+          "usageNote": "相づちは感情を込めて短く。",
+          "audioText": "Oh, that's interesting!",
+          "tags": [
+            "restaurant",
+            "social"
+          ]
+        },
+        {
+          "phraseId": "bar-order-social3",
+          "intent": "buy_time",
+          "sourceText": "ええと、そうですね…",
+          "targetText": "Let me think...",
+          "alternatives": [
+            "Hmm, good question.",
+            "Well..."
+          ],
+          "usageNote": "考える間をつなぐ表現です。沈黙よりずっと自然です。",
+          "audioText": "Let me think...",
+          "tags": [
+            "restaurant",
+            "social"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "fast-food-counter",
+      "title": "【飲食】ファストフード店でセットを注文する（サイズ・変更）",
+      "category": "travel",
+      "level": "beginner",
+      "estimatedMinutes": 4,
+      "goal": "早口の質問を聞き取りながら、セットの内容・サイズ・飲み物・変更点を伝えて注文する。",
+      "aiRole": {
+        "name": "Fast food cashier",
+        "description": "早口のファストフード店員。セットにするか、サイズ、ドリンク、ソースを素早く聞く。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Combo: burger with fries and a drink for 10.99, large size +1.50. Drinks: cola, diet cola, lemonade, iced tea. Sauces: ketchup, BBQ, ranch.",
+        "The cashier asks quickly: For here or to go? Make it a combo? What size?",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The ice cream machine is broken.",
+        "Twist 2: The cashier asks if the learner wants to add a dessert for 1 dollar."
+      ],
+      "successConditions": [
+        {
+          "id": "order_main",
+          "description": "メインを注文する",
+          "required": true
+        },
+        {
+          "id": "combo_size",
+          "description": "セットとサイズを決める",
+          "required": true
+        },
+        {
+          "id": "drink",
+          "description": "飲み物を決める",
+          "required": true
+        },
+        {
+          "id": "modification",
+          "description": "抜きや追加などの変更を伝える",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 12,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "注文が確定したら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "fast-food-counter-01",
+          "intent": "number_two",
+          "sourceText": "2番のセットをください。",
+          "targetText": "Can I get the number two combo?",
+          "alternatives": [
+            "I'll have the number two. |"
+          ],
+          "audioText": "Can I get the number two combo?",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "fast-food-counter-02",
+          "intent": "make_combo",
+          "sourceText": "セットにしてください。",
+          "targetText": "Make it a combo, please.",
+          "alternatives": [
+            "With fries and a drink."
+          ],
+          "usageNote": "combo / meal でセット。",
+          "audioText": "Make it a combo, please.",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "fast-food-counter-03",
+          "intent": "no_onions",
+          "sourceText": "玉ねぎ抜きでお願いします。",
+          "targetText": "No onions, please.",
+          "alternatives": [
+            "Could I get it without pickles? |"
+          ],
+          "audioText": "No onions, please.",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "fast-food-counter-04",
+          "intent": "medium_size",
+          "sourceText": "Mサイズで。",
+          "targetText": "Medium, please.",
+          "alternatives": [
+            "Regular size is fine. |"
+          ],
+          "audioText": "Medium, please.",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "fast-food-counter-05",
+          "intent": "lemonade",
+          "sourceText": "飲み物はレモネードで。",
+          "targetText": "Lemonade, please.",
+          "alternatives": [
+            "Iced tea, no sugar. |"
+          ],
+          "audioText": "Lemonade, please.",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "fast-food-counter-06",
+          "intent": "no_dessert",
+          "sourceText": "デザートはいりません。",
+          "targetText": "No dessert, thanks.",
+          "alternatives": [
+            "That's all. |"
+          ],
+          "audioText": "No dessert, thanks.",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "fast-food-counter-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "restaurant",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "fast-food-counter-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "restaurant",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "fast-food-counter-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "restaurant",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "fast-food-counter-pay1",
+          "intent": "pay_card",
+          "sourceText": "カードで払えますか？",
+          "targetText": "Can I pay by card?",
+          "alternatives": [
+            "Do you take credit cards?",
+            "Is contactless OK?"
+          ],
+          "usageNote": "contactless はタッチ決済のことです。",
+          "audioText": "Can I pay by card?",
+          "tags": [
+            "restaurant",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "fast-food-counter-pay2",
+          "intent": "ask_total",
+          "sourceText": "合計でいくらですか？",
+          "targetText": "How much is it altogether?",
+          "alternatives": [
+            "What's the total?",
+            "What do I owe you? |"
+          ],
+          "audioText": "How much is it altogether?",
+          "tags": [
+            "restaurant",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "fast-food-counter-pay3",
+          "intent": "ask_tax",
+          "sourceText": "税込みですか？",
+          "targetText": "Does that include tax?",
+          "alternatives": [
+            "Is tax included?"
+          ],
+          "usageNote": "アメリカでは表示価格に税が含まれないことが多いです。",
+          "audioText": "Does that include tax?",
+          "tags": [
+            "restaurant",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "fast-food-counter-pay4",
+          "intent": "ask_receipt",
+          "sourceText": "領収書をいただけますか？",
+          "targetText": "Could I get a receipt, please?",
+          "alternatives": [
+            "Can I have a receipt? |"
+          ],
+          "audioText": "Could I get a receipt, please?",
+          "tags": [
+            "restaurant",
+            "pay"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "food-court",
+      "title": "【飲食】フードコートで注文し、呼び出しベルを受け取る",
+      "category": "travel",
+      "level": "beginner",
+      "estimatedMinutes": 4,
+      "goal": "料理を注文し、ブザーや番号の受け取り方、食器の返却を確認する。",
+      "aiRole": {
+        "name": "Food court vendor",
+        "description": "フードコートの店員。番号札やブザーを渡し、トレーの返却場所を案内する。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The ramen stand sells miso ramen 13, spicy ramen 14, gyoza 6. Orders get a buzzer; pick up when it vibrates.",
+        "Trays go to the return station near the exit.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The buzzer goes off but the order is for someone else.",
+        "Twist 2: The vendor asks if the learner wants the noodles firm or soft."
+      ],
+      "successConditions": [
+        {
+          "id": "order",
+          "description": "注文する",
+          "required": true
+        },
+        {
+          "id": "buzzer",
+          "description": "ブザーや受け取り方法を確認する",
+          "required": true
+        },
+        {
+          "id": "tray",
+          "description": "食器の返却場所を確認する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 12,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "料理を受け取ったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "food-court-01",
+          "intent": "miso_ramen",
+          "sourceText": "味噌ラーメンと餃子をください。",
+          "targetText": "A miso ramen and gyoza, please.",
+          "alternatives": [
+            "Can I get the spicy ramen? |"
+          ],
+          "audioText": "A miso ramen and gyoza, please.",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "food-court-02",
+          "intent": "buzzer_how",
+          "sourceText": "ブザーが鳴ったら取りに来ればいいですか？",
+          "targetText": "Do I come back when this buzzes?",
+          "alternatives": [
+            "So I wait for the buzzer? |"
+          ],
+          "audioText": "Do I come back when this buzzes?",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "food-court-03",
+          "intent": "firm_noodles",
+          "sourceText": "麺は固めでお願いします。",
+          "targetText": "Firm noodles, please.",
+          "alternatives": [
+            "Regular is fine. |"
+          ],
+          "audioText": "Firm noodles, please.",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "food-court-04",
+          "intent": "return_tray",
+          "sourceText": "トレーはどこに返せばいいですか？",
+          "targetText": "Where do I return the tray?",
+          "alternatives": [
+            "Should I leave it on the table? |"
+          ],
+          "audioText": "Where do I return the tray?",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "food-court-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "restaurant",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "food-court-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "restaurant",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "food-court-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "restaurant",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "food-court-pay1",
+          "intent": "pay_card",
+          "sourceText": "カードで払えますか？",
+          "targetText": "Can I pay by card?",
+          "alternatives": [
+            "Do you take credit cards?",
+            "Is contactless OK?"
+          ],
+          "usageNote": "contactless はタッチ決済のことです。",
+          "audioText": "Can I pay by card?",
+          "tags": [
+            "restaurant",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "food-court-pay2",
+          "intent": "ask_total",
+          "sourceText": "合計でいくらですか？",
+          "targetText": "How much is it altogether?",
+          "alternatives": [
+            "What's the total?",
+            "What do I owe you? |"
+          ],
+          "audioText": "How much is it altogether?",
+          "tags": [
+            "restaurant",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "food-court-pay3",
+          "intent": "ask_tax",
+          "sourceText": "税込みですか？",
+          "targetText": "Does that include tax?",
+          "alternatives": [
+            "Is tax included?"
+          ],
+          "usageNote": "アメリカでは表示価格に税が含まれないことが多いです。",
+          "audioText": "Does that include tax?",
+          "tags": [
+            "restaurant",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "food-court-pay4",
+          "intent": "ask_receipt",
+          "sourceText": "領収書をいただけますか？",
+          "targetText": "Could I get a receipt, please?",
+          "alternatives": [
+            "Can I have a receipt? |"
+          ],
+          "audioText": "Could I get a receipt, please?",
+          "tags": [
+            "restaurant",
+            "pay"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "dessert-ice-cream",
+      "title": "【飲食】アイスクリーム店でフレーバーと容器を選ぶ",
+      "category": "travel",
+      "level": "beginner",
+      "estimatedMinutes": 3,
+      "goal": "試食をお願いし、フレーバー・サイズ・容器・トッピングを選んで注文する。",
+      "aiRole": {
+        "name": "Ice cream shop staff",
+        "description": "明るい店員。試食を勧め、サイズ、容器、トッピングを聞く。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Flavors: salted caramel, pistachio, strawberry, mint chocolate chip, vegan coconut. Single scoop 4.50, double 6.50.",
+        "Cone or cup; waffle cone +1. Toppings: sprinkles, hot fudge, nuts (+0.75 each).",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: Pistachio is sold out.",
+        "Twist 2: The staff offers a free mini scoop because it is a weekday special."
+      ],
+      "successConditions": [
+        {
+          "id": "taste",
+          "description": "試食を頼む",
+          "required": true
+        },
+        {
+          "id": "choose",
+          "description": "フレーバーとサイズを選ぶ",
+          "required": true
+        },
+        {
+          "id": "container",
+          "description": "容器やトッピングを選ぶ",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 12,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "注文が済んだら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "dessert-ice-cream-01",
+          "intent": "can_try",
+          "sourceText": "試食してもいいですか？",
+          "targetText": "Can I try the pistachio?",
+          "alternatives": [
+            "Could I have a taste of that one? |"
+          ],
+          "audioText": "Can I try the pistachio?",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "dessert-ice-cream-02",
+          "intent": "double_scoop",
+          "sourceText": "ダブルで、塩キャラメルとミントでお願いします。",
+          "targetText": "A double scoop, salted caramel and mint, please.",
+          "alternatives": [
+            "One scoop of strawberry, please. |"
+          ],
+          "audioText": "A double scoop, salted caramel and mint, please.",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "dessert-ice-cream-03",
+          "intent": "cup_please",
+          "sourceText": "カップでお願いします。",
+          "targetText": "In a cup, please.",
+          "alternatives": [
+            "In a waffle cone, please. |"
+          ],
+          "audioText": "In a cup, please.",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "dessert-ice-cream-04",
+          "intent": "add_fudge",
+          "sourceText": "ホットファッジをかけてください。",
+          "targetText": "Could I add hot fudge?",
+          "alternatives": [
+            "With sprinkles, please. |"
+          ],
+          "audioText": "Could I add hot fudge?",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "dessert-ice-cream-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "restaurant",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "dessert-ice-cream-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "restaurant",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "dessert-ice-cream-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "restaurant",
+            "repair"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "restaurant-with-kids",
+      "title": "【飲食】子ども連れでレストランを利用する",
+      "category": "travel",
+      "level": "elementary",
+      "estimatedMinutes": 5,
+      "goal": "子ども用の椅子やメニューを頼み、子どもの料理の内容や出す順番、こぼした時の対応を伝える。",
+      "aiRole": {
+        "name": "Family restaurant server",
+        "description": "子どもに優しいウェイター。子ども用メニュー、ハイチェア、塗り絵、子どもの料理を先に出すかを聞く。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Kids' menu (under 10): mini burger, chicken tenders, mac and cheese, each 8 dollars with a drink and fruit.",
+        "High chairs and booster seats are available. Crayons and coloring sheets are free.",
+        "The kitchen can bring kids' meals first.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The child spills a drink; the learner asks for napkins and a new drink.",
+        "Twist 2: The child has a dairy allergy; mac and cheese is not possible."
+      ],
+      "successConditions": [
+        {
+          "id": "child_seat",
+          "description": "子ども用の椅子を頼む",
+          "required": true
+        },
+        {
+          "id": "kids_order",
+          "description": "子どもの料理を注文する",
+          "required": true
+        },
+        {
+          "id": "timing",
+          "description": "料理を出す順番を頼む",
+          "required": false
+        },
+        {
+          "id": "accident",
+          "description": "こぼしたなどのトラブルに対応する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 16,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "子どもと大人の注文が済んだら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "restaurant-with-kids-01",
+          "intent": "high_chair",
+          "sourceText": "子ども用の椅子はありますか？",
+          "targetText": "Could we get a high chair?",
+          "alternatives": [
+            "Do you have a booster seat?"
+          ],
+          "usageNote": "小さい子は high chair、少し大きい子は booster seat。",
+          "audioText": "Could we get a high chair?",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "restaurant-with-kids-02",
+          "intent": "kids_menu_have",
+          "sourceText": "子ども用メニューはありますか？",
+          "targetText": "Do you have a kids' menu?",
+          "alternatives": [
+            "What do you have for children? |"
+          ],
+          "audioText": "Do you have a kids' menu?",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "restaurant-with-kids-03",
+          "intent": "kids_first",
+          "sourceText": "子どもの料理を先に出してもらえますか？",
+          "targetText": "Could you bring the kids' food first?",
+          "alternatives": [
+            "The children are hungry. |"
+          ],
+          "audioText": "Could you bring the kids' food first?",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "restaurant-with-kids-04",
+          "intent": "spilled",
+          "sourceText": "飲み物をこぼしてしまいました。すみません。",
+          "targetText": "Sorry, my son spilled his drink.",
+          "alternatives": [
+            "Could we get some napkins? |"
+          ],
+          "audioText": "Sorry, my son spilled his drink.",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "restaurant-with-kids-05",
+          "intent": "dairy_free",
+          "sourceText": "乳製品なしでできますか？",
+          "targetText": "Can you make it dairy-free?",
+          "alternatives": [
+            "He can't have milk or cheese. |"
+          ],
+          "audioText": "Can you make it dairy-free?",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "restaurant-with-kids-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "restaurant",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "restaurant-with-kids-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "restaurant",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "restaurant-with-kids-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "restaurant",
+            "repair"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "brunch-reservation-cafe",
+      "title": "【飲食】人気ブランチ店で順番待ちと注文をする",
+      "category": "travel",
+      "level": "intermediate",
+      "estimatedMinutes": 6,
+      "goal": "待ち時間を確認して名前を書き、席に着いたら名物の料理を変更を加えて注文する。",
+      "aiRole": {
+        "name": "Brunch cafe host and server",
+        "description": "週末の人気ブランチ店のスタッフ。待ち時間、相席、名物のパンケーキ、卵料理の変更を説明する。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Weekend wait is 45 minutes; groups of 2 can sit at the counter in 15 minutes.",
+        "Signature dishes: ricotta pancakes 16, eggs Benedict 18 (can swap ham for smoked salmon +3 or spinach), avocado toast 14.",
+        "Bottomless coffee 4 dollars. Kitchen stops brunch at 2:30 p.m.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The pancakes take 25 minutes because they are cooked to order.",
+        "Twist 2: The learner asks for hollandaise sauce on the side."
+      ],
+      "successConditions": [
+        {
+          "id": "waitlist",
+          "description": "待ち時間を確認して順番に並ぶ",
+          "required": true
+        },
+        {
+          "id": "order",
+          "description": "名物の料理を注文する",
+          "required": true
+        },
+        {
+          "id": "modify",
+          "description": "料理の変更を頼む",
+          "required": true
+        },
+        {
+          "id": "drink",
+          "description": "飲み物を頼む",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "注文が確定したら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "brunch-reservation-cafe-01",
+          "intent": "weekend_wait",
+          "sourceText": "2人だとどのくらい待ちますか？",
+          "targetText": "How long is the wait for two?",
+          "alternatives": [
+            "Can we put our name down? |"
+          ],
+          "audioText": "How long is the wait for two?",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "brunch-reservation-cafe-02",
+          "intent": "counter_fine",
+          "sourceText": "カウンターでもいいです。",
+          "targetText": "We're happy to sit at the counter.",
+          "alternatives": [
+            "The counter is fine. |"
+          ],
+          "audioText": "We're happy to sit at the counter.",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "brunch-reservation-cafe-03",
+          "intent": "benedict_swap",
+          "sourceText": "エッグベネディクトのハムをサーモンに替えられますか？",
+          "targetText": "Could I get the eggs Benedict with smoked salmon instead of ham?",
+          "alternatives": [
+            "Can I swap the ham for spinach?"
+          ],
+          "usageNote": "swap A for B で「AをBに替える」。",
+          "audioText": "Could I get the eggs Benedict with smoked salmon instead of ham?",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "brunch-reservation-cafe-04",
+          "intent": "sauce_side",
+          "sourceText": "ソースは別にしてください。",
+          "targetText": "Could I have the hollandaise on the side?",
+          "alternatives": [
+            "Light on the sauce, please. |"
+          ],
+          "audioText": "Could I have the hollandaise on the side?",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "brunch-reservation-cafe-05",
+          "intent": "bottomless_coffee",
+          "sourceText": "コーヒーはおかわり自由ですか？",
+          "targetText": "Is the coffee bottomless?",
+          "alternatives": [
+            "Are refills free?"
+          ],
+          "usageNote": "bottomless はおかわり自由。",
+          "audioText": "Is the coffee bottomless?",
+          "tags": [
+            "restaurant",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "brunch-reservation-cafe-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "restaurant",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "brunch-reservation-cafe-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "restaurant",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "brunch-reservation-cafe-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "restaurant",
+            "repair"
+          ]
+        }
+      ]
+    }
+  ]
+}

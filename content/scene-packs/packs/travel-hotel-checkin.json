@@ -5756,6 +5756,219 @@
           ]
         }
       ]
+    },
+    {
+      "scenarioId": "hotel-bellhop-room-intro",
+      "title": "【ホテル】ベルボーイに部屋まで案内してもらい、設備の使い方を聞く",
+      "category": "travel",
+      "level": "elementary",
+      "estimatedMinutes": 5,
+      "goal": "荷物を部屋まで運んでもらい、設備の使い方を質問し、チップを渡してお礼を言う。",
+      "aiRole": {
+        "name": "Bellhop",
+        "description": "荷物を運ぶベルボーイ。部屋の設備（エアコン、金庫、ミニバー、カーテン）を説明し、近所のおすすめも話す。チップを受け取る。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Room 1204. The air conditioner panel is by the door; the safe code is set by the guest (4 digits, press lock). Minibar items are charged automatically when lifted.",
+        "Blackout curtains are controlled by a switch next to the bed. Free bottled water: two per day.",
+        "A tip of 2-5 dollars per bag is customary.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The bellhop recommends a nearby rooftop bar and offers a discount card.",
+        "Twist 2: The learner has no small bills; the bellhop says no problem, and the learner promises to tip later or asks to add it to the room."
+      ],
+      "successConditions": [
+        {
+          "id": "bags",
+          "description": "荷物について伝える",
+          "required": true
+        },
+        {
+          "id": "ask_equipment",
+          "description": "設備の使い方を質問する",
+          "required": true
+        },
+        {
+          "id": "tip_thanks",
+          "description": "チップを渡してお礼を言う",
+          "required": true
+        },
+        {
+          "id": "local_tip",
+          "description": "近所のおすすめを聞く",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 16,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "設備の使い方を理解し、チップを渡してお礼を言ったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "hotel-bellhop-room-intro-01",
+          "intent": "careful_bag",
+          "sourceText": "このバッグは壊れ物なので気をつけてください。",
+          "targetText": "Please be careful with this bag. It's fragile.",
+          "alternatives": [
+            "This one's a bit heavy. |"
+          ],
+          "audioText": "Please be careful with this bag. It's fragile.",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-bellhop-room-intro-02",
+          "intent": "how_ac",
+          "sourceText": "エアコンはどうやって操作しますか？",
+          "targetText": "How do I use the air conditioner?",
+          "alternatives": [
+            "How do I make it cooler? |"
+          ],
+          "audioText": "How do I use the air conditioner?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-bellhop-room-intro-03",
+          "intent": "safe_how",
+          "sourceText": "金庫の使い方を教えてもらえますか？",
+          "targetText": "Could you show me how the safe works?",
+          "alternatives": [
+            "How do I set the code? |"
+          ],
+          "audioText": "Could you show me how the safe works?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-bellhop-room-intro-04",
+          "intent": "minibar_auto",
+          "sourceText": "ミニバーは取り出すだけで課金されますか？",
+          "targetText": "Are minibar items charged automatically?",
+          "alternatives": [
+            "Is the water free? |"
+          ],
+          "audioText": "Are minibar items charged automatically?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-bellhop-room-intro-05",
+          "intent": "curtains",
+          "sourceText": "カーテンはどうやって閉めますか？",
+          "targetText": "How do I close the curtains?",
+          "alternatives": [
+            "Is there a switch for the curtains? |"
+          ],
+          "audioText": "How do I close the curtains?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-bellhop-room-intro-06",
+          "intent": "here_you_go_tip",
+          "sourceText": "ありがとうございます。少しですがどうぞ。",
+          "targetText": "Thanks so much. Here you go.",
+          "alternatives": [
+            "This is for you."
+          ],
+          "usageNote": "チップを渡すときの自然な一言。",
+          "audioText": "Thanks so much. Here you go.",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-bellhop-room-intro-07",
+          "intent": "no_small_bills",
+          "sourceText": "細かいお札がなくてすみません。",
+          "targetText": "Sorry, I don't have any small bills.",
+          "alternatives": [
+            "I'll catch you later. |"
+          ],
+          "audioText": "Sorry, I don't have any small bills.",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-bellhop-room-intro-08",
+          "intent": "nearby_bar",
+          "sourceText": "この近くでおすすめのバーはありますか？",
+          "targetText": "Is there a good bar nearby?",
+          "alternatives": [
+            "Where do you like to go around here? |"
+          ],
+          "audioText": "Is there a good bar nearby?",
+          "tags": [
+            "hotel",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-bellhop-room-intro-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "hotel",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "hotel-bellhop-room-intro-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "hotel",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "hotel-bellhop-room-intro-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "hotel",
+            "repair"
+          ]
+        }
+      ]
     }
   ]
 }

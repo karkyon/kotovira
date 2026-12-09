@@ -593,3 +593,27 @@ p: rent_towel | タオルを借りられますか？ | Can I rent a towel? | Are
 p: curfew | 門限はありますか？ | Is there a curfew? | Can I come back late at night? |
 p: kitchen | キッチンは自由に使えますか？ | Can we use the kitchen? | Is there a place to cook? |
 p: events | 今夜何かイベントはありますか？ | Are there any events tonight? | Is the walking tour free? |
+
+## hotel-bellhop-room-intro
+title: ベルボーイに部屋まで案内してもらい、設備の使い方を聞く
+level: elementary | 5
+role: Bellhop | casual | 荷物を運ぶベルボーイ。部屋の設備（エアコン、金庫、ミニバー、カーテン）を説明し、近所のおすすめも話す。チップを受け取る。
+goal: 荷物を部屋まで運んでもらい、設備の使い方を質問し、チップを渡してお礼を言う。
+fact: Room 1204. The air conditioner panel is by the door; the safe code is set by the guest (4 digits, press lock). Minibar items are charged automatically when lifted.
+fact: Blackout curtains are controlled by a switch next to the bed. Free bottled water: two per day.
+fact: A tip of 2-5 dollars per bag is customary.
+twist: The bellhop recommends a nearby rooftop bar and offers a discount card.
+twist: The learner has no small bills; the bellhop says no problem, and the learner promises to tip later or asks to add it to the room.
+cond: *bags | 荷物について伝える
+cond: *ask_equipment | 設備の使い方を質問する
+cond: *tip_thanks | チップを渡してお礼を言う
+cond: local_tip | 近所のおすすめを聞く
+end: 設備の使い方を理解し、チップを渡してお礼を言ったら終了。
+p: careful_bag | このバッグは壊れ物なので気をつけてください。 | Please be careful with this bag. It's fragile. | This one's a bit heavy. |
+p: how_ac | エアコンはどうやって操作しますか？ | How do I use the air conditioner? | How do I make it cooler? |
+p: safe_how | 金庫の使い方を教えてもらえますか？ | Could you show me how the safe works? | How do I set the code? |
+p: minibar_auto | ミニバーは取り出すだけで課金されますか？ | Are minibar items charged automatically? | Is the water free? |
+p: curtains | カーテンはどうやって閉めますか？ | How do I close the curtains? | Is there a switch for the curtains? |
+p: here_you_go_tip | ありがとうございます。少しですがどうぞ。 | Thanks so much. Here you go. | This is for you. | チップを渡すときの自然な一言。
+p: no_small_bills | 細かいお札がなくてすみません。 | Sorry, I don't have any small bills. | I'll catch you later. |
+p: nearby_bar | この近くでおすすめのバーはありますか？ | Is there a good bar nearby? | Where do you like to go around here? |

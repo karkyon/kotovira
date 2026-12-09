@@ -1,0 +1,533 @@
+@pack travel-transport
+@version 1.0.0
+@title 旅行：交通（電車・地下鉄・バス・タクシー・船・レンタカー）
+@desc 切符の購入、乗り換え、遅延や運休、バスの乗り方、タクシーの行き先指定と料金トラブル、配車アプリ、フェリーや観光船、レンタカーと給油まで。
+@category travel
+@prefix 交通
+@tags transport
+
+## train-ticket-counter
+title: 駅の窓口で長距離列車の切符と座席を買う
+level: elementary | 6
+role: Station ticket agent | polite | 鉄道駅の窓口係。行き先・日時・人数・座席クラス・片道往復を確認し、料金と発車番線を伝える。
+goal: 行き先と時間、人数を伝えて切符を買い、座席の種類・料金・乗り場を確認する。
+fact: Route: Boston to New York. Trains: 9:15 regional (4 hours 10 min, 59 dollars), 10:00 express (3 hours 40 min, 129 dollars).
+fact: Round trip saves 10 percent. Seniors and children get discounts. Quiet car available on the express.
+fact: Seats are reserved on the express; regional seats are first-come first-served.
+fact: Platform is announced 15 minutes before departure.
+twist: The 10:00 express is sold out in coach; only business class (189 dollars) remains.
+twist: The agent asks if the learner wants a flexible ticket (refundable) for 20 dollars more.
+cond: *destination_time | 行き先と時間を伝える
+cond: *passengers | 人数と片道・往復を伝える
+cond: *choose_train | 列車と座席を決める
+cond: platform | 乗り場や発車時刻を確認する
+end: 切符を購入し、乗り場と時刻を確認したら終了。
+libs: repair, pay
+p: ticket_to | ニューヨークまで大人2枚お願いします。 | Two adult tickets to New York, please. | I'd like two tickets to New York. |
+p: one_way_round | 片道です。 | One way, please. | Round trip, please. | 往復は round trip（英国では return）。
+p: next_train | 次の列車は何時ですか？ | When's the next train? | What time does the next train leave? |
+p: express_difference | 急行と普通では何が違いますか？ | What's the difference between the express and the regional? | How much faster is the express? |
+p: window_together | 窓側で並びの席にできますか？ | Could we sit together, by the window? | Two seats together, please. |
+p: refundable_ticket | 払い戻しできる切符ですか？ | Is this ticket refundable? | Can I change the time later? |
+p: which_platform | 何番線ですか？ | Which platform does it leave from? | Where do I board? |
+p: how_long_ride | 所要時間はどのくらいですか？ | How long is the ride? | What time does it arrive? |
+
+## train-ticket-machine
+title: 券売機の使い方を駅員に教えてもらう（ICカードのチャージ）
+level: beginner | 5
+role: Station attendant | casual | 地下鉄駅の係員。券売機の操作、ICカードの購入とチャージ、1日券を案内する。
+goal: 券売機の使い方を尋ね、ICカードを買ってチャージするか1日券を選ぶ。
+fact: The transit card costs 5 dollars (non-refundable) plus any amount to load. Single ride: 2.90 dollars. Day pass: 13.75 dollars, unlimited rides until 3 a.m.
+fact: Machines take cards and cash; the max bill accepted is 20 dollars.
+fact: Tap the card on the reader at the gate when entering and leaving (bus: only when boarding).
+twist: The machine rejects the learner's foreign credit card; use cash or the staffed window.
+twist: The attendant says a 7-day pass is better value for the learner's 5-day stay.
+cond: *ask_help | 使い方を尋ねる
+cond: *choose_ticket | 切符の種類を選ぶ
+cond: top_up | チャージ額を決める
+cond: how_to_use | 改札での使い方を確認する
+end: 切符を手に入れ、使い方を理解したら終了。
+libs: repair, pay
+p: how_use_machine | この機械の使い方を教えてもらえますか？ | Could you show me how to use this machine? | How do I buy a ticket here? |
+p: buy_card | ICカードはどこで買えますか？ | Where can I get a transit card? | Can I buy a card here? |
+p: top_up | 20ドルチャージしたいです。 | I'd like to add twenty dollars to my card. | How do I top up my card? | チャージは英語で top up / add value / reload。
+p: day_pass | 1日乗り放題の切符はありますか？ | Is there a day pass? | Do you have an unlimited pass? |
+p: card_rejected | カードが使えないみたいです。 | It won't accept my card. | My card keeps getting rejected. |
+p: tap_out | 出るときもタッチが必要ですか？ | Do I need to tap out when I leave? | Where do I tap the card? |
+
+## train-platform-transfer
+title: 乗り換えとホームを尋ねる
+level: beginner | 5
+role: Commuter on the platform | casual | ホームにいる地元の通勤客。路線、方向、乗り換え駅を親切に教える。
+goal: 目的地への行き方、乗り換え駅、方向（上り・下り）を確認して正しい電車に乗る。
+fact: The learner is at Union Station and wants to go to the Museum District.
+fact: Take the Red Line northbound 3 stops to Park Street, then transfer to the Green Line westbound, 2 stops.
+fact: Trains come every 6 minutes. The Green Line platform is downstairs.
+twist: The Red Line is not running between two stations this weekend; a shuttle bus is provided.
+twist: The commuter is going the same way and offers to show the learner.
+cond: *ask_route | 行き方を尋ねる
+cond: *transfer | 乗り換え駅を確認する
+cond: direction | 方向・ホームを確認する
+end: 学習者が乗る電車と乗り換えを理解したら終了。
+libs: repair, polite
+p: this_train_go | この電車は美術館地区に行きますか？ | Does this train go to the Museum District? | Is this the right train for the Museum District? |
+p: which_line | どの線に乗ればいいですか？ | Which line should I take? | How do I get to the Museum District? |
+p: where_change | どこで乗り換えますか？ | Where do I change trains? | Where should I transfer? |
+p: which_direction | 北行きのホームはこちらですか？ | Is this the northbound platform? | Which side for northbound? |
+p: how_many_stops | いくつ目の駅ですか？ | How many stops is it? | Is it far? |
+p: next_station | 次の駅はどこですか？ | What's the next station? | Is the next stop Park Street? |
+
+## train-seat-dispute
+title: 指定席に人が座っている
+level: intermediate | 5
+role: Passenger in the wrong seat | casual | 自分の席だと思い込んでいる乗客。最初は少し戸惑うが、確認すると間違いに気づく（または車掌が来る）。
+goal: 予約した席に別の人が座っていることを丁寧に伝え、切符を見せて解決する。
+fact: The learner has seat 14C in car 5. The passenger is sitting there with a ticket for car 6 or for tomorrow.
+fact: The conductor can be asked to help.
+twist: The passenger asks to swap seats so they can sit with their child.
+twist: Both tickets show 14C in car 5 (double booking); the conductor finds another seat.
+cond: *point_out | 席が自分のものだと丁寧に伝える
+cond: *show_ticket | 切符を見せて確認する
+cond: resolve | 交換に応じる・車掌に頼むなど解決する
+end: 学習者が座る席が決まったら終了。
+libs: repair
+p: my_seat | すみません、そこは私の席だと思うのですが。 | Excuse me, I think you're in my seat. | Sorry, I believe that's my seat. | I think を付けて柔らかく。
+p: seat_number | 5号車の14Cです。 | It's 14C in car 5. | My ticket says 14C. |
+p: check_ticket | 切符を確認していただけますか？ | Would you mind checking your ticket? | Could you double-check your seat number? |
+p: swap_ok | いいですよ、交換しましょう。 | Sure, I don't mind swapping. | No problem, I'll sit there. |
+p: ask_conductor | 車掌さんに聞いてみましょう。 | Let's ask the conductor. | Maybe the conductor can help. |
+
+## train-delay-strike
+title: 運休・ストライキで代替手段を駅員に相談する
+level: advanced | 7
+role: Station information officer | neutral | 混雑する駅の案内係。運休の理由、代替列車、バス、払い戻しを素早く説明する。
+goal: 運休の状況を確認し、代替ルートや払い戻しを比較して、その日のうちに目的地へ着く方法を決める。
+fact: Today there is a partial strike; the 14:30 train to Lyon is canceled. Next running train: 17:45 (standing room likely).
+fact: Replacement coach leaves from the bus station at 15:10 and takes 1 hour longer. Tickets for the canceled train are valid on both.
+fact: Full refunds are available online or at the counter within 60 days.
+twist: The learner has a hotel booking and a dinner reservation in Lyon at 19:00.
+twist: The replacement coach is full; the officer suggests a car-sharing service.
+cond: *understand | 運休の状況を理解する
+cond: *alternatives | 代替手段を比較する
+cond: *decide | 代替手段を決める
+cond: refund | 払い戻しや切符の有効性を確認する
+end: 代替ルートが決まり、切符の扱いを理解したら終了。
+libs: repair
+p: is_canceled | 2時半のリヨン行きは運休ですか？ | Is the 2:30 train to Lyon canceled? | Is my train running today? |
+p: whats_happening | 何があったんですか？ | What's going on? | Is it because of the strike? |
+p: other_way | 他の行き方はありますか？ | Is there any other way to get to Lyon today? | What are my options? |
+p: ticket_valid | この切符は代替バスでも使えますか？ | Is my ticket valid on the replacement bus? | Can I use this ticket on a later train? |
+p: get_refund | 払い戻しはできますか？ | Can I get a refund? | How do I get my money back? |
+p: dinner_7 | 7時までに着く必要があります。 | I need to be there by seven. | I have a dinner reservation at seven. |
+p: where_coach | バスはどこから出ますか？ | Where does the coach leave from? | How do I get to the bus station? | 長距離バスは英国で coach。
+
+## bus-ask-driver
+title: バスの運転手に行き先と降りる場所を確認する
+level: beginner | 4
+role: City bus driver | casual | 市バスの運転手。短く答える。料金の払い方、降りる停留所の合図を教える。
+goal: このバスが目的地へ行くか、料金と払い方を確認し、降りる場所を教えてもらう。
+fact: Bus 42 goes to the Harbor Market in about 20 minutes. Fare: 2.50 dollars, exact change only, or tap a card.
+fact: Passengers press the stop button or pull the cord before their stop.
+fact: The driver can announce the stop if asked.
+twist: The learner is on the wrong direction; the driver says to cross the street.
+twist: The learner has only a 20-dollar bill; the driver says no change is given.
+cond: *confirm_route | 行き先へ行くか確認する
+cond: *fare | 料金と払い方を確認する
+cond: stop | 降りる場所を教えてもらうよう頼む
+end: 学習者が乗車して降りる場所の確認ができたら終了。
+libs: repair
+p: bus_go_to | このバスはハーバーマーケットに行きますか？ | Does this bus go to the Harbor Market? | Is this the bus for the Harbor Market? |
+p: how_much_fare | 運賃はいくらですか？ | How much is the fare? | Can I pay with a card? |
+p: no_change | おつりは出ますか？ | Do you give change? | I only have a twenty. |
+p: tell_me_stop | 着いたら教えてもらえますか？ | Could you tell me when we get there? | Could you let me know when to get off? |
+p: how_long_bus | どのくらいかかりますか？ | How long does it take? | How many stops is it? |
+p: other_side | 反対側から乗るんですね。 | So I need to take it from the other side? | Where's the stop for the other direction? |
+
+## bus-long-distance
+title: 長距離バスのチケットを予約し、乗車する
+level: intermediate | 6
+role: Bus company agent | neutral | 長距離バス会社の窓口係。便、料金、荷物、休憩、乗り場を説明する。
+goal: 長距離バスの便を選んで予約し、荷物・途中休憩・乗り場・到着時間を確認する。
+fact: Route: Vancouver to Seattle. Departures 7:00, 11:30, 17:00. Fare 35 dollars; 45 for flexible tickets. Border crossing takes 30-60 minutes.
+fact: One large bag under the bus and one small bag inside are free; extra bags 10 dollars. There is Wi-Fi and a restroom.
+fact: Passengers need their passport at the border and should arrive 20 minutes early at bay 6.
+twist: The 11:30 bus is full; the agent offers 17:00 or a seat on another company's bus.
+twist: The agent warns that delays at the border can be up to 2 hours on Friday.
+cond: *choose_bus | 便と人数を決める
+cond: *luggage | 荷物について確認する
+cond: border_or_rest | 国境や休憩について確認する
+cond: *boarding | 乗り場と集合時間を確認する
+end: 予約と当日の乗り方を理解したら終了。
+libs: repair, pay
+p: bus_ticket | シアトル行きのバスの切符をお願いします。 | I'd like a ticket to Seattle, please. | Are there seats on the 11:30 bus? |
+p: luggage_allowance | 荷物はいくつまで持てますか？ | How many bags can I bring? | Is there a charge for luggage? |
+p: restroom_bus | バスにトイレはありますか？ | Is there a restroom on the bus? | Does the bus stop for breaks? |
+p: border_need | 国境で何が必要ですか？ | What do I need at the border? | Do we get off the bus at the border? |
+p: where_board | 何番乗り場ですか？ | Which bay does it leave from? | Where do I get on? |
+p: arrive_time | 何時に着きますか？ | What time does it get in? | When does it arrive in Seattle? |
+
+## bus-airport-shuttle
+title: 空港シャトルバスを電話で予約する
+level: intermediate | 5
+role: Shuttle company dispatcher | polite | シャトル会社の配車係。ピックアップ時間、住所、人数、荷物、便名を確認する。
+goal: 電話でホテルから空港へのシャトルを予約し、迎えの時間と場所、料金を確認する。
+fact: Shared shuttle: 19 dollars per person. Private van: 79 dollars for up to 5 people. Pickup 3 hours before international flights.
+fact: The learner's flight is at 10:40 a.m. from Terminal 2; the hotel is the Lakeside Inn, 220 Shore Road.
+fact: The shuttle may stop at other hotels; the driver waits 5 minutes only.
+twist: The shared shuttle at 7:00 is full; 6:30 or the private van is offered.
+twist: The dispatcher asks for a phone number for a text confirmation.
+cond: *pickup_place | 迎えの場所を伝える
+cond: *flight_time | 便と時間を伝える
+cond: *book | シャトルの種類と時間を決めて予約する
+cond: confirm | 料金や確認方法を確認する
+end: 予約が確定し、迎えの時間と場所を確認したら終了。
+libs: repair, phone
+p: book_shuttle | 空港までのシャトルを予約したいです。 | I'd like to book a shuttle to the airport. | Can I reserve a ride to the airport? |
+p: pickup_from | レイクサイドインから乗ります。 | We'll be at the Lakeside Inn on Shore Road. | Pickup from the Lakeside Inn, please. |
+p: flight_at | 便は10時40分発です。 | Our flight leaves at 10:40. | We're flying from Terminal 2. |
+p: shared_private | 乗り合いと貸切はいくら違いますか？ | What's the price difference between shared and private? | How much is a private van? |
+p: wait_lobby | ロビーで待っていればいいですか？ | Should we wait in the lobby? | Where exactly will you pick us up? |
+p: text_confirm | 確認のメッセージを送ってもらえますか？ | Could you text me a confirmation? | Will I get a confirmation email? |
+
+## taxi-to-hotel
+title: タクシーで行き先を伝え、ルートと料金を確認する
+level: beginner | 5
+role: Taxi driver | casual | 地元のタクシー運転手。行き先の確認、ルート、所要時間、料金の目安を話し、軽い雑談もする。
+goal: 行き先を正しく伝え、所要時間と料金の目安を確認し、降りる場所を指示して支払う。
+fact: The learner is going to the Grand Plaza Hotel on 5th Avenue. Fare is metered: about 28 dollars, 25 minutes.
+fact: A tip of 15-20 percent is normal. Card payment via the screen in the back.
+fact: There is traffic on the main road; the driver may suggest a different route.
+twist: The driver confuses Grand Plaza with Grand Palace Hotel; the learner must clarify.
+twist: The driver asks if the learner minds a toll road that saves 10 minutes for 5 dollars.
+cond: *destination | 行き先を伝える
+cond: *time_fare | 時間か料金の目安を確認する
+cond: drop_off | 降りる場所を指示する
+cond: *pay | 支払いとチップを済ませる
+end: 目的地で支払いを終えたら終了。
+libs: repair, pay
+p: take_me | グランドプラザホテルまでお願いします。 | To the Grand Plaza Hotel, please. | Could you take me to the Grand Plaza Hotel on 5th Avenue? |
+p: show_address | この住所です。 | Here's the address. | It's this place on my phone. |
+p: how_long_taxi | どのくらいかかりますか？ | How long will it take? | About how much will it be? |
+p: not_palace | グランドパレスではなく、グランドプラザです。 | Not the Grand Palace. The Grand Plaza. | Plaza, P-L-A-Z-A. |
+p: toll_ok | 有料道路で構いません。 | The toll road is fine. | Whichever is faster. |
+p: drop_here | ここで降ろしてください。 | You can drop me off here. | Right here is fine. |
+p: keep_change | おつりは取っておいてください。 | Keep the change. | Make it thirty. | Make it thirty は「30ドルにして（残りはチップ）」。
+
+## taxi-meter-dispute
+title: タクシー料金が高すぎると交渉する
+level: advanced | 6
+role: Pushy taxi driver | casual | メーターを使わず高めの料金を言う運転手。強気だが、冷静に言われると折れる。
+goal: メーターを使っていない・遠回りされたことを冷静に指摘し、適正な料金で合意する。
+fact: The usual fare from the station to the hotel is about 15 dollars. The driver asks for 40 dollars.
+fact: The meter was off; the driver claims a night surcharge and luggage fee.
+fact: The hotel doorman can help; the learner can ask for a receipt with the license number.
+twist: The driver lowers it to 25 if the learner pays cash.
+twist: The driver took a long detour; the learner shows the map app.
+cond: *question_fare | 料金に疑問を伝える
+cond: *meter | メーターや距離を指摘する
+cond: *agree_fare | 料金に合意する
+cond: receipt | 領収書や運転手の情報を求める
+end: 料金に合意して支払いが済んだら終了。
+libs: repair
+p: too_expensive | それは高すぎると思います。 | That seems too expensive. | That's a lot more than I expected. |
+p: meter_off | メーターが動いていませんでした。 | The meter wasn't on. | Why wasn't the meter running? |
+p: usually_15 | 普通は15ドルくらいだと聞きました。 | I was told it's usually about fifteen dollars. | The hotel said it should be around fifteen. |
+p: long_way | 遠回りしましたよね。 | I think we took a long way around. | The map shows a much shorter route. |
+p: get_receipt | 領収書をください。 | I'd like a receipt, please. | Could I have your license number? |
+p: pay_fair | 20ドルなら払います。 | I can pay twenty dollars. | Twenty is fair. |
+p: ask_doorman | ホテルの人に聞いてみます。 | Let me ask the hotel staff. | Let's check with the doorman. |
+
+## taxi-rideshare-pickup
+title: 配車アプリの運転手と迎えの場所を電話で調整する
+level: intermediate | 5
+role: Ride-share driver | casual | 配車アプリの運転手。指定場所に着いたが客が見つからず電話してくる。
+goal: 電話で自分のいる場所と服装を伝え、合流場所を決めて乗車し、名前と行き先を確認する。
+fact: The learner is at the airport arrivals, but the app pickup zone is on level 3, Zone C. The car is a white Toyota Camry, plate 7KDL452.
+fact: The driver can only wait 5 minutes before a waiting fee applies.
+fact: Riders should confirm the driver's name (Carlos) and plate before getting in.
+twist: The learner is on the opposite side of the street.
+twist: The driver asks the learner to cancel because of traffic; the learner refuses politely and suggests a new spot.
+cond: *describe_location | 自分の場所を説明する
+cond: *meeting_point | 合流場所に合意する
+cond: verify | 車や運転手の名前を確認する
+end: 合流して乗車し、行き先を確認したら終了。
+libs: repair, phone
+p: where_are_you | 今どこにいますか？ | Where are you right now? | I'm at the pickup point. Where are you? |
+p: im_at | 到着ロビーの出口4の前にいます。 | I'm outside exit 4 at arrivals. | I'm standing next to the coffee shop. |
+p: wearing | 赤いジャケットを着ています。 | I'm wearing a red jacket. | I have a big gray suitcase. |
+p: come_there | そちらに行きます。 | I'll come to you. | Should I walk to Zone C? |
+p: are_you_carlos | カルロスさんですか？ | Are you Carlos? | Is this the car for Arima? |
+p: plate_check | ナンバーは7KDL452ですね。 | Is your plate 7KDL452? | Let me check the license plate. |
+
+## taxi-phone-booking
+title: タクシー会社に電話して配車を頼む
+level: intermediate | 5
+role: Taxi dispatcher | neutral | タクシー会社の配車係。早口で、住所、時間、人数、支払い方法を確認する。
+goal: 電話で迎えの住所と時間、行き先、人数を伝え、到着予定時刻を確認する。
+fact: The learner is at a restaurant called Olive Tree, 48 Kingston Road, and wants to go to the train station.
+fact: Wait time is about 15 minutes now; a booking for a set time is free. Card payment possible in all cars.
+fact: The dispatcher asks for a phone number and a name.
+twist: There are no cars for 40 minutes; the dispatcher suggests booking for later.
+twist: The learner needs a car for 5 people plus luggage; a van is needed.
+cond: *address | 迎えの場所を伝える
+cond: *time_people | 時間と人数を伝える
+cond: *eta | 到着時間を確認する
+cond: contact | 名前と電話番号を伝える
+end: 配車が確定し到着時間を確認したら終了。
+libs: repair, phone
+p: need_taxi | タクシーを1台お願いします。 | I'd like to book a taxi, please. | Could you send a taxi? |
+p: address_pickup | キングストン通り48番地のオリーブツリーにいます。 | I'm at the Olive Tree restaurant, 48 Kingston Road. | The pickup address is 48 Kingston Road. |
+p: going_station | 駅まで行きます。 | I'm going to the train station. | To Central Station, please. |
+p: five_people | 5人と荷物があります。 | There are five of us with luggage. | We need a bigger car. |
+p: how_soon | どのくらいで来られますか？ | How soon can you get here? | What's the wait time? |
+p: book_for_ten | 10時に予約できますか？ | Can I book one for ten o'clock? | Could it come at 10 p.m.? |
+
+## rental-car-pickup
+title: レンタカーを借りる（保険・燃料・返却）
+level: advanced | 8
+role: Rental car agent | polite | レンタカー会社のカウンター係。保険やアップグレードを売り込みつつ、条件を説明する。
+goal: 予約を確認して車を借り、保険・燃料ルール・返却方法を理解し、不要なオプションは断る。
+fact: Booking: compact car, 5 days, 210 dollars, unlimited mileage. International driving permit and credit card are required.
+fact: Options: full insurance (collision damage waiver) 24 dollars per day, GPS 12 per day, extra driver 13 per day, child seat 10 per day.
+fact: Fuel policy: full-to-full. A 500-dollar hold is placed on the card. After-hours return: leave the key in the drop box.
+fact: Toll roads are charged automatically plus a 4-dollar daily service fee.
+twist: Compact cars are sold out; free upgrade to an SUV, or a paid upgrade to a convertible.
+twist: The agent strongly pushes insurance; the learner says their credit card already covers it.
+twist: The learner finds a scratch on the bumper during the inspection.
+cond: *reservation | 予約と書類を提示する
+cond: *insurance | 保険についての判断を伝える
+cond: *fuel_return | 燃料ルールと返却方法を確認する
+cond: extras | オプション（追加運転者・カーナビ等）に答える
+cond: inspection | 車の傷を確認・報告する
+end: 条件を理解して車のキーを受け取ったら終了。
+libs: repair, pay
+p: pickup_rental | 予約した車を受け取りに来ました。 | I'm here to pick up a car I reserved. | I have a reservation under Arima. |
+p: idp | 国際免許証です。 | Here's my international driving permit. | Here's my license and passport. |
+p: insurance_covered | 保険はクレジットカードで補償されています。 | My credit card already covers insurance. | I'll decline the extra coverage. | decline は「断る」。
+p: whats_covered | その保険で何が補償されますか？ | What does that insurance cover? | Is there a deductible? | deductible は免責金額（自己負担額）。
+p: full_to_full | 満タンで返せばいいですか？ | Do I return it with a full tank? | What's the fuel policy? |
+p: extra_driver | 運転者を1人追加したいです。 | I'd like to add another driver. | How much is it for a second driver? |
+p: scratch_found | バンパーに傷があります。 | There's a scratch on the front bumper. | Could you note this damage? |
+p: after_hours | 営業時間外に返すにはどうすればいいですか？ | How do I return it after hours? | Where do I leave the keys? |
+p: tolls | 有料道路の支払いはどうなりますか？ | How do tolls work? | Do I pay tolls in cash? |
+
+## rental-car-gas-station
+title: ガソリンスタンドで給油・支払いの方法を尋ねる
+level: elementary | 4
+role: Gas station attendant | casual | ガソリンスタンドの店員。先払いの方法、ポンプ番号、燃料の種類を教える。
+goal: 給油の方法（先払い・ポンプ番号・燃料の種類）を尋ね、支払いを済ませる。
+fact: Payment at the pump needs a ZIP code; foreign cards often fail, so prepay inside. Pump 6 is free.
+fact: Regular unleaded is 3.89 dollars per gallon. Rental cars usually use regular.
+fact: The learner wants to fill the tank (about 40 dollars).
+twist: The learner prepaid 50 dollars but only used 38; they must go back for the difference.
+twist: The pump has a self-service sign but the attendant pumps (full service area).
+cond: *how_pay | 支払い方法を尋ねる
+cond: *pump_fuel | ポンプ番号と燃料の種類を伝える
+cond: change | 差額やレシートを受け取る
+end: 給油と支払いが終わったら終了。
+libs: repair, pay
+p: card_not_working_pump | ポンプでカードが使えません。 | My card isn't working at the pump. | It's asking for a ZIP code. |
+p: prepay | 6番ポンプに40ドル先払いします。 | Forty dollars on pump six, please. | Can I prepay for pump 6? |
+p: which_fuel | どのガソリンを入れればいいですか？ | Which fuel should I use? | Is it regular unleaded? |
+p: fill_up | 満タンにしたいです。 | I'd like to fill it up. | Fill it up, please. |
+p: get_difference | 使わなかった分を返してもらえますか？ | Can I get the difference back? | I only used 38 dollars. |
+
+## parking-garage
+title: 駐車場の料金と出庫方法を尋ねる
+level: elementary | 4
+role: Parking attendant | casual | 立体駐車場の係員。料金体系、駐車券の精算、割引の受け方を説明する。
+goal: 駐車料金と精算方法を確認し、店の割引を受けて出庫する。
+fact: Rate: 4 dollars per hour, 24 dollars daily maximum. The shopping mall validates 2 hours free with a purchase.
+fact: Pay at the machine before returning to the car. Lost ticket fee is 30 dollars.
+twist: The learner lost the parking ticket.
+twist: The machine does not accept the learner's card; the attendant handles it at the booth.
+cond: *rate | 料金を確認する
+cond: *validation | 割引の受け方を確認する
+cond: pay_exit | 精算して出庫する
+end: 精算方法が分かり出庫できたら終了。
+libs: repair, pay
+p: parking_rate | 駐車料金はいくらですか？ | How much is parking? | What's the hourly rate? |
+p: validate | 駐車券の割引はできますか？ | Do you validate parking? | Can I get my ticket validated? | validate は店で駐車券に割引印をもらうこと。
+p: where_pay | どこで精算しますか？ | Where do I pay? | Do I pay at the exit? |
+p: lost_ticket | 駐車券を失くしてしまいました。 | I lost my parking ticket. | I can't find my ticket. |
+p: daily_max | 1日の上限はありますか？ | Is there a daily maximum? | How much for the whole day? |
+
+## ferry-ticket
+title: フェリーの切符を買う（車・時刻・天候）
+level: intermediate | 6
+role: Ferry terminal agent | neutral | フェリーターミナルの窓口係。時刻表、徒歩・車の料金、乗船時刻、天候による運航を説明する。
+goal: フェリーの便と料金を確認し、徒歩か車かを伝えて切符を買い、乗船時刻と場所を確認する。
+fact: Ferry to Orca Island: 8:15, 11:00, 14:30, 18:00. Crossing takes 1 hour 10 minutes.
+fact: Walk-on passengers 17 dollars round trip; car and driver 62 dollars one way. Cars must check in 45 minutes before departure; walk-ons 15 minutes.
+fact: Strong wind may cancel sailings; updates on the website and by text.
+twist: The 11:00 sailing is full for cars; walk-on is fine.
+twist: The afternoon sailings may be canceled due to strong wind.
+cond: *schedule | 時刻表を確認する
+cond: *ticket_type | 徒歩・車、片道・往復を伝える
+cond: *buy | 切符を買う
+cond: boarding_info | 乗船時刻・場所・天候について確認する
+end: 切符を購入し乗船方法を理解したら終了。
+libs: repair, pay
+p: ferry_times | オルカ島行きのフェリーは何時ですか？ | What time are the ferries to Orca Island? | When's the next sailing? | 船の便は sailing と言います。
+p: walk_on | 徒歩で乗ります。往復2枚です。 | Two walk-on passengers, round trip. | We're on foot, no car. |
+p: with_car | 車も乗せたいです。 | I'd like to take my car. | How much for a car and two people? |
+p: when_check_in | 何分前に来ればいいですか？ | How early should we be here? | When does boarding start? |
+p: weather_cancel | 天候で欠航することはありますか？ | Do sailings get canceled because of the weather? | Is the afternoon ferry running? |
+p: last_return | 帰りの最終は何時ですか？ | What time is the last ferry back? | Is there a ferry back tonight? |
+
+## boat-tour-boarding
+title: 観光船・クルーズの乗船と船内での会話
+level: elementary | 5
+role: Boat tour crew member | casual | 湾内観光船のクルー。乗船確認、席、救命胴衣、船酔い、見どころを案内する。
+goal: 予約を確認して乗船し、席や船酔い、見どころについて質問する。
+fact: Harbor cruise 90 minutes, departs pier 39 at 2 p.m. Upper deck is open-air and windy; lower deck is indoors with a snack bar.
+fact: Life jackets are under the seats. Seasickness tablets are available at the snack bar for free.
+fact: Highlights: the bridge, the lighthouse, and sea lions near the rocks after about 40 minutes.
+twist: The sea is rough; the crew recommends the middle of the lower deck.
+twist: The learner's booking says 3 p.m.; the crew lets them on with a fee or suggests the next one.
+cond: *boarding | 予約を見せて乗船する
+cond: *ask_info | 席・見どころ・設備を質問する
+cond: seasick | 船酔いなどについて伝える
+end: 乗船し、見どころや設備について質問できたら終了。
+libs: repair
+p: online_booking | オンラインで予約しました。 | I booked online. Here's my ticket. | We have a reservation for the two o'clock cruise. |
+p: best_view | どこに座ると一番よく見えますか？ | Where's the best place to sit for the view? | Which side should we sit on? |
+p: seasick | 船酔いしやすいんです。 | I tend to get seasick. | Do you have anything for seasickness? |
+p: see_sea_lions | アシカはいつ見えますか？ | When will we see the sea lions? | What are the highlights? |
+p: life_jacket | 救命胴衣はどこですか？ | Where are the life jackets? | Do we need to wear them? |
+p: snack_bar | 船内で飲み物は買えますか？ | Can we buy drinks on board? | Is there a snack bar? |
+
+## cruise-shore-excursion
+title: クルーズ船の寄港地観光と帰船時間を確認する
+level: intermediate | 6
+role: Cruise ship excursion desk staff | polite | 客船のツアーデスク係。寄港地ツアー、帰船時間、テンダーボート、持ち物を説明する。
+goal: 寄港地での過ごし方（ツアーか自由行動）を決め、帰船時間と乗船カードなどの注意を確認する。
+fact: Port: Cozumel. All aboard time is 4:30 p.m.; the ship leaves at 5:00. If guests miss it, the ship will not wait.
+fact: Excursions: snorkeling 79 dollars, Mayan ruins 129 dollars, beach club 49 dollars. Ship tours guarantee return.
+fact: Guests must bring the cruise card and photo ID. Tender boats run every 20 minutes.
+twist: The snorkeling tour is sold out; there is a waitlist.
+twist: The staff warns that local time is one hour behind ship time.
+cond: *options | ツアーの選択肢を尋ねる
+cond: *choose | 参加するか自由行動かを決める
+cond: *all_aboard | 帰船時間を確認する
+cond: what_bring | 持ち物や時差について確認する
+end: 予定と帰船時間を理解したら終了。
+libs: repair
+p: shore_options | この港でどんなツアーがありますか？ | What excursions are there in this port? | What do you recommend in Cozumel? |
+p: on_own | 自分たちで観光してもいいですか？ | Can we explore on our own? | Is it safe to walk around town? |
+p: all_aboard | 何時までに船に戻ればいいですか？ | What time do we need to be back on board? | What's the all-aboard time? |
+p: ship_time | 船の時間と現地時間は違いますか？ | Is ship time different from local time? | Should I use my phone's time? |
+p: need_bring | 何を持っていけばいいですか？ | What do we need to bring? | Do we need our passports? |
+p: if_late | 遅れたらどうなりますか？ | What happens if we're late? | Will the ship wait? |
+
+## ferry-cancel-weather
+title: 悪天候で船が欠航、宿や代替手段を相談する
+level: advanced | 6
+role: Port information officer | neutral | 港の案内係。欠航情報、明日の見込み、払い戻し、島内の宿や他の交通手段を説明する。
+goal: 欠航を受けて明日の運航見込みを確認し、払い戻しか振替を決め、今夜の宿や代替手段を相談する。
+fact: All afternoon ferries are canceled due to a storm. Tomorrow's first sailing at 7:30 is expected to run, but it will be crowded.
+fact: Tickets can be changed for free or refunded. A small plane flies to the mainland for 140 dollars (two seats left).
+fact: The information desk can call nearby guesthouses; average price 90 dollars.
+twist: The learner has a flight from the mainland tomorrow at 11:00.
+twist: The guesthouses are almost full; only a room with a shared bathroom is left.
+cond: *confirm_cancel | 欠航と見込みを確認する
+cond: *ticket_change | 振替か払い戻しを決める
+cond: *tonight | 今夜の宿や代替手段を決める
+cond: explain_constraint | 翌日の予定など事情を伝える
+end: 今夜と明日の計画が決まったら終了。
+libs: repair
+p: all_canceled | 午後の便はすべて欠航ですか？ | Are all the afternoon ferries canceled? | Is there any chance it will run later? |
+p: tomorrow_running | 明日の朝は運航しそうですか？ | Do you think the morning ferry will run? | What's the forecast for tomorrow? |
+p: change_ticket | 明日の便に変更できますか？ | Can I change my ticket to tomorrow? | Can I get a refund instead? |
+p: flight_tomorrow | 明日11時の飛行機に乗らなければなりません。 | I have to catch a flight at eleven tomorrow. | I can't miss my flight. |
+p: any_plane | 飛行機で本土に行くことはできますか？ | Is there a flight to the mainland? | How much is the small plane? |
+p: find_room | 今夜泊まれる所を探すのを手伝ってもらえますか？ | Could you help me find a place to stay tonight? | Are there any guesthouses nearby? |
+p: shared_bath | 共用バスルームでも構いません。 | A shared bathroom is fine. | I'll take anything. |
+
+## bike-rental
+title: 自転車をレンタルする（料金・ロック・ルート）
+level: elementary | 5
+role: Bike rental shop staff | casual | レンタサイクル店のスタッフ。料金、ヘルメット、鍵、おすすめのルート、返却時間を案内する。
+goal: 自転車を借りる時間と種類を決め、ヘルメットや鍵、おすすめのルート、返却方法を確認する。
+fact: City bike: 12 dollars for 2 hours, 25 per day. E-bike: 20 for 2 hours, 45 per day. Helmets and locks are free.
+fact: A credit card is held as a deposit. Shop closes at 7 p.m.; late returns are 10 dollars per hour.
+fact: Recommended route: the waterfront path to the lighthouse, flat, about 12 km round trip.
+twist: All e-bikes are rented out until 3 p.m.
+twist: The staff warns that bikes are not allowed on the boardwalk after noon.
+cond: *choose_bike | 自転車の種類と時間を決める
+cond: *gear | ヘルメットや鍵を確認する
+cond: route | おすすめのルートを聞く
+cond: return | 返却時間を確認する
+end: 自転車を借り、ルートと返却時間を理解したら終了。
+libs: repair, pay
+p: rent_bike | 自転車を2時間借りたいです。 | I'd like to rent a bike for two hours. | Can we rent two bikes? |
+p: ebike | 電動自転車はありますか？ | Do you have e-bikes? | How much is an electric bike? |
+p: helmet | ヘルメットは付いていますか？ | Does it come with a helmet? | Is the lock included? |
+p: good_route | おすすめのサイクリングコースはありますか？ | Is there a good route you'd recommend? | Is the route flat? |
+p: return_time | 何時までに返せばいいですか？ | What time do we need to bring it back? | What if we're late? |
+p: flat_tire | パンクしたらどうすればいいですか？ | What should we do if we get a flat tire? | Is there a phone number to call? |
+
+## night-bus-lost
+title: 夜行バスで降りる場所を間違えて、助けを求める
+level: intermediate | 6
+role: Late-night convenience store clerk | casual | 夜遅くのコンビニ店員。地元に詳しく、今いる場所、ホテルへの行き方、タクシーの呼び方を教える。
+goal: 降りる場所を間違えたことを説明し、現在地とホテルへの戻り方、安全な移動手段を確認する。
+fact: It is 12:40 a.m. The learner got off three stops too early in an unfamiliar area.
+fact: The hotel is 2.5 km away. The night bus N12 comes every 30 minutes; next at 1:05. A taxi costs about 12 dollars.
+fact: The clerk can call a taxi company. Walking is possible but the park route is dark.
+twist: The learner's phone battery is almost dead; the clerk offers to charge it briefly.
+twist: The clerk says the night bus does not run tonight because of road work.
+cond: *explain | 状況を説明する
+cond: *location | 現在地を確認する
+cond: *way_back | 戻る方法を決める
+cond: safety | 安全面や充電などの助けを求める
+end: ホテルへ戻る方法が決まったら終了。
+libs: repair, polite, direction
+p: got_off_wrong | 降りる場所を間違えてしまいました。 | I think I got off at the wrong stop. | I'm a bit lost. |
+p: where_am_i | ここはどこですか？ | Where am I exactly? | What's the name of this area? |
+p: get_back_hotel | リバーサイドホテルにはどう戻ればいいですか？ | How can I get back to the Riverside Hotel? | Is my hotel far from here? |
+p: safe_walk | 歩いても安全ですか？ | Is it safe to walk? | Would you recommend a taxi? |
+p: call_taxi_for_me | タクシーを呼んでもらえますか？ | Could you call a taxi for me? | Do you have a number for a taxi? |
+p: charge_phone | 少しだけ携帯を充電させてもらえますか？ | Could I charge my phone for a few minutes? | My battery's almost dead. |
+
+## subway-day-trip-pass
+title: 観光パスについて窓口で質問し、比較して買う
+level: intermediate | 5
+role: Tourist transit office clerk | polite | 交通局の観光案内窓口係。観光パスの種類、有効範囲、割引施設を比較して説明する。
+goal: 滞在日数と予定を説明して観光パスを比較し、最もお得なものを選んで買う。
+fact: 24-hour pass 14 dollars, 72-hour pass 32, 7-day pass 45. All include subway and buses; the 72-hour and 7-day passes include the airport express.
+fact: The City Card (59 dollars for 48 hours) adds free entry to 20 museums and a boat tour.
+fact: Passes start on first use, not on purchase.
+twist: The learner plans to visit 3 museums in two days; the clerk calculates that the City Card saves money.
+twist: The 72-hour pass has a 10 percent online discount.
+cond: *explain_plan | 滞在日数と予定を説明する
+cond: *compare | パスの違いを質問する
+cond: *buy | パスを選んで買う
+cond: validity | 有効開始や範囲を確認する
+end: パスを購入し使い方を理解したら終了。
+libs: repair, pay
+p: tourist_pass | 観光客向けのパスはありますか？ | Do you have passes for tourists? | What's the best ticket for visitors? |
+p: staying_3days | 3日間滞在して、美術館に行く予定です。 | I'm here for three days and plan to visit some museums. | We'll be using the subway a lot. |
+p: includes_airport | 空港行きも含まれますか？ | Does it include the airport train? | Can I use it on buses too? |
+p: when_start | いつから有効になりますか？ | When does it start? | Does it start when I buy it? |
+p: better_deal | どちらがお得ですか？ | Which one is a better deal? | Which would you recommend for me? |
+
+## ask-directions-station
+title: 道で駅までの行き方を尋ねる（目印・曲がる場所）
+level: beginner | 4
+role: Local passerby | casual | 通りがかりの地元の人。目印を使って道順を説明し、分からないときは他の人に聞くよう勧める。
+goal: 駅までの道順を尋ね、目印や曲がる場所を聞き取って確認する。
+fact: The station is about 8 minutes on foot: go straight two blocks, turn left at the bank, then it is on the right after the bookstore.
+fact: There is also a shortcut through the park, but it is closed after dark.
+twist: The passerby is a tourist too and is not sure; they check on their phone.
+twist: The passerby mentions there are two stations with similar names.
+cond: *ask_way | 道を尋ねる
+cond: *confirm_route | 道順を復唱して確認する
+cond: landmark | 目印や所要時間を確認する
+end: 道順を確認してお礼を言ったら終了。
+libs: repair, polite, direction
+p: excuse_station | すみません、駅はどちらですか？ | Excuse me, which way is the station? | Excuse me, I'm looking for the station. |
+p: repeat_route | 2ブロックまっすぐ行って、銀行を左ですね。 | So, two blocks straight, then left at the bank? | Let me check: left at the bank, right? | 復唱して確認すると聞き間違いを防げます。
+p: landmark_near | 近くに目印はありますか？ | Is there a landmark nearby? | What's near the entrance? |
+p: which_station | 北駅ですか、中央駅ですか？ | Do you mean North Station or Central Station? | Is it the subway station? |
+p: walk_there | 歩いて行けますか？ | Can I walk there? | Is it close? |

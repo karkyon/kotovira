@@ -1,0 +1,4037 @@
+{
+  "schemaVersion": "1.0",
+  "packId": "travel-trouble",
+  "version": "1.0.0",
+  "language": "en-US",
+  "supportLanguage": "ja-JP",
+  "title": "旅行：トラブル・緊急時・困ったとき",
+  "description": "パスポート紛失、盗難の被害届、旅先での病院・救急、カード停止、スマホ紛失、道に迷う、ツアーの集合に遅れる、ぼったくり、災害時の避難情報、宿のダブルブッキングなど、旅先で起こりうる困りごと。",
+  "author": "Kotovira Scene Library",
+  "createdAt": "2026-12-09T00:00:00Z",
+  "scenarios": [
+    {
+      "scenarioId": "lost-passport-embassy",
+      "title": "【トラブル】パスポートを失くし、大使館で再発行を相談する",
+      "category": "travel",
+      "level": "advanced",
+      "estimatedMinutes": 8,
+      "goal": "パスポートを失くした経緯を説明し、必要書類と手続き、発行までの日数を確認して、帰国便に間に合う方法を決める。",
+      "aiRole": {
+        "name": "Embassy consular officer",
+        "description": "日本大使館の領事担当（英語で対応する現地スタッフ）。必要書類、手続きの流れ、日数、帰国のための渡航書を説明する。",
+        "languageStyle": "formal",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Required: police report, 1 passport photo (45x35 mm), proof of Japanese nationality (copy of family register or old passport copy), application form.",
+        "A new passport takes about 1 week. An emergency travel document for returning to Japan takes 1-2 business days.",
+        "Fees: passport about 16,000 yen equivalent; travel document about 2,500 yen equivalent, paid in local currency cash.",
+        "The learner's flight home is in 3 days.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The learner has not filed a police report yet; the officer explains where the nearest police station is.",
+        "Twist 2: The learner has a photo of the passport on their phone, which speeds things up."
+      ],
+      "successConditions": [
+        {
+          "id": "explain",
+          "description": "紛失の経緯を説明する",
+          "required": true
+        },
+        {
+          "id": "requirements",
+          "description": "必要書類を確認する",
+          "required": true
+        },
+        {
+          "id": "timeline",
+          "description": "日数と帰国便の関係を相談する",
+          "required": true
+        },
+        {
+          "id": "decide",
+          "description": "パスポートか渡航書かを決める",
+          "required": true
+        },
+        {
+          "id": "fees",
+          "description": "費用と支払い方法を確認する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 24,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "必要書類と手続き方法が決まったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "lost-passport-embassy-01",
+          "intent": "lost_passport",
+          "sourceText": "パスポートを失くしてしまいました。",
+          "targetText": "I've lost my passport.",
+          "alternatives": [
+            "My passport was stolen. |"
+          ],
+          "audioText": "I've lost my passport.",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "lost-passport-embassy-02",
+          "intent": "last_saw",
+          "sourceText": "最後に見たのは昨日の夜、ホテルでした。",
+          "targetText": "The last time I saw it was at the hotel last night.",
+          "alternatives": [
+            "I think I dropped it on the train. |"
+          ],
+          "audioText": "The last time I saw it was at the hotel last night.",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "lost-passport-embassy-03",
+          "intent": "what_need",
+          "sourceText": "何が必要ですか？",
+          "targetText": "What do I need to bring?",
+          "alternatives": [
+            "What documents are required? |"
+          ],
+          "audioText": "What do I need to bring?",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "lost-passport-embassy-04",
+          "intent": "police_report_where",
+          "sourceText": "警察の届け出はどこでできますか？",
+          "targetText": "Where can I file a police report?",
+          "alternatives": [
+            "Do I need a police report first? |"
+          ],
+          "audioText": "Where can I file a police report?",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "lost-passport-embassy-05",
+          "intent": "flight_in_3days",
+          "sourceText": "3日後に帰国便があります。",
+          "targetText": "My flight home is in three days.",
+          "alternatives": [
+            "Will it be ready in time? |"
+          ],
+          "audioText": "My flight home is in three days.",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "lost-passport-embassy-06",
+          "intent": "travel_document",
+          "sourceText": "帰国のための渡航書でもいいです。",
+          "targetText": "A travel document to get home is fine.",
+          "alternatives": [
+            "What's the fastest option? |"
+          ],
+          "audioText": "A travel document to get home is fine.",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "lost-passport-embassy-07",
+          "intent": "have_copy",
+          "sourceText": "携帯にパスポートの写真があります。",
+          "targetText": "I have a photo of my passport on my phone.",
+          "alternatives": [
+            "I have a copy of the ID page. |"
+          ],
+          "audioText": "I have a photo of my passport on my phone.",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "lost-passport-embassy-08",
+          "intent": "photo_where",
+          "sourceText": "証明写真はどこで撮れますか？",
+          "targetText": "Where can I get passport photos taken?",
+          "alternatives": [
+            "Is there a photo booth nearby? |"
+          ],
+          "audioText": "Where can I get passport photos taken?",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "lost-passport-embassy-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "trouble",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "lost-passport-embassy-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "trouble",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "lost-passport-embassy-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "trouble",
+            "repair"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "police-report-theft",
+      "title": "【トラブル】盗難にあい、警察で被害届を出す",
+      "category": "travel",
+      "level": "advanced",
+      "estimatedMinutes": 8,
+      "goal": "盗難の状況（いつ・どこで・どうやって）を説明し、盗まれた物を具体的に伝えて、保険用の届出書を受け取る。",
+      "aiRole": {
+        "name": "Police officer at the station",
+        "description": "警察署の警官。事務的に、日時・場所・状況・盗まれた物の特徴・価値を聞き取り、届出番号を渡す。",
+        "languageStyle": "neutral",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The learner's bag was stolen from the back of a chair at a café around 2 p.m. today on Main Street.",
+        "Inside: wallet (about 150 dollars cash, 2 credit cards), a camera worth about 800 dollars, sunglasses.",
+        "The officer gives a report number for insurance. Recovery chances are low but the café may have security cameras.",
+        "The learner already canceled the cards.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The officer asks for a description of a suspicious person the learner noticed.",
+        "Twist 2: The officer says the report must be filed online for small thefts, then helps with the website."
+      ],
+      "successConditions": [
+        {
+          "id": "when_where",
+          "description": "日時と場所を伝える",
+          "required": true
+        },
+        {
+          "id": "what_happened",
+          "description": "状況を説明する",
+          "required": true
+        },
+        {
+          "id": "items",
+          "description": "盗まれた物と価値を伝える",
+          "required": true
+        },
+        {
+          "id": "report_copy",
+          "description": "保険用の書類を受け取る",
+          "required": false
+        },
+        {
+          "id": "suspect",
+          "description": "不審な人物について説明する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 24,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "届出が完了し、書類の受け取り方を確認したら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "police-report-theft-01",
+          "intent": "report_theft",
+          "sourceText": "盗難の届けを出したいです。",
+          "targetText": "I'd like to report a theft.",
+          "alternatives": [
+            "Someone stole my bag. |"
+          ],
+          "audioText": "I'd like to report a theft.",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "police-report-theft-02",
+          "intent": "when_happened",
+          "sourceText": "今日の2時ごろ、メイン通りのカフェでした。",
+          "targetText": "It happened around two o'clock today at a café on Main Street.",
+          "alternatives": [
+            "It was about an hour ago. |"
+          ],
+          "audioText": "It happened around two o'clock today at a café on Main Street.",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "police-report-theft-03",
+          "intent": "how_happened",
+          "sourceText": "椅子の後ろにかけていたバッグがなくなっていました。",
+          "targetText": "My bag was hanging on the back of my chair, and it was gone.",
+          "alternatives": [
+            "I only looked away for a minute. |"
+          ],
+          "audioText": "My bag was hanging on the back of my chair, and it was gone.",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "police-report-theft-04",
+          "intent": "whats_inside",
+          "sourceText": "財布とカメラが入っていました。",
+          "targetText": "It had my wallet and a camera in it.",
+          "alternatives": [
+            "There was about 150 dollars in cash. |"
+          ],
+          "audioText": "It had my wallet and a camera in it.",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "police-report-theft-05",
+          "intent": "suspect_description",
+          "sourceText": "帽子をかぶった背の高い男性が近くにいました。",
+          "targetText": "There was a tall man in a cap standing nearby.",
+          "alternatives": [
+            "I didn't see who took it. |"
+          ],
+          "audioText": "There was a tall man in a cap standing nearby.",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "police-report-theft-06",
+          "intent": "report_insurance",
+          "sourceText": "保険用に届出書のコピーをもらえますか？",
+          "targetText": "Could I get a copy of the report for my insurance?",
+          "alternatives": [
+            "Is there a report number? |"
+          ],
+          "audioText": "Could I get a copy of the report for my insurance?",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "police-report-theft-07",
+          "intent": "canceled_cards",
+          "sourceText": "カードはもう止めました。",
+          "targetText": "I've already canceled my cards.",
+          "alternatives": [
+            "I called my bank. |"
+          ],
+          "audioText": "I've already canceled my cards.",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "police-report-theft-08",
+          "intent": "security_camera",
+          "sourceText": "店の防犯カメラを確認してもらえますか？",
+          "targetText": "Could you check the café's security cameras?",
+          "alternatives": [
+            "Is there any chance of finding it? |"
+          ],
+          "audioText": "Could you check the café's security cameras?",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "police-report-theft-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "trouble",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "police-report-theft-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "trouble",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "police-report-theft-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "trouble",
+            "repair"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "pickpocket-help",
+      "title": "【トラブル】すりにあった直後に周りの人に助けを求める",
+      "category": "travel",
+      "level": "intermediate",
+      "estimatedMinutes": 4,
+      "goal": "すりにあったことを伝えて助けを求め、警察への連絡方法や近くの交番を確認する。",
+      "aiRole": {
+        "name": "Helpful local shop owner",
+        "description": "近くの店主。落ち着かせ、警察への電話、近くの交番、カードの停止を手伝う。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The learner's phone was taken from a jacket pocket in a crowded market 5 minutes ago.",
+        "Emergency number is 911; non-emergency police line is on a sticker by the register. The police booth is 2 blocks away.",
+        "The shop owner can lend a phone to call.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: A witness says they saw the thief run toward the subway.",
+        "Twist 2: The learner wants to use Find My Phone; the owner offers a computer."
+      ],
+      "successConditions": [
+        {
+          "id": "ask_help",
+          "description": "助けを求める",
+          "required": true
+        },
+        {
+          "id": "explain",
+          "description": "何があったかを伝える",
+          "required": true
+        },
+        {
+          "id": "next_action",
+          "description": "警察や電話などの次の行動を決める",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "警察への連絡方法が決まったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "pickpocket-help-01",
+          "intent": "help_stolen",
+          "sourceText": "助けてください、携帯を盗まれました！",
+          "targetText": "Please help me! My phone was just stolen!",
+          "alternatives": [
+            "Someone took my phone! |"
+          ],
+          "audioText": "Please help me! My phone was just stolen!",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "pickpocket-help-02",
+          "intent": "from_pocket",
+          "sourceText": "ポケットから取られました。",
+          "targetText": "Someone took it from my pocket.",
+          "alternatives": [
+            "It happened just a few minutes ago. |"
+          ],
+          "audioText": "Someone took it from my pocket.",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "pickpocket-help-03",
+          "intent": "call_police",
+          "sourceText": "警察に電話してもらえますか？",
+          "targetText": "Could you call the police for me?",
+          "alternatives": [
+            "What's the number for the police? |"
+          ],
+          "audioText": "Could you call the police for me?",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "pickpocket-help-04",
+          "intent": "borrow_phone",
+          "sourceText": "電話を貸してもらえますか？",
+          "targetText": "Could I borrow your phone?",
+          "alternatives": [
+            "Could I use your computer to track it? |"
+          ],
+          "audioText": "Could I borrow your phone?",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "pickpocket-help-05",
+          "intent": "police_booth",
+          "sourceText": "近くに交番はありますか？",
+          "targetText": "Is there a police station nearby?",
+          "alternatives": [
+            "Where can I report it? |"
+          ],
+          "audioText": "Is there a police station nearby?",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "pickpocket-help-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "trouble",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "pickpocket-help-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "trouble",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "pickpocket-help-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "trouble",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "pickpocket-help-polite1",
+          "intent": "thanks_help",
+          "sourceText": "ご親切にありがとうございます。",
+          "targetText": "Thank you, that's very kind of you.",
+          "alternatives": [
+            "I really appreciate your help. |"
+          ],
+          "audioText": "Thank you, that's very kind of you.",
+          "tags": [
+            "trouble",
+            "polite"
+          ]
+        },
+        {
+          "phraseId": "pickpocket-help-polite2",
+          "intent": "excuse_me",
+          "sourceText": "すみません、ちょっとよろしいですか？",
+          "targetText": "Excuse me, do you have a moment?",
+          "alternatives": [
+            "Sorry to bother you, but..."
+          ],
+          "usageNote": "話しかけるときの前置きです。",
+          "audioText": "Excuse me, do you have a moment?",
+          "tags": [
+            "trouble",
+            "polite"
+          ]
+        },
+        {
+          "phraseId": "pickpocket-help-polite3",
+          "intent": "no_problem",
+          "sourceText": "大丈夫です、問題ありません。",
+          "targetText": "That's fine, no problem.",
+          "alternatives": [
+            "That works for me.",
+            "No worries. |"
+          ],
+          "audioText": "That's fine, no problem.",
+          "tags": [
+            "trouble",
+            "polite"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "clinic-abroad",
+      "title": "【トラブル】旅先のクリニックで症状を伝え、保険について確認する",
+      "category": "travel",
+      "level": "advanced",
+      "estimatedMinutes": 8,
+      "goal": "受付で保険について確認し、医師に症状の経過を詳しく伝え、診断と薬の飲み方、支払いや保険請求の書類を確認する。",
+      "aiRole": {
+        "name": "Urgent care receptionist and doctor",
+        "description": "受付で保険と問診票を確認し、医師が症状・経過・既往歴を聞いて診察し、処方を説明する。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The learner has had a fever of 38.5 degrees, a cough and body aches since yesterday.",
+        "Consultation 180 dollars without local insurance. Travel insurance claims need an itemized invoice and a medical certificate.",
+        "The doctor suspects flu, prescribes antiviral medicine (twice a day for 5 days) and recommends rest and fluids.",
+        "The learner is allergic to penicillin.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The learner's travel insurance offers cashless treatment; the receptionist calls the insurer.",
+        "Twist 2: The doctor asks whether the learner can fly in 2 days."
+      ],
+      "successConditions": [
+        {
+          "id": "insurance",
+          "description": "保険について伝える",
+          "required": true
+        },
+        {
+          "id": "symptoms",
+          "description": "症状と経過を伝える",
+          "required": true
+        },
+        {
+          "id": "allergy",
+          "description": "アレルギーや既往歴を伝える",
+          "required": true
+        },
+        {
+          "id": "treatment",
+          "description": "診断と薬の飲み方を確認する",
+          "required": true
+        },
+        {
+          "id": "documents",
+          "description": "保険請求用の書類を頼む",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 24,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "薬の飲み方と支払い・書類を確認したら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "clinic-abroad-01",
+          "intent": "see_doctor",
+          "sourceText": "医師に診てもらいたいのですが。",
+          "targetText": "I'd like to see a doctor, please.",
+          "alternatives": [
+            "Can I see a doctor without an appointment? |"
+          ],
+          "audioText": "I'd like to see a doctor, please.",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "clinic-abroad-02",
+          "intent": "travel_insurance",
+          "sourceText": "旅行保険に入っています。",
+          "targetText": "I have travel insurance.",
+          "alternatives": [
+            "Here's my insurance card. |"
+          ],
+          "audioText": "I have travel insurance.",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "clinic-abroad-03",
+          "intent": "fever_since",
+          "sourceText": "昨日から熱と咳があります。",
+          "targetText": "I've had a fever and a cough since yesterday.",
+          "alternatives": [
+            "My temperature was 38.5."
+          ],
+          "usageNote": "体温は摂氏なら degrees Celsius。米国は華氏（約101°F）。",
+          "audioText": "I've had a fever and a cough since yesterday.",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "clinic-abroad-04",
+          "intent": "body_aches",
+          "sourceText": "体の節々が痛いです。",
+          "targetText": "My whole body aches.",
+          "alternatives": [
+            "I feel really tired. |"
+          ],
+          "audioText": "My whole body aches.",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "clinic-abroad-05",
+          "intent": "penicillin",
+          "sourceText": "ペニシリンにアレルギーがあります。",
+          "targetText": "I'm allergic to penicillin.",
+          "alternatives": [
+            "I have no allergies. |"
+          ],
+          "audioText": "I'm allergic to penicillin.",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "clinic-abroad-06",
+          "intent": "how_take",
+          "sourceText": "この薬はどう飲めばいいですか？",
+          "targetText": "How should I take this medicine?",
+          "alternatives": [
+            "How many times a day? |"
+          ],
+          "audioText": "How should I take this medicine?",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "clinic-abroad-07",
+          "intent": "can_fly",
+          "sourceText": "2日後に飛行機に乗っても大丈夫ですか？",
+          "targetText": "Is it OK for me to fly in two days?",
+          "alternatives": [
+            "When can I travel? |"
+          ],
+          "audioText": "Is it OK for me to fly in two days?",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "clinic-abroad-08",
+          "intent": "medical_certificate",
+          "sourceText": "保険請求のために診断書と明細書をください。",
+          "targetText": "Could I have a medical certificate and an itemized invoice for my insurance?",
+          "alternatives": [
+            "I need documents for my insurance claim. |"
+          ],
+          "audioText": "Could I have a medical certificate and an itemized invoice for my insurance?",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "clinic-abroad-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "trouble",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "clinic-abroad-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "trouble",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "clinic-abroad-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "trouble",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "clinic-abroad-pay1",
+          "intent": "pay_card",
+          "sourceText": "カードで払えますか？",
+          "targetText": "Can I pay by card?",
+          "alternatives": [
+            "Do you take credit cards?",
+            "Is contactless OK?"
+          ],
+          "usageNote": "contactless はタッチ決済のことです。",
+          "audioText": "Can I pay by card?",
+          "tags": [
+            "trouble",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "clinic-abroad-pay2",
+          "intent": "ask_total",
+          "sourceText": "合計でいくらですか？",
+          "targetText": "How much is it altogether?",
+          "alternatives": [
+            "What's the total?",
+            "What do I owe you? |"
+          ],
+          "audioText": "How much is it altogether?",
+          "tags": [
+            "trouble",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "clinic-abroad-pay3",
+          "intent": "ask_tax",
+          "sourceText": "税込みですか？",
+          "targetText": "Does that include tax?",
+          "alternatives": [
+            "Is tax included?"
+          ],
+          "usageNote": "アメリカでは表示価格に税が含まれないことが多いです。",
+          "audioText": "Does that include tax?",
+          "tags": [
+            "trouble",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "clinic-abroad-pay4",
+          "intent": "ask_receipt",
+          "sourceText": "領収書をいただけますか？",
+          "targetText": "Could I get a receipt, please?",
+          "alternatives": [
+            "Can I have a receipt? |"
+          ],
+          "audioText": "Could I get a receipt, please?",
+          "tags": [
+            "trouble",
+            "pay"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "emergency-call",
+      "title": "【トラブル】救急車を呼ぶ（電話で状況と場所を伝える）",
+      "category": "travel",
+      "level": "advanced",
+      "estimatedMinutes": 5,
+      "goal": "緊急通報で場所と状況を正確に伝え、指令員の質問に答え、到着までの指示に従う。",
+      "aiRole": {
+        "name": "Emergency dispatcher",
+        "description": "緊急通報の指令員。落ち着いた声で、場所・状況・意識や呼吸の有無を順に聞き、救急車到着までの指示を出す。",
+        "languageStyle": "formal",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The learner's friend fell down the stairs at the Riverside Hotel, room 512, and is in pain; or an older man collapsed on the street outside the Central Library.",
+        "The dispatcher asks: address, what happened, is the person conscious, breathing, bleeding, age.",
+        "Instructions: do not move the person if there may be a neck injury; keep them warm; unlock the door; send someone to meet the ambulance.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The dispatcher asks the learner to check if the person is breathing and to count breaths.",
+        "Twist 2: The learner does not know the exact address; the dispatcher asks for landmarks."
+      ],
+      "successConditions": [
+        {
+          "id": "location",
+          "description": "場所を伝える",
+          "required": true
+        },
+        {
+          "id": "situation",
+          "description": "状況を伝える",
+          "required": true
+        },
+        {
+          "id": "condition",
+          "description": "意識や呼吸について答える",
+          "required": true
+        },
+        {
+          "id": "instructions",
+          "description": "指示を理解して従う",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 24,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "救急車が向かっていることを確認し、指示を理解したら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "emergency-call-01",
+          "intent": "need_ambulance",
+          "sourceText": "救急車をお願いします。",
+          "targetText": "I need an ambulance.",
+          "alternatives": [
+            "Please send an ambulance. |"
+          ],
+          "audioText": "I need an ambulance.",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "emergency-call-02",
+          "intent": "address_now",
+          "sourceText": "リバーサイドホテルの512号室です。",
+          "targetText": "We're at the Riverside Hotel, room 512.",
+          "alternatives": [
+            "I'm outside the Central Library on 3rd Street. |"
+          ],
+          "audioText": "We're at the Riverside Hotel, room 512.",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "emergency-call-03",
+          "intent": "fell_stairs",
+          "sourceText": "友人が階段から落ちました。",
+          "targetText": "My friend fell down the stairs.",
+          "alternatives": [
+            "A man just collapsed on the street. |"
+          ],
+          "audioText": "My friend fell down the stairs.",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "emergency-call-04",
+          "intent": "conscious",
+          "sourceText": "意識はあります。",
+          "targetText": "He's conscious.",
+          "alternatives": [
+            "She's not responding. |"
+          ],
+          "audioText": "He's conscious.",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "emergency-call-05",
+          "intent": "breathing",
+          "sourceText": "息はしています。",
+          "targetText": "He's breathing.",
+          "alternatives": [
+            "I'm not sure if he's breathing. |"
+          ],
+          "audioText": "He's breathing.",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "emergency-call-06",
+          "intent": "bleeding",
+          "sourceText": "頭から血が出ています。",
+          "targetText": "His head is bleeding.",
+          "alternatives": [
+            "There's no bleeding. |"
+          ],
+          "audioText": "His head is bleeding.",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "emergency-call-07",
+          "intent": "what_should_do",
+          "sourceText": "何をすればいいですか？",
+          "targetText": "What should I do now?",
+          "alternatives": [
+            "Should I move him? |"
+          ],
+          "audioText": "What should I do now?",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "emergency-call-08",
+          "intent": "dont_know_address",
+          "sourceText": "正確な住所は分かりません。",
+          "targetText": "I don't know the exact address.",
+          "alternatives": [
+            "There's a big church across the street. |"
+          ],
+          "audioText": "I don't know the exact address.",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "emergency-call-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "trouble",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "emergency-call-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "trouble",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "emergency-call-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "trouble",
+            "repair"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "card-blocked-bank-call",
+      "title": "【トラブル】カードが止められたので、カード会社に電話する",
+      "category": "travel",
+      "level": "intermediate",
+      "estimatedMinutes": 6,
+      "goal": "本人確認に答え、カードが使えない状況を説明し、取引を確認して利用制限を解除してもらう。",
+      "aiRole": {
+        "name": "Credit card company representative",
+        "description": "カード会社の担当者。本人確認をし、利用停止の理由（不正検知）を説明し、取引を確認して解除する。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The card was blocked after a large purchase abroad was flagged as suspicious.",
+        "Identity check: full name, date of birth, last 4 digits of the card, and a one-time code sent by text.",
+        "The representative asks the learner to confirm recent transactions: 480 dollars at an electronics store (yes) and 1.99 dollars online (not the learner's).",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: One transaction is fraudulent; the representative cancels the card and offers an emergency replacement in 2-3 days.",
+        "Twist 2: The learner cannot receive the text code because of no roaming; the representative asks security questions instead."
+      ],
+      "successConditions": [
+        {
+          "id": "identify",
+          "description": "本人確認に答える",
+          "required": true
+        },
+        {
+          "id": "explain",
+          "description": "状況を説明する",
+          "required": true
+        },
+        {
+          "id": "confirm_transactions",
+          "description": "取引の確認に答える",
+          "required": true
+        },
+        {
+          "id": "resolution",
+          "description": "解除や再発行の手続きを決める",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "カードの扱いが決まったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "card-blocked-bank-call-01",
+          "intent": "card_declined",
+          "sourceText": "海外でカードが使えなくなりました。",
+          "targetText": "My card has been declined while I'm traveling.",
+          "alternatives": [
+            "My card isn't working abroad. |"
+          ],
+          "audioText": "My card has been declined while I'm traveling.",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "card-blocked-bank-call-02",
+          "intent": "verify_identity",
+          "sourceText": "生年月日は1990年5月3日です。",
+          "targetText": "My date of birth is May 3rd, 1990.",
+          "alternatives": [
+            "The last four digits are 4821. |"
+          ],
+          "audioText": "My date of birth is May 3rd, 1990.",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "card-blocked-bank-call-03",
+          "intent": "yes_mine",
+          "sourceText": "はい、それは私の利用です。",
+          "targetText": "Yes, that was me.",
+          "alternatives": [
+            "I did make that purchase. |"
+          ],
+          "audioText": "Yes, that was me.",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "card-blocked-bank-call-04",
+          "intent": "not_mine",
+          "sourceText": "それは私ではありません。",
+          "targetText": "No, that wasn't me.",
+          "alternatives": [
+            "I don't recognize that charge. |"
+          ],
+          "audioText": "No, that wasn't me.",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "card-blocked-bank-call-05",
+          "intent": "unblock",
+          "sourceText": "利用制限を解除してもらえますか？",
+          "targetText": "Could you remove the block?",
+          "alternatives": [
+            "Can you unlock my card? |"
+          ],
+          "audioText": "Could you remove the block?",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "card-blocked-bank-call-06",
+          "intent": "emergency_card",
+          "sourceText": "緊急のカードを送ってもらえますか？",
+          "targetText": "Can you send me an emergency card?",
+          "alternatives": [
+            "Where can you send it? |"
+          ],
+          "audioText": "Can you send me an emergency card?",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "card-blocked-bank-call-07",
+          "intent": "no_sms",
+          "sourceText": "SMSが受け取れません。",
+          "targetText": "I can't receive text messages right now.",
+          "alternatives": [
+            "Is there another way to verify? |"
+          ],
+          "audioText": "I can't receive text messages right now.",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "card-blocked-bank-call-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "trouble",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "card-blocked-bank-call-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "trouble",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "card-blocked-bank-call-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "trouble",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "card-blocked-bank-call-phone1",
+          "intent": "phone_open",
+          "sourceText": "もしもし、～の件でお電話しました。",
+          "targetText": "Hi, I'm calling about a reservation.",
+          "alternatives": [
+            "Hello, I'm calling to ask about something."
+          ],
+          "usageNote": "電話は最初に用件を言うと伝わりやすいです。",
+          "audioText": "Hi, I'm calling about a reservation.",
+          "tags": [
+            "trouble",
+            "phone"
+          ]
+        },
+        {
+          "phraseId": "card-blocked-bank-call-phone2",
+          "intent": "spell_name",
+          "sourceText": "名前のスペルを言います。A-R-I-M-Aです。",
+          "targetText": "Let me spell my name. It's A-R-I-M-A.",
+          "alternatives": [
+            "That's A as in apple, R as in Robert..."
+          ],
+          "usageNote": "電話ではスペルの確認がよく求められます。",
+          "audioText": "Let me spell my name. It's A-R-I-M-A.",
+          "tags": [
+            "trouble",
+            "phone"
+          ]
+        },
+        {
+          "phraseId": "card-blocked-bank-call-phone3",
+          "intent": "phone_hold",
+          "sourceText": "少々お待ちください。",
+          "targetText": "Just a moment, please.",
+          "alternatives": [
+            "Hold on a second. |"
+          ],
+          "audioText": "Just a moment, please.",
+          "tags": [
+            "trouble",
+            "phone"
+          ]
+        },
+        {
+          "phraseId": "card-blocked-bank-call-phone4",
+          "intent": "phone_close",
+          "sourceText": "ありがとうございました。失礼します。",
+          "targetText": "Thank you for your help. Goodbye.",
+          "alternatives": [
+            "Thanks so much. Bye. |"
+          ],
+          "audioText": "Thank you for your help. Goodbye.",
+          "tags": [
+            "trouble",
+            "phone"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "atm-card-stuck",
+      "title": "【トラブル】ATMにカードが吸い込まれた",
+      "category": "travel",
+      "level": "intermediate",
+      "estimatedMinutes": 5,
+      "goal": "ATMにカードが戻らなかったことを説明し、返してもらう方法と時間を確認する。",
+      "aiRole": {
+        "name": "Bank teller",
+        "description": "銀行の窓口係。ATMに残ったカードの返却手続き、本人確認、所要時間を説明する。",
+        "languageStyle": "neutral",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The ATM kept the card after the learner entered the PIN; no cash came out.",
+        "Cards are removed from the machine by bank staff at 4 p.m.; the learner needs a passport. If the bank is not the card issuer, policy may require destroying the card.",
+        "The learner wants to check if the account was charged.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The bank's policy is to send kept cards back to the issuing bank; the learner must call their bank.",
+        "Twist 2: The ATM actually charged 200 dollars without giving cash; the teller explains how to dispute it."
+      ],
+      "successConditions": [
+        {
+          "id": "explain",
+          "description": "何が起きたかを説明する",
+          "required": true
+        },
+        {
+          "id": "get_back",
+          "description": "カードを返してもらう方法を確認する",
+          "required": true
+        },
+        {
+          "id": "charge",
+          "description": "引き落としの有無について確認する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "カードの扱いと次の手順が分かったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "atm-card-stuck-01",
+          "intent": "ate_card",
+          "sourceText": "ATMにカードが吸い込まれました。",
+          "targetText": "The ATM kept my card.",
+          "alternatives": [
+            "My card didn't come back out. |"
+          ],
+          "audioText": "The ATM kept my card.",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "atm-card-stuck-02",
+          "intent": "no_cash",
+          "sourceText": "お金も出てきませんでした。",
+          "targetText": "No cash came out either.",
+          "alternatives": [
+            "I didn't get any money. |"
+          ],
+          "audioText": "No cash came out either.",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "atm-card-stuck-03",
+          "intent": "get_card_back",
+          "sourceText": "カードを返してもらえますか？",
+          "targetText": "Can I get my card back?",
+          "alternatives": [
+            "How long will it take? |"
+          ],
+          "audioText": "Can I get my card back?",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "atm-card-stuck-04",
+          "intent": "charged",
+          "sourceText": "口座から引き落とされていないか心配です。",
+          "targetText": "I'm worried my account was charged.",
+          "alternatives": [
+            "Can you check if the money was taken? |"
+          ],
+          "audioText": "I'm worried my account was charged.",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "atm-card-stuck-05",
+          "intent": "foreign_card",
+          "sourceText": "日本のカードです。",
+          "targetText": "It's a Japanese card.",
+          "alternatives": [
+            "It's not from this bank. |"
+          ],
+          "audioText": "It's a Japanese card.",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "atm-card-stuck-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "trouble",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "atm-card-stuck-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "trouble",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "atm-card-stuck-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "trouble",
+            "repair"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "lost-phone-cafe",
+      "title": "【トラブル】携帯を店に置き忘れたか問い合わせる",
+      "category": "travel",
+      "level": "elementary",
+      "estimatedMinutes": 4,
+      "goal": "忘れ物の特徴を伝えて探してもらい、本人のものであることを確認して受け取る。",
+      "aiRole": {
+        "name": "Restaurant staff",
+        "description": "店員。忘れ物箱を確認し、特徴を聞いて本人確認する。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The learner had lunch at this restaurant 2 hours ago and left a phone in a blue case.",
+        "Staff checks the lost-and-found box; they ask the learner to unlock it or describe the lock screen.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: There are two blue phones in the box.",
+        "Twist 2: The phone is not found; staff takes the learner's contact details."
+      ],
+      "successConditions": [
+        {
+          "id": "describe",
+          "description": "忘れ物と時間・席を伝える",
+          "required": true
+        },
+        {
+          "id": "verify",
+          "description": "本人のものであることを確認する",
+          "required": true
+        },
+        {
+          "id": "contact",
+          "description": "見つからない場合の連絡先を伝える",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 16,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "携帯を受け取るか、連絡方法が決まったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "lost-phone-cafe-01",
+          "intent": "left_phone",
+          "sourceText": "ここに携帯を忘れたかもしれません。",
+          "targetText": "I think I left my phone here.",
+          "alternatives": [
+            "Has anyone turned in a phone?"
+          ],
+          "usageNote": "turn in は「届ける」。",
+          "audioText": "I think I left my phone here.",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "lost-phone-cafe-02",
+          "intent": "lunch_seat",
+          "sourceText": "2時間前に窓際の席でランチを食べました。",
+          "targetText": "I had lunch at the window table about two hours ago.",
+          "alternatives": [
+            "I was sitting over there. |"
+          ],
+          "audioText": "I had lunch at the window table about two hours ago.",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "lost-phone-cafe-03",
+          "intent": "blue_case",
+          "sourceText": "青いケースに入っています。",
+          "targetText": "It's in a blue case.",
+          "alternatives": [
+            "The lock screen is a photo of a dog. |"
+          ],
+          "audioText": "It's in a blue case.",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "lost-phone-cafe-04",
+          "intent": "unlock_it",
+          "sourceText": "ロックを解除して見せます。",
+          "targetText": "I can unlock it to show you.",
+          "alternatives": [
+            "Here's my passcode. |"
+          ],
+          "audioText": "I can unlock it to show you.",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "lost-phone-cafe-05",
+          "intent": "leave_number",
+          "sourceText": "見つかったらこの番号に連絡してください。",
+          "targetText": "Please call this number if you find it.",
+          "alternatives": [
+            "Here's my hotel and room number. |"
+          ],
+          "audioText": "Please call this number if you find it.",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "lost-phone-cafe-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "trouble",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "lost-phone-cafe-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "trouble",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "lost-phone-cafe-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "trouble",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "lost-phone-cafe-polite1",
+          "intent": "thanks_help",
+          "sourceText": "ご親切にありがとうございます。",
+          "targetText": "Thank you, that's very kind of you.",
+          "alternatives": [
+            "I really appreciate your help. |"
+          ],
+          "audioText": "Thank you, that's very kind of you.",
+          "tags": [
+            "trouble",
+            "polite"
+          ]
+        },
+        {
+          "phraseId": "lost-phone-cafe-polite2",
+          "intent": "excuse_me",
+          "sourceText": "すみません、ちょっとよろしいですか？",
+          "targetText": "Excuse me, do you have a moment?",
+          "alternatives": [
+            "Sorry to bother you, but..."
+          ],
+          "usageNote": "話しかけるときの前置きです。",
+          "audioText": "Excuse me, do you have a moment?",
+          "tags": [
+            "trouble",
+            "polite"
+          ]
+        },
+        {
+          "phraseId": "lost-phone-cafe-polite3",
+          "intent": "no_problem",
+          "sourceText": "大丈夫です、問題ありません。",
+          "targetText": "That's fine, no problem.",
+          "alternatives": [
+            "That works for me.",
+            "No worries. |"
+          ],
+          "audioText": "That's fine, no problem.",
+          "tags": [
+            "trouble",
+            "polite"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "lost-in-city",
+      "title": "【トラブル】道に迷って、ホテルへの帰り方を尋ねる",
+      "category": "travel",
+      "level": "elementary",
+      "estimatedMinutes": 5,
+      "goal": "迷っていることを伝えてホテルの場所を尋ね、道順や交通手段を確認する。",
+      "aiRole": {
+        "name": "Friendly pedestrian",
+        "description": "地元の通行人。地図アプリを一緒に見て、道順や近い駅、タクシー乗り場を教える。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The learner is in the old town; the hotel (Hotel Linden) is about 1.5 km east, near the clock tower.",
+        "Streets are winding; the easiest way is to follow the tram line. A taxi stand is in the square.",
+        "The learner's phone has no signal.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The pedestrian is heading the same way and offers to walk together part of the way.",
+        "Twist 2: The pedestrian has never heard of the hotel; they suggest asking at a pharmacy."
+      ],
+      "successConditions": [
+        {
+          "id": "lost",
+          "description": "迷っていることを伝える",
+          "required": true
+        },
+        {
+          "id": "destination",
+          "description": "行き先を伝える",
+          "required": true
+        },
+        {
+          "id": "route",
+          "description": "道順か交通手段を確認する",
+          "required": true
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 16,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "帰り方が分かってお礼を言ったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "lost-in-city-01",
+          "intent": "im_lost",
+          "sourceText": "すみません、道に迷ってしまいました。",
+          "targetText": "Excuse me, I'm lost.",
+          "alternatives": [
+            "I think I'm lost. |"
+          ],
+          "audioText": "Excuse me, I'm lost.",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "lost-in-city-02",
+          "intent": "hotel_name",
+          "sourceText": "リンデンホテルを探しています。",
+          "targetText": "I'm looking for the Hotel Linden.",
+          "alternatives": [
+            "It's near the clock tower. |"
+          ],
+          "audioText": "I'm looking for the Hotel Linden.",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "lost-in-city-03",
+          "intent": "no_signal",
+          "sourceText": "携帯の電波が入らないんです。",
+          "targetText": "My phone doesn't have a signal.",
+          "alternatives": [
+            "My map isn't working. |"
+          ],
+          "audioText": "My phone doesn't have a signal.",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "lost-in-city-04",
+          "intent": "follow_tram",
+          "sourceText": "路面電車の線路に沿って行けばいいんですね。",
+          "targetText": "So I just follow the tram line?",
+          "alternatives": [
+            "Just follow the tracks, right? |"
+          ],
+          "audioText": "So I just follow the tram line?",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "lost-in-city-05",
+          "intent": "walk_together",
+          "sourceText": "ご一緒していいですか？",
+          "targetText": "Do you mind if I walk with you?",
+          "alternatives": [
+            "That would be great, thanks. |"
+          ],
+          "audioText": "Do you mind if I walk with you?",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "lost-in-city-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "trouble",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "lost-in-city-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "trouble",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "lost-in-city-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "trouble",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "lost-in-city-polite1",
+          "intent": "thanks_help",
+          "sourceText": "ご親切にありがとうございます。",
+          "targetText": "Thank you, that's very kind of you.",
+          "alternatives": [
+            "I really appreciate your help. |"
+          ],
+          "audioText": "Thank you, that's very kind of you.",
+          "tags": [
+            "trouble",
+            "polite"
+          ]
+        },
+        {
+          "phraseId": "lost-in-city-polite2",
+          "intent": "excuse_me",
+          "sourceText": "すみません、ちょっとよろしいですか？",
+          "targetText": "Excuse me, do you have a moment?",
+          "alternatives": [
+            "Sorry to bother you, but..."
+          ],
+          "usageNote": "話しかけるときの前置きです。",
+          "audioText": "Excuse me, do you have a moment?",
+          "tags": [
+            "trouble",
+            "polite"
+          ]
+        },
+        {
+          "phraseId": "lost-in-city-polite3",
+          "intent": "no_problem",
+          "sourceText": "大丈夫です、問題ありません。",
+          "targetText": "That's fine, no problem.",
+          "alternatives": [
+            "That works for me.",
+            "No worries. |"
+          ],
+          "audioText": "That's fine, no problem.",
+          "tags": [
+            "trouble",
+            "polite"
+          ]
+        },
+        {
+          "phraseId": "lost-in-city-direction1",
+          "intent": "ask_where",
+          "sourceText": "～はどこですか？",
+          "targetText": "Excuse me, where is the nearest station?",
+          "alternatives": [
+            "Could you tell me how to get to the station? |"
+          ],
+          "audioText": "Excuse me, where is the nearest station?",
+          "tags": [
+            "trouble",
+            "direction"
+          ]
+        },
+        {
+          "phraseId": "lost-in-city-direction2",
+          "intent": "ask_time",
+          "sourceText": "歩いてどのくらいかかりますか？",
+          "targetText": "How long does it take on foot?",
+          "alternatives": [
+            "Is it within walking distance? |"
+          ],
+          "audioText": "How long does it take on foot?",
+          "tags": [
+            "trouble",
+            "direction"
+          ]
+        },
+        {
+          "phraseId": "lost-in-city-direction3",
+          "intent": "ask_map",
+          "sourceText": "地図で示していただけますか？",
+          "targetText": "Could you show me on the map?",
+          "alternatives": [
+            "Can you point it out on my phone? |"
+          ],
+          "audioText": "Could you show me on the map?",
+          "tags": [
+            "trouble",
+            "direction"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "missed-tour-pickup",
+      "title": "【トラブル】ツアーの集合に遅れて、ツアー会社に電話する",
+      "category": "travel",
+      "level": "intermediate",
+      "estimatedMinutes": 5,
+      "goal": "遅れた理由を説明し、途中合流か別日への振替かを交渉する。",
+      "aiRole": {
+        "name": "Tour company coordinator",
+        "description": "ツアー会社の担当者。状況を確認し、途中合流、別日への振替、返金規定を説明する。",
+        "languageStyle": "neutral",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The bus left the hotel at 7:30; it is 7:45. The first stop is a viewpoint 20 minutes away by taxi, where the group stays until 8:30.",
+        "No refund for no-shows, but a one-time free change to another date is possible.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The coordinator says the guide can wait 10 minutes at the next stop if the learner takes a taxi now.",
+        "Twist 2: The coordinator says the pickup time was 7:00, not 7:30; the learner checks the email."
+      ],
+      "successConditions": [
+        {
+          "id": "explain",
+          "description": "遅れたことと理由を説明する",
+          "required": true
+        },
+        {
+          "id": "options",
+          "description": "選択肢を尋ねる",
+          "required": true
+        },
+        {
+          "id": "decide",
+          "description": "合流か振替かを決める",
+          "required": true
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "合流方法か振替日が決まったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "missed-tour-pickup-01",
+          "intent": "missed_bus",
+          "sourceText": "ツアーのバスに乗り遅れてしまいました。",
+          "targetText": "I missed the pickup for my tour.",
+          "alternatives": [
+            "The bus left without me. |"
+          ],
+          "audioText": "I missed the pickup for my tour.",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "missed-tour-pickup-02",
+          "intent": "was_waiting",
+          "sourceText": "7時半にロビーで待っていたのですが。",
+          "targetText": "I was waiting in the lobby at seven thirty.",
+          "alternatives": [
+            "I was at the wrong entrance. |"
+          ],
+          "audioText": "I was waiting in the lobby at seven thirty.",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "missed-tour-pickup-03",
+          "intent": "join_later",
+          "sourceText": "途中から合流できますか？",
+          "targetText": "Can I join the tour somewhere along the way?",
+          "alternatives": [
+            "Where can I meet the group? |"
+          ],
+          "audioText": "Can I join the tour somewhere along the way?",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "missed-tour-pickup-04",
+          "intent": "another_day",
+          "sourceText": "別の日に変更できますか？",
+          "targetText": "Could I change to another day?",
+          "alternatives": [
+            "Is a refund possible? |"
+          ],
+          "audioText": "Could I change to another day?",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "missed-tour-pickup-05",
+          "intent": "email_says",
+          "sourceText": "メールには7時半と書いてあります。",
+          "targetText": "My email says seven thirty.",
+          "alternatives": [
+            "I'll check my confirmation. |"
+          ],
+          "audioText": "My email says seven thirty.",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "missed-tour-pickup-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "trouble",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "missed-tour-pickup-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "trouble",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "missed-tour-pickup-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "trouble",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "missed-tour-pickup-phone1",
+          "intent": "phone_open",
+          "sourceText": "もしもし、～の件でお電話しました。",
+          "targetText": "Hi, I'm calling about a reservation.",
+          "alternatives": [
+            "Hello, I'm calling to ask about something."
+          ],
+          "usageNote": "電話は最初に用件を言うと伝わりやすいです。",
+          "audioText": "Hi, I'm calling about a reservation.",
+          "tags": [
+            "trouble",
+            "phone"
+          ]
+        },
+        {
+          "phraseId": "missed-tour-pickup-phone2",
+          "intent": "spell_name",
+          "sourceText": "名前のスペルを言います。A-R-I-M-Aです。",
+          "targetText": "Let me spell my name. It's A-R-I-M-A.",
+          "alternatives": [
+            "That's A as in apple, R as in Robert..."
+          ],
+          "usageNote": "電話ではスペルの確認がよく求められます。",
+          "audioText": "Let me spell my name. It's A-R-I-M-A.",
+          "tags": [
+            "trouble",
+            "phone"
+          ]
+        },
+        {
+          "phraseId": "missed-tour-pickup-phone3",
+          "intent": "phone_hold",
+          "sourceText": "少々お待ちください。",
+          "targetText": "Just a moment, please.",
+          "alternatives": [
+            "Hold on a second. |"
+          ],
+          "audioText": "Just a moment, please.",
+          "tags": [
+            "trouble",
+            "phone"
+          ]
+        },
+        {
+          "phraseId": "missed-tour-pickup-phone4",
+          "intent": "phone_close",
+          "sourceText": "ありがとうございました。失礼します。",
+          "targetText": "Thank you for your help. Goodbye.",
+          "alternatives": [
+            "Thanks so much. Bye. |"
+          ],
+          "audioText": "Thank you for your help. Goodbye.",
+          "tags": [
+            "trouble",
+            "phone"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "overcharged-restaurant",
+      "title": "【トラブル】レストランで請求額が多すぎると指摘する",
+      "category": "travel",
+      "level": "advanced",
+      "estimatedMinutes": 5,
+      "goal": "請求額のおかしな点を明細で指摘し、冷静に説明して訂正してもらう。",
+      "aiRole": {
+        "name": "Restaurant manager",
+        "description": "少し強気なマネージャー。最初は「正しい」と言うが、明細を一緒に確認すると誤りを認める。",
+        "languageStyle": "neutral",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The bill shows 3 glasses of wine (the group had 2), a bread charge of 6 dollars that was not mentioned, and a 15 percent service charge plus a tip line.",
+        "Menu prices: pasta 18, fish 26, wine 11 per glass.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The manager says the bread charge is standard; the learner asks why it was not mentioned.",
+        "Twist 2: The manager removes the extra wine and offers a free coffee."
+      ],
+      "successConditions": [
+        {
+          "id": "point_out",
+          "description": "おかしな点を指摘する",
+          "required": true
+        },
+        {
+          "id": "explain",
+          "description": "根拠を説明する",
+          "required": true
+        },
+        {
+          "id": "resolve",
+          "description": "訂正内容に合意する",
+          "required": true
+        },
+        {
+          "id": "tip_check",
+          "description": "サービス料とチップの二重払いを避ける",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 24,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "正しい金額で合意したら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "overcharged-restaurant-01",
+          "intent": "bill_wrong",
+          "sourceText": "請求書に間違いがあると思います。",
+          "targetText": "I think there's a mistake on the bill.",
+          "alternatives": [
+            "Could you check the bill again? |"
+          ],
+          "audioText": "I think there's a mistake on the bill.",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "overcharged-restaurant-02",
+          "intent": "only_two",
+          "sourceText": "ワインは2杯しか頼んでいません。",
+          "targetText": "We only had two glasses of wine.",
+          "alternatives": [
+            "We didn't order a third one. |"
+          ],
+          "audioText": "We only had two glasses of wine.",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "overcharged-restaurant-03",
+          "intent": "bread_charge",
+          "sourceText": "パン代のことは聞いていませんでした。",
+          "targetText": "No one told us there was a charge for bread.",
+          "alternatives": [
+            "We didn't ask for bread. |"
+          ],
+          "audioText": "No one told us there was a charge for bread.",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "overcharged-restaurant-04",
+          "intent": "service_and_tip",
+          "sourceText": "サービス料が入っているなら、チップは不要ですよね？",
+          "targetText": "If service is already included, we don't need to tip, right?",
+          "alternatives": [
+            "Is this tip line on top of the service charge? |"
+          ],
+          "audioText": "If service is already included, we don't need to tip, right?",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "overcharged-restaurant-05",
+          "intent": "corrected_bill",
+          "sourceText": "訂正した請求書をお願いします。",
+          "targetText": "Could I have a corrected bill, please?",
+          "alternatives": [
+            "Could you redo the bill? |"
+          ],
+          "audioText": "Could I have a corrected bill, please?",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "overcharged-restaurant-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "trouble",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "overcharged-restaurant-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "trouble",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "overcharged-restaurant-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "trouble",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "overcharged-restaurant-pay1",
+          "intent": "pay_card",
+          "sourceText": "カードで払えますか？",
+          "targetText": "Can I pay by card?",
+          "alternatives": [
+            "Do you take credit cards?",
+            "Is contactless OK?"
+          ],
+          "usageNote": "contactless はタッチ決済のことです。",
+          "audioText": "Can I pay by card?",
+          "tags": [
+            "trouble",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "overcharged-restaurant-pay2",
+          "intent": "ask_total",
+          "sourceText": "合計でいくらですか？",
+          "targetText": "How much is it altogether?",
+          "alternatives": [
+            "What's the total?",
+            "What do I owe you? |"
+          ],
+          "audioText": "How much is it altogether?",
+          "tags": [
+            "trouble",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "overcharged-restaurant-pay3",
+          "intent": "ask_tax",
+          "sourceText": "税込みですか？",
+          "targetText": "Does that include tax?",
+          "alternatives": [
+            "Is tax included?"
+          ],
+          "usageNote": "アメリカでは表示価格に税が含まれないことが多いです。",
+          "audioText": "Does that include tax?",
+          "tags": [
+            "trouble",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "overcharged-restaurant-pay4",
+          "intent": "ask_receipt",
+          "sourceText": "領収書をいただけますか？",
+          "targetText": "Could I get a receipt, please?",
+          "alternatives": [
+            "Can I have a receipt? |"
+          ],
+          "audioText": "Could I get a receipt, please?",
+          "tags": [
+            "trouble",
+            "pay"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "taxi-scam",
+      "title": "【トラブル】タクシーで不当な追加料金を断る",
+      "category": "travel",
+      "level": "advanced",
+      "estimatedMinutes": 5,
+      "goal": "追加料金の根拠を尋ね、公式料金を示して冷静に交渉し、適正な料金で支払う。",
+      "aiRole": {
+        "name": "Dishonest taxi driver",
+        "description": "空港タクシーの運転手。荷物代や深夜料金など根拠の怪しい追加料金を主張する。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The official flat fare from the airport to downtown is 45 dollars (posted on a sign at the taxi stand). The driver asks for 75: 20 for luggage and 10 for night service.",
+        "Official rules: no luggage fees; the night surcharge is 5 dollars after 11 p.m. It is 10:30 p.m.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The driver threatens to keep the luggage in the trunk until paid; the learner says they will call the police.",
+        "Twist 2: The driver accepts 45 when the learner asks for an official receipt with the taxi number."
+      ],
+      "successConditions": [
+        {
+          "id": "question",
+          "description": "追加料金の根拠を尋ねる",
+          "required": true
+        },
+        {
+          "id": "official_rate",
+          "description": "公式料金を示す",
+          "required": true
+        },
+        {
+          "id": "firm",
+          "description": "毅然と断る",
+          "required": true
+        },
+        {
+          "id": "receipt",
+          "description": "領収書や車両番号を求める",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 24,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "適正料金で支払いが済んだら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "taxi-scam-01",
+          "intent": "whats_this_fee",
+          "sourceText": "この追加料金は何ですか？",
+          "targetText": "What is this extra charge for?",
+          "alternatives": [
+            "Why is it seventy-five? |"
+          ],
+          "audioText": "What is this extra charge for?",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "taxi-scam-02",
+          "intent": "flat_rate",
+          "sourceText": "空港から市内は定額45ドルのはずです。",
+          "targetText": "The flat rate from the airport is forty-five dollars.",
+          "alternatives": [
+            "The sign said forty-five. |"
+          ],
+          "audioText": "The flat rate from the airport is forty-five dollars.",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "taxi-scam-03",
+          "intent": "no_luggage_fee",
+          "sourceText": "荷物代はかからないはずです。",
+          "targetText": "There shouldn't be a luggage fee.",
+          "alternatives": [
+            "That's not an official charge. |"
+          ],
+          "audioText": "There shouldn't be a luggage fee.",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "taxi-scam-04",
+          "intent": "will_pay_45",
+          "sourceText": "45ドルなら払います。",
+          "targetText": "I'll pay forty-five, as posted.",
+          "alternatives": [
+            "I'm happy to pay the official fare. |"
+          ],
+          "audioText": "I'll pay forty-five, as posted.",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "taxi-scam-05",
+          "intent": "call_police_taxi",
+          "sourceText": "荷物を返さないなら警察を呼びます。",
+          "targetText": "If you don't give me my luggage, I'll call the police.",
+          "alternatives": [
+            "Please open the trunk. |"
+          ],
+          "audioText": "If you don't give me my luggage, I'll call the police.",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "taxi-scam-06",
+          "intent": "taxi_number",
+          "sourceText": "車両番号と領収書をください。",
+          "targetText": "I'd like a receipt with your taxi number.",
+          "alternatives": [
+            "What's your license number? |"
+          ],
+          "audioText": "I'd like a receipt with your taxi number.",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "taxi-scam-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "trouble",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "taxi-scam-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "trouble",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "taxi-scam-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "trouble",
+            "repair"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "disaster-evacuation",
+      "title": "【トラブル】地震・台風などの災害時に避難情報を確認する",
+      "category": "travel",
+      "level": "advanced",
+      "estimatedMinutes": 6,
+      "goal": "警報の内容を確認し、避難するか待機するか、避難場所や持ち物、連絡方法を理解する。",
+      "aiRole": {
+        "name": "Hotel safety officer",
+        "description": "ホテルの防災担当。警報の内容、避難場所、持ち物、待機の指示をはっきり伝える。",
+        "languageStyle": "formal",
+        "accent": "en-US"
+      },
+      "facts": [
+        "A hurricane warning is in effect from 6 p.m.; or a strong earthquake (magnitude 6.2) has just occurred and aftershocks are expected.",
+        "Guests should stay inside away from windows, or evacuate to the ballroom on the 2nd floor. The public shelter is the high school 800 m north.",
+        "Bring passport, medicine, phone, water. Elevators are stopped; use the stairs. Updates via the TV channel 3 and the hotel app.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The power goes out; the officer gives flashlights and explains the generator.",
+        "Twist 2: The airport is closed tomorrow; the officer explains how to contact the airline."
+      ],
+      "successConditions": [
+        {
+          "id": "understand_warning",
+          "description": "警報の内容を確認する",
+          "required": true
+        },
+        {
+          "id": "what_to_do",
+          "description": "避難か待機かを確認する",
+          "required": true
+        },
+        {
+          "id": "what_bring",
+          "description": "持ち物や移動方法を確認する",
+          "required": true
+        },
+        {
+          "id": "contact",
+          "description": "家族への連絡や情報の入手方法を確認する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 24,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "取るべき行動を理解したら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "disaster-evacuation-01",
+          "intent": "what_happening_alarm",
+          "sourceText": "何が起きているんですか？",
+          "targetText": "What's happening?",
+          "alternatives": [
+            "Is this a real emergency? |"
+          ],
+          "audioText": "What's happening?",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "disaster-evacuation-02",
+          "intent": "evacuate",
+          "sourceText": "避難しなければいけませんか？",
+          "targetText": "Do we need to evacuate?",
+          "alternatives": [
+            "Should we stay in our room? |"
+          ],
+          "audioText": "Do we need to evacuate?",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "disaster-evacuation-03",
+          "intent": "where_go",
+          "sourceText": "どこに行けばいいですか？",
+          "targetText": "Where should we go?",
+          "alternatives": [
+            "Where's the evacuation area? |"
+          ],
+          "audioText": "Where should we go?",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "disaster-evacuation-04",
+          "intent": "what_bring_evac",
+          "sourceText": "何を持っていけばいいですか？",
+          "targetText": "What should we take with us?",
+          "alternatives": [
+            "Should I bring my passport? |"
+          ],
+          "audioText": "What should we take with us?",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "disaster-evacuation-05",
+          "intent": "use_stairs",
+          "sourceText": "階段を使えばいいですか？",
+          "targetText": "Should we use the stairs?",
+          "alternatives": [
+            "Are the elevators working? |"
+          ],
+          "audioText": "Should we use the stairs?",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "disaster-evacuation-06",
+          "intent": "contact_family",
+          "sourceText": "家族に連絡したいです。",
+          "targetText": "I need to contact my family.",
+          "alternatives": [
+            "Is there Wi-Fi or a phone I can use? |"
+          ],
+          "audioText": "I need to contact my family.",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "disaster-evacuation-07",
+          "intent": "updates_where",
+          "sourceText": "最新の情報はどこで分かりますか？",
+          "targetText": "Where can we get updates?",
+          "alternatives": [
+            "How will we know when it's safe? |"
+          ],
+          "audioText": "Where can we get updates?",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "disaster-evacuation-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "trouble",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "disaster-evacuation-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "trouble",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "disaster-evacuation-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "trouble",
+            "repair"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "hotel-overbooked",
+      "title": "【トラブル】ホテルがダブルブッキングで別ホテルに移される",
+      "category": "travel",
+      "level": "advanced",
+      "estimatedMinutes": 6,
+      "goal": "予約があるのに泊まれない状況に対し、代替ホテルの条件、移動手段、補償を交渉する。",
+      "aiRole": {
+        "name": "Front desk manager",
+        "description": "恐縮しているフロントマネージャー。満室のため提携ホテルへの移動、交通費負担、補償を提案する。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The hotel is overbooked. The manager offers a 4-star partner hotel 2 km away, a free taxi there, and to cover the first night.",
+        "The learner booked 3 nights and chose this hotel for its location near the convention center.",
+        "The manager can offer to bring the learner back for the remaining nights when a room is free, or cover the cost difference.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The partner hotel is farther from the learner's meetings; the learner asks for daily taxi vouchers.",
+        "Twist 2: The manager offers loyalty points or a free future night as an apology."
+      ],
+      "successConditions": [
+        {
+          "id": "understand",
+          "description": "状況を理解する",
+          "required": true
+        },
+        {
+          "id": "ask_details",
+          "description": "代替ホテルの条件を確認する",
+          "required": true
+        },
+        {
+          "id": "negotiate",
+          "description": "補償や交通費を交渉する",
+          "required": true
+        },
+        {
+          "id": "agree",
+          "description": "解決策に合意する",
+          "required": true
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 24,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "代替ホテルと補償の内容が決まったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "hotel-overbooked-01",
+          "intent": "have_booking",
+          "sourceText": "予約は確定していたはずです。",
+          "targetText": "I have a confirmed reservation.",
+          "alternatives": [
+            "I booked this three months ago. |"
+          ],
+          "audioText": "I have a confirmed reservation.",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-overbooked-02",
+          "intent": "how_far_partner",
+          "sourceText": "その提携ホテルはどのくらい遠いですか？",
+          "targetText": "How far is the partner hotel?",
+          "alternatives": [
+            "Is it similar quality? |"
+          ],
+          "audioText": "How far is the partner hotel?",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-overbooked-03",
+          "intent": "who_pays",
+          "sourceText": "費用はどちらが負担しますか？",
+          "targetText": "Who's paying for that?",
+          "alternatives": [
+            "Will you cover the taxi? |"
+          ],
+          "audioText": "Who's paying for that?",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-overbooked-04",
+          "intent": "chose_location",
+          "sourceText": "会場に近いからこのホテルを選んだんです。",
+          "targetText": "I chose this hotel because it's close to the convention center.",
+          "alternatives": [
+            "The location was important to me. |"
+          ],
+          "audioText": "I chose this hotel because it's close to the convention center.",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-overbooked-05",
+          "intent": "daily_taxi",
+          "sourceText": "毎日のタクシー代も出していただけますか？",
+          "targetText": "Could you also cover my taxi each day?",
+          "alternatives": [
+            "How will I get to my meetings? |"
+          ],
+          "audioText": "Could you also cover my taxi each day?",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-overbooked-06",
+          "intent": "come_back",
+          "sourceText": "明日はこちらに戻れますか？",
+          "targetText": "Can I come back here tomorrow?",
+          "alternatives": [
+            "Will a room be free tomorrow? |"
+          ],
+          "audioText": "Can I come back here tomorrow?",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-overbooked-07",
+          "intent": "accept_offer",
+          "sourceText": "わかりました、それで結構です。",
+          "targetText": "OK, that works for me.",
+          "alternatives": [
+            "I can accept that. |"
+          ],
+          "audioText": "OK, that works for me.",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "hotel-overbooked-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "trouble",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "hotel-overbooked-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "trouble",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "hotel-overbooked-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "trouble",
+            "repair"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "travel-insurance-claim",
+      "title": "【トラブル】旅行保険会社に電話して請求手続きを聞く",
+      "category": "travel",
+      "level": "advanced",
+      "estimatedMinutes": 6,
+      "goal": "起きたこと（盗難・病気・遅延）を説明して補償対象か確認し、必要書類と提出方法を理解する。",
+      "aiRole": {
+        "name": "Travel insurance claims agent",
+        "description": "保険会社の請求担当。補償内容、必要書類、提出期限、支払いまでの期間を説明する。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The policy covers medical expenses, theft of belongings (up to 1,000 dollars, 100 per item without receipt), and delays over 6 hours (meals and hotel up to 200).",
+        "Required: claim form, police report or medical certificate, receipts, boarding passes. Submit within 30 days; payment in 2-4 weeks.",
+        "Claims can be submitted online with photos.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The learner's camera was not in a locked place; the agent asks more questions about the circumstances.",
+        "Twist 2: The agent asks for a policy number the learner cannot find; the agent searches by name and birth date."
+      ],
+      "successConditions": [
+        {
+          "id": "explain",
+          "description": "起きたことを説明する",
+          "required": true
+        },
+        {
+          "id": "coverage",
+          "description": "補償の対象か確認する",
+          "required": true
+        },
+        {
+          "id": "documents",
+          "description": "必要書類を確認する",
+          "required": true
+        },
+        {
+          "id": "deadline",
+          "description": "期限と支払いまでの期間を確認する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 24,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "請求の手順を理解したら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "travel-insurance-claim-01",
+          "intent": "make_claim",
+          "sourceText": "保険の請求をしたいのですが。",
+          "targetText": "I'd like to make a claim.",
+          "alternatives": [
+            "I need to file a claim for a stolen camera. |"
+          ],
+          "audioText": "I'd like to make a claim.",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "travel-insurance-claim-02",
+          "intent": "is_covered",
+          "sourceText": "これは補償の対象になりますか？",
+          "targetText": "Is this covered by my policy?",
+          "alternatives": [
+            "Am I covered for this? |"
+          ],
+          "audioText": "Is this covered by my policy?",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "travel-insurance-claim-03",
+          "intent": "what_documents",
+          "sourceText": "どんな書類が必要ですか？",
+          "targetText": "What documents do you need?",
+          "alternatives": [
+            "Do I need the original receipts? |"
+          ],
+          "audioText": "What documents do you need?",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "travel-insurance-claim-04",
+          "intent": "no_receipt",
+          "sourceText": "レシートがない場合はどうなりますか？",
+          "targetText": "What if I don't have the receipt?",
+          "alternatives": [
+            "I bought it two years ago. |"
+          ],
+          "audioText": "What if I don't have the receipt?",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "travel-insurance-claim-05",
+          "intent": "deadline_claim",
+          "sourceText": "いつまでに提出すればいいですか？",
+          "targetText": "What's the deadline?",
+          "alternatives": [
+            "How long does it take to get paid? |"
+          ],
+          "audioText": "What's the deadline?",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "travel-insurance-claim-06",
+          "intent": "policy_number",
+          "sourceText": "保険証券番号が見つかりません。",
+          "targetText": "I can't find my policy number.",
+          "alternatives": [
+            "Can you look it up with my name? |"
+          ],
+          "audioText": "I can't find my policy number.",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "travel-insurance-claim-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "trouble",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "travel-insurance-claim-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "trouble",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "travel-insurance-claim-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "trouble",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "travel-insurance-claim-phone1",
+          "intent": "phone_open",
+          "sourceText": "もしもし、～の件でお電話しました。",
+          "targetText": "Hi, I'm calling about a reservation.",
+          "alternatives": [
+            "Hello, I'm calling to ask about something."
+          ],
+          "usageNote": "電話は最初に用件を言うと伝わりやすいです。",
+          "audioText": "Hi, I'm calling about a reservation.",
+          "tags": [
+            "trouble",
+            "phone"
+          ]
+        },
+        {
+          "phraseId": "travel-insurance-claim-phone2",
+          "intent": "spell_name",
+          "sourceText": "名前のスペルを言います。A-R-I-M-Aです。",
+          "targetText": "Let me spell my name. It's A-R-I-M-A.",
+          "alternatives": [
+            "That's A as in apple, R as in Robert..."
+          ],
+          "usageNote": "電話ではスペルの確認がよく求められます。",
+          "audioText": "Let me spell my name. It's A-R-I-M-A.",
+          "tags": [
+            "trouble",
+            "phone"
+          ]
+        },
+        {
+          "phraseId": "travel-insurance-claim-phone3",
+          "intent": "phone_hold",
+          "sourceText": "少々お待ちください。",
+          "targetText": "Just a moment, please.",
+          "alternatives": [
+            "Hold on a second. |"
+          ],
+          "audioText": "Just a moment, please.",
+          "tags": [
+            "trouble",
+            "phone"
+          ]
+        },
+        {
+          "phraseId": "travel-insurance-claim-phone4",
+          "intent": "phone_close",
+          "sourceText": "ありがとうございました。失礼します。",
+          "targetText": "Thank you for your help. Goodbye.",
+          "alternatives": [
+            "Thanks so much. Bye. |"
+          ],
+          "audioText": "Thank you for your help. Goodbye.",
+          "tags": [
+            "trouble",
+            "phone"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "lockout-hotel",
+      "title": "【トラブル】部屋の鍵を中に置いたまま閉め出された",
+      "category": "travel",
+      "level": "beginner",
+      "estimatedMinutes": 4,
+      "goal": "閉め出されたことを伝え、本人確認をして新しい鍵をもらう。",
+      "aiRole": {
+        "name": "Front desk staff",
+        "description": "フロント係。本人確認をしてカードキーを再発行する。夜間は警備員が付き添う。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The learner is in room 906 and left the key card inside. ID is required to issue a new key; the passport is also in the room.",
+        "Security can escort the learner to the room to get the ID.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The key card stopped working (demagnetized) instead of being left inside.",
+        "Twist 2: The learner's companion booked the room; the staff needs to confirm the learner's name is on the booking."
+      ],
+      "successConditions": [
+        {
+          "id": "explain",
+          "description": "閉め出されたことを伝える",
+          "required": true
+        },
+        {
+          "id": "identify",
+          "description": "本人確認に対応する",
+          "required": true
+        },
+        {
+          "id": "new_key",
+          "description": "新しい鍵を受け取る",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 12,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "新しい鍵で部屋に入れることが決まったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "lockout-hotel-01",
+          "intent": "locked_out",
+          "sourceText": "鍵を部屋に置いたまま閉め出されてしまいました。",
+          "targetText": "I locked myself out of my room.",
+          "alternatives": [
+            "I left my key card inside. |"
+          ],
+          "audioText": "I locked myself out of my room.",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "lockout-hotel-02",
+          "intent": "key_not_working",
+          "sourceText": "カードキーが使えません。",
+          "targetText": "My key card isn't working.",
+          "alternatives": [
+            "The door won't open. |"
+          ],
+          "audioText": "My key card isn't working.",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "lockout-hotel-03",
+          "intent": "room_906",
+          "sourceText": "906号室のアリマです。",
+          "targetText": "It's Arima in room 906.",
+          "alternatives": [
+            "My name should be on the booking. |"
+          ],
+          "audioText": "It's Arima in room 906.",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "lockout-hotel-04",
+          "intent": "id_in_room",
+          "sourceText": "身分証も部屋の中なんです。",
+          "targetText": "My ID is in the room too.",
+          "alternatives": [
+            "Could someone come up with me? |"
+          ],
+          "audioText": "My ID is in the room too.",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "lockout-hotel-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "trouble",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "lockout-hotel-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "trouble",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "lockout-hotel-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "trouble",
+            "repair"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "sick-on-street",
+      "title": "【トラブル】街で具合が悪くなって助けを求める",
+      "category": "travel",
+      "level": "intermediate",
+      "estimatedMinutes": 4,
+      "goal": "具合が悪いことを伝えて助けを求め、休める場所や薬局・病院の場所を確認する。",
+      "aiRole": {
+        "name": "Passerby who helps",
+        "description": "通りがかりの人。座る場所や水を勧め、薬局や病院、救急車について相談に乗る。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "It is 35 degrees and the learner feels dizzy and nauseous (possible heatstroke).",
+        "There is a pharmacy around the corner and a café with air conditioning across the street. The passerby has a bottle of water.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The learner's friend has fainted for a moment; the passerby suggests calling an ambulance.",
+        "Twist 2: The passerby offers to call a taxi to a clinic."
+      ],
+      "successConditions": [
+        {
+          "id": "ask_help",
+          "description": "助けを求める",
+          "required": true
+        },
+        {
+          "id": "symptoms",
+          "description": "症状を伝える",
+          "required": true
+        },
+        {
+          "id": "next_step",
+          "description": "休む・薬局・病院などの次の行動を決める",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "次の行動が決まったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "sick-on-street-01",
+          "intent": "feel_dizzy",
+          "sourceText": "めまいがして、気分が悪いです。",
+          "targetText": "I feel dizzy and sick.",
+          "alternatives": [
+            "I don't feel well. |"
+          ],
+          "audioText": "I feel dizzy and sick.",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "sick-on-street-02",
+          "intent": "sit_down",
+          "sourceText": "どこか座れる所はありますか？",
+          "targetText": "Is there somewhere I can sit down?",
+          "alternatives": [
+            "I need to sit down for a minute. |"
+          ],
+          "audioText": "Is there somewhere I can sit down?",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "sick-on-street-03",
+          "intent": "too_hot",
+          "sourceText": "暑さにやられたみたいです。",
+          "targetText": "I think it's the heat.",
+          "alternatives": [
+            "I might have heatstroke. |"
+          ],
+          "audioText": "I think it's the heat.",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "sick-on-street-04",
+          "intent": "pharmacy_near",
+          "sourceText": "近くに薬局はありますか？",
+          "targetText": "Is there a pharmacy nearby?",
+          "alternatives": [
+            "Is there a clinic around here? |"
+          ],
+          "audioText": "Is there a pharmacy nearby?",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "sick-on-street-05",
+          "intent": "call_someone",
+          "sourceText": "救急車を呼んでもらえますか？",
+          "targetText": "Could you call an ambulance?",
+          "alternatives": [
+            "I think we need a doctor. |"
+          ],
+          "audioText": "Could you call an ambulance?",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "sick-on-street-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "trouble",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "sick-on-street-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "trouble",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "sick-on-street-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "trouble",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "sick-on-street-polite1",
+          "intent": "thanks_help",
+          "sourceText": "ご親切にありがとうございます。",
+          "targetText": "Thank you, that's very kind of you.",
+          "alternatives": [
+            "I really appreciate your help. |"
+          ],
+          "audioText": "Thank you, that's very kind of you.",
+          "tags": [
+            "trouble",
+            "polite"
+          ]
+        },
+        {
+          "phraseId": "sick-on-street-polite2",
+          "intent": "excuse_me",
+          "sourceText": "すみません、ちょっとよろしいですか？",
+          "targetText": "Excuse me, do you have a moment?",
+          "alternatives": [
+            "Sorry to bother you, but..."
+          ],
+          "usageNote": "話しかけるときの前置きです。",
+          "audioText": "Excuse me, do you have a moment?",
+          "tags": [
+            "trouble",
+            "polite"
+          ]
+        },
+        {
+          "phraseId": "sick-on-street-polite3",
+          "intent": "no_problem",
+          "sourceText": "大丈夫です、問題ありません。",
+          "targetText": "That's fine, no problem.",
+          "alternatives": [
+            "That works for me.",
+            "No worries. |"
+          ],
+          "audioText": "That's fine, no problem.",
+          "tags": [
+            "trouble",
+            "polite"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "wrong-train-ticket-fine",
+      "title": "【トラブル】切符の不備で検札係に罰金を言われる",
+      "category": "travel",
+      "level": "advanced",
+      "estimatedMinutes": 5,
+      "goal": "切符の不備（打刻忘れ・区間違い）の事情を説明し、罰金を避けるか減額を交渉する。",
+      "aiRole": {
+        "name": "Ticket inspector",
+        "description": "列車の検札係。規則に厳しいが、事情によっては罰金を減額・免除する余地もある。",
+        "languageStyle": "formal",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The learner's ticket was not validated in the machine before boarding; the fine is 50 euros, reduced to 25 if paid on the spot.",
+        "Tourists often don't know the validation rule. The inspector can issue a warning instead at their discretion.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The learner bought a ticket for the wrong zone; the inspector offers to sell the correct ticket with a small surcharge.",
+        "Twist 2: The inspector accepts the explanation but asks the learner to buy a new ticket at the next station."
+      ],
+      "successConditions": [
+        {
+          "id": "explain",
+          "description": "事情を説明する",
+          "required": true
+        },
+        {
+          "id": "apologize",
+          "description": "謝罪する",
+          "required": true
+        },
+        {
+          "id": "negotiate",
+          "description": "罰金の免除・減額を頼む",
+          "required": true
+        },
+        {
+          "id": "resolve",
+          "description": "支払いか解決方法に合意する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 24,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "罰金や追加料金の扱いが決まったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "wrong-train-ticket-fine-01",
+          "intent": "didnt_know",
+          "sourceText": "打刻が必要とは知りませんでした。",
+          "targetText": "I didn't know I had to validate the ticket.",
+          "alternatives": [
+            "Nobody told me about the machine. |"
+          ],
+          "audioText": "I didn't know I had to validate the ticket.",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "wrong-train-ticket-fine-02",
+          "intent": "bought_ticket",
+          "sourceText": "切符はちゃんと買いました。",
+          "targetText": "I did buy a ticket. Here's my receipt.",
+          "alternatives": [
+            "I paid for it at the station. |"
+          ],
+          "audioText": "I did buy a ticket. Here's my receipt.",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "wrong-train-ticket-fine-03",
+          "intent": "sorry_mistake",
+          "sourceText": "すみません、私の間違いです。",
+          "targetText": "I'm sorry, it was my mistake.",
+          "alternatives": [
+            "I apologize. |"
+          ],
+          "audioText": "I'm sorry, it was my mistake.",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "wrong-train-ticket-fine-04",
+          "intent": "warning_instead",
+          "sourceText": "今回は警告にしていただけませんか？",
+          "targetText": "Could you give me a warning this time?",
+          "alternatives": [
+            "Is there any way to avoid the fine? |"
+          ],
+          "audioText": "Could you give me a warning this time?",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "wrong-train-ticket-fine-05",
+          "intent": "correct_ticket",
+          "sourceText": "正しい切符を今買えますか？",
+          "targetText": "Can I buy the correct ticket now?",
+          "alternatives": [
+            "How much is the difference? |"
+          ],
+          "audioText": "Can I buy the correct ticket now?",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "wrong-train-ticket-fine-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "trouble",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "wrong-train-ticket-fine-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "trouble",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "wrong-train-ticket-fine-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "trouble",
+            "repair"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "language-help-stranger",
+      "title": "【トラブル】言葉が通じず、英語が話せる人に通訳を頼む",
+      "category": "travel",
+      "level": "intermediate",
+      "estimatedMinutes": 4,
+      "goal": "英語が話せる人に事情を説明して通訳を頼み、自分の要件を正確に伝えてもらう。",
+      "aiRole": {
+        "name": "Bilingual bystander",
+        "description": "現地語と英語が話せる若者。店員との間に入って通訳し、学習者の要件を確認する。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The learner is at a small pharmacy where the staff does not speak English, trying to buy contact lens solution and painkillers.",
+        "The bystander is a university student who is happy to help but in a bit of a hurry.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The bystander asks follow-up questions from the pharmacist (age, other medicine).",
+        "Twist 2: The bystander suggests writing things down in a translation app."
+      ],
+      "successConditions": [
+        {
+          "id": "ask_help",
+          "description": "通訳を頼む",
+          "required": true
+        },
+        {
+          "id": "explain_need",
+          "description": "要件を説明する",
+          "required": true
+        },
+        {
+          "id": "answer_follow_up",
+          "description": "追加の質問に答える",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "要件が伝わり、お礼を言ったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "language-help-stranger-01",
+          "intent": "speak_english",
+          "sourceText": "英語を話せますか？",
+          "targetText": "Excuse me, do you speak English?",
+          "alternatives": [
+            "Sorry, do you speak any English? |"
+          ],
+          "audioText": "Excuse me, do you speak English?",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "language-help-stranger-02",
+          "intent": "help_translate",
+          "sourceText": "通訳を手伝っていただけませんか？",
+          "targetText": "Could you help me translate?",
+          "alternatives": [
+            "Would you mind helping me for a minute? |"
+          ],
+          "audioText": "Could you help me translate?",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "language-help-stranger-03",
+          "intent": "want_buy",
+          "sourceText": "コンタクトの洗浄液と痛み止めを買いたいんです。",
+          "targetText": "I'm trying to buy contact lens solution and some painkillers.",
+          "alternatives": [
+            "I need something for a headache. |"
+          ],
+          "audioText": "I'm trying to buy contact lens solution and some painkillers.",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "language-help-stranger-04",
+          "intent": "tell_her",
+          "sourceText": "私は30歳で他の薬は飲んでいないと伝えてください。",
+          "targetText": "Could you tell her I'm thirty and not taking any other medicine?",
+          "alternatives": [
+            "Please tell him it's for me. |"
+          ],
+          "audioText": "Could you tell her I'm thirty and not taking any other medicine?",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "language-help-stranger-05",
+          "intent": "thanks_saved",
+          "sourceText": "本当に助かりました。",
+          "targetText": "You saved me. Thank you so much.",
+          "alternatives": [
+            "Thanks a million. |"
+          ],
+          "audioText": "You saved me. Thank you so much.",
+          "tags": [
+            "trouble",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "language-help-stranger-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "trouble",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "language-help-stranger-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "trouble",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "language-help-stranger-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "trouble",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "language-help-stranger-polite1",
+          "intent": "thanks_help",
+          "sourceText": "ご親切にありがとうございます。",
+          "targetText": "Thank you, that's very kind of you.",
+          "alternatives": [
+            "I really appreciate your help. |"
+          ],
+          "audioText": "Thank you, that's very kind of you.",
+          "tags": [
+            "trouble",
+            "polite"
+          ]
+        },
+        {
+          "phraseId": "language-help-stranger-polite2",
+          "intent": "excuse_me",
+          "sourceText": "すみません、ちょっとよろしいですか？",
+          "targetText": "Excuse me, do you have a moment?",
+          "alternatives": [
+            "Sorry to bother you, but..."
+          ],
+          "usageNote": "話しかけるときの前置きです。",
+          "audioText": "Excuse me, do you have a moment?",
+          "tags": [
+            "trouble",
+            "polite"
+          ]
+        },
+        {
+          "phraseId": "language-help-stranger-polite3",
+          "intent": "no_problem",
+          "sourceText": "大丈夫です、問題ありません。",
+          "targetText": "That's fine, no problem.",
+          "alternatives": [
+            "That works for me.",
+            "No worries. |"
+          ],
+          "audioText": "That's fine, no problem.",
+          "tags": [
+            "trouble",
+            "polite"
+          ]
+        }
+      ]
+    }
+  ]
+}

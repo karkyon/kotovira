@@ -1,0 +1,522 @@
+@pack travel-sightseeing
+@version 1.0.0
+@title 旅行：観光・散策・アクティビティ
+@desc 観光案内所、街歩き、写真を頼む、名所のガイドツアー、美術館・博物館、アクティビティ予約（電話・窓口）、ダイビングやサーフィンの説明、テーマパーク、劇場、スポーツ観戦、自然公園、祭りまで。
+@category travel
+@prefix 観光
+@tags sightseeing
+
+## tourist-info-center
+title: 観光案内所で1日の回り方を相談する
+level: elementary | 6
+role: Tourist information officer | polite | 観光案内所の職員。興味・時間・予算を聞いて回り方を提案し、地図やパンフレットを渡す。
+goal: 興味と使える時間を伝えて回り方を相談し、移動方法・営業時間・混雑を確認する。
+fact: The city has an old town (walkable, free), a cathedral (8 dollars, closed 12-1), a castle on the hill (cable car 6 dollars), a riverside market (Saturday only), and a modern art museum (closed Mondays).
+fact: Today is Monday. Free walking tours leave at 10 a.m. and 2 p.m. from the main square.
+fact: Free maps and a city app are available. Sunset view is best from the castle.
+twist: Rain is expected in the afternoon; the officer suggests indoor options.
+twist: The castle cable car is under maintenance; a 20-minute uphill walk is the alternative.
+cond: *interests | 興味と時間を伝える
+cond: *plan | 回る場所の提案を受けて質問する
+cond: transport | 移動方法や営業時間を確認する
+cond: materials | 地図やツアー情報を受け取る
+end: 1日のプランがおおよそ決まったら終了。
+libs: repair, direction
+p: one_day | 1日しかないのですが、どこを回るのがいいですか？ | I only have one day. What should I see? | What would you recommend for a day trip? |
+p: interested_in | 歴史的な建物と地元の食べ物に興味があります。 | I'm interested in historic buildings and local food. | I love art and architecture. |
+p: free_map | 無料の地図はありますか？ | Do you have a free map? | Is there a map in Japanese? |
+p: open_today | 今日は開いていますか？ | Is it open today? | What are the opening hours? |
+p: walking_tour | 無料のウォーキングツアーはどこから出発しますか？ | Where does the free walking tour start? | Do I need to book it? |
+p: rainy_day | 雨の日のおすすめはありますか？ | What can we do if it rains? | Any indoor places you'd recommend? |
+p: sunset_spot | 夕日がきれいに見える場所はどこですか？ | Where's the best place to watch the sunset? | Is there a good viewpoint? |
+
+## street-photo-request
+title: 通りすがりの人に写真を撮ってもらう・頼まれる
+level: beginner | 3
+role: Fellow tourist | casual | 写真を頼まれて快く応じる観光客。撮り方の希望を聞き、逆に自分たちの写真も頼んでくる。
+goal: 写真を撮ってほしいと頼み、構図の希望を伝え、相手にも撮ってあげる。
+fact: The location is in front of a famous bridge. The learner wants the whole bridge in the photo.
+fact: The tourist is from Australia and also wants a photo.
+twist: The first photo is blurry; the learner asks politely for one more.
+twist: The tourist asks for a vertical photo with the sunset behind.
+cond: *ask_photo | 写真を頼む
+cond: *direction | 撮り方の希望を伝える
+cond: return_favor | 相手の写真も撮ってあげる
+end: 写真を撮り合ってお礼を言ったら終了。
+libs: polite
+p: take_photo | 写真を撮っていただけますか？ | Would you mind taking a picture of us? | Could you take a photo for us? |
+p: whole_bridge | 橋が全部入るようにお願いします。 | Could you get the whole bridge in? | Please include the bridge in the background. |
+p: one_more | もう1枚お願いしてもいいですか？ | Could you take one more, please? | Sorry, could you try again? |
+p: press_here | ここを押すだけです。 | Just press this button. | Just tap the screen. |
+p: vertical | 縦で撮りましょうか？ | Shall I take it vertically? | Do you want it horizontal or vertical? |
+p: take_yours | お撮りしましょうか？ | Would you like me to take one of you? | Want me to take yours? |
+
+## landmark-guided-tour
+title: 名所のガイドツアーで質問する
+level: intermediate | 7
+role: Tour guide at a historic castle | neutral | 城のガイド。歴史を説明し、質問を歓迎する。時々クイズを出して参加者に意見を聞く。
+goal: ガイドの説明を聞き取り、歴史や建物について質問し、ガイドの問いかけに答える。
+fact: The castle was built in 1124, rebuilt after a fire in 1480, and used as a prison in the 1700s.
+fact: The great hall's ceiling is made of oak without nails. Photos are allowed without flash.
+fact: The tour lasts 50 minutes and ends at the tower (120 steps).
+twist: The guide asks the group to guess what a strange room was used for (answer: storing ice).
+twist: The tower is closed today due to wind; the guide offers the underground cellar instead.
+cond: *listen_question | 説明について質問する
+cond: *answer_guide | ガイドの問いかけに答える
+cond: clarify | 聞き取れなかった部分を確認する
+cond: opinion | 感想を述べる
+end: ツアーの終わりにガイドにお礼と感想を伝えたら終了。
+libs: repair, social
+p: when_built | これはいつ建てられたのですか？ | When was this built? | How old is this building? |
+p: what_used | この部屋は何に使われていたのですか？ | What was this room used for? | Who lived here? |
+p: guess | 食料の貯蔵庫だと思います。 | I'd guess it was used for storing food. | Maybe it was a prison? |
+p: photo_ok | 写真を撮ってもいいですか？ | Are we allowed to take photos? | Is flash OK? |
+p: didnt_catch_year | 何年とおっしゃいましたか？ | Sorry, what year did you say? | Could you say the name again? |
+p: impressive | 釘を使っていないなんて、すごいですね。 | It's amazing that there are no nails. | That's really impressive. |
+p: thank_guide | とても分かりやすい説明でした。 | That was a really interesting tour. Thank you. | I learned a lot. |
+
+## museum-ticket
+title: 美術館・博物館の入場券を買う（割引・特別展・荷物）
+level: elementary | 5
+role: Museum ticket desk staff | polite | 博物館の受付。料金、割引、特別展、時間指定、荷物預けを案内する。
+goal: 入場料と割引を確認し、特別展を含むか決めてチケットを買い、荷物の預け方を確認する。
+fact: General admission 25 dollars, students 14 (with ID), seniors 65+ 18, under 18 free. Special exhibition (Impressionist Gardens) +10 dollars, timed entry.
+fact: Large bags and backpacks must be checked at the free cloakroom. Audio guide 7 dollars (Japanese available).
+fact: Free admission Thursday evenings 5-8 p.m.
+twist: The special exhibition is sold out until 3:30.
+twist: The learner's student ID is from a Japanese university; staff accepts it after checking.
+cond: *buy_ticket | 人数と券の種類を伝えて買う
+cond: *discount | 割引について尋ねる
+cond: special_exhibit | 特別展について決める
+cond: bags | 荷物や音声ガイドについて確認する
+end: チケットを買い、荷物の扱いを確認したら終了。
+libs: repair, pay
+p: two_adults | 大人2枚お願いします。 | Two adults, please. | Two tickets, please. |
+p: student_discount | 学生割引はありますか？ | Is there a student discount? | Do you accept international student IDs? |
+p: special_included | 特別展も含まれていますか？ | Does that include the special exhibition? | How much is it with the special exhibition? |
+p: timed_entry | 何時の回が空いていますか？ | What times are available for the exhibition? | Is there an earlier slot? |
+p: check_backpack | リュックはどこに預ければいいですか？ | Where can I leave my backpack? | Is there a cloakroom? |
+p: audio_japanese | 日本語の音声ガイドはありますか？ | Do you have an audio guide in Japanese? | How much is the audio guide? |
+
+## museum-docent-talk
+title: 美術館で解説員と作品について話す
+level: advanced | 7
+role: Museum docent | polite | 美術館の解説ボランティア。作品の背景・技法を説明し、見学者の解釈を聞いて会話を広げる。
+goal: 作品について質問し、自分の感想や解釈を述べ、解説員との意見交換を楽しむ。
+fact: Painting: a large landscape from 1889 showing wheat fields under a swirling sky; thick brushstrokes (impasto).
+fact: The artist painted it while staying in a hospital, during a difficult period; the yellow color expressed hope.
+fact: The docent likes to ask: What do you notice first? How does it make you feel?
+twist: The docent mentions a hidden detail (a small figure in the field) and asks if the learner can find it.
+twist: The docent asks the learner to compare it with Japanese woodblock prints, which influenced the artist.
+cond: *ask_background | 作品の背景を質問する
+cond: *share_impression | 感想を具体的に述べる
+cond: *respond_question | 解説員の問いに答える
+cond: connect | 日本の美術など自分の知識と結びつける
+end: 何往復か意見交換し、学習者がお礼を言ったら終了。
+libs: repair, social
+p: tell_more | この作品についてもう少し教えてもらえますか？ | Could you tell me more about this painting? | What's the story behind this piece? |
+p: notice_first | 最初に空の渦巻きが目に入りました。 | The first thing I noticed was the swirling sky. | What caught my eye was the color. | caught my eye は「目を引いた」。
+p: feel_calm | 寂しさと希望の両方を感じます。 | It makes me feel both lonely and hopeful. | It gives me a calm feeling. |
+p: technique | この厚い塗り方は何という技法ですか？ | What's this thick painting technique called? | How did he create this texture? |
+p: woodblock | 日本の浮世絵の影響があると聞いたことがあります。 | I've heard he was influenced by Japanese woodblock prints. | It reminds me of ukiyo-e. |
+p: find_figure | あ、ここに小さな人がいますね。 | Oh, I see a tiny figure right here. | Is it this one? |
+p: interpretation | 私はこう解釈しました。 | My interpretation is that the sky shows his emotions. | I think the artist was trying to show movement. |
+
+## museum-audio-coatcheck
+title: 博物館で館内の案内・施設を尋ねる
+level: beginner | 4
+role: Museum floor staff | polite | 館内スタッフ。展示室の場所、トイレ、カフェ、撮影ルール、閉館時間を案内する。
+goal: 見たい展示の場所や館内施設を尋ね、撮影ルールや閉館時間を確認する。
+fact: The dinosaur hall is on the 2nd floor, east wing. The Egyptian collection is in the basement. Café on the 1st floor closes at 4:30.
+fact: The museum closes at 5:30; last entry 4:30. Photos allowed without flash, except in the special exhibition.
+twist: The dinosaur hall is temporarily closed for renovation.
+twist: A free gallery talk starts in 10 minutes.
+cond: *find_exhibit | 展示の場所を尋ねる
+cond: rules | 撮影ルールを確認する
+cond: facilities | 施設や閉館時間を確認する
+end: 知りたい場所が分かったら終了。
+libs: repair, direction
+p: where_dinosaurs | 恐竜の展示はどこですか？ | Where's the dinosaur exhibit? | How do I get to the Egyptian collection? |
+p: no_flash | フラッシュなしなら撮影してもいいですか？ | Can I take photos without flash? | Is photography allowed here? |
+p: what_time_close | 何時に閉館しますか？ | What time does the museum close? | When's last entry? |
+p: cafe_where | カフェはどこですか？ | Where's the café? | Is there somewhere to sit down? |
+p: must_see | 必見の展示は何ですか？ | What's the one thing I shouldn't miss? | What are the highlights? |
+
+## activity-booking-phone
+title: シュノーケリングツアーを電話で予約する（体力・装備・天候）
+level: intermediate | 7
+role: Tour operator on the phone | casual | マリンアクティビティ会社のスタッフ。日程、人数、泳力、装備のサイズ、送迎、天候キャンセルを確認する。
+goal: 電話でツアーの日程と人数を予約し、泳力や装備、送迎、キャンセル規定を確認する。
+fact: Snorkel tour: 3 hours, departs 8:30 a.m. and 1:30 p.m. daily. 95 dollars per adult, 65 per child (6-12).
+fact: Includes mask, snorkel, fins, wetsuit, snacks. Hotel pickup in the beach area is free; others 15 dollars.
+fact: Guests must be able to swim; life vests are available. Full refund if canceled due to weather; otherwise 24-hour notice.
+fact: Morning has calmer water and better visibility.
+twist: The morning tour is full for tomorrow; 1:30 p.m. or the next morning is offered.
+twist: The operator asks for shoe sizes for the fins and the weight for wetsuit sizes.
+twist: One person in the group is not a confident swimmer.
+cond: *date_people | 日程と人数（大人・子ども）を伝える
+cond: *ability | 泳力や体調を伝える
+cond: *pickup | 送迎について確認する
+cond: equipment | 装備やサイズについて答える
+cond: policy | キャンセルや天候について確認する
+end: 予約が確定し、集合や送迎の情報を確認したら終了。
+libs: repair, phone, pay
+p: book_snorkel | 明日のシュノーケリングツアーを予約したいです。 | I'd like to book the snorkeling tour for tomorrow. | Do you have space on tomorrow's tour? |
+p: adults_kid | 大人2人と子ども1人です。 | Two adults and one child. | There are three of us, including a ten-year-old. |
+p: not_strong_swimmer | 1人は泳ぎが得意ではありません。 | One of us isn't a strong swimmer. | Is it OK for beginners? |
+p: pickup_hotel | ホテルまで迎えに来てもらえますか？ | Do you pick up from hotels? | We're staying at the Coral Beach Hotel. |
+p: whats_included | 何が含まれていますか？ | What's included in the price? | Do we need to bring anything? |
+p: shoe_size | 靴のサイズは日本の26センチです。 | My shoe size is about 26 centimeters. I think that's a US 8. | I'm not sure of my US size. |
+p: weather_refund | 天候で中止の場合は返金されますか？ | Do we get a refund if it's canceled because of the weather? | What's the cancellation policy? |
+p: calmer_morning | 午前の方が海は穏やかですか？ | Is the water calmer in the morning? | Which time is better? |
+
+## activity-desk-daytrip
+title: 街の旅行代理店で日帰りツアーを比較して申し込む
+level: intermediate | 6
+role: Travel agency clerk | polite | 現地旅行代理店の係員。複数の日帰りツアーを比較し、人数割引や支払いを案内する。
+goal: 複数のツアーの内容・時間・料金を比較し、条件を交渉して申し込む。
+fact: Tours: Canyon Jeep Tour (4 hours, 120 dollars), Waterfall Hike (6 hours, 85, moderate difficulty), Sunset Wine Cruise (2.5 hours, 99).
+fact: Groups of 4 or more get 10 percent off. Payment by card adds 3 percent; cash has no fee.
+fact: Minimum age 8 for the hike. Cancellations within 48 hours are non-refundable.
+twist: The clerk offers a combo deal: jeep tour plus cruise for 199.
+twist: The waterfall hike may be muddy after yesterday's rain; boots are recommended.
+cond: *compare | ツアーを比較する質問をする
+cond: *requirements | 難易度や年齢制限を確認する
+cond: *book | 申し込む
+cond: negotiate | 割引や支払い方法を交渉する
+end: ツアーの申し込みと支払い方法が決まったら終了。
+libs: repair, pay
+p: compare_tours | どのツアーが一番人気ですか？ | Which tour is the most popular? | What's the difference between these two tours? |
+p: how_hard | ハイキングはどのくらい大変ですか？ | How difficult is the hike? | Is it OK for someone over 60? |
+p: group_discount | 4人なら割引はありますか？ | Is there a discount for four people? | Do you have any deals? |
+p: cash_cheaper | 現金だと安くなりますか？ | Is it cheaper if I pay cash? | Is there a card fee? |
+p: combo_deal | セット割はありますか？ | Do you have any package deals? | What if we book two tours? |
+p: book_jeep | ジープツアーを4人で申し込みます。 | We'll book the jeep tour for four. | Please sign us up. |
+
+## diving-lesson-briefing
+title: ダイビング体験の安全説明を聞き、質問する
+level: advanced | 7
+role: Dive instructor | neutral | ダイビングのインストラクター。安全説明、ハンドサイン、耳抜き、健康チェックを行い、理解度を確認する。
+goal: 健康状態の質問に正直に答え、安全説明を理解し、不安な点を質問して確認する。
+fact: Discover Scuba: pool session first, then a shallow dive to max 12 meters. Medical questionnaire: asthma, ear problems, heart conditions, recent flights.
+fact: Hand signals: OK, problem, up, down, low on air. Equalize ears every meter by pinching the nose and blowing gently.
+fact: No flying within 18 hours after diving.
+twist: The learner had a cold last week; the instructor asks more questions.
+twist: The learner's flight home is the next morning; the instructor explains the no-fly rule.
+cond: *health | 健康状態の質問に答える
+cond: *signals | ハンドサインや耳抜きを理解して確認する
+cond: *concerns | 不安な点を質問する
+cond: schedule | 飛行機の予定などを伝える
+end: 安全説明を理解し、参加の可否が決まったら終了。
+libs: repair
+p: first_time_diving | ダイビングは初めてです。 | It's my first time diving. | I've never dived before. |
+p: had_cold | 先週風邪をひいていました。 | I had a cold last week. | I'm fine now, but my nose is still a little stuffy. |
+p: ears_hurt | 耳が痛くなったらどうすればいいですか？ | What should I do if my ears hurt? | How do I equalize? | equalize は耳抜き。
+p: low_air_sign | 空気が少なくなったときのサインはどれですか？ | What's the signal for low on air? | Could you show me that sign again? |
+p: panic | パニックになったらどうすればいいですか？ | What if I start to panic? | What happens if I can't breathe? |
+p: fly_tomorrow | 明日の朝飛行機に乗ります。 | I'm flying home tomorrow morning. | Is it OK to fly the next day? |
+p: understood | わかりました。 | Got it. That makes sense. | OK, I understand. |
+
+## surf-lesson
+title: サーフィンのレッスンを申し込み、コーチと話す
+level: intermediate | 5
+role: Surf coach | casual | 明るいサーフコーチ。経験、ボードのサイズ、波の状況、レッスン内容を説明する。
+goal: 経験レベルを伝えてレッスンを申し込み、ボード・ウェットスーツ・波の状況について確認する。
+fact: Group lesson 2 hours 75 dollars, private 140. Includes soft-top board and wetsuit. Beginners use 8-foot boards.
+fact: Best waves for beginners in the morning at low tide. Sunscreen and water recommended.
+fact: The coach teaches paddling, popping up, and safety (rip currents).
+twist: Today's waves are too big for beginners; the coach suggests tomorrow or a calmer beach.
+twist: The coach asks the learner to practice the pop-up on the sand first.
+cond: *experience | 経験を伝える
+cond: *book | レッスンを申し込む
+cond: conditions | 波や安全について質問する
+cond: practice | 練習の指示に反応する
+end: レッスンの予定とやり方を理解したら終了。
+libs: repair, pay
+p: never_surfed | サーフィンは一度もやったことがありません。 | I've never surfed before. | I've tried once or twice. |
+p: group_or_private | グループとプライベートはどう違いますか？ | What's the difference between group and private lessons? | How many people are in a group? |
+p: waves_today | 今日の波は初心者向けですか？ | Are the waves OK for beginners today? | Is it safe today? |
+p: rip_current | 離岸流に巻き込まれたらどうすればいいですか？ | What should I do if I get caught in a rip current? | How do I spot a rip current? |
+p: like_this | こんな感じですか？ | Like this? | Am I doing it right? |
+
+## theme-park
+title: テーマパークで待ち時間・身長制限・ファストパスを尋ねる
+level: elementary | 5
+role: Theme park staff | casual | テーマパークの係員。アトラクションの待ち時間、身長制限、優先パス、パレードの時間を案内する。
+goal: アトラクションの待ち時間や身長制限、優先パスやショーの時間を確認して計画を立てる。
+fact: The roller coaster wait is 75 minutes; the express pass costs 39 dollars per person. Height requirement: 120 cm.
+fact: The single-rider line is 20 minutes. The parade starts at 3 p.m. and 7 p.m.
+fact: Lockers are required for loose items on the coaster (2 dollars).
+twist: The ride is temporarily closed due to a technical issue.
+twist: The learner's child is 118 cm, just below the limit.
+cond: *wait_time | 待ち時間を尋ねる
+cond: *rules | 身長制限や持ち物ルールを確認する
+cond: options | 優先パスやシングルライダーを検討する
+cond: show_time | パレードなどの時間を確認する
+end: アトラクションの計画が立ったら終了。
+libs: repair
+p: how_long_wait_ride | このアトラクションは何分待ちですか？ | How long is the wait for this ride? | What's the current wait time? |
+p: height_limit | 身長制限はありますか？ | Is there a height requirement? | How tall do you need to be? |
+p: single_rider | シングルライダーの列はありますか？ | Is there a single-rider line? | Can we use the single-rider line? |
+p: express_pass | 優先パスはどこで買えますか？ | Where can I buy an express pass? | Is the express pass worth it? |
+p: loose_items | 荷物はどこに置けばいいですか？ | Where should I put my bag? | Can I take my phone on the ride? |
+p: parade_time | パレードは何時からですか？ | What time does the parade start? | Where's the best spot to watch? |
+
+## theater-box-office
+title: 劇場・ミュージカルの当日券を買う
+level: intermediate | 5
+role: Box office clerk | polite | 劇場のチケット窓口係。残席、席の位置と料金、見え方、上演時間を説明する。
+goal: 当日の公演の残席と料金を確認し、見え方を比較して席を選び、上演時間や入場時間を確認する。
+fact: Tonight's 7:30 p.m. show: orchestra seats 149 dollars, mezzanine 99, balcony 59 (partial view). Rush tickets 40 dollars at 10 a.m. (sold out today).
+fact: The show runs 2 hours 40 minutes with one intermission. Doors open at 7:00. Late arrivals wait until a suitable break.
+twist: Two seats together are only available in the balcony; separate orchestra seats are available.
+twist: A returned ticket in the front row of the mezzanine has just come in.
+cond: *availability | 残席と料金を確認する
+cond: *compare_seats | 席の見え方を比較する
+cond: *buy | 席を選んで買う
+cond: show_info | 上演時間や入場時間を確認する
+end: チケットを買い、上演情報を確認したら終了。
+libs: repair, pay
+p: tickets_tonight | 今夜の公演の席はまだありますか？ | Are there any seats left for tonight's show? | Do you have two tickets for tonight? |
+p: seats_together | 並びの席はありますか？ | Do you have two seats together? | We'd like to sit together. |
+p: view_good | そこからよく見えますか？ | Is the view good from there? | What does partial view mean? |
+p: how_long_show | 上演時間はどのくらいですか？ | How long is the show? | Is there an intermission? | intermission は休憩時間。
+p: cheapest_seats | 一番安い席はいくらですか？ | What's the cheapest seat? | Are there any discounts? |
+p: what_time_doors | 何時に入場できますか？ | What time do the doors open? | What if we're late? |
+
+## sports-game
+title: スポーツ観戦で隣の地元ファンと話す
+level: intermediate | 5
+role: Local baseball fan | casual | 熱心な地元ファン。ルールや選手のことを楽しそうに説明し、球場グルメを勧める。
+goal: 試合のルールや選手について質問し、球場の名物や応援の仕方を聞いて一緒に盛り上がる。
+fact: It is the 6th inning; the home team is losing 3 to 2. The star player is number 27, a power hitter.
+fact: Stadium food: garlic fries, hot dogs, local craft beer. During the 7th inning stretch, everyone sings a song.
+fact: The fan has been a season ticket holder for 20 years.
+twist: A foul ball lands near the seats; the fan gets excited.
+twist: The fan asks about baseball in Japan and famous Japanese players.
+cond: *ask_rules | ルールや状況を質問する
+cond: *chat | 選手や日本の野球について話す
+cond: food | 球場の名物を聞く
+cond: react | 試合の展開に反応する
+end: 何往復か会話が続き、自然に盛り上がったら終了。
+libs: repair, social
+p: whats_score | 今何対何ですか？ | What's the score? | Which inning is it? |
+p: who_player | あの選手は誰ですか？ | Who's that player? | Is he good? |
+p: explain_rule | 今のはどういうルールですか？ | Could you explain what just happened? | Why was that out? |
+p: what_eat | ここでのおすすめの食べ物は何ですか？ | What's good to eat here? | Have you tried the garlic fries? |
+p: japan_baseball | 日本でも野球はとても人気です。 | Baseball is really popular in Japan, too. | Do you know any Japanese players? |
+p: great_play | ナイスプレー！ | What a great play! | Come on! / Let's go! |
+
+## national-park-ranger
+title: 国立公園のレンジャーにトレイルと注意事項を聞く
+level: intermediate | 6
+role: Park ranger | neutral | 国立公園のレンジャー。体力や時間に合うトレイル、天候、野生動物への注意、許可を説明する。
+goal: 体力と時間を伝えてトレイルを選び、所要時間・天候・野生動物などの注意事項を確認する。
+fact: Trails: Lake Loop (easy, 5 km, 1.5 h), Ridge Trail (moderate, 11 km, 4-5 h, 600 m elevation), Summit Trail (hard, 19 km, 8 h, permit needed).
+fact: Bears are active; carry bear spray and make noise. Afternoon thunderstorms are common after 2 p.m.
+fact: Bring 2 liters of water per person. Sunset is at 8:10 p.m. Parking at the trailhead fills by 9 a.m.
+twist: The Ridge Trail is closed today because of a bear sighting.
+twist: Thunderstorms are forecast; the ranger advises starting early and turning back by noon.
+cond: *ability | 体力と時間を伝える
+cond: *choose_trail | トレイルを選ぶ
+cond: *safety | 安全上の注意を確認する
+cond: logistics | 駐車場や許可などを確認する
+end: トレイルと注意事項を理解したら終了。
+libs: repair
+p: trail_recommend | 半日でできるおすすめのトレイルはありますか？ | Which trail would you recommend for half a day? | What's a good hike for beginners? |
+p: fitness | 体力はそこそこあります。 | We're reasonably fit. | We hike quite often. |
+p: elevation | 標高差はどのくらいですか？ | How much elevation gain is there? | Is it steep? |
+p: bears | クマが出たらどうすればいいですか？ | What should we do if we see a bear? | Do we need bear spray? |
+p: weather_afternoon | 午後の天気はどうですか？ | What's the weather like this afternoon? | Is there a chance of storms? |
+p: permit | 許可は必要ですか？ | Do we need a permit? | Where can we get one? |
+
+## beach-rental
+title: ビーチでパラソルやチェアを借りる・ルールを聞く
+level: beginner | 4
+role: Beach rental attendant | casual | ビーチの貸出係。料金、場所、遊泳エリア、旗の意味を教える。
+goal: パラソルやチェアを借り、料金と返却時間、遊泳のルールを確認する。
+fact: Umbrella and two chairs: 35 dollars per day, 20 for half a day. Paddleboards 25 per hour.
+fact: Swim between the red and yellow flags; a red flag means no swimming. Lifeguards on duty 9 a.m. to 5 p.m.
+twist: It is windy; the attendant ties the umbrella and warns about rough waves.
+twist: Only front-row chairs remain, for 10 dollars more.
+cond: *rent | 借りるものと時間を伝える
+cond: price | 料金を確認する
+cond: *safety | 遊泳ルールを確認する
+end: 借りて遊泳ルールを理解したら終了。
+libs: repair, pay
+p: rent_umbrella | パラソルとチェア2つを借りたいです。 | We'd like to rent an umbrella and two chairs. | How much for an umbrella? |
+p: half_day | 半日だといくらですか？ | How much for half a day? | Is there an hourly rate? |
+p: swim_where | どこで泳げますか？ | Where's it safe to swim? | What do the flags mean? |
+p: lifeguard | ライフガードは何時までいますか？ | Until what time is the lifeguard on duty? | Is there a lifeguard? |
+p: paddleboard | パドルボードは初心者でもできますか？ | Is paddleboarding OK for beginners? | Can I rent a paddleboard for an hour? |
+
+## zoo-aquarium
+title: 動物園・水族館でショーやえさやり体験を尋ねる
+level: beginner | 4
+role: Aquarium staff | casual | 水族館の飼育スタッフ。ショーの時間、触れ合い体験、動物の豆知識を楽しく話す。
+goal: ショーや体験の時間と参加方法を尋ね、動物について質問する。
+fact: Dolphin show at 11:00, 13:30, 16:00 (sit in the first rows and you may get wet). Penguin feeding at 14:15.
+fact: Touch pool with starfish and rays is open all day; wash hands before and after. Behind-the-scenes tour 25 dollars, 12 people max.
+fact: The sea otters hold hands while sleeping so they don't drift apart.
+twist: The 13:30 show is canceled for animal health reasons.
+twist: The staff offers the last spot on the behind-the-scenes tour.
+cond: *show_time | ショーの時間を尋ねる
+cond: *activity | 体験の参加方法を尋ねる
+cond: animal_question | 動物について質問する
+end: 予定が分かり、動物について話したら終了。
+libs: repair
+p: show_when | イルカショーは何時ですか？ | What time is the dolphin show? | When's the next show? |
+p: get_wet | 前の席は濡れますか？ | Will we get wet in the front rows? | Where should we sit? |
+p: touch_pool | 触れ合いコーナーはどこですか？ | Where's the touch pool? | Can kids touch the rays? |
+p: fun_fact | ラッコはなぜ手をつないでいるんですか？ | Why do the sea otters hold hands? | How old is that turtle? |
+p: tour_join | バックヤードツアーに参加できますか？ | Can we join the behind-the-scenes tour? | Is there space left? |
+
+## wine-tasting
+title: ワイナリーでテイスティングし、購入・配送を相談する
+level: advanced | 6
+role: Winery tasting room host | polite | ワイナリーのテイスティング担当。ワインを説明し、好みを聞き、購入と海外配送について案内する。
+goal: テイスティングで味の感想を伝え、好みに合うワインを選び、購入と持ち帰り・配送の方法を確認する。
+fact: Tasting flight: 5 wines for 25 dollars (waived with a 2-bottle purchase). Wines: Sauvignon Blanc, Chardonnay (oaked), Rosé, Pinot Noir, Cabernet Sauvignon.
+fact: Bottles 32-68 dollars. Shipping to Japan is not possible; the host suggests wine travel bags (15 dollars) for checked luggage.
+fact: Japan allows 3 bottles duty-free.
+twist: The host asks the learner to describe what they taste.
+twist: There is a library wine (2015 Cabernet) available for tasting at 10 dollars extra.
+cond: *tasting_comment | 味の感想を伝える
+cond: *preference | 好みを伝えて選ぶ
+cond: *purchase | 購入を決める
+cond: carry_home | 持ち帰り・配送について確認する
+end: 購入と持ち帰り方法が決まったら終了。
+libs: repair, pay
+p: tasting_flight | テイスティングをお願いします。 | We'd like to do a tasting, please. | What's included in the tasting? |
+p: fruity_dry | これはフルーティーで、後味がすっきりしていますね。 | This one is fruity with a clean finish. | It's quite dry. | finish は後味。
+p: oaky | 樽の香りがします。 | I can taste the oak. | It smells a bit like vanilla. |
+p: like_this_one | これが一番好きです。 | This one's my favorite. | I prefer the lighter one. |
+p: ship_japan | 日本に送れますか？ | Can you ship to Japan? | How can I take it home safely? |
+p: fee_waived | 2本買うとテイスティング料は無料ですか？ | Is the tasting fee waived if I buy two bottles? | Do you have any deals? | waive は「免除する」。
+
+## cooking-class
+title: 料理教室で先生に質問しながら作る
+level: intermediate | 6
+role: Cooking class chef | casual | 地元料理教室のシェフ。手順を説明し、参加者に作業を指示し、質問やアレルギーに対応する。
+goal: 指示を聞き取って作業し、手順や材料について質問し、代用や味の調整について相談する。
+fact: Class: making fresh pasta and tomato sauce, 3 hours, 89 dollars. Ingredients: flour, eggs, olive oil, salt, tomatoes, garlic, basil.
+fact: Steps: make a well with the flour, crack eggs in the middle, knead 10 minutes, rest 30 minutes, roll thin, cut.
+fact: Participants eat what they cook and get the recipe by email.
+twist: The learner's dough is too sticky; the chef suggests more flour.
+twist: Another participant is allergic to eggs; the chef shows an egg-free version.
+cond: *follow | 指示を聞いて作業する
+cond: *ask_step | 手順について質問する
+cond: problem | うまくいかないことを伝える
+cond: recipe | レシピの受け取りや再現方法を確認する
+end: パスタが完成し、レシピについて確認したら終了。
+libs: repair
+p: how_long_knead | どのくらいこねればいいですか？ | How long should I knead it? | Is this enough? |
+p: too_sticky | 生地がベタベタします。 | My dough is too sticky. | It keeps sticking to my hands. |
+p: how_thin | どのくらい薄くしますか？ | How thin should I roll it? | Is this thin enough? |
+p: substitute | 日本で手に入らない材料は何で代用できますか？ | What can I use instead if I can't find this in Japan? | Is there a substitute for this? |
+p: smells_great | いい匂いですね。 | It smells amazing. | This looks delicious. |
+p: get_recipe | レシピをもらえますか？ | Could we get the recipe? | Will you email us the recipe? |
+
+## hop-on-bus-tour
+title: 乗り降り自由の観光バスで乗車・ルートを確認する
+level: elementary | 4
+role: Hop-on hop-off bus staff | casual | 観光バスのスタッフ。チケット、ルート、運行間隔、最終便、イヤホンを案内する。
+goal: チケットを買って乗車し、ルート・運行間隔・最終バスの時間を確認する。
+fact: 24-hour ticket 45 dollars, 48-hour 59. Two routes: red (downtown, 14 stops) and blue (beaches, 8 stops). Buses every 20 minutes; last bus at 5:30 p.m.
+fact: Free earphones for the audio commentary in 12 languages, including Japanese (channel 7).
+twist: The upper deck is closed because of rain.
+twist: The blue route is delayed because of a marathon.
+cond: *ticket | チケットを買う
+cond: *route | ルートや運行間隔を確認する
+cond: last_bus | 最終バスの時間を確認する
+cond: audio | 音声案内について確認する
+end: 乗車してルートを理解したら終了。
+libs: repair, pay
+p: hop_ticket | 24時間チケットを2枚ください。 | Two 24-hour tickets, please. | How much is the 48-hour ticket? |
+p: routes_go | どのルートが海の方へ行きますか？ | Which route goes to the beaches? | Does this bus stop at the museum? |
+p: how_often_bus | どのくらいの間隔で来ますか？ | How often do the buses come? | How long is the full loop? |
+p: last_one | 最終バスは何時ですか？ | When's the last bus? | What time does it stop running? |
+p: japanese_channel | 日本語の音声はありますか？ | Is there commentary in Japanese? | Which channel is Japanese? |
+
+## observation-deck
+title: 展望台のチケットを買い、景色について話す
+level: beginner | 4
+role: Observation deck staff | polite | 展望台のスタッフ。時間指定、夕日の時間帯の追加料金、景色の見どころを案内する。
+goal: 入場時間を選んでチケットを買い、景色の見どころについて質問する。
+fact: General entry 38 dollars; sunset time slots (6:30-7:30 p.m.) cost 10 dollars more. Visibility today: 40 km.
+fact: Landmarks visible: the bridge to the west, the stadium to the north, the mountains on clear days.
+twist: Fog is expected; staff offers a free return ticket within 7 days if visibility is poor.
+twist: Sunset slots are sold out; 7:45 p.m. night-view slots are available.
+cond: *buy_slot | 時間を選んでチケットを買う
+cond: view_question | 見どころについて質問する
+cond: weather | 天候や視界について確認する
+end: チケットを買い、見どころを理解したら終了。
+libs: repair, pay
+p: sunset_slot | 夕日の時間帯のチケットはありますか？ | Are there any tickets for the sunset slot? | What time is sunset today? |
+p: visibility | 今日はどのくらい遠くまで見えますか？ | How's the visibility today? | Can we see the mountains? |
+p: whats_that | あの建物は何ですか？ | What's that building over there? | Which direction is the bridge? |
+p: if_foggy | 霧で見えなかったらどうなりますか？ | What if it's too foggy to see? | Can we come back another day? |
+
+## temple-etiquette
+title: 寺院・教会で見学マナーを確認する
+level: elementary | 4
+role: Cathedral volunteer | polite | 大聖堂のボランティア案内係。服装、撮影、ミサ中のマナー、寄付について穏やかに説明する。
+goal: 見学のマナー（服装・撮影・静粛）を確認し、建物について質問する。
+fact: Shoulders and knees must be covered; free scarves are provided. Photos without flash are allowed except during services.
+fact: A service starts at 12:00; visitors may stay but must be seated and quiet. Donation suggested 5 dollars; the tower climb costs 8.
+fact: The stained glass windows date from the 13th century.
+twist: The learner is wearing shorts; the volunteer offers a wrap.
+twist: A wedding is taking place; parts of the cathedral are closed.
+cond: *dress_rules | 服装などのマナーを確認する
+cond: *photo | 撮影について確認する
+cond: question | 建物について質問する
+end: マナーを理解して見学を始めたら終了。
+libs: repair
+p: dress_ok | この服装で入っても大丈夫ですか？ | Is it OK to go in dressed like this? | Do I need to cover my shoulders? |
+p: photo_inside | 中で写真を撮ってもいいですか？ | Can I take photos inside? | Is photography allowed during the service? |
+p: donation | 寄付はどこにすればいいですか？ | Where can I make a donation? | Is there an entrance fee? |
+p: how_old_windows | このステンドグラスはどのくらい古いのですか？ | How old are these stained glass windows? | Who designed this cathedral? |
+p: stay_quiet | 礼拝中も中にいていいですか？ | Can we stay during the service? | Should we leave? |
+
+## local-festival
+title: 地元のお祭りで地元の人と話す
+level: intermediate | 6
+role: Local festival-goer | casual | 祭りに毎年来ている地元の人。祭りの由来、食べ物、イベントの時間を教え、旅行者に興味津々。
+goal: 祭りの由来やイベントについて質問し、おすすめの食べ物を聞き、自分の旅について話す。
+fact: It is the annual harvest festival, held for over 150 years. Events: parade at 5 p.m., live band at 7, fireworks at 9:30 by the river.
+fact: Famous foods: apple cider donuts, corn on the cob, pulled pork sandwiches.
+fact: The local person grew up in the town and now runs a small farm.
+twist: The local invites the learner to join a traditional dance.
+twist: The fireworks are moved to tomorrow because of the wind.
+cond: *ask_festival | 祭りについて質問する
+cond: *food | 食べ物のおすすめを聞く
+cond: *self_talk | 自分のことや日本の祭りについて話す
+cond: plans | イベントの時間や場所を確認する
+end: 何往復か会話が続き、イベントの予定が分かったら終了。
+libs: repair, social
+p: whats_festival | これは何のお祭りですか？ | What's this festival about? | How long has it been going on? |
+p: must_try | 絶対に食べるべきものは何ですか？ | What's the one thing I have to try? | What's good here? |
+p: fireworks_where | 花火はどこから見るのがいいですか？ | Where's the best place to watch the fireworks? | What time are the fireworks? |
+p: japan_festival | 日本にも似たような秋祭りがあります。 | We have similar autumn festivals in Japan. | In Japan, we wear yukata to festivals. |
+p: join_dance | 私も参加していいですか？ | Can I join in? | I'm not a good dancer, but I'll try! |
+p: from_here | ずっとこの町に住んでいるんですか？ | Have you lived here all your life? | What's it like living here? |
+
+## nightlife-club
+title: クラブ・ライブハウスの入口で入場条件を確認する
+level: intermediate | 4
+role: Club door staff | casual | ナイトクラブの入口スタッフ。ID、入場料、ドレスコード、ゲストリストを確認する。
+goal: 入場料やドレスコードを確認し、IDを見せて入場する。
+fact: Cover charge 20 dollars before 11 p.m., 30 after. ID required (passport only for foreigners). Dress code: no sportswear or flip-flops.
+fact: Tonight is a live DJ event; re-entry is not allowed. Coat check 3 dollars.
+twist: The learner is wearing sneakers; staff lets them in because they are clean.
+twist: The learner only has a photo of the passport; staff refuses, and the learner asks for alternatives.
+cond: *cover | 入場料を確認する
+cond: *id | IDを提示する
+cond: rules | ドレスコードや再入場を確認する
+end: 入場できるか、別の対応が決まったら終了。
+libs: repair, pay
+p: cover_charge | 入場料はいくらですか？ | How much is the cover charge? | Is there a cover tonight? |
+p: passport_id | パスポートでいいですか？ | Is my passport OK as ID? | I only have a photo of my passport. |
+p: sneakers_ok | スニーカーでも入れますか？ | Are sneakers OK? | Is there a dress code? |
+p: re_entry | 一度出ても戻れますか？ | Can I come back in if I leave? | Is re-entry allowed? |
+p: whos_playing | 今夜は誰がプレイしますか？ | Who's playing tonight? | What kind of music is it? |

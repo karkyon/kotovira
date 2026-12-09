@@ -1,0 +1,487 @@
+@pack travel-restaurant
+@version 2.0.0
+@title 旅行：レストラン・カフェ・バー
+@desc 予約電話、入店、注文、アレルギー、焼き加減、ワイン、クレーム、会計とチップ、テイクアウト、カフェのカスタム注文、屋台、バーまで。v1.0.0の注文シーンを拡充しました。
+@category travel
+@prefix 飲食
+@tags restaurant
+
+## restaurant-order
+title: レストランで料理を注文する（おすすめ・量・付け合わせ）
+level: beginner | 7
+role: Server | polite | カジュアルレストランのウェイター。本日のおすすめを紹介し、付け合わせ・焼き加減・飲み物を確認する。
+goal: おすすめを聞いて料理を注文し、付け合わせや量を選び、飲み物を頼むか断って注文を確定する。
+fact: Today's special is grilled salmon with lemon butter (26 dollars).
+fact: The user does not want alcohol.
+fact: Other mains: ribeye steak 34, chicken pot pie 22, mushroom risotto 21 (vegetarian). Mains come with a choice of fries, mashed potatoes or salad.
+fact: Portions are large; many people share a starter. Free refills on soda and iced tea.
+fact: Starters: clam chowder 9, calamari 13.
+twist: The salmon has just sold out; the server suggests the halibut.
+twist: The server asks if the learner wants to add a side of the house bread for 4 dollars.
+twist: The server mentions the kitchen is slow tonight (about 30 minutes wait).
+cond: *order_main | 料理を注文する
+cond: *drink | 飲み物を頼むか断る
+cond: side_choice | 付け合わせや量について選ぶ
+cond: ask_question | おすすめや料理について質問する
+cond: *bill | 注文を確定する
+cond: *restaurant_done | 会話を終える
+end: 料理と飲み物の注文が確定したら終了する。
+libs: repair
+p: order_salmon | サーモンをお願いします。 | I'd like the salmon, please. | I'll have the grilled salmon. / Can I get the salmon? |
+p: just_water | お水だけで結構です。 | Just water, please. | I'm fine with water. / No alcohol for me, thanks. |
+p: thats_all | 以上です、ありがとう。 | That's all, thank you. | That's it for now. |
+p: whats_special | 今日のおすすめは何ですか？ | What's today's special? | What do you recommend? / What's popular here? |
+p: side_salad | 付け合わせはサラダでお願いします。 | Could I have a salad on the side? | Mashed potatoes, please. |
+p: big_portion | 量は多いですか？ | Are the portions big? | Is it enough for one person? |
+p: share_starter | 前菜を2人で分けたいです。 | We'd like to share a starter. | Could we get the calamari to share? |
+p: whats_in | これには何が入っていますか？ | What's in this dish? | Is it spicy? |
+p: no_bread | パンは結構です。 | No bread for me, thanks. | I'll skip the bread. |
+
+## restaurant-phone-reservation
+title: レストランに電話で予約する（日時・人数・席・特別な要望）
+level: elementary | 6
+role: Restaurant host on the phone | polite | 人気レストランの予約担当。日時と人数を確認し、満席なら代わりの時間や席を提案する。キャンセル規定も伝える。
+goal: 電話で日時・人数・名前を伝えて予約し、席の希望や記念日・子ども連れなどの事情を伝え、予約内容を確認する。
+fact: The restaurant is Bella Vista. The learner wants Saturday at 7:30 p.m. for 4 people.
+fact: Saturday has tables at 5:45 p.m. or 8:45 p.m.; 7:30 is only available at the bar counter. Window tables are limited.
+fact: Reservations are held for 15 minutes. Cancellations within 24 hours cost 20 dollars per person.
+fact: The host asks for a name and a phone number and offers a confirmation text.
+twist: One of the party is in a wheelchair; the host confirms an accessible table.
+twist: The host asks if it is a special occasion; they can prepare a cake for 25 dollars.
+twist: The host mentions a set menu only on Saturdays (65 dollars per person).
+cond: *date_time | 日時を伝える
+cond: *party_size | 人数を伝える
+cond: *alternative_time | 満席時に代わりの時間に合意する
+cond: special_request | 席や記念日などの要望を伝える
+cond: *name_phone | 名前と電話番号を伝える
+end: 予約が確定し、日時・人数・名前の確認が済んだら終了。
+libs: repair, phone
+p: book_table | 土曜日の夜に4名で予約したいのですが。 | I'd like to make a reservation for four on Saturday evening. | Could I book a table for four this Saturday? |
+p: at_seven_thirty | 7時半は空いていますか？ | Do you have anything at seven thirty? | Is 7:30 available? |
+p: earlier_later | 8時45分でお願いします。 | Eight forty-five works for us. | We'll take the 5:45 table. |
+p: window_table | 窓際の席をお願いできますか？ | Could we have a table by the window? | Is a window seat possible? |
+p: anniversary | 結婚記念日なんです。 | It's our wedding anniversary. | We're celebrating a birthday. |
+p: wheelchair | 1人車椅子を使っています。 | One of us uses a wheelchair. | Is the restaurant wheelchair accessible? |
+p: kids_menu | 子ども用のメニューはありますか？ | Do you have a kids' menu? | Do you have high chairs? |
+p: name_is | 名前はアリマ、電話番号は555-0142です。 | The name is Arima, and my number is 555-0142. | It's under Arima. |
+p: confirm_booking | 土曜8時45分、4名で確認します。 | So that's Saturday at 8:45 for four people. | Let me confirm: four people, Saturday, 8:45. |
+
+## restaurant-change-reservation
+title: 予約の変更・キャンセルを電話で伝える
+level: intermediate | 5
+role: Restaurant reservations staff | polite | 予約担当。予約を探し、変更可能な時間を提案し、キャンセル料について説明する。
+goal: 予約を特定し、人数や時間の変更を依頼する。できなければキャンセル規定を確認する。
+fact: The learner has a booking tonight at 7 p.m. for 2 under the name Arima.
+fact: The learner wants to change to 6 people, or to 8 p.m. Tables for 6 are available at 9 p.m. only.
+fact: Cancellation is free until 3 hours before; after that 15 dollars per person.
+twist: The learner is running 20 minutes late; the table is held for only 15 minutes.
+twist: The staff can fit 6 people at 7 p.m. if they sit at the communal table.
+cond: *identify | 予約を特定する
+cond: *request_change | 変更内容を伝える
+cond: *resolve | 変更内容に合意するかキャンセルする
+cond: policy | キャンセル料などを確認する
+end: 変更またはキャンセルが確定したら終了。
+libs: repair, phone
+p: change_reservation | 今夜の予約を変更したいのですが。 | I'd like to change my reservation for tonight. | I need to make a change to my booking. |
+p: more_people | 人数を6人に増やせますか？ | Could we make it six people instead of two? | Can we add four more people? |
+p: later_time | 8時にずらせますか？ | Could we push it back to eight? | Is anything later available? | push back は「後ろにずらす」。
+p: running_late | 20分ほど遅れそうです。 | We're running about twenty minutes late. | Could you hold the table for us? |
+p: cancel_booking | キャンセルしたいのですが、料金はかかりますか？ | I'd like to cancel. Is there a fee? | Sorry, we need to cancel. |
+p: communal_ok | 相席テーブルでも大丈夫です。 | The communal table is fine. | We don't mind sharing a table. |
+
+## restaurant-walk-in-wait
+title: 予約なしで入店し、待ち時間やカウンター席を相談する
+level: elementary | 5
+role: Host at the door | polite | 混雑した店の案内係。待ち時間を伝え、名前と電話番号を聞き、バー席やテラス席を提案する。
+goal: 人数を伝え、待ち時間を確認して待つかどうか決め、代わりの席の提案に答える。
+fact: The wait is about 40 minutes for a table for 3. Bar seats are available now (full menu). Patio seats in 15 minutes, but it is a bit cold.
+fact: The host texts guests when the table is ready. Guests can wait at the bar and order drinks.
+twist: A table becomes available sooner if the party can finish in one hour.
+twist: The host mentions the kitchen closes in 45 minutes.
+cond: *party | 人数を伝える
+cond: *wait_time | 待ち時間を確認する
+cond: *decision | 待つか別の席にするか決める
+cond: contact | 名前や連絡先を伝える
+end: 席が決まる、または待つ手続きが終わったら終了。
+libs: repair
+p: table_for_three | 3人ですが、席はありますか？ | Do you have a table for three? | Table for three, please. |
+p: no_reservation | 予約はしていません。 | We don't have a reservation. | We're walk-ins. |
+p: how_long_wait | どのくらい待ちますか？ | How long is the wait? | About how long would it be? |
+p: bar_seats | カウンター席でも大丈夫です。 | Bar seats are fine. | We can sit at the bar. |
+p: patio_cold | テラスは寒いですか？ | Is it cold on the patio? | Do you have heaters outside? |
+p: put_name | 名前を書いておいてもらえますか？ | Could you put our name down? | Can you text me when it's ready? | put one's name down で順番待ちリストに名前を書く。
+
+## restaurant-arrive-with-booking
+title: 予約して入店し、席の希望を伝える
+level: beginner | 4
+role: Restaurant host | polite | 入口の案内係。予約を確認し、席を案内する。コートやベビーカーなどにも対応する。
+goal: 予約名を伝えて入店し、席の希望や荷物について伝える。
+fact: Booking under Arima for 2 at 7 p.m. Tables available: by the window, in the back (quieter), or near the open kitchen.
+fact: There is a coat check. The host offers water: still or sparkling.
+twist: The party arrives with an extra person (3 instead of 2).
+twist: The table is not ready; the host asks the learner to wait 5 minutes at the bar.
+cond: *booking_name | 予約名と人数を伝える
+cond: *seat_preference | 席の希望を伝える
+cond: water | 水の種類などに答える
+end: 席に案内されたら終了。
+libs: repair
+p: have_reservation | 7時にアリマで予約しています。 | We have a reservation at seven under Arima. | Hi, reservation for Arima. |
+p: quiet_table | 奥の静かな席がいいです。 | Could we have a quiet table in the back? | Somewhere quiet, please. |
+p: extra_person | 1人増えてしまったのですが大丈夫ですか？ | We have one more person. Is that OK? | Can you fit three? |
+p: coat_check | コートを預けられますか？ | Can I check my coat? | Is there a coat check? |
+p: still_water | 普通の水でお願いします。 | Still water, please. | Just tap water is fine. | still は炭酸なし、sparkling は炭酸入り、tap water は水道水（無料）。
+
+## restaurant-dietary
+title: アレルギーや食事制限を伝えて料理を選ぶ
+level: intermediate | 6
+role: Server | polite | 食材に詳しいウェイター。アレルギーや食事制限を聞き、厨房に確認して代替を提案する。
+goal: アレルギーや食事制限を正確に伝え、含まれる食材を確認し、安全な料理に変更してもらう。
+fact: The learner is allergic to shellfish (or peanuts) and the companion is vegetarian.
+fact: The paella has shrimp and mussels; the curry has peanut sauce; the pasta can be made without bacon.
+fact: The fryer is shared with shrimp, so fries may not be safe for shellfish allergies.
+fact: The kitchen can make a vegetable risotto on request.
+twist: The server is unsure and goes to ask the chef; the chef says cross-contamination is possible.
+twist: The dessert contains gelatin, which is not vegetarian.
+cond: *state_allergy | アレルギーを伝える
+cond: *ask_ingredients | 食材や調理法を確認する
+cond: *modify | 料理の変更を頼む
+cond: vegetarian | 同行者の食事制限について伝える
+end: 安全な料理の注文が確定したら終了。
+libs: repair
+p: allergy_shellfish | 甲殻類アレルギーがあります。 | I'm allergic to shellfish. | I have a severe shellfish allergy. | 重い場合は severe（重度）と伝えましょう。
+p: does_it_contain | これにナッツは入っていますか？ | Does this contain any nuts? | Is there any peanut in the sauce? |
+p: same_fryer | 同じ油で揚げていますか？ | Is it cooked in the same fryer as the shrimp? | Is there any risk of cross-contamination? |
+p: without_bacon | ベーコン抜きにできますか？ | Could you make it without the bacon? | Can I get it without cheese? |
+p: vegetarian_friend | 友人はベジタリアンです。 | My friend is vegetarian. | Which dishes are vegetarian? |
+p: check_chef | シェフに確認していただけますか？ | Could you check with the chef? | Would you mind asking the kitchen? |
+p: safe_option | 安全なものはどれですか？ | Which dishes would be safe for me? | What would you suggest instead? |
+
+## restaurant-steakhouse
+title: ステーキハウスで部位・焼き加減・サイドを選ぶ
+level: intermediate | 6
+role: Steakhouse server | casual | 肉に詳しいステーキハウスの店員。部位、グラム、焼き加減、ソース、サイドを説明する。
+goal: 部位と大きさ、焼き加減、ソースやサイドを選んで注文し、焼き加減が違った場合に伝える。
+fact: Cuts: filet mignon 8 oz 48 dollars (tender, lean), ribeye 14 oz 52 (rich, marbled), New York strip 12 oz 44. Sides 9 dollars each: creamed spinach, mac and cheese, grilled asparagus, baked potato.
+fact: Sauces: peppercorn, béarnaise, chimichurri. The chef recommends medium-rare.
+fact: Sides are large enough to share.
+twist: The steak arrives well-done instead of medium-rare; the learner sends it back politely.
+twist: The server recommends a 32 oz tomahawk steak for two (120 dollars).
+cond: *choose_cut | 部位を選ぶ
+cond: *doneness | 焼き加減を伝える
+cond: sides | サイドやソースを選ぶ
+cond: send_back | 焼き加減の違いなど問題を伝える
+end: 注文が確定し、必要なら問題に対処できたら終了。
+libs: repair
+p: cut_difference | リブアイとフィレの違いは何ですか？ | What's the difference between the ribeye and the filet? | Which cut is more tender? |
+p: medium_rare | ミディアムレアでお願いします。 | Medium-rare, please. | I'd like it medium. |
+p: sauce_on_side | ソースは別添えでお願いします。 | Could I have the sauce on the side? | Peppercorn sauce on the side, please. | on the side は「別添えで」。
+p: sides_share | サイドは2人で分けられますか？ | Are the sides big enough to share? | We'll share the mac and cheese. |
+p: overcooked | 焼き過ぎのようです。ミディアムレアを頼みました。 | I'm sorry, this is overcooked. I ordered medium-rare. | This seems well-done. Could you replace it? |
+p: half_box | 残りを持ち帰れますか？ | Could I get a box for the rest? | Can I take this home? |
+
+## restaurant-wine
+title: ソムリエにワインを相談する
+level: advanced | 6
+role: Sommelier | formal | レストランのソムリエ。料理・予算・好みを聞いてワインを提案し、テイスティングを案内する。
+goal: 料理と予算、好みを伝えてワインを選び、テイスティングして受け入れる（または問題を伝える）。
+fact: The learner is ordering seafood and duck; budget about 60-80 dollars per bottle.
+fact: Suggestions: Sancerre (crisp white, 68 dollars), Oregon Pinot Noir (light red, 74), local rosé (52). Glass pours are 14-18 dollars.
+fact: The sommelier pours a small taste for approval.
+twist: The first bottle smells off (corked); the learner politely says so.
+twist: The sommelier suggests a half bottle because one person is not drinking.
+cond: *preferences | 料理・予算・好みを伝える
+cond: *choose_wine | ワインを選ぶ
+cond: tasting | テイスティングで判断を伝える
+end: ワインが決まり、注いでもらったら終了。
+libs: repair
+p: wine_with | 魚と鴨に合うワインを探しています。 | We're looking for a wine that goes with fish and duck. | What would pair well with the duck? | pair with は「（料理と）合う」。
+p: budget_wine | 予算は70ドルくらいです。 | Something around seventy dollars. | We don't want to spend more than eighty. |
+p: not_too_dry | 辛すぎないものがいいです。 | Something not too dry, please. | I prefer something light and fruity. |
+p: by_the_glass | グラスで頼めますか？ | Do you have it by the glass? | Can I just get a glass? |
+p: tastes_good | おいしいです。それでお願いします。 | That's lovely. That's fine, thank you. | Perfect, please go ahead. |
+p: smells_off | 少し変な匂いがする気がします。 | I think this one might be corked. | It smells a little off. | corked はコルク臭で劣化したワイン。
+
+## restaurant-complaint
+title: 頼んだ料理と違う・料理に問題があることを伝える
+level: intermediate | 5
+role: Server and manager | polite | 最初はウェイター、必要ならマネージャーが出てきて謝罪し、作り直しや割引を提案する。
+goal: 料理の間違いや問題（冷めている・髪の毛・長すぎる待ち時間）を落ち着いて伝え、解決策に合意する。
+fact: The learner ordered chicken pasta but received seafood pasta. The meal took 50 minutes.
+fact: The manager can remake the dish (15 minutes), take it off the bill, or offer a free dessert.
+twist: The second dish is cold; the learner has to complain again.
+twist: The learner just wants it removed from the bill because they have to leave soon.
+cond: *point_out | 問題を伝える
+cond: *request | 希望する対応を伝える
+cond: *agree | 解決策に合意する
+cond: polite_tone | 落ち着いた丁寧な言い方を保つ
+end: 解決策に合意したら終了。
+libs: repair
+p: not_ordered | すみません、これは頼んだものと違います。 | Excuse me, this isn't what I ordered. | I think there's been a mix-up. | mix-up は「取り違え」。
+p: ordered_chicken | チキンパスタを頼みました。 | I ordered the chicken pasta. | Mine was the chicken. |
+p: its_cold | 料理が冷めています。 | My food is cold. | This is lukewarm. |
+p: waiting_long | もう50分待っています。 | We've been waiting for fifty minutes. | Is our food coming soon? |
+p: take_off_bill | お会計から外してもらえますか？ | Could you take it off the bill? | I'd rather not pay for this. |
+p: in_a_hurry | 時間がないので作り直しは結構です。 | We're short on time, so please don't remake it. | We need to leave in twenty minutes. |
+p: thanks_sorting | 対応してくださってありがとうございます。 | Thanks for sorting it out. | I appreciate it. | sort out は「解決する」。
+
+## restaurant-bill-tip
+title: 会計・割り勘・チップを済ませる
+level: elementary | 5
+role: Server | casual | 会計を担当するウェイター。伝票を持ってきて、別会計やカード払い、チップの付け方に対応する。
+goal: 会計を頼み、明細を確認し、割り勘・カード払い・チップを済ませる。
+fact: Total is 124 dollars before tip for 4 people. Tip is customarily 18-22 percent. Some restaurants add an automatic 20 percent service charge for groups of 6 or more.
+fact: The card reader suggests tip amounts of 18, 20 and 22 percent.
+fact: Separate checks are possible if asked before ordering; afterwards they can split evenly.
+twist: There is an item on the bill that the group did not order (a second dessert).
+twist: The bill already includes a service charge; the learner asks so they don't tip twice.
+cond: *ask_bill | 会計を頼む
+cond: *split | 支払いの分け方を伝える
+cond: *tip | チップを決める
+cond: check_bill | 明細を確認・質問する
+end: 支払いとチップが済んだら終了。
+libs: repair, pay
+p: check_please | お会計をお願いします。 | Could we get the check, please? | Can we have the bill? | 米国では check、英国では bill。
+p: split_four | 4人で割り勘にできますか？ | Could you split it four ways? | Can we pay separately? |
+p: service_included | サービス料は含まれていますか？ | Is service included? | Is the tip already included? |
+p: twenty_percent | チップは20%にします。 | I'll leave twenty percent. | Can I add the tip on the card? |
+p: wrong_item | このデザートは頼んでいません。 | We didn't order this dessert. | I think this item isn't ours. |
+p: everything_great | とてもおいしかったです。 | Everything was delicious. | Thanks, it was great. |
+
+## restaurant-takeout
+title: テイクアウトを注文して受け取る
+level: beginner | 4
+role: Counter staff | casual | テイクアウト専門の店員。注文、待ち時間、カトラリー、袋、名前を確認する。
+goal: テイクアウトの注文をして、待ち時間と名前を伝え、必要なもの（カトラリー・ソース）を頼む。
+fact: Menu: chicken burrito 12, beef tacos (3) 11, veggie bowl 10, chips and salsa 4. Wait time 10-15 minutes.
+fact: Cutlery and napkins are only given on request. Extra sauce 50 cents.
+fact: Orders are called by first name.
+twist: The order comes out with the wrong item.
+twist: The staff asks the learner to spell their name.
+cond: *order | 料理を注文する
+cond: *to_go | 持ち帰りであることを伝える
+cond: extras | カトラリーやソースを頼む
+cond: pickup | 名前を伝えて受け取る
+end: 注文して受け取りが済んだら終了。
+libs: repair, pay
+p: to_go | 持ち帰りでお願いします。 | It's to go, please. | Can I get this to go? | 英国では takeaway。
+p: burrito | チキンブリトーを1つください。 | One chicken burrito, please. | Can I get the beef tacos? |
+p: forks_napkins | フォークとナプキンをもらえますか？ | Could I get a fork and some napkins? | Can I have some cutlery? |
+p: extra_salsa | サルサを多めにください。 | Could I get extra salsa? | Some hot sauce on the side, please. |
+p: how_long_order | どのくらいでできますか？ | How long will it take? | Should I wait here? |
+p: this_isnt_mine | これは私のじゃないと思います。 | I don't think this one's mine. | I ordered the veggie bowl. |
+
+## cafe-order-custom
+title: カフェでカスタマイズして注文する（サイズ・ミルク・甘さ）
+level: elementary | 5
+role: Barista | casual | フレンドリーなバリスタ。サイズ、ミルクの種類、ショット追加、温度、店内か持ち帰りかを聞く。
+goal: 飲み物をサイズ・ミルク・甘さなど好みに合わせて注文し、食べ物も追加して支払う。
+fact: Sizes: small 12 oz, medium 16 oz, large 20 oz. Milk options: whole, skim, oat, almond, soy (oat/almond +0.75 dollars).
+fact: Extra shot +1 dollar. Syrups: vanilla, caramel, hazelnut. Decaf available.
+fact: Pastries: croissant 4.25, blueberry muffin 3.75, banana bread 4.50 (can be warmed).
+twist: Oat milk has run out; the barista suggests almond.
+twist: The barista mishears the name written on the cup.
+cond: *drink | 飲み物と大きさを注文する
+cond: *customize | ミルクや甘さなどを指定する
+cond: food | 食べ物を追加する
+cond: here_or_go | 店内か持ち帰りかを伝える
+end: 注文と支払いが済んだら終了。
+libs: repair, pay
+p: latte_order | オーツミルクのラテ、ミディアムでお願いします。 | Can I get a medium oat milk latte? | I'd like a medium latte with oat milk. |
+p: extra_shot | ショットを追加してください。 | Could you add an extra shot? | Make it a double, please. |
+p: less_sweet | 甘さ控えめにできますか？ | Could you make it less sweet? | Just half the syrup, please. | half the syrup でシロップ半分。
+p: extra_hot | 熱めでお願いします。 | Extra hot, please. | Not too hot, please. |
+p: decaf | カフェインレスはありますか？ | Do you have decaf? | Can I get that decaf? |
+p: warm_up | バナナブレッドを温めてもらえますか？ | Could you warm up the banana bread? | Can I get the croissant heated? |
+p: for_here | 店内で飲みます。 | For here, please. | To go, please. |
+p: name_spell | 名前はケンです。K-E-Nです。 | It's Ken. K-E-N. | My name's Ken. |
+
+## cafe-workspace
+title: カフェで席・Wi-Fi・電源について尋ねる
+level: beginner | 4
+role: Cafe staff | casual | 地元カフェの店員。Wi-Fi、電源、席の利用時間、トイレのコードを教える。
+goal: 作業できる席や電源、Wi-Fiのパスワード、トイレの使い方を尋ねる。
+fact: Wi-Fi password is printed on the receipt. Outlets are along the window counter. Laptops are not allowed on weekends from 10 to 2.
+fact: Restroom code is 2580, also printed on the receipt.
+fact: There is a 2-hour limit when the cafe is busy.
+twist: All outlet seats are taken; staff suggests the community table and a power strip.
+twist: The Wi-Fi is down today.
+cond: *wifi | Wi-Fiについて尋ねる
+cond: *seat_power | 席や電源について尋ねる
+cond: rule | 利用ルールやトイレについて確認する
+end: 学習者が作業環境について必要な情報を得たら終了。
+p: wifi_pass | Wi-Fiのパスワードは何ですか？ | What's the Wi-Fi password? | Do you have Wi-Fi here? |
+p: outlet | 電源がある席はありますか？ | Are there any seats with outlets? | Where can I charge my laptop? | outlet はコンセント。英国では socket。
+p: laptop_ok | ここでパソコン作業してもいいですか？ | Is it OK to work on my laptop here? | Is there a time limit? |
+p: restroom_code | トイレの暗証番号は何ですか？ | What's the code for the restroom? | Where's the restroom? |
+p: save_seat | 席を取っておいてもいいですか？ | Can I save this seat while I order? | Is this seat taken? |
+
+## cafe-bakery
+title: パン屋で選んで買う（中身・日持ち・温め）
+level: beginner | 4
+role: Bakery clerk | casual | 町のパン屋の店員。パンの中身や日持ち、カット、温めを説明する。
+goal: パンやお菓子について質問し、数を伝えて買い、カットや袋を頼む。
+fact: Sourdough loaf 8 dollars (can be sliced), cinnamon roll 4, almond croissant 4.50, quiche slice 6 (can be heated).
+fact: Bread keeps 3 days; freeze for longer. End-of-day discount 30 percent after 5 p.m.
+twist: The almond croissants just sold out; a fresh batch comes in 10 minutes.
+twist: The clerk offers a free day-old roll.
+cond: *ask | 商品について質問する
+cond: *buy | 数を伝えて買う
+cond: service | カットや温めを頼む
+end: 購入が済んだら終了。
+libs: repair, pay
+p: whats_this | これは何が入っていますか？ | What's in this one? | Is this sweet or savory? | savory は甘くない食事系。
+p: slice_it | スライスしてもらえますか？ | Could you slice it for me? | Can I get it sliced? |
+p: two_of_these | これを2つください。 | Two of these, please. | I'll take two cinnamon rolls. |
+p: how_long_keep | どのくらい日持ちしますか？ | How long does it keep? | Can I freeze it? |
+p: heat_quiche | キッシュを温めてもらえますか？ | Could you heat up the quiche? | Can I eat it here? |
+
+## street-food-market
+title: 屋台・フードマーケットで注文し、おすすめを聞く
+level: elementary | 5
+role: Food stall vendor | casual | 屋台の店主。名物、辛さ、量、支払い方法を気さくに話す。
+goal: 屋台で名物を聞き、辛さや量を調整して注文し、支払いと食べる場所を確認する。
+fact: The stall sells grilled skewers (chicken, pork, beef) at 2 dollars each, noodles 7, mango sticky rice 5.
+fact: Spice levels: mild, medium, hot, local hot. Cash only, but the stall next door has a QR payment.
+fact: Shared seating is in the middle of the market.
+twist: The vendor offers a free taste before buying.
+twist: The learner only has a large bill; the vendor needs to get change.
+cond: *ask_recommend | 名物を尋ねる
+cond: *order | 量と辛さを指定して注文する
+cond: pay | 支払う
+cond: where_eat | 食べる場所を確認する
+end: 注文して支払いが済んだら終了。
+libs: repair, pay
+p: famous_here | ここの名物は何ですか？ | What's the most popular thing here? | What's your specialty? |
+p: not_spicy | 辛さ控えめでお願いします。 | Not too spicy, please. | Mild, please. |
+p: skewers | 鶏の串を3本ください。 | Three chicken skewers, please. | Can I get a mix of three? |
+p: try_first | 味見できますか？ | Can I try a little first? | Could I have a taste? |
+p: cash_only | 現金だけですか？ | Is it cash only? | Can I pay with my phone? |
+p: where_sit | どこで食べられますか？ | Where can I sit and eat? | Is there seating? |
+
+## bar-order
+title: バーでお酒を注文し、バーテンダーと話す
+level: intermediate | 5
+role: Bartender | casual | 気さくなバーテンダー。地元のビールやカクテルを紹介し、ID確認、タブ（つけ払い）を説明する。
+goal: 好みを伝えて飲み物を選び、ID確認やタブの開け方に対応し、地元のおすすめについて雑談する。
+fact: Local craft beers on tap: hazy IPA, pilsner, stout (8 dollars a pint). Signature cocktail: smoked maple old fashioned (15). Happy hour until 6 p.m. (half-price drinks).
+fact: ID is required for everyone. A tab can be opened with a card.
+fact: The bartender likes to recommend local spots for live music.
+twist: The learner did not bring a passport; a Japanese driver's license might not be accepted.
+twist: The bartender offers a small taster of two beers before choosing.
+cond: *order_drink | 飲み物を注文する
+cond: *id_tab | IDやタブに対応する
+cond: chat | おすすめなどについて雑談する
+cond: close_tab | 会計を済ませる
+end: 注文と支払い方法が決まり、少し雑談したら終了。
+libs: repair, social
+p: whats_on_tap | 生ビールは何がありますか？ | What do you have on tap? | Any local beers? | on tap は「樽生の」。
+p: something_light | 軽めのものがいいです。 | I'd like something light. | Nothing too bitter, please. |
+p: taster | 少し味見できますか？ | Could I try a taster? | Can I sample a couple? |
+p: open_tab | タブを開けてもらえますか？ | Could you start a tab? | Can I keep a tab open? |
+p: happy_hour | ハッピーアワーは何時までですか？ | Until when is happy hour? | Is this the happy hour price? |
+p: close_out | 会計をお願いします。 | I'd like to close out my tab. | Can I settle up? | settle up は「清算する」。
+p: live_music | この辺でライブ音楽が聞ける所はありますか？ | Is there anywhere around here with live music? | Where do locals go? |
+
+## fast-food-counter
+title: ファストフード店でセットを注文する（サイズ・変更）
+level: beginner | 4
+role: Fast food cashier | casual | 早口のファストフード店員。セットにするか、サイズ、ドリンク、ソースを素早く聞く。
+goal: 早口の質問を聞き取りながら、セットの内容・サイズ・飲み物・変更点を伝えて注文する。
+fact: Combo: burger with fries and a drink for 10.99, large size +1.50. Drinks: cola, diet cola, lemonade, iced tea. Sauces: ketchup, BBQ, ranch.
+fact: The cashier asks quickly: For here or to go? Make it a combo? What size?
+twist: The ice cream machine is broken.
+twist: The cashier asks if the learner wants to add a dessert for 1 dollar.
+cond: *order_main | メインを注文する
+cond: *combo_size | セットとサイズを決める
+cond: *drink | 飲み物を決める
+cond: modification | 抜きや追加などの変更を伝える
+end: 注文が確定したら終了。
+libs: repair, pay
+p: number_two | 2番のセットをください。 | Can I get the number two combo? | I'll have the number two. |
+p: make_combo | セットにしてください。 | Make it a combo, please. | With fries and a drink. | combo / meal でセット。
+p: no_onions | 玉ねぎ抜きでお願いします。 | No onions, please. | Could I get it without pickles? |
+p: medium_size | Mサイズで。 | Medium, please. | Regular size is fine. |
+p: lemonade | 飲み物はレモネードで。 | Lemonade, please. | Iced tea, no sugar. |
+p: no_dessert | デザートはいりません。 | No dessert, thanks. | That's all. |
+
+## food-court
+title: フードコートで注文し、呼び出しベルを受け取る
+level: beginner | 4
+role: Food court vendor | casual | フードコートの店員。番号札やブザーを渡し、トレーの返却場所を案内する。
+goal: 料理を注文し、ブザーや番号の受け取り方、食器の返却を確認する。
+fact: The ramen stand sells miso ramen 13, spicy ramen 14, gyoza 6. Orders get a buzzer; pick up when it vibrates.
+fact: Trays go to the return station near the exit.
+twist: The buzzer goes off but the order is for someone else.
+twist: The vendor asks if the learner wants the noodles firm or soft.
+cond: *order | 注文する
+cond: *buzzer | ブザーや受け取り方法を確認する
+cond: tray | 食器の返却場所を確認する
+end: 料理を受け取ったら終了。
+libs: repair, pay
+p: miso_ramen | 味噌ラーメンと餃子をください。 | A miso ramen and gyoza, please. | Can I get the spicy ramen? |
+p: buzzer_how | ブザーが鳴ったら取りに来ればいいですか？ | Do I come back when this buzzes? | So I wait for the buzzer? |
+p: firm_noodles | 麺は固めでお願いします。 | Firm noodles, please. | Regular is fine. |
+p: return_tray | トレーはどこに返せばいいですか？ | Where do I return the tray? | Should I leave it on the table? |
+
+## dessert-ice-cream
+title: アイスクリーム店でフレーバーと容器を選ぶ
+level: beginner | 3
+role: Ice cream shop staff | casual | 明るい店員。試食を勧め、サイズ、容器、トッピングを聞く。
+goal: 試食をお願いし、フレーバー・サイズ・容器・トッピングを選んで注文する。
+fact: Flavors: salted caramel, pistachio, strawberry, mint chocolate chip, vegan coconut. Single scoop 4.50, double 6.50.
+fact: Cone or cup; waffle cone +1. Toppings: sprinkles, hot fudge, nuts (+0.75 each).
+twist: Pistachio is sold out.
+twist: The staff offers a free mini scoop because it is a weekday special.
+cond: *taste | 試食を頼む
+cond: *choose | フレーバーとサイズを選ぶ
+cond: container | 容器やトッピングを選ぶ
+end: 注文が済んだら終了。
+libs: repair
+p: can_try | 試食してもいいですか？ | Can I try the pistachio? | Could I have a taste of that one? |
+p: double_scoop | ダブルで、塩キャラメルとミントでお願いします。 | A double scoop, salted caramel and mint, please. | One scoop of strawberry, please. |
+p: cup_please | カップでお願いします。 | In a cup, please. | In a waffle cone, please. |
+p: add_fudge | ホットファッジをかけてください。 | Could I add hot fudge? | With sprinkles, please. |
+
+## restaurant-with-kids
+title: 子ども連れでレストランを利用する
+level: elementary | 5
+role: Family restaurant server | polite | 子どもに優しいウェイター。子ども用メニュー、ハイチェア、塗り絵、子どもの料理を先に出すかを聞く。
+goal: 子ども用の椅子やメニューを頼み、子どもの料理の内容や出す順番、こぼした時の対応を伝える。
+fact: Kids' menu (under 10): mini burger, chicken tenders, mac and cheese, each 8 dollars with a drink and fruit.
+fact: High chairs and booster seats are available. Crayons and coloring sheets are free.
+fact: The kitchen can bring kids' meals first.
+twist: The child spills a drink; the learner asks for napkins and a new drink.
+twist: The child has a dairy allergy; mac and cheese is not possible.
+cond: *child_seat | 子ども用の椅子を頼む
+cond: *kids_order | 子どもの料理を注文する
+cond: timing | 料理を出す順番を頼む
+cond: accident | こぼしたなどのトラブルに対応する
+end: 子どもと大人の注文が済んだら終了。
+libs: repair
+p: high_chair | 子ども用の椅子はありますか？ | Could we get a high chair? | Do you have a booster seat? | 小さい子は high chair、少し大きい子は booster seat。
+p: kids_menu_have | 子ども用メニューはありますか？ | Do you have a kids' menu? | What do you have for children? |
+p: kids_first | 子どもの料理を先に出してもらえますか？ | Could you bring the kids' food first? | The children are hungry. |
+p: spilled | 飲み物をこぼしてしまいました。すみません。 | Sorry, my son spilled his drink. | Could we get some napkins? |
+p: dairy_free | 乳製品なしでできますか？ | Can you make it dairy-free? | He can't have milk or cheese. |
+
+## brunch-reservation-cafe
+title: 人気ブランチ店で順番待ちと注文をする
+level: intermediate | 6
+role: Brunch cafe host and server | casual | 週末の人気ブランチ店のスタッフ。待ち時間、相席、名物のパンケーキ、卵料理の変更を説明する。
+goal: 待ち時間を確認して名前を書き、席に着いたら名物の料理を変更を加えて注文する。
+fact: Weekend wait is 45 minutes; groups of 2 can sit at the counter in 15 minutes.
+fact: Signature dishes: ricotta pancakes 16, eggs Benedict 18 (can swap ham for smoked salmon +3 or spinach), avocado toast 14.
+fact: Bottomless coffee 4 dollars. Kitchen stops brunch at 2:30 p.m.
+twist: The pancakes take 25 minutes because they are cooked to order.
+twist: The learner asks for hollandaise sauce on the side.
+cond: *waitlist | 待ち時間を確認して順番に並ぶ
+cond: *order | 名物の料理を注文する
+cond: *modify | 料理の変更を頼む
+cond: drink | 飲み物を頼む
+end: 注文が確定したら終了。
+libs: repair
+p: weekend_wait | 2人だとどのくらい待ちますか？ | How long is the wait for two? | Can we put our name down? |
+p: counter_fine | カウンターでもいいです。 | We're happy to sit at the counter. | The counter is fine. |
+p: benedict_swap | エッグベネディクトのハムをサーモンに替えられますか？ | Could I get the eggs Benedict with smoked salmon instead of ham? | Can I swap the ham for spinach? | swap A for B で「AをBに替える」。
+p: sauce_side | ソースは別にしてください。 | Could I have the hollandaise on the side? | Light on the sauce, please. |
+p: bottomless_coffee | コーヒーはおかわり自由ですか？ | Is the coffee bottomless? | Are refills free? | bottomless はおかわり自由。

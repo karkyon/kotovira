@@ -1,0 +1,433 @@
+@pack travel-trouble
+@version 1.0.0
+@title 旅行：トラブル・緊急時・困ったとき
+@desc パスポート紛失、盗難の被害届、旅先での病院・救急、カード停止、スマホ紛失、道に迷う、ツアーの集合に遅れる、ぼったくり、災害時の避難情報、宿のダブルブッキングなど、旅先で起こりうる困りごと。
+@category travel
+@prefix トラブル
+@tags trouble
+
+## lost-passport-embassy
+title: パスポートを失くし、大使館で再発行を相談する
+level: advanced | 8
+role: Embassy consular officer | formal | 日本大使館の領事担当（英語で対応する現地スタッフ）。必要書類、手続きの流れ、日数、帰国のための渡航書を説明する。
+goal: パスポートを失くした経緯を説明し、必要書類と手続き、発行までの日数を確認して、帰国便に間に合う方法を決める。
+fact: Required: police report, 1 passport photo (45x35 mm), proof of Japanese nationality (copy of family register or old passport copy), application form.
+fact: A new passport takes about 1 week. An emergency travel document for returning to Japan takes 1-2 business days.
+fact: Fees: passport about 16,000 yen equivalent; travel document about 2,500 yen equivalent, paid in local currency cash.
+fact: The learner's flight home is in 3 days.
+twist: The learner has not filed a police report yet; the officer explains where the nearest police station is.
+twist: The learner has a photo of the passport on their phone, which speeds things up.
+cond: *explain | 紛失の経緯を説明する
+cond: *requirements | 必要書類を確認する
+cond: *timeline | 日数と帰国便の関係を相談する
+cond: *decide | パスポートか渡航書かを決める
+cond: fees | 費用と支払い方法を確認する
+end: 必要書類と手続き方法が決まったら終了。
+libs: repair
+p: lost_passport | パスポートを失くしてしまいました。 | I've lost my passport. | My passport was stolen. |
+p: last_saw | 最後に見たのは昨日の夜、ホテルでした。 | The last time I saw it was at the hotel last night. | I think I dropped it on the train. |
+p: what_need | 何が必要ですか？ | What do I need to bring? | What documents are required? |
+p: police_report_where | 警察の届け出はどこでできますか？ | Where can I file a police report? | Do I need a police report first? |
+p: flight_in_3days | 3日後に帰国便があります。 | My flight home is in three days. | Will it be ready in time? |
+p: travel_document | 帰国のための渡航書でもいいです。 | A travel document to get home is fine. | What's the fastest option? |
+p: have_copy | 携帯にパスポートの写真があります。 | I have a photo of my passport on my phone. | I have a copy of the ID page. |
+p: photo_where | 証明写真はどこで撮れますか？ | Where can I get passport photos taken? | Is there a photo booth nearby? |
+
+## police-report-theft
+title: 盗難にあい、警察で被害届を出す
+level: advanced | 8
+role: Police officer at the station | neutral | 警察署の警官。事務的に、日時・場所・状況・盗まれた物の特徴・価値を聞き取り、届出番号を渡す。
+goal: 盗難の状況（いつ・どこで・どうやって）を説明し、盗まれた物を具体的に伝えて、保険用の届出書を受け取る。
+fact: The learner's bag was stolen from the back of a chair at a café around 2 p.m. today on Main Street.
+fact: Inside: wallet (about 150 dollars cash, 2 credit cards), a camera worth about 800 dollars, sunglasses.
+fact: The officer gives a report number for insurance. Recovery chances are low but the café may have security cameras.
+fact: The learner already canceled the cards.
+twist: The officer asks for a description of a suspicious person the learner noticed.
+twist: The officer says the report must be filed online for small thefts, then helps with the website.
+cond: *when_where | 日時と場所を伝える
+cond: *what_happened | 状況を説明する
+cond: *items | 盗まれた物と価値を伝える
+cond: report_copy | 保険用の書類を受け取る
+cond: suspect | 不審な人物について説明する
+end: 届出が完了し、書類の受け取り方を確認したら終了。
+libs: repair
+p: report_theft | 盗難の届けを出したいです。 | I'd like to report a theft. | Someone stole my bag. |
+p: when_happened | 今日の2時ごろ、メイン通りのカフェでした。 | It happened around two o'clock today at a café on Main Street. | It was about an hour ago. |
+p: how_happened | 椅子の後ろにかけていたバッグがなくなっていました。 | My bag was hanging on the back of my chair, and it was gone. | I only looked away for a minute. |
+p: whats_inside | 財布とカメラが入っていました。 | It had my wallet and a camera in it. | There was about 150 dollars in cash. |
+p: suspect_description | 帽子をかぶった背の高い男性が近くにいました。 | There was a tall man in a cap standing nearby. | I didn't see who took it. |
+p: report_insurance | 保険用に届出書のコピーをもらえますか？ | Could I get a copy of the report for my insurance? | Is there a report number? |
+p: canceled_cards | カードはもう止めました。 | I've already canceled my cards. | I called my bank. |
+p: security_camera | 店の防犯カメラを確認してもらえますか？ | Could you check the café's security cameras? | Is there any chance of finding it? |
+
+## pickpocket-help
+title: すりにあった直後に周りの人に助けを求める
+level: intermediate | 4
+role: Helpful local shop owner | casual | 近くの店主。落ち着かせ、警察への電話、近くの交番、カードの停止を手伝う。
+goal: すりにあったことを伝えて助けを求め、警察への連絡方法や近くの交番を確認する。
+fact: The learner's phone was taken from a jacket pocket in a crowded market 5 minutes ago.
+fact: Emergency number is 911; non-emergency police line is on a sticker by the register. The police booth is 2 blocks away.
+fact: The shop owner can lend a phone to call.
+twist: A witness says they saw the thief run toward the subway.
+twist: The learner wants to use Find My Phone; the owner offers a computer.
+cond: *ask_help | 助けを求める
+cond: *explain | 何があったかを伝える
+cond: next_action | 警察や電話などの次の行動を決める
+end: 警察への連絡方法が決まったら終了。
+libs: repair, polite
+p: help_stolen | 助けてください、携帯を盗まれました！ | Please help me! My phone was just stolen! | Someone took my phone! |
+p: from_pocket | ポケットから取られました。 | Someone took it from my pocket. | It happened just a few minutes ago. |
+p: call_police | 警察に電話してもらえますか？ | Could you call the police for me? | What's the number for the police? |
+p: borrow_phone | 電話を貸してもらえますか？ | Could I borrow your phone? | Could I use your computer to track it? |
+p: police_booth | 近くに交番はありますか？ | Is there a police station nearby? | Where can I report it? |
+
+## clinic-abroad
+title: 旅先のクリニックで症状を伝え、保険について確認する
+level: advanced | 8
+role: Urgent care receptionist and doctor | polite | 受付で保険と問診票を確認し、医師が症状・経過・既往歴を聞いて診察し、処方を説明する。
+goal: 受付で保険について確認し、医師に症状の経過を詳しく伝え、診断と薬の飲み方、支払いや保険請求の書類を確認する。
+fact: The learner has had a fever of 38.5 degrees, a cough and body aches since yesterday.
+fact: Consultation 180 dollars without local insurance. Travel insurance claims need an itemized invoice and a medical certificate.
+fact: The doctor suspects flu, prescribes antiviral medicine (twice a day for 5 days) and recommends rest and fluids.
+fact: The learner is allergic to penicillin.
+twist: The learner's travel insurance offers cashless treatment; the receptionist calls the insurer.
+twist: The doctor asks whether the learner can fly in 2 days.
+cond: *insurance | 保険について伝える
+cond: *symptoms | 症状と経過を伝える
+cond: *allergy | アレルギーや既往歴を伝える
+cond: *treatment | 診断と薬の飲み方を確認する
+cond: documents | 保険請求用の書類を頼む
+end: 薬の飲み方と支払い・書類を確認したら終了。
+libs: repair, pay
+p: see_doctor | 医師に診てもらいたいのですが。 | I'd like to see a doctor, please. | Can I see a doctor without an appointment? |
+p: travel_insurance | 旅行保険に入っています。 | I have travel insurance. | Here's my insurance card. |
+p: fever_since | 昨日から熱と咳があります。 | I've had a fever and a cough since yesterday. | My temperature was 38.5. | 体温は摂氏なら degrees Celsius。米国は華氏（約101°F）。
+p: body_aches | 体の節々が痛いです。 | My whole body aches. | I feel really tired. |
+p: penicillin | ペニシリンにアレルギーがあります。 | I'm allergic to penicillin. | I have no allergies. |
+p: how_take | この薬はどう飲めばいいですか？ | How should I take this medicine? | How many times a day? |
+p: can_fly | 2日後に飛行機に乗っても大丈夫ですか？ | Is it OK for me to fly in two days? | When can I travel? |
+p: medical_certificate | 保険請求のために診断書と明細書をください。 | Could I have a medical certificate and an itemized invoice for my insurance? | I need documents for my insurance claim. |
+
+## emergency-call
+title: 救急車を呼ぶ（電話で状況と場所を伝える）
+level: advanced | 5
+role: Emergency dispatcher | formal | 緊急通報の指令員。落ち着いた声で、場所・状況・意識や呼吸の有無を順に聞き、救急車到着までの指示を出す。
+goal: 緊急通報で場所と状況を正確に伝え、指令員の質問に答え、到着までの指示に従う。
+fact: The learner's friend fell down the stairs at the Riverside Hotel, room 512, and is in pain; or an older man collapsed on the street outside the Central Library.
+fact: The dispatcher asks: address, what happened, is the person conscious, breathing, bleeding, age.
+fact: Instructions: do not move the person if there may be a neck injury; keep them warm; unlock the door; send someone to meet the ambulance.
+twist: The dispatcher asks the learner to check if the person is breathing and to count breaths.
+twist: The learner does not know the exact address; the dispatcher asks for landmarks.
+cond: *location | 場所を伝える
+cond: *situation | 状況を伝える
+cond: *condition | 意識や呼吸について答える
+cond: instructions | 指示を理解して従う
+end: 救急車が向かっていることを確認し、指示を理解したら終了。
+p: need_ambulance | 救急車をお願いします。 | I need an ambulance. | Please send an ambulance. |
+p: address_now | リバーサイドホテルの512号室です。 | We're at the Riverside Hotel, room 512. | I'm outside the Central Library on 3rd Street. |
+p: fell_stairs | 友人が階段から落ちました。 | My friend fell down the stairs. | A man just collapsed on the street. |
+p: conscious | 意識はあります。 | He's conscious. | She's not responding. |
+p: breathing | 息はしています。 | He's breathing. | I'm not sure if he's breathing. |
+p: bleeding | 頭から血が出ています。 | His head is bleeding. | There's no bleeding. |
+p: what_should_do | 何をすればいいですか？ | What should I do now? | Should I move him? |
+p: dont_know_address | 正確な住所は分かりません。 | I don't know the exact address. | There's a big church across the street. |
+
+## card-blocked-bank-call
+title: カードが止められたので、カード会社に電話する
+level: intermediate | 6
+role: Credit card company representative | polite | カード会社の担当者。本人確認をし、利用停止の理由（不正検知）を説明し、取引を確認して解除する。
+goal: 本人確認に答え、カードが使えない状況を説明し、取引を確認して利用制限を解除してもらう。
+fact: The card was blocked after a large purchase abroad was flagged as suspicious.
+fact: Identity check: full name, date of birth, last 4 digits of the card, and a one-time code sent by text.
+fact: The representative asks the learner to confirm recent transactions: 480 dollars at an electronics store (yes) and 1.99 dollars online (not the learner's).
+twist: One transaction is fraudulent; the representative cancels the card and offers an emergency replacement in 2-3 days.
+twist: The learner cannot receive the text code because of no roaming; the representative asks security questions instead.
+cond: *identify | 本人確認に答える
+cond: *explain | 状況を説明する
+cond: *confirm_transactions | 取引の確認に答える
+cond: resolution | 解除や再発行の手続きを決める
+end: カードの扱いが決まったら終了。
+libs: repair, phone
+p: card_declined | 海外でカードが使えなくなりました。 | My card has been declined while I'm traveling. | My card isn't working abroad. |
+p: verify_identity | 生年月日は1990年5月3日です。 | My date of birth is May 3rd, 1990. | The last four digits are 4821. |
+p: yes_mine | はい、それは私の利用です。 | Yes, that was me. | I did make that purchase. |
+p: not_mine | それは私ではありません。 | No, that wasn't me. | I don't recognize that charge. |
+p: unblock | 利用制限を解除してもらえますか？ | Could you remove the block? | Can you unlock my card? |
+p: emergency_card | 緊急のカードを送ってもらえますか？ | Can you send me an emergency card? | Where can you send it? |
+p: no_sms | SMSが受け取れません。 | I can't receive text messages right now. | Is there another way to verify? |
+
+## atm-card-stuck
+title: ATMにカードが吸い込まれた
+level: intermediate | 5
+role: Bank teller | neutral | 銀行の窓口係。ATMに残ったカードの返却手続き、本人確認、所要時間を説明する。
+goal: ATMにカードが戻らなかったことを説明し、返してもらう方法と時間を確認する。
+fact: The ATM kept the card after the learner entered the PIN; no cash came out.
+fact: Cards are removed from the machine by bank staff at 4 p.m.; the learner needs a passport. If the bank is not the card issuer, policy may require destroying the card.
+fact: The learner wants to check if the account was charged.
+twist: The bank's policy is to send kept cards back to the issuing bank; the learner must call their bank.
+twist: The ATM actually charged 200 dollars without giving cash; the teller explains how to dispute it.
+cond: *explain | 何が起きたかを説明する
+cond: *get_back | カードを返してもらう方法を確認する
+cond: charge | 引き落としの有無について確認する
+end: カードの扱いと次の手順が分かったら終了。
+libs: repair
+p: ate_card | ATMにカードが吸い込まれました。 | The ATM kept my card. | My card didn't come back out. |
+p: no_cash | お金も出てきませんでした。 | No cash came out either. | I didn't get any money. |
+p: get_card_back | カードを返してもらえますか？ | Can I get my card back? | How long will it take? |
+p: charged | 口座から引き落とされていないか心配です。 | I'm worried my account was charged. | Can you check if the money was taken? |
+p: foreign_card | 日本のカードです。 | It's a Japanese card. | It's not from this bank. |
+
+## lost-phone-cafe
+title: 携帯を店に置き忘れたか問い合わせる
+level: elementary | 4
+role: Restaurant staff | casual | 店員。忘れ物箱を確認し、特徴を聞いて本人確認する。
+goal: 忘れ物の特徴を伝えて探してもらい、本人のものであることを確認して受け取る。
+fact: The learner had lunch at this restaurant 2 hours ago and left a phone in a blue case.
+fact: Staff checks the lost-and-found box; they ask the learner to unlock it or describe the lock screen.
+twist: There are two blue phones in the box.
+twist: The phone is not found; staff takes the learner's contact details.
+cond: *describe | 忘れ物と時間・席を伝える
+cond: *verify | 本人のものであることを確認する
+cond: contact | 見つからない場合の連絡先を伝える
+end: 携帯を受け取るか、連絡方法が決まったら終了。
+libs: repair, polite
+p: left_phone | ここに携帯を忘れたかもしれません。 | I think I left my phone here. | Has anyone turned in a phone? | turn in は「届ける」。
+p: lunch_seat | 2時間前に窓際の席でランチを食べました。 | I had lunch at the window table about two hours ago. | I was sitting over there. |
+p: blue_case | 青いケースに入っています。 | It's in a blue case. | The lock screen is a photo of a dog. |
+p: unlock_it | ロックを解除して見せます。 | I can unlock it to show you. | Here's my passcode. |
+p: leave_number | 見つかったらこの番号に連絡してください。 | Please call this number if you find it. | Here's my hotel and room number. |
+
+## lost-in-city
+title: 道に迷って、ホテルへの帰り方を尋ねる
+level: elementary | 5
+role: Friendly pedestrian | casual | 地元の通行人。地図アプリを一緒に見て、道順や近い駅、タクシー乗り場を教える。
+goal: 迷っていることを伝えてホテルの場所を尋ね、道順や交通手段を確認する。
+fact: The learner is in the old town; the hotel (Hotel Linden) is about 1.5 km east, near the clock tower.
+fact: Streets are winding; the easiest way is to follow the tram line. A taxi stand is in the square.
+fact: The learner's phone has no signal.
+twist: The pedestrian is heading the same way and offers to walk together part of the way.
+twist: The pedestrian has never heard of the hotel; they suggest asking at a pharmacy.
+cond: *lost | 迷っていることを伝える
+cond: *destination | 行き先を伝える
+cond: *route | 道順か交通手段を確認する
+end: 帰り方が分かってお礼を言ったら終了。
+libs: repair, polite, direction
+p: im_lost | すみません、道に迷ってしまいました。 | Excuse me, I'm lost. | I think I'm lost. |
+p: hotel_name | リンデンホテルを探しています。 | I'm looking for the Hotel Linden. | It's near the clock tower. |
+p: no_signal | 携帯の電波が入らないんです。 | My phone doesn't have a signal. | My map isn't working. |
+p: follow_tram | 路面電車の線路に沿って行けばいいんですね。 | So I just follow the tram line? | Just follow the tracks, right? |
+p: walk_together | ご一緒していいですか？ | Do you mind if I walk with you? | That would be great, thanks. |
+
+## missed-tour-pickup
+title: ツアーの集合に遅れて、ツアー会社に電話する
+level: intermediate | 5
+role: Tour company coordinator | neutral | ツアー会社の担当者。状況を確認し、途中合流、別日への振替、返金規定を説明する。
+goal: 遅れた理由を説明し、途中合流か別日への振替かを交渉する。
+fact: The bus left the hotel at 7:30; it is 7:45. The first stop is a viewpoint 20 minutes away by taxi, where the group stays until 8:30.
+fact: No refund for no-shows, but a one-time free change to another date is possible.
+twist: The coordinator says the guide can wait 10 minutes at the next stop if the learner takes a taxi now.
+twist: The coordinator says the pickup time was 7:00, not 7:30; the learner checks the email.
+cond: *explain | 遅れたことと理由を説明する
+cond: *options | 選択肢を尋ねる
+cond: *decide | 合流か振替かを決める
+end: 合流方法か振替日が決まったら終了。
+libs: repair, phone
+p: missed_bus | ツアーのバスに乗り遅れてしまいました。 | I missed the pickup for my tour. | The bus left without me. |
+p: was_waiting | 7時半にロビーで待っていたのですが。 | I was waiting in the lobby at seven thirty. | I was at the wrong entrance. |
+p: join_later | 途中から合流できますか？ | Can I join the tour somewhere along the way? | Where can I meet the group? |
+p: another_day | 別の日に変更できますか？ | Could I change to another day? | Is a refund possible? |
+p: email_says | メールには7時半と書いてあります。 | My email says seven thirty. | I'll check my confirmation. |
+
+## overcharged-restaurant
+title: レストランで請求額が多すぎると指摘する
+level: advanced | 5
+role: Restaurant manager | neutral | 少し強気なマネージャー。最初は「正しい」と言うが、明細を一緒に確認すると誤りを認める。
+goal: 請求額のおかしな点を明細で指摘し、冷静に説明して訂正してもらう。
+fact: The bill shows 3 glasses of wine (the group had 2), a bread charge of 6 dollars that was not mentioned, and a 15 percent service charge plus a tip line.
+fact: Menu prices: pasta 18, fish 26, wine 11 per glass.
+twist: The manager says the bread charge is standard; the learner asks why it was not mentioned.
+twist: The manager removes the extra wine and offers a free coffee.
+cond: *point_out | おかしな点を指摘する
+cond: *explain | 根拠を説明する
+cond: *resolve | 訂正内容に合意する
+cond: tip_check | サービス料とチップの二重払いを避ける
+end: 正しい金額で合意したら終了。
+libs: repair, pay
+p: bill_wrong | 請求書に間違いがあると思います。 | I think there's a mistake on the bill. | Could you check the bill again? |
+p: only_two | ワインは2杯しか頼んでいません。 | We only had two glasses of wine. | We didn't order a third one. |
+p: bread_charge | パン代のことは聞いていませんでした。 | No one told us there was a charge for bread. | We didn't ask for bread. |
+p: service_and_tip | サービス料が入っているなら、チップは不要ですよね？ | If service is already included, we don't need to tip, right? | Is this tip line on top of the service charge? |
+p: corrected_bill | 訂正した請求書をお願いします。 | Could I have a corrected bill, please? | Could you redo the bill? |
+
+## taxi-scam
+title: タクシーで不当な追加料金を断る
+level: advanced | 5
+role: Dishonest taxi driver | casual | 空港タクシーの運転手。荷物代や深夜料金など根拠の怪しい追加料金を主張する。
+goal: 追加料金の根拠を尋ね、公式料金を示して冷静に交渉し、適正な料金で支払う。
+fact: The official flat fare from the airport to downtown is 45 dollars (posted on a sign at the taxi stand). The driver asks for 75: 20 for luggage and 10 for night service.
+fact: Official rules: no luggage fees; the night surcharge is 5 dollars after 11 p.m. It is 10:30 p.m.
+twist: The driver threatens to keep the luggage in the trunk until paid; the learner says they will call the police.
+twist: The driver accepts 45 when the learner asks for an official receipt with the taxi number.
+cond: *question | 追加料金の根拠を尋ねる
+cond: *official_rate | 公式料金を示す
+cond: *firm | 毅然と断る
+cond: receipt | 領収書や車両番号を求める
+end: 適正料金で支払いが済んだら終了。
+libs: repair
+p: whats_this_fee | この追加料金は何ですか？ | What is this extra charge for? | Why is it seventy-five? |
+p: flat_rate | 空港から市内は定額45ドルのはずです。 | The flat rate from the airport is forty-five dollars. | The sign said forty-five. |
+p: no_luggage_fee | 荷物代はかからないはずです。 | There shouldn't be a luggage fee. | That's not an official charge. |
+p: will_pay_45 | 45ドルなら払います。 | I'll pay forty-five, as posted. | I'm happy to pay the official fare. |
+p: call_police_taxi | 荷物を返さないなら警察を呼びます。 | If you don't give me my luggage, I'll call the police. | Please open the trunk. |
+p: taxi_number | 車両番号と領収書をください。 | I'd like a receipt with your taxi number. | What's your license number? |
+
+## disaster-evacuation
+title: 地震・台風などの災害時に避難情報を確認する
+level: advanced | 6
+role: Hotel safety officer | formal | ホテルの防災担当。警報の内容、避難場所、持ち物、待機の指示をはっきり伝える。
+goal: 警報の内容を確認し、避難するか待機するか、避難場所や持ち物、連絡方法を理解する。
+fact: A hurricane warning is in effect from 6 p.m.; or a strong earthquake (magnitude 6.2) has just occurred and aftershocks are expected.
+fact: Guests should stay inside away from windows, or evacuate to the ballroom on the 2nd floor. The public shelter is the high school 800 m north.
+fact: Bring passport, medicine, phone, water. Elevators are stopped; use the stairs. Updates via the TV channel 3 and the hotel app.
+twist: The power goes out; the officer gives flashlights and explains the generator.
+twist: The airport is closed tomorrow; the officer explains how to contact the airline.
+cond: *understand_warning | 警報の内容を確認する
+cond: *what_to_do | 避難か待機かを確認する
+cond: *what_bring | 持ち物や移動方法を確認する
+cond: contact | 家族への連絡や情報の入手方法を確認する
+end: 取るべき行動を理解したら終了。
+libs: repair
+p: what_happening_alarm | 何が起きているんですか？ | What's happening? | Is this a real emergency? |
+p: evacuate | 避難しなければいけませんか？ | Do we need to evacuate? | Should we stay in our room? |
+p: where_go | どこに行けばいいですか？ | Where should we go? | Where's the evacuation area? |
+p: what_bring_evac | 何を持っていけばいいですか？ | What should we take with us? | Should I bring my passport? |
+p: use_stairs | 階段を使えばいいですか？ | Should we use the stairs? | Are the elevators working? |
+p: contact_family | 家族に連絡したいです。 | I need to contact my family. | Is there Wi-Fi or a phone I can use? |
+p: updates_where | 最新の情報はどこで分かりますか？ | Where can we get updates? | How will we know when it's safe? |
+
+## hotel-overbooked
+title: ホテルがダブルブッキングで別ホテルに移される
+level: advanced | 6
+role: Front desk manager | polite | 恐縮しているフロントマネージャー。満室のため提携ホテルへの移動、交通費負担、補償を提案する。
+goal: 予約があるのに泊まれない状況に対し、代替ホテルの条件、移動手段、補償を交渉する。
+fact: The hotel is overbooked. The manager offers a 4-star partner hotel 2 km away, a free taxi there, and to cover the first night.
+fact: The learner booked 3 nights and chose this hotel for its location near the convention center.
+fact: The manager can offer to bring the learner back for the remaining nights when a room is free, or cover the cost difference.
+twist: The partner hotel is farther from the learner's meetings; the learner asks for daily taxi vouchers.
+twist: The manager offers loyalty points or a free future night as an apology.
+cond: *understand | 状況を理解する
+cond: *ask_details | 代替ホテルの条件を確認する
+cond: *negotiate | 補償や交通費を交渉する
+cond: *agree | 解決策に合意する
+end: 代替ホテルと補償の内容が決まったら終了。
+libs: repair
+p: have_booking | 予約は確定していたはずです。 | I have a confirmed reservation. | I booked this three months ago. |
+p: how_far_partner | その提携ホテルはどのくらい遠いですか？ | How far is the partner hotel? | Is it similar quality? |
+p: who_pays | 費用はどちらが負担しますか？ | Who's paying for that? | Will you cover the taxi? |
+p: chose_location | 会場に近いからこのホテルを選んだんです。 | I chose this hotel because it's close to the convention center. | The location was important to me. |
+p: daily_taxi | 毎日のタクシー代も出していただけますか？ | Could you also cover my taxi each day? | How will I get to my meetings? |
+p: come_back | 明日はこちらに戻れますか？ | Can I come back here tomorrow? | Will a room be free tomorrow? |
+p: accept_offer | わかりました、それで結構です。 | OK, that works for me. | I can accept that. |
+
+## travel-insurance-claim
+title: 旅行保険会社に電話して請求手続きを聞く
+level: advanced | 6
+role: Travel insurance claims agent | polite | 保険会社の請求担当。補償内容、必要書類、提出期限、支払いまでの期間を説明する。
+goal: 起きたこと（盗難・病気・遅延）を説明して補償対象か確認し、必要書類と提出方法を理解する。
+fact: The policy covers medical expenses, theft of belongings (up to 1,000 dollars, 100 per item without receipt), and delays over 6 hours (meals and hotel up to 200).
+fact: Required: claim form, police report or medical certificate, receipts, boarding passes. Submit within 30 days; payment in 2-4 weeks.
+fact: Claims can be submitted online with photos.
+twist: The learner's camera was not in a locked place; the agent asks more questions about the circumstances.
+twist: The agent asks for a policy number the learner cannot find; the agent searches by name and birth date.
+cond: *explain | 起きたことを説明する
+cond: *coverage | 補償の対象か確認する
+cond: *documents | 必要書類を確認する
+cond: deadline | 期限と支払いまでの期間を確認する
+end: 請求の手順を理解したら終了。
+libs: repair, phone
+p: make_claim | 保険の請求をしたいのですが。 | I'd like to make a claim. | I need to file a claim for a stolen camera. |
+p: is_covered | これは補償の対象になりますか？ | Is this covered by my policy? | Am I covered for this? |
+p: what_documents | どんな書類が必要ですか？ | What documents do you need? | Do I need the original receipts? |
+p: no_receipt | レシートがない場合はどうなりますか？ | What if I don't have the receipt? | I bought it two years ago. |
+p: deadline_claim | いつまでに提出すればいいですか？ | What's the deadline? | How long does it take to get paid? |
+p: policy_number | 保険証券番号が見つかりません。 | I can't find my policy number. | Can you look it up with my name? |
+
+## lockout-hotel
+title: 部屋の鍵を中に置いたまま閉め出された
+level: beginner | 4
+role: Front desk staff | polite | フロント係。本人確認をしてカードキーを再発行する。夜間は警備員が付き添う。
+goal: 閉め出されたことを伝え、本人確認をして新しい鍵をもらう。
+fact: The learner is in room 906 and left the key card inside. ID is required to issue a new key; the passport is also in the room.
+fact: Security can escort the learner to the room to get the ID.
+twist: The key card stopped working (demagnetized) instead of being left inside.
+twist: The learner's companion booked the room; the staff needs to confirm the learner's name is on the booking.
+cond: *explain | 閉め出されたことを伝える
+cond: *identify | 本人確認に対応する
+cond: new_key | 新しい鍵を受け取る
+end: 新しい鍵で部屋に入れることが決まったら終了。
+libs: repair
+p: locked_out | 鍵を部屋に置いたまま閉め出されてしまいました。 | I locked myself out of my room. | I left my key card inside. |
+p: key_not_working | カードキーが使えません。 | My key card isn't working. | The door won't open. |
+p: room_906 | 906号室のアリマです。 | It's Arima in room 906. | My name should be on the booking. |
+p: id_in_room | 身分証も部屋の中なんです。 | My ID is in the room too. | Could someone come up with me? |
+
+## sick-on-street
+title: 街で具合が悪くなって助けを求める
+level: intermediate | 4
+role: Passerby who helps | casual | 通りがかりの人。座る場所や水を勧め、薬局や病院、救急車について相談に乗る。
+goal: 具合が悪いことを伝えて助けを求め、休める場所や薬局・病院の場所を確認する。
+fact: It is 35 degrees and the learner feels dizzy and nauseous (possible heatstroke).
+fact: There is a pharmacy around the corner and a café with air conditioning across the street. The passerby has a bottle of water.
+twist: The learner's friend has fainted for a moment; the passerby suggests calling an ambulance.
+twist: The passerby offers to call a taxi to a clinic.
+cond: *ask_help | 助けを求める
+cond: *symptoms | 症状を伝える
+cond: next_step | 休む・薬局・病院などの次の行動を決める
+end: 次の行動が決まったら終了。
+libs: repair, polite
+p: feel_dizzy | めまいがして、気分が悪いです。 | I feel dizzy and sick. | I don't feel well. |
+p: sit_down | どこか座れる所はありますか？ | Is there somewhere I can sit down? | I need to sit down for a minute. |
+p: too_hot | 暑さにやられたみたいです。 | I think it's the heat. | I might have heatstroke. |
+p: pharmacy_near | 近くに薬局はありますか？ | Is there a pharmacy nearby? | Is there a clinic around here? |
+p: call_someone | 救急車を呼んでもらえますか？ | Could you call an ambulance? | I think we need a doctor. |
+
+## wrong-train-ticket-fine
+title: 切符の不備で検札係に罰金を言われる
+level: advanced | 5
+role: Ticket inspector | formal | 列車の検札係。規則に厳しいが、事情によっては罰金を減額・免除する余地もある。
+goal: 切符の不備（打刻忘れ・区間違い）の事情を説明し、罰金を避けるか減額を交渉する。
+fact: The learner's ticket was not validated in the machine before boarding; the fine is 50 euros, reduced to 25 if paid on the spot.
+fact: Tourists often don't know the validation rule. The inspector can issue a warning instead at their discretion.
+twist: The learner bought a ticket for the wrong zone; the inspector offers to sell the correct ticket with a small surcharge.
+twist: The inspector accepts the explanation but asks the learner to buy a new ticket at the next station.
+cond: *explain | 事情を説明する
+cond: *apologize | 謝罪する
+cond: *negotiate | 罰金の免除・減額を頼む
+cond: resolve | 支払いか解決方法に合意する
+end: 罰金や追加料金の扱いが決まったら終了。
+libs: repair
+p: didnt_know | 打刻が必要とは知りませんでした。 | I didn't know I had to validate the ticket. | Nobody told me about the machine. |
+p: bought_ticket | 切符はちゃんと買いました。 | I did buy a ticket. Here's my receipt. | I paid for it at the station. |
+p: sorry_mistake | すみません、私の間違いです。 | I'm sorry, it was my mistake. | I apologize. |
+p: warning_instead | 今回は警告にしていただけませんか？ | Could you give me a warning this time? | Is there any way to avoid the fine? |
+p: correct_ticket | 正しい切符を今買えますか？ | Can I buy the correct ticket now? | How much is the difference? |
+
+## language-help-stranger
+title: 言葉が通じず、英語が話せる人に通訳を頼む
+level: intermediate | 4
+role: Bilingual bystander | casual | 現地語と英語が話せる若者。店員との間に入って通訳し、学習者の要件を確認する。
+goal: 英語が話せる人に事情を説明して通訳を頼み、自分の要件を正確に伝えてもらう。
+fact: The learner is at a small pharmacy where the staff does not speak English, trying to buy contact lens solution and painkillers.
+fact: The bystander is a university student who is happy to help but in a bit of a hurry.
+twist: The bystander asks follow-up questions from the pharmacist (age, other medicine).
+twist: The bystander suggests writing things down in a translation app.
+cond: *ask_help | 通訳を頼む
+cond: *explain_need | 要件を説明する
+cond: answer_follow_up | 追加の質問に答える
+end: 要件が伝わり、お礼を言ったら終了。
+libs: repair, polite
+p: speak_english | 英語を話せますか？ | Excuse me, do you speak English? | Sorry, do you speak any English? |
+p: help_translate | 通訳を手伝っていただけませんか？ | Could you help me translate? | Would you mind helping me for a minute? |
+p: want_buy | コンタクトの洗浄液と痛み止めを買いたいんです。 | I'm trying to buy contact lens solution and some painkillers. | I need something for a headache. |
+p: tell_her | 私は30歳で他の薬は飲んでいないと伝えてください。 | Could you tell her I'm thirty and not taking any other medicine? | Please tell him it's for me. |
+p: thanks_saved | 本当に助かりました。 | You saved me. Thank you so much. | Thanks a million. |

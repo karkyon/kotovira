@@ -1,0 +1,428 @@
+@pack travel-shopping
+@version 1.0.0
+@title 旅行：ショッピング（モール・衣料品・お土産・市場・スーパー）
+@desc ショッピングモールの案内、衣料品店でのサイズや試着・お直し、返品交換、靴、お土産屋、市場での値段交渉、免税手続き、旅行中のスーパー、家電、化粧品、国際配送まで。
+@category travel
+@prefix 買い物
+@tags shopping
+
+## mall-info-desk
+title: ショッピングモールの案内所で店や設備を尋ねる
+level: beginner | 4
+role: Mall information desk staff | polite | モールの案内係。店の場所、営業時間、ベビーカーの貸出、ロッカー、旅行者向けクーポンを案内する。
+goal: 探している店や設備の場所を尋ね、旅行者向けサービスを確認する。
+fact: The mall has 3 floors. Apparel on 1-2, electronics and the food court on 3. Open 10 a.m. to 9 p.m.
+fact: Tourists can get a 10 percent discount coupon book by showing their passport. Lockers are next to the east entrance (5 dollars).
+fact: Strollers and wheelchairs are free to borrow. ATMs are near the food court.
+twist: The store the learner is looking for has closed permanently; staff suggests a similar store.
+twist: Today is a sale day; some stores open late.
+cond: *find_store | 店の場所を尋ねる
+cond: facilities | 設備について尋ねる
+cond: coupon | 旅行者向けクーポンについて確認する
+end: 必要な情報が得られたら終了。
+libs: repair, direction
+p: looking_for_store | スポーツ用品店を探しています。 | I'm looking for a sports shop. | Is there an outdoor store here? |
+p: which_floor | 何階ですか？ | Which floor is it on? | Is it near here? |
+p: tourist_coupon | 旅行者向けの割引はありますか？ | Do you have any discounts for tourists? | Is there a coupon book? |
+p: locker | 荷物を預けられる場所はありますか？ | Is there somewhere I can leave my bags? | Are there lockers? |
+p: atm | ATMはどこですか？ | Where's the ATM? | Is there a currency exchange here? |
+
+## clothing-size-fitting
+title: 衣料品店でサイズを相談し試着する
+level: elementary | 6
+role: Clothing store associate | casual | アパレル店員。サイズ表の違い、色違いの在庫、試着室、似合うかどうかを気さくに話す。
+goal: 欲しい服のサイズや色を伝え、試着して感想を伝え、サイズ違いを頼んで決める。
+fact: US sizes run larger than Japanese sizes; a Japanese M is usually a US S. Fitting rooms allow 6 items.
+fact: The jacket comes in navy, olive and black; olive in size S is only in the back room. Price 89 dollars; today 20 percent off for members.
+fact: The associate is honest and gives opinions when asked.
+twist: The size S navy is sold out; the associate offers to check another store or order online with free shipping.
+twist: The associate suggests signing up for membership for the discount.
+cond: *find_item | 欲しい物のサイズや色を伝える
+cond: *try_on | 試着を頼む
+cond: *feedback | 着心地やサイズの感想を伝える
+cond: decide | 買うか決める
+end: 買う物が決まる、または買わずに丁寧に断ったら終了。
+libs: repair, pay
+p: in_size | これのSサイズはありますか？ | Do you have this in a small? | Is there a smaller size? |
+p: other_colors | 他の色はありますか？ | Does it come in other colors? | Do you have this in navy? |
+p: try_on | 試着してもいいですか？ | Can I try this on? | Where's the fitting room? | 試着室は fitting room / dressing room。
+p: bit_tight | 少しきついです。 | It's a little tight. | It's a bit loose around the waist. |
+p: one_size_up | ワンサイズ上を持ってきてもらえますか？ | Could you bring me one size up? | Could I try a medium? |
+p: how_look | どうですか？似合っていますか？ | What do you think? Does it suit me? | Honestly, how does it look? |
+p: japanese_size | 日本ではMサイズなんですが。 | I'm a medium in Japan. | Japanese sizes are different, right? |
+p: ill_take_it | これにします。 | I'll take it. | I think I'll get this one. |
+p: think_about_it | ちょっと考えます。 | I'll think about it. | I'll keep looking, thanks. |
+
+## clothing-alteration
+title: ズボンの裾上げ・お直しを頼む
+level: intermediate | 5
+role: Tailor at a department store | polite | 百貨店のお直し担当。採寸して料金と仕上がり時間を伝え、急ぎに対応できるか相談する。
+goal: 裾上げなどのお直しを頼み、長さの希望、料金、受け取り日時を決める。
+fact: Hemming pants: 18 dollars, ready in 3 days; same-day express 35 dollars if dropped off before noon.
+fact: The tailor pins the hem and asks about the length with or without shoes (break: no break, slight, full).
+fact: The learner leaves the city in two days.
+twist: It is 1 p.m.; express is no longer possible, but the tailor can do it by tomorrow at 5 p.m.
+twist: The tailor recommends taking in the waist as well.
+cond: *request | お直しを頼む
+cond: *length | 長さの希望を伝える
+cond: *timing | 仕上がり日時を確認する
+cond: price | 料金を確認する
+end: お直しの内容と受け取り日時が決まったら終了。
+libs: repair, pay
+p: hem_pants | 裾上げをお願いできますか？ | Could you hem these pants? | Can you shorten these? | 裾上げは hem。
+p: shoe_length | この靴を履いたときの長さでお願いします。 | I'll wear them with these shoes. | Please measure them with my shoes on. |
+p: little_shorter | もう少し短くしてください。 | A little shorter, please. | Just touching the shoe is good. |
+p: leaving_soon | 2日後に出発するのですが、間に合いますか？ | I'm leaving in two days. Can it be ready by then? | Is there an express service? |
+p: pick_up_when | いつ取りに来ればいいですか？ | When can I pick them up? | What time tomorrow? |
+
+## clothing-return-exchange
+title: 買った服を返品・交換する
+level: intermediate | 6
+role: Customer service counter staff | polite | 返品交換カウンターの係員。レシート、タグ、返金方法、期限を確認する。規定は守るが柔軟な対応も探る。
+goal: 返品・交換したい理由を説明し、レシートやタグを見せ、返金方法か交換品を決める。
+fact: Returns within 30 days with receipt and tags; refunds go back to the original card in 5-7 days. Without receipt: store credit only.
+fact: Sale items marked final sale cannot be returned but can be exchanged for size.
+fact: The learner bought a sweater 3 days ago; it shrank/has a hole/or is the wrong size.
+twist: The learner lost the receipt but has the card used to pay.
+twist: The item was on final sale; the staff offers an exchange only.
+cond: *reason | 返品の理由を説明する
+cond: *proof | レシートなどを提示する
+cond: *outcome | 返金か交換かを決める
+cond: refund_method | 返金方法や時期を確認する
+end: 返品または交換が完了したら終了。
+libs: repair
+p: return_this | これを返品したいのですが。 | I'd like to return this. | Could I exchange this for a different size? |
+p: has_hole | 穴が開いていました。 | There's a hole in it. | It was damaged when I opened it. |
+p: wrong_size | サイズが合いませんでした。 | It doesn't fit. | It's too big. |
+p: lost_receipt | レシートを失くしてしまいましたが、このカードで払いました。 | I lost the receipt, but I paid with this card. | Can you look it up with my card? |
+p: refund_card | カードに返金してもらえますか？ | Could I get a refund to my card? | How long will the refund take? |
+p: exchange_instead | では交換でお願いします。 | I'll exchange it, then. | Can I choose something else? |
+p: store_credit | 店舗クレジットとは何ですか？ | What's store credit? | Does store credit expire? |
+
+## shoe-store
+title: 靴屋でサイズを測ってもらい、履き心地を伝える
+level: elementary | 5
+role: Shoe store clerk | casual | 靴屋の店員。足を測り、日本サイズとの換算、幅、用途を聞いておすすめする。
+goal: 用途とサイズを伝えて靴を探し、履いた感想を伝えて決める。
+fact: Japanese 25.5 cm is about US men's 7.5 / women's 9. Widths: narrow, regular, wide.
+fact: Walking shoes 120 dollars; today buy one get the second at 50 percent off.
+fact: The store has a 30-day comfort guarantee.
+twist: The learner's size is only available in wide.
+twist: The clerk suggests insoles for 25 dollars.
+cond: *purpose_size | 用途とサイズを伝える
+cond: *try | 履いてみる
+cond: *fit | 履き心地を伝える
+cond: decide | 買うか決める
+end: 買う靴が決まるか、丁寧に断ったら終了。
+libs: repair, pay
+p: walking_shoes | 歩きやすい靴を探しています。 | I'm looking for comfortable walking shoes. | Do you have something for hiking? |
+p: measure_feet | 足のサイズを測ってもらえますか？ | Could you measure my feet? | I'm not sure of my US size. |
+p: toes_tight | つま先がきついです。 | It's tight around the toes. | My heel slips a little. |
+p: wide_fit | 幅広のものはありますか？ | Do you have a wider fit? | My feet are quite wide. |
+p: walk_around | 少し歩いてみてもいいですか？ | Can I walk around in them? | Let me try walking. |
+p: feels_good | 履き心地がいいです。 | These feel great. | These are really comfortable. |
+
+## souvenir-shop
+title: お土産屋で配る用のお土産を選び、ラッピングを頼む
+level: beginner | 5
+role: Souvenir shop clerk | casual | お土産屋の店員。人気商品、個数割引、ラッピング、壊れ物の梱包を案内する。
+goal: 予算や配る相手を伝えておすすめを聞き、個数と包装を頼んで買う。
+fact: Popular: maple cookies (box of 12, 14 dollars), local honey (18), magnets (5, or 3 for 12), T-shirts (25), hand-painted mugs (22).
+fact: Gift wrapping is free; bubble wrap for fragile items. Separate small bags are free.
+fact: The shop is cash or card; no tax refund under 50 dollars.
+twist: The learner wants 15 small gifts for coworkers under 5 dollars each.
+twist: The clerk offers 10 percent off for buying 5 or more cookie boxes.
+cond: *purpose | 誰に配るか・予算を伝える
+cond: *choose | 商品と個数を決める
+cond: *wrapping | 包装や袋を頼む
+cond: fragile | 壊れ物の梱包を頼む
+end: 購入と包装の依頼が済んだら終了。
+libs: repair, pay
+p: gifts_coworkers | 同僚へのお土産を探しています。 | I'm looking for souvenirs for my coworkers. | I need gifts for about fifteen people. |
+p: something_local | ここでしか買えない物はありますか？ | Do you have anything you can only get here? | What's made locally? |
+p: under_five | 5ドル以下のものはありますか？ | Do you have anything under five dollars? | What's good and cheap? |
+p: bulk_discount | まとめ買いで割引はありますか？ | Is there a discount if I buy several? | Do you do deals for five or more? |
+p: gift_wrap | プレゼント用に包んでもらえますか？ | Could you gift-wrap this? | Could you wrap them separately? |
+p: separate_bags | 小分けの袋をもらえますか？ | Could I have some extra small bags? | Can I get a bag for each one? |
+p: bubble_wrap | 割れないように包んでもらえますか？ | Could you wrap it so it won't break? | It's going in my suitcase. |
+
+## market-bargaining
+title: 市場で値段交渉をする
+level: intermediate | 5
+role: Market stall seller | casual | 市場の露店主。最初は高めの値段を言い、交渉に乗ってくるが、限度がある。冗談も言う。
+goal: 値段を聞いて交渉し、まとめ買いなどで妥当な値段に合意して買う（または笑顔で立ち去る）。
+fact: Handwoven scarves: the seller asks 40 dollars each; the real lowest price is about 25, or 3 for 65.
+fact: Leather bags start at 120; the seller can go down to 85.
+fact: Cash is preferred; card adds 5 percent.
+twist: The seller says the price is final, but softens when the learner starts to leave.
+twist: The seller offers a free small item if the learner buys two.
+cond: *ask_price | 値段を聞く
+cond: *counter_offer | 値下げを提案する
+cond: *agree | 値段に合意するか断る
+cond: friendly | 冗談や褒め言葉で感じよく交渉する
+end: 値段に合意して買うか、丁寧に断ったら終了。
+libs: repair, pay
+p: how_much_this | これはいくらですか？ | How much is this? | How much for this scarf? |
+p: too_much | ちょっと高いですね。 | That's a bit too much for me. | That's more than I wanted to spend. |
+p: discount_please | もう少し安くなりませんか？ | Can you give me a better price? | Can you do any better? |
+p: offer_price | 25ドルでどうですか？ | How about twenty-five? | Would you take twenty-five? |
+p: buy_three | 3つ買ったらいくらですか？ | What if I buy three? | How much for three? |
+p: walk_away | じゃあ、また考えます。 | OK, maybe I'll come back later. | I'll think about it. | 立ち去るそぶりで値段が下がることも。
+p: deal | それで決まりです！ | It's a deal! | OK, you've got a deal. |
+p: beautiful_work | とても素敵な手仕事ですね。 | This is beautiful work. | Did you make this yourself? |
+
+## tax-free-shopping
+title: 免税手続きをする（書類・空港での手続き）
+level: intermediate | 5
+role: Department store tax refund counter staff | polite | 免税カウンターの係員。条件、必要書類、空港での手続き、返金方法を説明する。
+goal: 免税の条件を確認し、パスポートとレシートで書類を作り、空港での手続きと返金方法を理解する。
+fact: Minimum purchase 175 euros at one store on the same day. Refund is about 12 percent minus a service fee.
+fact: Show the passport and receipts; the form must be stamped at customs before check-in at the airport. Items must be unused and shown.
+fact: Refund to credit card (2-3 weeks) or cash at the airport (extra fee).
+twist: The receipts total only 160 euros; the learner adds a small item.
+twist: Electronic tax-free forms can be scanned at a kiosk instead of customs.
+cond: *eligibility | 免税の条件を確認する
+cond: *documents | パスポートとレシートを提示する
+cond: *airport_process | 空港での手続きを確認する
+cond: refund_method | 返金方法を選ぶ
+end: 書類を受け取り、空港での手順を理解したら終了。
+libs: repair
+p: tax_free | 免税手続きはできますか？ | Can I get a tax refund on this? | Is this tax-free? |
+p: minimum | 最低いくら以上ですか？ | What's the minimum amount? | Do these receipts qualify? |
+p: passport_receipts | パスポートとレシートです。 | Here's my passport and the receipts. | Do you need anything else? |
+p: airport_stamp | 空港では何をすればいいですか？ | What do I need to do at the airport? | Where do I get it stamped? |
+p: refund_to_card | カードへの返金でお願いします。 | I'd like the refund on my credit card. | Can I get cash instead? |
+p: before_checkin | チェックインの前ですか後ですか？ | Is that before or after check-in? | Do I need to show the items? |
+
+## travel-supermarket
+title: 旅行中にスーパーで食材と日用品を買う
+level: elementary | 6
+role: Supermarket staff and cashier | casual | スーパーの店員とレジ係。売り場の場所、量り売り、会員価格、袋、支払いを案内する。
+goal: 探している商品の売り場を尋ね、量り売りや会員価格を確認し、レジで袋や支払いを済ませる。
+fact: Produce is sold by the pound; weigh at the scale or the cashier does it. 1 pound is about 450 grams.
+fact: Member prices need a free loyalty card (phone number works). Bags cost 10 cents each.
+fact: Alcohol requires ID. Self-checkout is available; cash only at staffed lanes.
+twist: The self-checkout says unexpected item in bagging area; the learner asks staff for help.
+twist: The cashier asks if the learner wants cash back.
+cond: *find_item | 商品の売り場を尋ねる
+cond: *weigh_price | 量り売りや価格を確認する
+cond: *checkout | レジで袋・支払いを済ませる
+cond: member | 会員価格やIDに対応する
+end: 支払いが済んだら終了。
+libs: repair, pay
+p: where_is_item | 牛乳はどこにありますか？ | Where can I find the milk? | Which aisle is the bread in? | aisle は通路（売り場の列）。
+p: per_pound | これは1ポンドいくらですか？ | How much is this per pound? | Is this price per item or per pound? |
+p: half_pound | 半ポンドだけほしいです。 | I just want half a pound. | About 200 grams, please. |
+p: member_price | 会員でなくても安くなりますか？ | Do I need a card for the member price? | Can I sign up quickly? |
+p: need_bag | 袋を1つください。 | I'll need one bag, please. | I have my own bag. |
+p: self_checkout_help | セルフレジがうまくいきません。 | The self-checkout isn't working. | It says there's an unexpected item. |
+p: no_cash_back | キャッシュバックは結構です。 | No cash back, thanks. | No, thank you. | cash back はデビットカードで現金を引き出すサービス。
+
+## electronics-adapter
+title: 家電店で変換プラグや充電器を買う
+level: intermediate | 5
+role: Electronics store clerk | casual | 家電店の店員。電圧、プラグの形、充電器の対応、保証を説明する。
+goal: 自分の機器に合う変換プラグや充電器を探し、電圧や対応機種を確認して買う。
+fact: The country uses type G plugs and 230 volts. Japanese devices are 100 V; phone and laptop chargers are usually 100-240 V and only need an adapter.
+fact: Hair dryers from Japan may need a voltage converter (45 dollars); a universal adapter costs 19.
+fact: USB-C fast chargers 29 dollars.
+twist: The learner wants to use a Japanese hair dryer; the clerk recommends buying a local one (25 dollars) instead.
+twist: The universal adapter is sold out; only the single-type plug is left.
+cond: *explain_need | 必要な物を説明する
+cond: *compatibility | 電圧や対応を確認する
+cond: *buy | 買う物を決める
+end: 必要な物が決まって購入したら終了。
+libs: repair, pay
+p: need_adapter | 日本の充電器に使える変換プラグを探しています。 | I need a plug adapter for my Japanese charger. | Do you have travel adapters? |
+p: voltage | 電圧は大丈夫ですか？ | Will the voltage be OK? | Do I need a converter? | adapter はプラグの形だけ変え、converter は電圧を変えます。
+p: check_label | 充電器には100-240ボルトと書いてあります。 | My charger says 100 to 240 volts. | Here's the label. |
+p: hair_dryer | ドライヤーも使えますか？ | Can I use my hair dryer with this? | What about a hair dryer? |
+p: fast_charger | USB-Cの急速充電器はありますか？ | Do you have a USB-C fast charger? | Does this work with my phone? |
+
+## cosmetics-store
+title: 化粧品店で肌に合う商品を相談する
+level: intermediate | 5
+role: Beauty advisor | polite | 化粧品店のビューティーアドバイザー。肌質・悩み・色味を聞き、サンプルや試用を勧める。
+goal: 肌質と悩みを伝えて商品を相談し、試用して色や使い心地を確認して選ぶ。
+fact: The learner has sensitive, dry skin. Recommended: fragrance-free moisturizer (38 dollars), SPF 50 sunscreen (32), lip tint in 6 shades.
+fact: Free samples available; testers at each counter. Gift with purchase over 75 dollars.
+twist: The advisor suggests a foundation shade match; the learner finds it too dark.
+twist: The learner asks for a product popular in Japan that is not sold here.
+cond: *skin_type | 肌質や悩みを伝える
+cond: *try | 試してみる
+cond: opinion | 色や使い心地の感想を伝える
+cond: decide | 買う物を決める
+end: 買う物が決まるか、サンプルをもらったら終了。
+libs: repair, pay
+p: sensitive_skin | 敏感肌で乾燥しやすいです。 | I have sensitive, dry skin. | My skin gets irritated easily. |
+p: fragrance_free | 無香料のものはありますか？ | Do you have anything fragrance-free? | Is this good for sensitive skin? |
+p: try_tester | 試してもいいですか？ | Can I try the tester? | Could I try it on my hand? |
+p: too_dark | 私には少し暗すぎます。 | It's a bit too dark for me. | Do you have a lighter shade? |
+p: sample | サンプルをもらえますか？ | Could I get a sample? | Do you have trial sizes? |
+
+## jewelry-store
+title: アクセサリー店で素材や保証を確認して買う
+level: intermediate | 5
+role: Jewelry store clerk | polite | アクセサリー店の店員。素材、サイズ直し、保証書、ギフトボックスを説明する。
+goal: 素材や価格を確認し、サイズ直しや保証について質問してプレゼント用に買う。
+fact: Silver necklaces 60-150 dollars; gold-plated 90; 14k gold 380. Ring resizing takes 3 days (free for one size).
+fact: Certificates of authenticity come with gold items. Free gift box and engraving (up to 10 letters, 1 day).
+twist: The ring the learner likes is not in the right size; resizing would take longer than the stay.
+twist: The clerk warns that gold-plated items can fade over time.
+cond: *material | 素材や価格を確認する
+cond: *size_engrave | サイズ直しや刻印について尋ねる
+cond: *gift | プレゼント用の包装を頼む
+cond: decide | 購入を決める
+end: 購入と受け取りの方法が決まったら終了。
+libs: repair, pay
+p: real_gold | これは本物の金ですか？ | Is this real gold? | Is it solid silver or plated? |
+p: ring_size | 指輪のサイズ直しはできますか？ | Can you resize this ring? | How long does resizing take? |
+p: engraving | 名前を刻印できますか？ | Can you engrave a name on it? | How many letters can you engrave? |
+p: gift_box | プレゼント用の箱に入れてもらえますか？ | Could you put it in a gift box? | It's a present for my mother. |
+p: certificate | 保証書は付いていますか？ | Does it come with a certificate? | Is there a warranty? |
+
+## bookstore
+title: 本屋で地元の本やおすすめを探す
+level: elementary | 4
+role: Bookstore staff | casual | 地元の本屋のスタッフ。おすすめの本、地元作家、英語学習者向けの本、取り寄せを案内する。
+goal: 探している本や英語学習者に合う本を相談し、在庫や取り寄せを確認する。
+fact: Local bestsellers: a memoir by a local chef, a picture book about the city, graded readers for English learners (levels 1-6).
+fact: Staff picks have handwritten cards. Special orders take 3-5 days.
+twist: The book is out of stock; the staff suggests an e-book or ordering.
+twist: The staff offers a free bookmark and a tote bag with purchases over 40 dollars.
+cond: *looking_for | 探している本を伝える
+cond: *recommendation | おすすめを聞く
+cond: stock | 在庫や取り寄せを確認する
+end: 買う本が決まるか、取り寄せの手続きが済んだら終了。
+libs: repair, pay
+p: english_learner | 英語学習者向けの読みやすい本はありますか？ | Do you have easy books for English learners? | Something not too difficult? |
+p: local_author | 地元の作家の本はありますか？ | Do you have books by local authors? | What are people reading here? |
+p: in_stock | この本は在庫がありますか？ | Do you have this book in stock? | Can you check if you have it? |
+p: order_it | 取り寄せてもらえますか？ | Could you order it for me? | How long would it take? |
+p: your_pick | あなたのおすすめは何ですか？ | What would you recommend? | What's your favorite? |
+
+## ship-purchases-home
+title: 買った物を日本へ発送する
+level: intermediate | 6
+role: Shipping store clerk | neutral | 発送サービス店の係員。箱のサイズ、配送方法と料金、日数、税関書類、保険を説明する。
+goal: 荷物を日本へ送るため、配送方法と料金・日数を比較し、税関書類の書き方や保険を確認する。
+fact: Box 50x40x30 cm, 8 kg. Economy (2-3 weeks) 85 dollars, priority (6-10 days) 140, express (3-5 days) 210.
+fact: Customs form needs item descriptions and values. Liquids and batteries are restricted. Insurance 2 percent of declared value.
+fact: Boxes and packing service 15 dollars.
+twist: The learner wants to send a bottle of maple syrup; it must be packed specially.
+twist: The declared value is over 200 dollars; Japanese import tax may apply.
+cond: *what_send | 送る物と送り先を伝える
+cond: *compare | 配送方法を比較する
+cond: *customs | 税関書類について確認する
+cond: insurance | 保険や梱包について決める
+end: 配送方法と書類の書き方が決まったら終了。
+libs: repair, pay
+p: send_to_japan | これを日本に送りたいです。 | I'd like to send this to Japan. | How much is it to ship to Japan? |
+p: options_ship | どんな送り方がありますか？ | What are my options? | How long does economy take? |
+p: customs_form | 税関の書類はどう書けばいいですか？ | How should I fill out the customs form? | What should I write for the contents? |
+p: liquid_ok | 液体を送っても大丈夫ですか？ | Can I send liquids? | Is maple syrup OK? |
+p: insurance_ship | 保険をかけられますか？ | Can I add insurance? | What if it gets lost? |
+p: tracking | 追跡番号はもらえますか？ | Will I get a tracking number? | Can I track it online? |
+
+## outlet-mall
+title: アウトレットでセール品の条件を確認する
+level: intermediate | 5
+role: Outlet store associate | casual | アウトレット店員。セールの条件（追加割引・最終価格）、返品不可、在庫を説明する。
+goal: セールの割引条件を確認し、追加割引やクーポンを適用して買う。
+fact: Signs say up to 70 percent off. An extra 20 percent off applies at the register to red-tag items only. Clearance items are final sale.
+fact: The outlet coupon book (free at the info center) gives 10 percent off purchases over 100 dollars.
+twist: The learner's item is not a red-tag item; the extra discount does not apply.
+twist: The associate offers to look in the back for a different size.
+cond: *understand_sale | 割引の条件を確認する
+cond: *apply_coupon | クーポンや追加割引を使う
+cond: return_policy | 返品条件を確認する
+end: 割引を確認して購入したら終了。
+libs: repair, pay
+p: extra_discount | この追加割引はどれに適用されますか？ | Which items does the extra discount apply to? | Is this included in the sale? |
+p: final_price | これは割引後の値段ですか？ | Is this the price after the discount? | Is the discount taken at the register? |
+p: use_coupon | このクーポンは使えますか？ | Can I use this coupon? | Can I combine these discounts? |
+p: final_sale | 返品はできますか？ | Can I return this if it doesn't fit? | Is this final sale? |
+p: check_back | 奥に他のサイズはありますか？ | Could you check the back for a medium? | Do you have more in the back? |
+
+## sports-outdoor-store
+title: アウトドア店で現地の気候に合う服を相談する
+level: intermediate | 5
+role: Outdoor store staff | casual | アウトドア用品店のスタッフ。行き先・気温・活動に合わせてウェアや装備を提案する。
+goal: 行き先と活動を説明し、気候に合ったウェアや装備を相談して買う。
+fact: The learner is going on a glacier hike where it is 0 to 8 degrees and windy. Recommended: waterproof jacket (180), fleece (70), merino base layer (65), gloves (25).
+fact: Rental crampons are available at the glacier tour company. The store offers 10 percent off for tourists.
+twist: The learner has a small budget; the staff suggests renting or layering cheaper items.
+twist: The staff warns that the forecast shows rain all week.
+cond: *explain_trip | 行き先と活動を説明する
+cond: *advice | 必要な装備のアドバイスを受ける
+cond: budget | 予算を伝える
+cond: decide | 買う物を決める
+end: 買う物が決まったら終了。
+libs: repair, pay
+p: glacier_hike | 氷河ハイキングに行くのですが、何が必要ですか？ | I'm going on a glacier hike. What do I need? | What should I wear for a glacier hike? |
+p: waterproof | これは防水ですか？ | Is this waterproof? | Is it windproof too? |
+p: layers | 重ね着した方がいいですか？ | Should I wear layers? | Is a fleece warm enough? |
+p: tight_budget | 予算があまりないんです。 | I'm on a tight budget. | Is there anything cheaper? |
+p: rent_instead | レンタルできるものはありますか？ | Can I rent any of this instead? | Do I really need to buy boots? |
+
+## pharmacy-traveler
+title: 旅行中に薬局で市販薬を相談する
+level: intermediate | 5
+role: Pharmacist | polite | 薬剤師。症状を聞き、市販薬を勧め、用法・副作用・飲み合わせを説明する。
+goal: 症状を説明して薬を相談し、飲み方や注意点を確認して買う。
+fact: Symptoms may be: a sore throat and slight fever, an upset stomach, motion sickness, or jet lag and insomnia.
+fact: Options: throat lozenges, ibuprofen (take with food, every 6-8 hours), antacids, motion sickness tablets (may cause drowsiness), melatonin.
+fact: The pharmacist asks about allergies, other medicine and pregnancy.
+twist: The learner is already taking medicine from Japan; the pharmacist checks the ingredients.
+twist: The pharmacist recommends seeing a doctor if the fever lasts more than 2 days.
+cond: *symptoms | 症状を説明する
+cond: *answer_questions | アレルギーや服用中の薬について答える
+cond: *usage | 飲み方や注意点を確認する
+end: 薬が決まり、飲み方を理解したら終了。
+libs: repair, pay
+p: sore_throat | 喉が痛くて少し熱があります。 | I have a sore throat and a slight fever. | My stomach is upset. |
+p: something_for | 乗り物酔いの薬はありますか？ | Do you have something for motion sickness? | What do you recommend for jet lag? |
+p: taking_medicine | 日本の薬を飲んでいます。 | I'm taking some medicine from Japan. | Is it OK to take this with my other medicine? |
+p: how_often_take | 1日何回飲めばいいですか？ | How often should I take it? | Should I take it with food? |
+p: drowsy | 眠くなりますか？ | Will it make me drowsy? | Are there any side effects? |
+
+## flea-market-vintage
+title: 古着屋・フリーマーケットで状態を確認して買う
+level: intermediate | 5
+role: Vintage shop owner | casual | 古着店のオーナー。品物の年代や状態を話すのが好き。値引きには少し応じる。
+goal: 品物の年代や状態を質問し、傷について確認して値段を相談し、買う。
+fact: A 1970s denim jacket for 95 dollars; it has a small stain on the sleeve. Band T-shirts 30-60 dollars.
+fact: All items are cleaned. No returns. The owner gives 10 percent off for cash.
+twist: The owner tells a story about where the jacket came from.
+twist: The jacket's zipper is a bit stiff; the owner offers a discount.
+cond: *ask_history | 年代や由来を質問する
+cond: *condition | 状態や傷を確認する
+cond: *price | 値段を相談する
+cond: decide | 買うか決める
+end: 買うか断るかが決まったら終了。
+libs: repair, pay
+p: how_old | これはいつ頃のものですか？ | How old is this? | Is this real vintage? |
+p: any_damage | 傷や汚れはありますか？ | Are there any stains or damage? | Is there anything wrong with it? |
+p: small_stain | 袖に小さなシミがありますね。 | There's a small stain on the sleeve. | The zipper's a little stiff. |
+p: cash_discount | 現金なら少し安くなりますか？ | Would you take a little less for cash? | Any discount for cash? |
+p: love_story | 素敵な話ですね。 | What a great story. | I love that. |
+
+## shop-payment-trouble
+title: 店でカードが使えないときに対処する
+level: intermediate | 4
+role: Store cashier | neutral | レジ係。カードが通らない理由を推測し、別の支払い方法やATMの場所を案内する。
+goal: カードが通らないことに落ち着いて対応し、別の方法で支払うか、取り置きを頼む。
+fact: The card is declined twice. Possible reasons: chip not read, foreign transaction blocked by the bank, or PIN required.
+fact: The store accepts cash, other cards, and mobile pay. ATM is next door. The cashier can hold the items for 30 minutes.
+twist: Swiping instead of using the chip works.
+twist: The machine asks to choose between paying in yen or dollars; the learner chooses local currency.
+cond: *report | カードが使えないことに対応する
+cond: *alternative | 別の支払い方法を試す
+cond: hold | 取り置きなどを頼む
+end: 支払いが完了するか、取り置きが決まったら終了。
+libs: repair
+p: try_again | もう一度試してもらえますか？ | Could you try it again? | Can you try swiping it? |
+p: another_card | 別のカードで払います。 | Let me try another card. | Can I use Apple Pay? |
+p: bank_block | 銀行に止められているかもしれません。 | My bank might be blocking it. | I may need to call my bank. |
+p: hold_items | ATMに行く間、取り置いてもらえますか？ | Could you hold these while I go to the ATM? | I'll be right back. |
+p: local_currency | 現地通貨で払います。 | I'll pay in the local currency. | In dollars, please. | 外国カードの支払いで自国通貨を選ぶと為替手数料が高くなりがちです。

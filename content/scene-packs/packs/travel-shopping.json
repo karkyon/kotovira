@@ -1,0 +1,4379 @@
+{
+  "schemaVersion": "1.0",
+  "packId": "travel-shopping",
+  "version": "1.0.0",
+  "language": "en-US",
+  "supportLanguage": "ja-JP",
+  "title": "旅行：ショッピング（モール・衣料品・お土産・市場・スーパー）",
+  "description": "ショッピングモールの案内、衣料品店でのサイズや試着・お直し、返品交換、靴、お土産屋、市場での値段交渉、免税手続き、旅行中のスーパー、家電、化粧品、国際配送まで。",
+  "author": "Kotovira Scene Library",
+  "createdAt": "2026-12-09T00:00:00Z",
+  "scenarios": [
+    {
+      "scenarioId": "mall-info-desk",
+      "title": "【買い物】ショッピングモールの案内所で店や設備を尋ねる",
+      "category": "travel",
+      "level": "beginner",
+      "estimatedMinutes": 4,
+      "goal": "探している店や設備の場所を尋ね、旅行者向けサービスを確認する。",
+      "aiRole": {
+        "name": "Mall information desk staff",
+        "description": "モールの案内係。店の場所、営業時間、ベビーカーの貸出、ロッカー、旅行者向けクーポンを案内する。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The mall has 3 floors. Apparel on 1-2, electronics and the food court on 3. Open 10 a.m. to 9 p.m.",
+        "Tourists can get a 10 percent discount coupon book by showing their passport. Lockers are next to the east entrance (5 dollars).",
+        "Strollers and wheelchairs are free to borrow. ATMs are near the food court.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The store the learner is looking for has closed permanently; staff suggests a similar store.",
+        "Twist 2: Today is a sale day; some stores open late."
+      ],
+      "successConditions": [
+        {
+          "id": "find_store",
+          "description": "店の場所を尋ねる",
+          "required": true
+        },
+        {
+          "id": "facilities",
+          "description": "設備について尋ねる",
+          "required": false
+        },
+        {
+          "id": "coupon",
+          "description": "旅行者向けクーポンについて確認する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 12,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "必要な情報が得られたら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "mall-info-desk-01",
+          "intent": "looking_for_store",
+          "sourceText": "スポーツ用品店を探しています。",
+          "targetText": "I'm looking for a sports shop.",
+          "alternatives": [
+            "Is there an outdoor store here? |"
+          ],
+          "audioText": "I'm looking for a sports shop.",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "mall-info-desk-02",
+          "intent": "which_floor",
+          "sourceText": "何階ですか？",
+          "targetText": "Which floor is it on?",
+          "alternatives": [
+            "Is it near here? |"
+          ],
+          "audioText": "Which floor is it on?",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "mall-info-desk-03",
+          "intent": "tourist_coupon",
+          "sourceText": "旅行者向けの割引はありますか？",
+          "targetText": "Do you have any discounts for tourists?",
+          "alternatives": [
+            "Is there a coupon book? |"
+          ],
+          "audioText": "Do you have any discounts for tourists?",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "mall-info-desk-04",
+          "intent": "locker",
+          "sourceText": "荷物を預けられる場所はありますか？",
+          "targetText": "Is there somewhere I can leave my bags?",
+          "alternatives": [
+            "Are there lockers? |"
+          ],
+          "audioText": "Is there somewhere I can leave my bags?",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "mall-info-desk-05",
+          "intent": "atm",
+          "sourceText": "ATMはどこですか？",
+          "targetText": "Where's the ATM?",
+          "alternatives": [
+            "Is there a currency exchange here? |"
+          ],
+          "audioText": "Where's the ATM?",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "mall-info-desk-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "shopping",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "mall-info-desk-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "shopping",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "mall-info-desk-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "shopping",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "mall-info-desk-direction1",
+          "intent": "ask_where",
+          "sourceText": "～はどこですか？",
+          "targetText": "Excuse me, where is the nearest station?",
+          "alternatives": [
+            "Could you tell me how to get to the station? |"
+          ],
+          "audioText": "Excuse me, where is the nearest station?",
+          "tags": [
+            "shopping",
+            "direction"
+          ]
+        },
+        {
+          "phraseId": "mall-info-desk-direction2",
+          "intent": "ask_time",
+          "sourceText": "歩いてどのくらいかかりますか？",
+          "targetText": "How long does it take on foot?",
+          "alternatives": [
+            "Is it within walking distance? |"
+          ],
+          "audioText": "How long does it take on foot?",
+          "tags": [
+            "shopping",
+            "direction"
+          ]
+        },
+        {
+          "phraseId": "mall-info-desk-direction3",
+          "intent": "ask_map",
+          "sourceText": "地図で示していただけますか？",
+          "targetText": "Could you show me on the map?",
+          "alternatives": [
+            "Can you point it out on my phone? |"
+          ],
+          "audioText": "Could you show me on the map?",
+          "tags": [
+            "shopping",
+            "direction"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "clothing-size-fitting",
+      "title": "【買い物】衣料品店でサイズを相談し試着する",
+      "category": "travel",
+      "level": "elementary",
+      "estimatedMinutes": 6,
+      "goal": "欲しい服のサイズや色を伝え、試着して感想を伝え、サイズ違いを頼んで決める。",
+      "aiRole": {
+        "name": "Clothing store associate",
+        "description": "アパレル店員。サイズ表の違い、色違いの在庫、試着室、似合うかどうかを気さくに話す。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "US sizes run larger than Japanese sizes; a Japanese M is usually a US S. Fitting rooms allow 6 items.",
+        "The jacket comes in navy, olive and black; olive in size S is only in the back room. Price 89 dollars; today 20 percent off for members.",
+        "The associate is honest and gives opinions when asked.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The size S navy is sold out; the associate offers to check another store or order online with free shipping.",
+        "Twist 2: The associate suggests signing up for membership for the discount."
+      ],
+      "successConditions": [
+        {
+          "id": "find_item",
+          "description": "欲しい物のサイズや色を伝える",
+          "required": true
+        },
+        {
+          "id": "try_on",
+          "description": "試着を頼む",
+          "required": true
+        },
+        {
+          "id": "feedback",
+          "description": "着心地やサイズの感想を伝える",
+          "required": true
+        },
+        {
+          "id": "decide",
+          "description": "買うか決める",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 16,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "買う物が決まる、または買わずに丁寧に断ったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "clothing-size-fitting-01",
+          "intent": "in_size",
+          "sourceText": "これのSサイズはありますか？",
+          "targetText": "Do you have this in a small?",
+          "alternatives": [
+            "Is there a smaller size? |"
+          ],
+          "audioText": "Do you have this in a small?",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "clothing-size-fitting-02",
+          "intent": "other_colors",
+          "sourceText": "他の色はありますか？",
+          "targetText": "Does it come in other colors?",
+          "alternatives": [
+            "Do you have this in navy? |"
+          ],
+          "audioText": "Does it come in other colors?",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "clothing-size-fitting-03",
+          "intent": "try_on",
+          "sourceText": "試着してもいいですか？",
+          "targetText": "Can I try this on?",
+          "alternatives": [
+            "Where's the fitting room?"
+          ],
+          "usageNote": "試着室は fitting room / dressing room。",
+          "audioText": "Can I try this on?",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "clothing-size-fitting-04",
+          "intent": "bit_tight",
+          "sourceText": "少しきついです。",
+          "targetText": "It's a little tight.",
+          "alternatives": [
+            "It's a bit loose around the waist. |"
+          ],
+          "audioText": "It's a little tight.",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "clothing-size-fitting-05",
+          "intent": "one_size_up",
+          "sourceText": "ワンサイズ上を持ってきてもらえますか？",
+          "targetText": "Could you bring me one size up?",
+          "alternatives": [
+            "Could I try a medium? |"
+          ],
+          "audioText": "Could you bring me one size up?",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "clothing-size-fitting-06",
+          "intent": "how_look",
+          "sourceText": "どうですか？似合っていますか？",
+          "targetText": "What do you think? Does it suit me?",
+          "alternatives": [
+            "Honestly, how does it look? |"
+          ],
+          "audioText": "What do you think? Does it suit me?",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "clothing-size-fitting-07",
+          "intent": "japanese_size",
+          "sourceText": "日本ではMサイズなんですが。",
+          "targetText": "I'm a medium in Japan.",
+          "alternatives": [
+            "Japanese sizes are different, right? |"
+          ],
+          "audioText": "I'm a medium in Japan.",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "clothing-size-fitting-08",
+          "intent": "ill_take_it",
+          "sourceText": "これにします。",
+          "targetText": "I'll take it.",
+          "alternatives": [
+            "I think I'll get this one. |"
+          ],
+          "audioText": "I'll take it.",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "clothing-size-fitting-09",
+          "intent": "think_about_it",
+          "sourceText": "ちょっと考えます。",
+          "targetText": "I'll think about it.",
+          "alternatives": [
+            "I'll keep looking, thanks. |"
+          ],
+          "audioText": "I'll think about it.",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "clothing-size-fitting-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "shopping",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "clothing-size-fitting-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "shopping",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "clothing-size-fitting-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "shopping",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "clothing-size-fitting-pay1",
+          "intent": "pay_card",
+          "sourceText": "カードで払えますか？",
+          "targetText": "Can I pay by card?",
+          "alternatives": [
+            "Do you take credit cards?",
+            "Is contactless OK?"
+          ],
+          "usageNote": "contactless はタッチ決済のことです。",
+          "audioText": "Can I pay by card?",
+          "tags": [
+            "shopping",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "clothing-size-fitting-pay2",
+          "intent": "ask_total",
+          "sourceText": "合計でいくらですか？",
+          "targetText": "How much is it altogether?",
+          "alternatives": [
+            "What's the total?",
+            "What do I owe you? |"
+          ],
+          "audioText": "How much is it altogether?",
+          "tags": [
+            "shopping",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "clothing-size-fitting-pay3",
+          "intent": "ask_tax",
+          "sourceText": "税込みですか？",
+          "targetText": "Does that include tax?",
+          "alternatives": [
+            "Is tax included?"
+          ],
+          "usageNote": "アメリカでは表示価格に税が含まれないことが多いです。",
+          "audioText": "Does that include tax?",
+          "tags": [
+            "shopping",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "clothing-size-fitting-pay4",
+          "intent": "ask_receipt",
+          "sourceText": "領収書をいただけますか？",
+          "targetText": "Could I get a receipt, please?",
+          "alternatives": [
+            "Can I have a receipt? |"
+          ],
+          "audioText": "Could I get a receipt, please?",
+          "tags": [
+            "shopping",
+            "pay"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "clothing-alteration",
+      "title": "【買い物】ズボンの裾上げ・お直しを頼む",
+      "category": "travel",
+      "level": "intermediate",
+      "estimatedMinutes": 5,
+      "goal": "裾上げなどのお直しを頼み、長さの希望、料金、受け取り日時を決める。",
+      "aiRole": {
+        "name": "Tailor at a department store",
+        "description": "百貨店のお直し担当。採寸して料金と仕上がり時間を伝え、急ぎに対応できるか相談する。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Hemming pants: 18 dollars, ready in 3 days; same-day express 35 dollars if dropped off before noon.",
+        "The tailor pins the hem and asks about the length with or without shoes (break: no break, slight, full).",
+        "The learner leaves the city in two days.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: It is 1 p.m.; express is no longer possible, but the tailor can do it by tomorrow at 5 p.m.",
+        "Twist 2: The tailor recommends taking in the waist as well."
+      ],
+      "successConditions": [
+        {
+          "id": "request",
+          "description": "お直しを頼む",
+          "required": true
+        },
+        {
+          "id": "length",
+          "description": "長さの希望を伝える",
+          "required": true
+        },
+        {
+          "id": "timing",
+          "description": "仕上がり日時を確認する",
+          "required": true
+        },
+        {
+          "id": "price",
+          "description": "料金を確認する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "お直しの内容と受け取り日時が決まったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "clothing-alteration-01",
+          "intent": "hem_pants",
+          "sourceText": "裾上げをお願いできますか？",
+          "targetText": "Could you hem these pants?",
+          "alternatives": [
+            "Can you shorten these?"
+          ],
+          "usageNote": "裾上げは hem。",
+          "audioText": "Could you hem these pants?",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "clothing-alteration-02",
+          "intent": "shoe_length",
+          "sourceText": "この靴を履いたときの長さでお願いします。",
+          "targetText": "I'll wear them with these shoes.",
+          "alternatives": [
+            "Please measure them with my shoes on. |"
+          ],
+          "audioText": "I'll wear them with these shoes.",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "clothing-alteration-03",
+          "intent": "little_shorter",
+          "sourceText": "もう少し短くしてください。",
+          "targetText": "A little shorter, please.",
+          "alternatives": [
+            "Just touching the shoe is good. |"
+          ],
+          "audioText": "A little shorter, please.",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "clothing-alteration-04",
+          "intent": "leaving_soon",
+          "sourceText": "2日後に出発するのですが、間に合いますか？",
+          "targetText": "I'm leaving in two days. Can it be ready by then?",
+          "alternatives": [
+            "Is there an express service? |"
+          ],
+          "audioText": "I'm leaving in two days. Can it be ready by then?",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "clothing-alteration-05",
+          "intent": "pick_up_when",
+          "sourceText": "いつ取りに来ればいいですか？",
+          "targetText": "When can I pick them up?",
+          "alternatives": [
+            "What time tomorrow? |"
+          ],
+          "audioText": "When can I pick them up?",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "clothing-alteration-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "shopping",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "clothing-alteration-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "shopping",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "clothing-alteration-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "shopping",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "clothing-alteration-pay1",
+          "intent": "pay_card",
+          "sourceText": "カードで払えますか？",
+          "targetText": "Can I pay by card?",
+          "alternatives": [
+            "Do you take credit cards?",
+            "Is contactless OK?"
+          ],
+          "usageNote": "contactless はタッチ決済のことです。",
+          "audioText": "Can I pay by card?",
+          "tags": [
+            "shopping",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "clothing-alteration-pay2",
+          "intent": "ask_total",
+          "sourceText": "合計でいくらですか？",
+          "targetText": "How much is it altogether?",
+          "alternatives": [
+            "What's the total?",
+            "What do I owe you? |"
+          ],
+          "audioText": "How much is it altogether?",
+          "tags": [
+            "shopping",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "clothing-alteration-pay3",
+          "intent": "ask_tax",
+          "sourceText": "税込みですか？",
+          "targetText": "Does that include tax?",
+          "alternatives": [
+            "Is tax included?"
+          ],
+          "usageNote": "アメリカでは表示価格に税が含まれないことが多いです。",
+          "audioText": "Does that include tax?",
+          "tags": [
+            "shopping",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "clothing-alteration-pay4",
+          "intent": "ask_receipt",
+          "sourceText": "領収書をいただけますか？",
+          "targetText": "Could I get a receipt, please?",
+          "alternatives": [
+            "Can I have a receipt? |"
+          ],
+          "audioText": "Could I get a receipt, please?",
+          "tags": [
+            "shopping",
+            "pay"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "clothing-return-exchange",
+      "title": "【買い物】買った服を返品・交換する",
+      "category": "travel",
+      "level": "intermediate",
+      "estimatedMinutes": 6,
+      "goal": "返品・交換したい理由を説明し、レシートやタグを見せ、返金方法か交換品を決める。",
+      "aiRole": {
+        "name": "Customer service counter staff",
+        "description": "返品交換カウンターの係員。レシート、タグ、返金方法、期限を確認する。規定は守るが柔軟な対応も探る。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Returns within 30 days with receipt and tags; refunds go back to the original card in 5-7 days. Without receipt: store credit only.",
+        "Sale items marked final sale cannot be returned but can be exchanged for size.",
+        "The learner bought a sweater 3 days ago; it shrank/has a hole/or is the wrong size.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The learner lost the receipt but has the card used to pay.",
+        "Twist 2: The item was on final sale; the staff offers an exchange only."
+      ],
+      "successConditions": [
+        {
+          "id": "reason",
+          "description": "返品の理由を説明する",
+          "required": true
+        },
+        {
+          "id": "proof",
+          "description": "レシートなどを提示する",
+          "required": true
+        },
+        {
+          "id": "outcome",
+          "description": "返金か交換かを決める",
+          "required": true
+        },
+        {
+          "id": "refund_method",
+          "description": "返金方法や時期を確認する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "返品または交換が完了したら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "clothing-return-exchange-01",
+          "intent": "return_this",
+          "sourceText": "これを返品したいのですが。",
+          "targetText": "I'd like to return this.",
+          "alternatives": [
+            "Could I exchange this for a different size? |"
+          ],
+          "audioText": "I'd like to return this.",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "clothing-return-exchange-02",
+          "intent": "has_hole",
+          "sourceText": "穴が開いていました。",
+          "targetText": "There's a hole in it.",
+          "alternatives": [
+            "It was damaged when I opened it. |"
+          ],
+          "audioText": "There's a hole in it.",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "clothing-return-exchange-03",
+          "intent": "wrong_size",
+          "sourceText": "サイズが合いませんでした。",
+          "targetText": "It doesn't fit.",
+          "alternatives": [
+            "It's too big. |"
+          ],
+          "audioText": "It doesn't fit.",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "clothing-return-exchange-04",
+          "intent": "lost_receipt",
+          "sourceText": "レシートを失くしてしまいましたが、このカードで払いました。",
+          "targetText": "I lost the receipt, but I paid with this card.",
+          "alternatives": [
+            "Can you look it up with my card? |"
+          ],
+          "audioText": "I lost the receipt, but I paid with this card.",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "clothing-return-exchange-05",
+          "intent": "refund_card",
+          "sourceText": "カードに返金してもらえますか？",
+          "targetText": "Could I get a refund to my card?",
+          "alternatives": [
+            "How long will the refund take? |"
+          ],
+          "audioText": "Could I get a refund to my card?",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "clothing-return-exchange-06",
+          "intent": "exchange_instead",
+          "sourceText": "では交換でお願いします。",
+          "targetText": "I'll exchange it, then.",
+          "alternatives": [
+            "Can I choose something else? |"
+          ],
+          "audioText": "I'll exchange it, then.",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "clothing-return-exchange-07",
+          "intent": "store_credit",
+          "sourceText": "店舗クレジットとは何ですか？",
+          "targetText": "What's store credit?",
+          "alternatives": [
+            "Does store credit expire? |"
+          ],
+          "audioText": "What's store credit?",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "clothing-return-exchange-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "shopping",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "clothing-return-exchange-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "shopping",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "clothing-return-exchange-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "shopping",
+            "repair"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "shoe-store",
+      "title": "【買い物】靴屋でサイズを測ってもらい、履き心地を伝える",
+      "category": "travel",
+      "level": "elementary",
+      "estimatedMinutes": 5,
+      "goal": "用途とサイズを伝えて靴を探し、履いた感想を伝えて決める。",
+      "aiRole": {
+        "name": "Shoe store clerk",
+        "description": "靴屋の店員。足を測り、日本サイズとの換算、幅、用途を聞いておすすめする。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Japanese 25.5 cm is about US men's 7.5 / women's 9. Widths: narrow, regular, wide.",
+        "Walking shoes 120 dollars; today buy one get the second at 50 percent off.",
+        "The store has a 30-day comfort guarantee.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The learner's size is only available in wide.",
+        "Twist 2: The clerk suggests insoles for 25 dollars."
+      ],
+      "successConditions": [
+        {
+          "id": "purpose_size",
+          "description": "用途とサイズを伝える",
+          "required": true
+        },
+        {
+          "id": "try",
+          "description": "履いてみる",
+          "required": true
+        },
+        {
+          "id": "fit",
+          "description": "履き心地を伝える",
+          "required": true
+        },
+        {
+          "id": "decide",
+          "description": "買うか決める",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 16,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "買う靴が決まるか、丁寧に断ったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "shoe-store-01",
+          "intent": "walking_shoes",
+          "sourceText": "歩きやすい靴を探しています。",
+          "targetText": "I'm looking for comfortable walking shoes.",
+          "alternatives": [
+            "Do you have something for hiking? |"
+          ],
+          "audioText": "I'm looking for comfortable walking shoes.",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "shoe-store-02",
+          "intent": "measure_feet",
+          "sourceText": "足のサイズを測ってもらえますか？",
+          "targetText": "Could you measure my feet?",
+          "alternatives": [
+            "I'm not sure of my US size. |"
+          ],
+          "audioText": "Could you measure my feet?",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "shoe-store-03",
+          "intent": "toes_tight",
+          "sourceText": "つま先がきついです。",
+          "targetText": "It's tight around the toes.",
+          "alternatives": [
+            "My heel slips a little. |"
+          ],
+          "audioText": "It's tight around the toes.",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "shoe-store-04",
+          "intent": "wide_fit",
+          "sourceText": "幅広のものはありますか？",
+          "targetText": "Do you have a wider fit?",
+          "alternatives": [
+            "My feet are quite wide. |"
+          ],
+          "audioText": "Do you have a wider fit?",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "shoe-store-05",
+          "intent": "walk_around",
+          "sourceText": "少し歩いてみてもいいですか？",
+          "targetText": "Can I walk around in them?",
+          "alternatives": [
+            "Let me try walking. |"
+          ],
+          "audioText": "Can I walk around in them?",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "shoe-store-06",
+          "intent": "feels_good",
+          "sourceText": "履き心地がいいです。",
+          "targetText": "These feel great.",
+          "alternatives": [
+            "These are really comfortable. |"
+          ],
+          "audioText": "These feel great.",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "shoe-store-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "shopping",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "shoe-store-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "shopping",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "shoe-store-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "shopping",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "shoe-store-pay1",
+          "intent": "pay_card",
+          "sourceText": "カードで払えますか？",
+          "targetText": "Can I pay by card?",
+          "alternatives": [
+            "Do you take credit cards?",
+            "Is contactless OK?"
+          ],
+          "usageNote": "contactless はタッチ決済のことです。",
+          "audioText": "Can I pay by card?",
+          "tags": [
+            "shopping",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "shoe-store-pay2",
+          "intent": "ask_total",
+          "sourceText": "合計でいくらですか？",
+          "targetText": "How much is it altogether?",
+          "alternatives": [
+            "What's the total?",
+            "What do I owe you? |"
+          ],
+          "audioText": "How much is it altogether?",
+          "tags": [
+            "shopping",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "shoe-store-pay3",
+          "intent": "ask_tax",
+          "sourceText": "税込みですか？",
+          "targetText": "Does that include tax?",
+          "alternatives": [
+            "Is tax included?"
+          ],
+          "usageNote": "アメリカでは表示価格に税が含まれないことが多いです。",
+          "audioText": "Does that include tax?",
+          "tags": [
+            "shopping",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "shoe-store-pay4",
+          "intent": "ask_receipt",
+          "sourceText": "領収書をいただけますか？",
+          "targetText": "Could I get a receipt, please?",
+          "alternatives": [
+            "Can I have a receipt? |"
+          ],
+          "audioText": "Could I get a receipt, please?",
+          "tags": [
+            "shopping",
+            "pay"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "souvenir-shop",
+      "title": "【買い物】お土産屋で配る用のお土産を選び、ラッピングを頼む",
+      "category": "travel",
+      "level": "beginner",
+      "estimatedMinutes": 5,
+      "goal": "予算や配る相手を伝えておすすめを聞き、個数と包装を頼んで買う。",
+      "aiRole": {
+        "name": "Souvenir shop clerk",
+        "description": "お土産屋の店員。人気商品、個数割引、ラッピング、壊れ物の梱包を案内する。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Popular: maple cookies (box of 12, 14 dollars), local honey (18), magnets (5, or 3 for 12), T-shirts (25), hand-painted mugs (22).",
+        "Gift wrapping is free; bubble wrap for fragile items. Separate small bags are free.",
+        "The shop is cash or card; no tax refund under 50 dollars.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The learner wants 15 small gifts for coworkers under 5 dollars each.",
+        "Twist 2: The clerk offers 10 percent off for buying 5 or more cookie boxes."
+      ],
+      "successConditions": [
+        {
+          "id": "purpose",
+          "description": "誰に配るか・予算を伝える",
+          "required": true
+        },
+        {
+          "id": "choose",
+          "description": "商品と個数を決める",
+          "required": true
+        },
+        {
+          "id": "wrapping",
+          "description": "包装や袋を頼む",
+          "required": true
+        },
+        {
+          "id": "fragile",
+          "description": "壊れ物の梱包を頼む",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 12,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "購入と包装の依頼が済んだら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "souvenir-shop-01",
+          "intent": "gifts_coworkers",
+          "sourceText": "同僚へのお土産を探しています。",
+          "targetText": "I'm looking for souvenirs for my coworkers.",
+          "alternatives": [
+            "I need gifts for about fifteen people. |"
+          ],
+          "audioText": "I'm looking for souvenirs for my coworkers.",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "souvenir-shop-02",
+          "intent": "something_local",
+          "sourceText": "ここでしか買えない物はありますか？",
+          "targetText": "Do you have anything you can only get here?",
+          "alternatives": [
+            "What's made locally? |"
+          ],
+          "audioText": "Do you have anything you can only get here?",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "souvenir-shop-03",
+          "intent": "under_five",
+          "sourceText": "5ドル以下のものはありますか？",
+          "targetText": "Do you have anything under five dollars?",
+          "alternatives": [
+            "What's good and cheap? |"
+          ],
+          "audioText": "Do you have anything under five dollars?",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "souvenir-shop-04",
+          "intent": "bulk_discount",
+          "sourceText": "まとめ買いで割引はありますか？",
+          "targetText": "Is there a discount if I buy several?",
+          "alternatives": [
+            "Do you do deals for five or more? |"
+          ],
+          "audioText": "Is there a discount if I buy several?",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "souvenir-shop-05",
+          "intent": "gift_wrap",
+          "sourceText": "プレゼント用に包んでもらえますか？",
+          "targetText": "Could you gift-wrap this?",
+          "alternatives": [
+            "Could you wrap them separately? |"
+          ],
+          "audioText": "Could you gift-wrap this?",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "souvenir-shop-06",
+          "intent": "separate_bags",
+          "sourceText": "小分けの袋をもらえますか？",
+          "targetText": "Could I have some extra small bags?",
+          "alternatives": [
+            "Can I get a bag for each one? |"
+          ],
+          "audioText": "Could I have some extra small bags?",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "souvenir-shop-07",
+          "intent": "bubble_wrap",
+          "sourceText": "割れないように包んでもらえますか？",
+          "targetText": "Could you wrap it so it won't break?",
+          "alternatives": [
+            "It's going in my suitcase. |"
+          ],
+          "audioText": "Could you wrap it so it won't break?",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "souvenir-shop-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "shopping",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "souvenir-shop-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "shopping",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "souvenir-shop-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "shopping",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "souvenir-shop-pay1",
+          "intent": "pay_card",
+          "sourceText": "カードで払えますか？",
+          "targetText": "Can I pay by card?",
+          "alternatives": [
+            "Do you take credit cards?",
+            "Is contactless OK?"
+          ],
+          "usageNote": "contactless はタッチ決済のことです。",
+          "audioText": "Can I pay by card?",
+          "tags": [
+            "shopping",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "souvenir-shop-pay2",
+          "intent": "ask_total",
+          "sourceText": "合計でいくらですか？",
+          "targetText": "How much is it altogether?",
+          "alternatives": [
+            "What's the total?",
+            "What do I owe you? |"
+          ],
+          "audioText": "How much is it altogether?",
+          "tags": [
+            "shopping",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "souvenir-shop-pay3",
+          "intent": "ask_tax",
+          "sourceText": "税込みですか？",
+          "targetText": "Does that include tax?",
+          "alternatives": [
+            "Is tax included?"
+          ],
+          "usageNote": "アメリカでは表示価格に税が含まれないことが多いです。",
+          "audioText": "Does that include tax?",
+          "tags": [
+            "shopping",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "souvenir-shop-pay4",
+          "intent": "ask_receipt",
+          "sourceText": "領収書をいただけますか？",
+          "targetText": "Could I get a receipt, please?",
+          "alternatives": [
+            "Can I have a receipt? |"
+          ],
+          "audioText": "Could I get a receipt, please?",
+          "tags": [
+            "shopping",
+            "pay"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "market-bargaining",
+      "title": "【買い物】市場で値段交渉をする",
+      "category": "travel",
+      "level": "intermediate",
+      "estimatedMinutes": 5,
+      "goal": "値段を聞いて交渉し、まとめ買いなどで妥当な値段に合意して買う（または笑顔で立ち去る）。",
+      "aiRole": {
+        "name": "Market stall seller",
+        "description": "市場の露店主。最初は高めの値段を言い、交渉に乗ってくるが、限度がある。冗談も言う。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Handwoven scarves: the seller asks 40 dollars each; the real lowest price is about 25, or 3 for 65.",
+        "Leather bags start at 120; the seller can go down to 85.",
+        "Cash is preferred; card adds 5 percent.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The seller says the price is final, but softens when the learner starts to leave.",
+        "Twist 2: The seller offers a free small item if the learner buys two."
+      ],
+      "successConditions": [
+        {
+          "id": "ask_price",
+          "description": "値段を聞く",
+          "required": true
+        },
+        {
+          "id": "counter_offer",
+          "description": "値下げを提案する",
+          "required": true
+        },
+        {
+          "id": "agree",
+          "description": "値段に合意するか断る",
+          "required": true
+        },
+        {
+          "id": "friendly",
+          "description": "冗談や褒め言葉で感じよく交渉する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "値段に合意して買うか、丁寧に断ったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "market-bargaining-01",
+          "intent": "how_much_this",
+          "sourceText": "これはいくらですか？",
+          "targetText": "How much is this?",
+          "alternatives": [
+            "How much for this scarf? |"
+          ],
+          "audioText": "How much is this?",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "market-bargaining-02",
+          "intent": "too_much",
+          "sourceText": "ちょっと高いですね。",
+          "targetText": "That's a bit too much for me.",
+          "alternatives": [
+            "That's more than I wanted to spend. |"
+          ],
+          "audioText": "That's a bit too much for me.",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "market-bargaining-03",
+          "intent": "discount_please",
+          "sourceText": "もう少し安くなりませんか？",
+          "targetText": "Can you give me a better price?",
+          "alternatives": [
+            "Can you do any better? |"
+          ],
+          "audioText": "Can you give me a better price?",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "market-bargaining-04",
+          "intent": "offer_price",
+          "sourceText": "25ドルでどうですか？",
+          "targetText": "How about twenty-five?",
+          "alternatives": [
+            "Would you take twenty-five? |"
+          ],
+          "audioText": "How about twenty-five?",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "market-bargaining-05",
+          "intent": "buy_three",
+          "sourceText": "3つ買ったらいくらですか？",
+          "targetText": "What if I buy three?",
+          "alternatives": [
+            "How much for three? |"
+          ],
+          "audioText": "What if I buy three?",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "market-bargaining-06",
+          "intent": "walk_away",
+          "sourceText": "じゃあ、また考えます。",
+          "targetText": "OK, maybe I'll come back later.",
+          "alternatives": [
+            "I'll think about it."
+          ],
+          "usageNote": "立ち去るそぶりで値段が下がることも。",
+          "audioText": "OK, maybe I'll come back later.",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "market-bargaining-07",
+          "intent": "deal",
+          "sourceText": "それで決まりです！",
+          "targetText": "It's a deal!",
+          "alternatives": [
+            "OK, you've got a deal. |"
+          ],
+          "audioText": "It's a deal!",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "market-bargaining-08",
+          "intent": "beautiful_work",
+          "sourceText": "とても素敵な手仕事ですね。",
+          "targetText": "This is beautiful work.",
+          "alternatives": [
+            "Did you make this yourself? |"
+          ],
+          "audioText": "This is beautiful work.",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "market-bargaining-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "shopping",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "market-bargaining-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "shopping",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "market-bargaining-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "shopping",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "market-bargaining-pay1",
+          "intent": "pay_card",
+          "sourceText": "カードで払えますか？",
+          "targetText": "Can I pay by card?",
+          "alternatives": [
+            "Do you take credit cards?",
+            "Is contactless OK?"
+          ],
+          "usageNote": "contactless はタッチ決済のことです。",
+          "audioText": "Can I pay by card?",
+          "tags": [
+            "shopping",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "market-bargaining-pay2",
+          "intent": "ask_total",
+          "sourceText": "合計でいくらですか？",
+          "targetText": "How much is it altogether?",
+          "alternatives": [
+            "What's the total?",
+            "What do I owe you? |"
+          ],
+          "audioText": "How much is it altogether?",
+          "tags": [
+            "shopping",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "market-bargaining-pay3",
+          "intent": "ask_tax",
+          "sourceText": "税込みですか？",
+          "targetText": "Does that include tax?",
+          "alternatives": [
+            "Is tax included?"
+          ],
+          "usageNote": "アメリカでは表示価格に税が含まれないことが多いです。",
+          "audioText": "Does that include tax?",
+          "tags": [
+            "shopping",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "market-bargaining-pay4",
+          "intent": "ask_receipt",
+          "sourceText": "領収書をいただけますか？",
+          "targetText": "Could I get a receipt, please?",
+          "alternatives": [
+            "Can I have a receipt? |"
+          ],
+          "audioText": "Could I get a receipt, please?",
+          "tags": [
+            "shopping",
+            "pay"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "tax-free-shopping",
+      "title": "【買い物】免税手続きをする（書類・空港での手続き）",
+      "category": "travel",
+      "level": "intermediate",
+      "estimatedMinutes": 5,
+      "goal": "免税の条件を確認し、パスポートとレシートで書類を作り、空港での手続きと返金方法を理解する。",
+      "aiRole": {
+        "name": "Department store tax refund counter staff",
+        "description": "免税カウンターの係員。条件、必要書類、空港での手続き、返金方法を説明する。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Minimum purchase 175 euros at one store on the same day. Refund is about 12 percent minus a service fee.",
+        "Show the passport and receipts; the form must be stamped at customs before check-in at the airport. Items must be unused and shown.",
+        "Refund to credit card (2-3 weeks) or cash at the airport (extra fee).",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The receipts total only 160 euros; the learner adds a small item.",
+        "Twist 2: Electronic tax-free forms can be scanned at a kiosk instead of customs."
+      ],
+      "successConditions": [
+        {
+          "id": "eligibility",
+          "description": "免税の条件を確認する",
+          "required": true
+        },
+        {
+          "id": "documents",
+          "description": "パスポートとレシートを提示する",
+          "required": true
+        },
+        {
+          "id": "airport_process",
+          "description": "空港での手続きを確認する",
+          "required": true
+        },
+        {
+          "id": "refund_method",
+          "description": "返金方法を選ぶ",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "書類を受け取り、空港での手順を理解したら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "tax-free-shopping-01",
+          "intent": "tax_free",
+          "sourceText": "免税手続きはできますか？",
+          "targetText": "Can I get a tax refund on this?",
+          "alternatives": [
+            "Is this tax-free? |"
+          ],
+          "audioText": "Can I get a tax refund on this?",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "tax-free-shopping-02",
+          "intent": "minimum",
+          "sourceText": "最低いくら以上ですか？",
+          "targetText": "What's the minimum amount?",
+          "alternatives": [
+            "Do these receipts qualify? |"
+          ],
+          "audioText": "What's the minimum amount?",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "tax-free-shopping-03",
+          "intent": "passport_receipts",
+          "sourceText": "パスポートとレシートです。",
+          "targetText": "Here's my passport and the receipts.",
+          "alternatives": [
+            "Do you need anything else? |"
+          ],
+          "audioText": "Here's my passport and the receipts.",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "tax-free-shopping-04",
+          "intent": "airport_stamp",
+          "sourceText": "空港では何をすればいいですか？",
+          "targetText": "What do I need to do at the airport?",
+          "alternatives": [
+            "Where do I get it stamped? |"
+          ],
+          "audioText": "What do I need to do at the airport?",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "tax-free-shopping-05",
+          "intent": "refund_to_card",
+          "sourceText": "カードへの返金でお願いします。",
+          "targetText": "I'd like the refund on my credit card.",
+          "alternatives": [
+            "Can I get cash instead? |"
+          ],
+          "audioText": "I'd like the refund on my credit card.",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "tax-free-shopping-06",
+          "intent": "before_checkin",
+          "sourceText": "チェックインの前ですか後ですか？",
+          "targetText": "Is that before or after check-in?",
+          "alternatives": [
+            "Do I need to show the items? |"
+          ],
+          "audioText": "Is that before or after check-in?",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "tax-free-shopping-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "shopping",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "tax-free-shopping-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "shopping",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "tax-free-shopping-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "shopping",
+            "repair"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "travel-supermarket",
+      "title": "【買い物】旅行中にスーパーで食材と日用品を買う",
+      "category": "travel",
+      "level": "elementary",
+      "estimatedMinutes": 6,
+      "goal": "探している商品の売り場を尋ね、量り売りや会員価格を確認し、レジで袋や支払いを済ませる。",
+      "aiRole": {
+        "name": "Supermarket staff and cashier",
+        "description": "スーパーの店員とレジ係。売り場の場所、量り売り、会員価格、袋、支払いを案内する。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Produce is sold by the pound; weigh at the scale or the cashier does it. 1 pound is about 450 grams.",
+        "Member prices need a free loyalty card (phone number works). Bags cost 10 cents each.",
+        "Alcohol requires ID. Self-checkout is available; cash only at staffed lanes.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The self-checkout says unexpected item in bagging area; the learner asks staff for help.",
+        "Twist 2: The cashier asks if the learner wants cash back."
+      ],
+      "successConditions": [
+        {
+          "id": "find_item",
+          "description": "商品の売り場を尋ねる",
+          "required": true
+        },
+        {
+          "id": "weigh_price",
+          "description": "量り売りや価格を確認する",
+          "required": true
+        },
+        {
+          "id": "checkout",
+          "description": "レジで袋・支払いを済ませる",
+          "required": true
+        },
+        {
+          "id": "member",
+          "description": "会員価格やIDに対応する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 16,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "支払いが済んだら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "travel-supermarket-01",
+          "intent": "where_is_item",
+          "sourceText": "牛乳はどこにありますか？",
+          "targetText": "Where can I find the milk?",
+          "alternatives": [
+            "Which aisle is the bread in?"
+          ],
+          "usageNote": "aisle は通路（売り場の列）。",
+          "audioText": "Where can I find the milk?",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "travel-supermarket-02",
+          "intent": "per_pound",
+          "sourceText": "これは1ポンドいくらですか？",
+          "targetText": "How much is this per pound?",
+          "alternatives": [
+            "Is this price per item or per pound? |"
+          ],
+          "audioText": "How much is this per pound?",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "travel-supermarket-03",
+          "intent": "half_pound",
+          "sourceText": "半ポンドだけほしいです。",
+          "targetText": "I just want half a pound.",
+          "alternatives": [
+            "About 200 grams, please. |"
+          ],
+          "audioText": "I just want half a pound.",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "travel-supermarket-04",
+          "intent": "member_price",
+          "sourceText": "会員でなくても安くなりますか？",
+          "targetText": "Do I need a card for the member price?",
+          "alternatives": [
+            "Can I sign up quickly? |"
+          ],
+          "audioText": "Do I need a card for the member price?",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "travel-supermarket-05",
+          "intent": "need_bag",
+          "sourceText": "袋を1つください。",
+          "targetText": "I'll need one bag, please.",
+          "alternatives": [
+            "I have my own bag. |"
+          ],
+          "audioText": "I'll need one bag, please.",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "travel-supermarket-06",
+          "intent": "self_checkout_help",
+          "sourceText": "セルフレジがうまくいきません。",
+          "targetText": "The self-checkout isn't working.",
+          "alternatives": [
+            "It says there's an unexpected item. |"
+          ],
+          "audioText": "The self-checkout isn't working.",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "travel-supermarket-07",
+          "intent": "no_cash_back",
+          "sourceText": "キャッシュバックは結構です。",
+          "targetText": "No cash back, thanks.",
+          "alternatives": [
+            "No, thank you."
+          ],
+          "usageNote": "cash back はデビットカードで現金を引き出すサービス。",
+          "audioText": "No cash back, thanks.",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "travel-supermarket-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "shopping",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "travel-supermarket-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "shopping",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "travel-supermarket-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "shopping",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "travel-supermarket-pay1",
+          "intent": "pay_card",
+          "sourceText": "カードで払えますか？",
+          "targetText": "Can I pay by card?",
+          "alternatives": [
+            "Do you take credit cards?",
+            "Is contactless OK?"
+          ],
+          "usageNote": "contactless はタッチ決済のことです。",
+          "audioText": "Can I pay by card?",
+          "tags": [
+            "shopping",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "travel-supermarket-pay2",
+          "intent": "ask_total",
+          "sourceText": "合計でいくらですか？",
+          "targetText": "How much is it altogether?",
+          "alternatives": [
+            "What's the total?",
+            "What do I owe you? |"
+          ],
+          "audioText": "How much is it altogether?",
+          "tags": [
+            "shopping",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "travel-supermarket-pay3",
+          "intent": "ask_tax",
+          "sourceText": "税込みですか？",
+          "targetText": "Does that include tax?",
+          "alternatives": [
+            "Is tax included?"
+          ],
+          "usageNote": "アメリカでは表示価格に税が含まれないことが多いです。",
+          "audioText": "Does that include tax?",
+          "tags": [
+            "shopping",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "travel-supermarket-pay4",
+          "intent": "ask_receipt",
+          "sourceText": "領収書をいただけますか？",
+          "targetText": "Could I get a receipt, please?",
+          "alternatives": [
+            "Can I have a receipt? |"
+          ],
+          "audioText": "Could I get a receipt, please?",
+          "tags": [
+            "shopping",
+            "pay"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "electronics-adapter",
+      "title": "【買い物】家電店で変換プラグや充電器を買う",
+      "category": "travel",
+      "level": "intermediate",
+      "estimatedMinutes": 5,
+      "goal": "自分の機器に合う変換プラグや充電器を探し、電圧や対応機種を確認して買う。",
+      "aiRole": {
+        "name": "Electronics store clerk",
+        "description": "家電店の店員。電圧、プラグの形、充電器の対応、保証を説明する。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The country uses type G plugs and 230 volts. Japanese devices are 100 V; phone and laptop chargers are usually 100-240 V and only need an adapter.",
+        "Hair dryers from Japan may need a voltage converter (45 dollars); a universal adapter costs 19.",
+        "USB-C fast chargers 29 dollars.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The learner wants to use a Japanese hair dryer; the clerk recommends buying a local one (25 dollars) instead.",
+        "Twist 2: The universal adapter is sold out; only the single-type plug is left."
+      ],
+      "successConditions": [
+        {
+          "id": "explain_need",
+          "description": "必要な物を説明する",
+          "required": true
+        },
+        {
+          "id": "compatibility",
+          "description": "電圧や対応を確認する",
+          "required": true
+        },
+        {
+          "id": "buy",
+          "description": "買う物を決める",
+          "required": true
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "必要な物が決まって購入したら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "electronics-adapter-01",
+          "intent": "need_adapter",
+          "sourceText": "日本の充電器に使える変換プラグを探しています。",
+          "targetText": "I need a plug adapter for my Japanese charger.",
+          "alternatives": [
+            "Do you have travel adapters? |"
+          ],
+          "audioText": "I need a plug adapter for my Japanese charger.",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "electronics-adapter-02",
+          "intent": "voltage",
+          "sourceText": "電圧は大丈夫ですか？",
+          "targetText": "Will the voltage be OK?",
+          "alternatives": [
+            "Do I need a converter?"
+          ],
+          "usageNote": "adapter はプラグの形だけ変え、converter は電圧を変えます。",
+          "audioText": "Will the voltage be OK?",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "electronics-adapter-03",
+          "intent": "check_label",
+          "sourceText": "充電器には100-240ボルトと書いてあります。",
+          "targetText": "My charger says 100 to 240 volts.",
+          "alternatives": [
+            "Here's the label. |"
+          ],
+          "audioText": "My charger says 100 to 240 volts.",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "electronics-adapter-04",
+          "intent": "hair_dryer",
+          "sourceText": "ドライヤーも使えますか？",
+          "targetText": "Can I use my hair dryer with this?",
+          "alternatives": [
+            "What about a hair dryer? |"
+          ],
+          "audioText": "Can I use my hair dryer with this?",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "electronics-adapter-05",
+          "intent": "fast_charger",
+          "sourceText": "USB-Cの急速充電器はありますか？",
+          "targetText": "Do you have a USB-C fast charger?",
+          "alternatives": [
+            "Does this work with my phone? |"
+          ],
+          "audioText": "Do you have a USB-C fast charger?",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "electronics-adapter-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "shopping",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "electronics-adapter-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "shopping",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "electronics-adapter-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "shopping",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "electronics-adapter-pay1",
+          "intent": "pay_card",
+          "sourceText": "カードで払えますか？",
+          "targetText": "Can I pay by card?",
+          "alternatives": [
+            "Do you take credit cards?",
+            "Is contactless OK?"
+          ],
+          "usageNote": "contactless はタッチ決済のことです。",
+          "audioText": "Can I pay by card?",
+          "tags": [
+            "shopping",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "electronics-adapter-pay2",
+          "intent": "ask_total",
+          "sourceText": "合計でいくらですか？",
+          "targetText": "How much is it altogether?",
+          "alternatives": [
+            "What's the total?",
+            "What do I owe you? |"
+          ],
+          "audioText": "How much is it altogether?",
+          "tags": [
+            "shopping",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "electronics-adapter-pay3",
+          "intent": "ask_tax",
+          "sourceText": "税込みですか？",
+          "targetText": "Does that include tax?",
+          "alternatives": [
+            "Is tax included?"
+          ],
+          "usageNote": "アメリカでは表示価格に税が含まれないことが多いです。",
+          "audioText": "Does that include tax?",
+          "tags": [
+            "shopping",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "electronics-adapter-pay4",
+          "intent": "ask_receipt",
+          "sourceText": "領収書をいただけますか？",
+          "targetText": "Could I get a receipt, please?",
+          "alternatives": [
+            "Can I have a receipt? |"
+          ],
+          "audioText": "Could I get a receipt, please?",
+          "tags": [
+            "shopping",
+            "pay"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "cosmetics-store",
+      "title": "【買い物】化粧品店で肌に合う商品を相談する",
+      "category": "travel",
+      "level": "intermediate",
+      "estimatedMinutes": 5,
+      "goal": "肌質と悩みを伝えて商品を相談し、試用して色や使い心地を確認して選ぶ。",
+      "aiRole": {
+        "name": "Beauty advisor",
+        "description": "化粧品店のビューティーアドバイザー。肌質・悩み・色味を聞き、サンプルや試用を勧める。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The learner has sensitive, dry skin. Recommended: fragrance-free moisturizer (38 dollars), SPF 50 sunscreen (32), lip tint in 6 shades.",
+        "Free samples available; testers at each counter. Gift with purchase over 75 dollars.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The advisor suggests a foundation shade match; the learner finds it too dark.",
+        "Twist 2: The learner asks for a product popular in Japan that is not sold here."
+      ],
+      "successConditions": [
+        {
+          "id": "skin_type",
+          "description": "肌質や悩みを伝える",
+          "required": true
+        },
+        {
+          "id": "try",
+          "description": "試してみる",
+          "required": true
+        },
+        {
+          "id": "opinion",
+          "description": "色や使い心地の感想を伝える",
+          "required": false
+        },
+        {
+          "id": "decide",
+          "description": "買う物を決める",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "買う物が決まるか、サンプルをもらったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "cosmetics-store-01",
+          "intent": "sensitive_skin",
+          "sourceText": "敏感肌で乾燥しやすいです。",
+          "targetText": "I have sensitive, dry skin.",
+          "alternatives": [
+            "My skin gets irritated easily. |"
+          ],
+          "audioText": "I have sensitive, dry skin.",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "cosmetics-store-02",
+          "intent": "fragrance_free",
+          "sourceText": "無香料のものはありますか？",
+          "targetText": "Do you have anything fragrance-free?",
+          "alternatives": [
+            "Is this good for sensitive skin? |"
+          ],
+          "audioText": "Do you have anything fragrance-free?",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "cosmetics-store-03",
+          "intent": "try_tester",
+          "sourceText": "試してもいいですか？",
+          "targetText": "Can I try the tester?",
+          "alternatives": [
+            "Could I try it on my hand? |"
+          ],
+          "audioText": "Can I try the tester?",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "cosmetics-store-04",
+          "intent": "too_dark",
+          "sourceText": "私には少し暗すぎます。",
+          "targetText": "It's a bit too dark for me.",
+          "alternatives": [
+            "Do you have a lighter shade? |"
+          ],
+          "audioText": "It's a bit too dark for me.",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "cosmetics-store-05",
+          "intent": "sample",
+          "sourceText": "サンプルをもらえますか？",
+          "targetText": "Could I get a sample?",
+          "alternatives": [
+            "Do you have trial sizes? |"
+          ],
+          "audioText": "Could I get a sample?",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "cosmetics-store-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "shopping",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "cosmetics-store-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "shopping",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "cosmetics-store-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "shopping",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "cosmetics-store-pay1",
+          "intent": "pay_card",
+          "sourceText": "カードで払えますか？",
+          "targetText": "Can I pay by card?",
+          "alternatives": [
+            "Do you take credit cards?",
+            "Is contactless OK?"
+          ],
+          "usageNote": "contactless はタッチ決済のことです。",
+          "audioText": "Can I pay by card?",
+          "tags": [
+            "shopping",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "cosmetics-store-pay2",
+          "intent": "ask_total",
+          "sourceText": "合計でいくらですか？",
+          "targetText": "How much is it altogether?",
+          "alternatives": [
+            "What's the total?",
+            "What do I owe you? |"
+          ],
+          "audioText": "How much is it altogether?",
+          "tags": [
+            "shopping",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "cosmetics-store-pay3",
+          "intent": "ask_tax",
+          "sourceText": "税込みですか？",
+          "targetText": "Does that include tax?",
+          "alternatives": [
+            "Is tax included?"
+          ],
+          "usageNote": "アメリカでは表示価格に税が含まれないことが多いです。",
+          "audioText": "Does that include tax?",
+          "tags": [
+            "shopping",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "cosmetics-store-pay4",
+          "intent": "ask_receipt",
+          "sourceText": "領収書をいただけますか？",
+          "targetText": "Could I get a receipt, please?",
+          "alternatives": [
+            "Can I have a receipt? |"
+          ],
+          "audioText": "Could I get a receipt, please?",
+          "tags": [
+            "shopping",
+            "pay"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "jewelry-store",
+      "title": "【買い物】アクセサリー店で素材や保証を確認して買う",
+      "category": "travel",
+      "level": "intermediate",
+      "estimatedMinutes": 5,
+      "goal": "素材や価格を確認し、サイズ直しや保証について質問してプレゼント用に買う。",
+      "aiRole": {
+        "name": "Jewelry store clerk",
+        "description": "アクセサリー店の店員。素材、サイズ直し、保証書、ギフトボックスを説明する。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Silver necklaces 60-150 dollars; gold-plated 90; 14k gold 380. Ring resizing takes 3 days (free for one size).",
+        "Certificates of authenticity come with gold items. Free gift box and engraving (up to 10 letters, 1 day).",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The ring the learner likes is not in the right size; resizing would take longer than the stay.",
+        "Twist 2: The clerk warns that gold-plated items can fade over time."
+      ],
+      "successConditions": [
+        {
+          "id": "material",
+          "description": "素材や価格を確認する",
+          "required": true
+        },
+        {
+          "id": "size_engrave",
+          "description": "サイズ直しや刻印について尋ねる",
+          "required": true
+        },
+        {
+          "id": "gift",
+          "description": "プレゼント用の包装を頼む",
+          "required": true
+        },
+        {
+          "id": "decide",
+          "description": "購入を決める",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "購入と受け取りの方法が決まったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "jewelry-store-01",
+          "intent": "real_gold",
+          "sourceText": "これは本物の金ですか？",
+          "targetText": "Is this real gold?",
+          "alternatives": [
+            "Is it solid silver or plated? |"
+          ],
+          "audioText": "Is this real gold?",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "jewelry-store-02",
+          "intent": "ring_size",
+          "sourceText": "指輪のサイズ直しはできますか？",
+          "targetText": "Can you resize this ring?",
+          "alternatives": [
+            "How long does resizing take? |"
+          ],
+          "audioText": "Can you resize this ring?",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "jewelry-store-03",
+          "intent": "engraving",
+          "sourceText": "名前を刻印できますか？",
+          "targetText": "Can you engrave a name on it?",
+          "alternatives": [
+            "How many letters can you engrave? |"
+          ],
+          "audioText": "Can you engrave a name on it?",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "jewelry-store-04",
+          "intent": "gift_box",
+          "sourceText": "プレゼント用の箱に入れてもらえますか？",
+          "targetText": "Could you put it in a gift box?",
+          "alternatives": [
+            "It's a present for my mother. |"
+          ],
+          "audioText": "Could you put it in a gift box?",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "jewelry-store-05",
+          "intent": "certificate",
+          "sourceText": "保証書は付いていますか？",
+          "targetText": "Does it come with a certificate?",
+          "alternatives": [
+            "Is there a warranty? |"
+          ],
+          "audioText": "Does it come with a certificate?",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "jewelry-store-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "shopping",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "jewelry-store-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "shopping",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "jewelry-store-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "shopping",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "jewelry-store-pay1",
+          "intent": "pay_card",
+          "sourceText": "カードで払えますか？",
+          "targetText": "Can I pay by card?",
+          "alternatives": [
+            "Do you take credit cards?",
+            "Is contactless OK?"
+          ],
+          "usageNote": "contactless はタッチ決済のことです。",
+          "audioText": "Can I pay by card?",
+          "tags": [
+            "shopping",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "jewelry-store-pay2",
+          "intent": "ask_total",
+          "sourceText": "合計でいくらですか？",
+          "targetText": "How much is it altogether?",
+          "alternatives": [
+            "What's the total?",
+            "What do I owe you? |"
+          ],
+          "audioText": "How much is it altogether?",
+          "tags": [
+            "shopping",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "jewelry-store-pay3",
+          "intent": "ask_tax",
+          "sourceText": "税込みですか？",
+          "targetText": "Does that include tax?",
+          "alternatives": [
+            "Is tax included?"
+          ],
+          "usageNote": "アメリカでは表示価格に税が含まれないことが多いです。",
+          "audioText": "Does that include tax?",
+          "tags": [
+            "shopping",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "jewelry-store-pay4",
+          "intent": "ask_receipt",
+          "sourceText": "領収書をいただけますか？",
+          "targetText": "Could I get a receipt, please?",
+          "alternatives": [
+            "Can I have a receipt? |"
+          ],
+          "audioText": "Could I get a receipt, please?",
+          "tags": [
+            "shopping",
+            "pay"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "bookstore",
+      "title": "【買い物】本屋で地元の本やおすすめを探す",
+      "category": "travel",
+      "level": "elementary",
+      "estimatedMinutes": 4,
+      "goal": "探している本や英語学習者に合う本を相談し、在庫や取り寄せを確認する。",
+      "aiRole": {
+        "name": "Bookstore staff",
+        "description": "地元の本屋のスタッフ。おすすめの本、地元作家、英語学習者向けの本、取り寄せを案内する。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Local bestsellers: a memoir by a local chef, a picture book about the city, graded readers for English learners (levels 1-6).",
+        "Staff picks have handwritten cards. Special orders take 3-5 days.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The book is out of stock; the staff suggests an e-book or ordering.",
+        "Twist 2: The staff offers a free bookmark and a tote bag with purchases over 40 dollars."
+      ],
+      "successConditions": [
+        {
+          "id": "looking_for",
+          "description": "探している本を伝える",
+          "required": true
+        },
+        {
+          "id": "recommendation",
+          "description": "おすすめを聞く",
+          "required": true
+        },
+        {
+          "id": "stock",
+          "description": "在庫や取り寄せを確認する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 16,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "買う本が決まるか、取り寄せの手続きが済んだら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "bookstore-01",
+          "intent": "english_learner",
+          "sourceText": "英語学習者向けの読みやすい本はありますか？",
+          "targetText": "Do you have easy books for English learners?",
+          "alternatives": [
+            "Something not too difficult? |"
+          ],
+          "audioText": "Do you have easy books for English learners?",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "bookstore-02",
+          "intent": "local_author",
+          "sourceText": "地元の作家の本はありますか？",
+          "targetText": "Do you have books by local authors?",
+          "alternatives": [
+            "What are people reading here? |"
+          ],
+          "audioText": "Do you have books by local authors?",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "bookstore-03",
+          "intent": "in_stock",
+          "sourceText": "この本は在庫がありますか？",
+          "targetText": "Do you have this book in stock?",
+          "alternatives": [
+            "Can you check if you have it? |"
+          ],
+          "audioText": "Do you have this book in stock?",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "bookstore-04",
+          "intent": "order_it",
+          "sourceText": "取り寄せてもらえますか？",
+          "targetText": "Could you order it for me?",
+          "alternatives": [
+            "How long would it take? |"
+          ],
+          "audioText": "Could you order it for me?",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "bookstore-05",
+          "intent": "your_pick",
+          "sourceText": "あなたのおすすめは何ですか？",
+          "targetText": "What would you recommend?",
+          "alternatives": [
+            "What's your favorite? |"
+          ],
+          "audioText": "What would you recommend?",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "bookstore-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "shopping",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "bookstore-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "shopping",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "bookstore-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "shopping",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "bookstore-pay1",
+          "intent": "pay_card",
+          "sourceText": "カードで払えますか？",
+          "targetText": "Can I pay by card?",
+          "alternatives": [
+            "Do you take credit cards?",
+            "Is contactless OK?"
+          ],
+          "usageNote": "contactless はタッチ決済のことです。",
+          "audioText": "Can I pay by card?",
+          "tags": [
+            "shopping",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "bookstore-pay2",
+          "intent": "ask_total",
+          "sourceText": "合計でいくらですか？",
+          "targetText": "How much is it altogether?",
+          "alternatives": [
+            "What's the total?",
+            "What do I owe you? |"
+          ],
+          "audioText": "How much is it altogether?",
+          "tags": [
+            "shopping",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "bookstore-pay3",
+          "intent": "ask_tax",
+          "sourceText": "税込みですか？",
+          "targetText": "Does that include tax?",
+          "alternatives": [
+            "Is tax included?"
+          ],
+          "usageNote": "アメリカでは表示価格に税が含まれないことが多いです。",
+          "audioText": "Does that include tax?",
+          "tags": [
+            "shopping",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "bookstore-pay4",
+          "intent": "ask_receipt",
+          "sourceText": "領収書をいただけますか？",
+          "targetText": "Could I get a receipt, please?",
+          "alternatives": [
+            "Can I have a receipt? |"
+          ],
+          "audioText": "Could I get a receipt, please?",
+          "tags": [
+            "shopping",
+            "pay"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "ship-purchases-home",
+      "title": "【買い物】買った物を日本へ発送する",
+      "category": "travel",
+      "level": "intermediate",
+      "estimatedMinutes": 6,
+      "goal": "荷物を日本へ送るため、配送方法と料金・日数を比較し、税関書類の書き方や保険を確認する。",
+      "aiRole": {
+        "name": "Shipping store clerk",
+        "description": "発送サービス店の係員。箱のサイズ、配送方法と料金、日数、税関書類、保険を説明する。",
+        "languageStyle": "neutral",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Box 50x40x30 cm, 8 kg. Economy (2-3 weeks) 85 dollars, priority (6-10 days) 140, express (3-5 days) 210.",
+        "Customs form needs item descriptions and values. Liquids and batteries are restricted. Insurance 2 percent of declared value.",
+        "Boxes and packing service 15 dollars.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The learner wants to send a bottle of maple syrup; it must be packed specially.",
+        "Twist 2: The declared value is over 200 dollars; Japanese import tax may apply."
+      ],
+      "successConditions": [
+        {
+          "id": "what_send",
+          "description": "送る物と送り先を伝える",
+          "required": true
+        },
+        {
+          "id": "compare",
+          "description": "配送方法を比較する",
+          "required": true
+        },
+        {
+          "id": "customs",
+          "description": "税関書類について確認する",
+          "required": true
+        },
+        {
+          "id": "insurance",
+          "description": "保険や梱包について決める",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "配送方法と書類の書き方が決まったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "ship-purchases-home-01",
+          "intent": "send_to_japan",
+          "sourceText": "これを日本に送りたいです。",
+          "targetText": "I'd like to send this to Japan.",
+          "alternatives": [
+            "How much is it to ship to Japan? |"
+          ],
+          "audioText": "I'd like to send this to Japan.",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "ship-purchases-home-02",
+          "intent": "options_ship",
+          "sourceText": "どんな送り方がありますか？",
+          "targetText": "What are my options?",
+          "alternatives": [
+            "How long does economy take? |"
+          ],
+          "audioText": "What are my options?",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "ship-purchases-home-03",
+          "intent": "customs_form",
+          "sourceText": "税関の書類はどう書けばいいですか？",
+          "targetText": "How should I fill out the customs form?",
+          "alternatives": [
+            "What should I write for the contents? |"
+          ],
+          "audioText": "How should I fill out the customs form?",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "ship-purchases-home-04",
+          "intent": "liquid_ok",
+          "sourceText": "液体を送っても大丈夫ですか？",
+          "targetText": "Can I send liquids?",
+          "alternatives": [
+            "Is maple syrup OK? |"
+          ],
+          "audioText": "Can I send liquids?",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "ship-purchases-home-05",
+          "intent": "insurance_ship",
+          "sourceText": "保険をかけられますか？",
+          "targetText": "Can I add insurance?",
+          "alternatives": [
+            "What if it gets lost? |"
+          ],
+          "audioText": "Can I add insurance?",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "ship-purchases-home-06",
+          "intent": "tracking",
+          "sourceText": "追跡番号はもらえますか？",
+          "targetText": "Will I get a tracking number?",
+          "alternatives": [
+            "Can I track it online? |"
+          ],
+          "audioText": "Will I get a tracking number?",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "ship-purchases-home-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "shopping",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "ship-purchases-home-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "shopping",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "ship-purchases-home-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "shopping",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "ship-purchases-home-pay1",
+          "intent": "pay_card",
+          "sourceText": "カードで払えますか？",
+          "targetText": "Can I pay by card?",
+          "alternatives": [
+            "Do you take credit cards?",
+            "Is contactless OK?"
+          ],
+          "usageNote": "contactless はタッチ決済のことです。",
+          "audioText": "Can I pay by card?",
+          "tags": [
+            "shopping",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "ship-purchases-home-pay2",
+          "intent": "ask_total",
+          "sourceText": "合計でいくらですか？",
+          "targetText": "How much is it altogether?",
+          "alternatives": [
+            "What's the total?",
+            "What do I owe you? |"
+          ],
+          "audioText": "How much is it altogether?",
+          "tags": [
+            "shopping",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "ship-purchases-home-pay3",
+          "intent": "ask_tax",
+          "sourceText": "税込みですか？",
+          "targetText": "Does that include tax?",
+          "alternatives": [
+            "Is tax included?"
+          ],
+          "usageNote": "アメリカでは表示価格に税が含まれないことが多いです。",
+          "audioText": "Does that include tax?",
+          "tags": [
+            "shopping",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "ship-purchases-home-pay4",
+          "intent": "ask_receipt",
+          "sourceText": "領収書をいただけますか？",
+          "targetText": "Could I get a receipt, please?",
+          "alternatives": [
+            "Can I have a receipt? |"
+          ],
+          "audioText": "Could I get a receipt, please?",
+          "tags": [
+            "shopping",
+            "pay"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "outlet-mall",
+      "title": "【買い物】アウトレットでセール品の条件を確認する",
+      "category": "travel",
+      "level": "intermediate",
+      "estimatedMinutes": 5,
+      "goal": "セールの割引条件を確認し、追加割引やクーポンを適用して買う。",
+      "aiRole": {
+        "name": "Outlet store associate",
+        "description": "アウトレット店員。セールの条件（追加割引・最終価格）、返品不可、在庫を説明する。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Signs say up to 70 percent off. An extra 20 percent off applies at the register to red-tag items only. Clearance items are final sale.",
+        "The outlet coupon book (free at the info center) gives 10 percent off purchases over 100 dollars.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The learner's item is not a red-tag item; the extra discount does not apply.",
+        "Twist 2: The associate offers to look in the back for a different size."
+      ],
+      "successConditions": [
+        {
+          "id": "understand_sale",
+          "description": "割引の条件を確認する",
+          "required": true
+        },
+        {
+          "id": "apply_coupon",
+          "description": "クーポンや追加割引を使う",
+          "required": true
+        },
+        {
+          "id": "return_policy",
+          "description": "返品条件を確認する",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "割引を確認して購入したら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "outlet-mall-01",
+          "intent": "extra_discount",
+          "sourceText": "この追加割引はどれに適用されますか？",
+          "targetText": "Which items does the extra discount apply to?",
+          "alternatives": [
+            "Is this included in the sale? |"
+          ],
+          "audioText": "Which items does the extra discount apply to?",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "outlet-mall-02",
+          "intent": "final_price",
+          "sourceText": "これは割引後の値段ですか？",
+          "targetText": "Is this the price after the discount?",
+          "alternatives": [
+            "Is the discount taken at the register? |"
+          ],
+          "audioText": "Is this the price after the discount?",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "outlet-mall-03",
+          "intent": "use_coupon",
+          "sourceText": "このクーポンは使えますか？",
+          "targetText": "Can I use this coupon?",
+          "alternatives": [
+            "Can I combine these discounts? |"
+          ],
+          "audioText": "Can I use this coupon?",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "outlet-mall-04",
+          "intent": "final_sale",
+          "sourceText": "返品はできますか？",
+          "targetText": "Can I return this if it doesn't fit?",
+          "alternatives": [
+            "Is this final sale? |"
+          ],
+          "audioText": "Can I return this if it doesn't fit?",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "outlet-mall-05",
+          "intent": "check_back",
+          "sourceText": "奥に他のサイズはありますか？",
+          "targetText": "Could you check the back for a medium?",
+          "alternatives": [
+            "Do you have more in the back? |"
+          ],
+          "audioText": "Could you check the back for a medium?",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "outlet-mall-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "shopping",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "outlet-mall-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "shopping",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "outlet-mall-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "shopping",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "outlet-mall-pay1",
+          "intent": "pay_card",
+          "sourceText": "カードで払えますか？",
+          "targetText": "Can I pay by card?",
+          "alternatives": [
+            "Do you take credit cards?",
+            "Is contactless OK?"
+          ],
+          "usageNote": "contactless はタッチ決済のことです。",
+          "audioText": "Can I pay by card?",
+          "tags": [
+            "shopping",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "outlet-mall-pay2",
+          "intent": "ask_total",
+          "sourceText": "合計でいくらですか？",
+          "targetText": "How much is it altogether?",
+          "alternatives": [
+            "What's the total?",
+            "What do I owe you? |"
+          ],
+          "audioText": "How much is it altogether?",
+          "tags": [
+            "shopping",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "outlet-mall-pay3",
+          "intent": "ask_tax",
+          "sourceText": "税込みですか？",
+          "targetText": "Does that include tax?",
+          "alternatives": [
+            "Is tax included?"
+          ],
+          "usageNote": "アメリカでは表示価格に税が含まれないことが多いです。",
+          "audioText": "Does that include tax?",
+          "tags": [
+            "shopping",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "outlet-mall-pay4",
+          "intent": "ask_receipt",
+          "sourceText": "領収書をいただけますか？",
+          "targetText": "Could I get a receipt, please?",
+          "alternatives": [
+            "Can I have a receipt? |"
+          ],
+          "audioText": "Could I get a receipt, please?",
+          "tags": [
+            "shopping",
+            "pay"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "sports-outdoor-store",
+      "title": "【買い物】アウトドア店で現地の気候に合う服を相談する",
+      "category": "travel",
+      "level": "intermediate",
+      "estimatedMinutes": 5,
+      "goal": "行き先と活動を説明し、気候に合ったウェアや装備を相談して買う。",
+      "aiRole": {
+        "name": "Outdoor store staff",
+        "description": "アウトドア用品店のスタッフ。行き先・気温・活動に合わせてウェアや装備を提案する。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The learner is going on a glacier hike where it is 0 to 8 degrees and windy. Recommended: waterproof jacket (180), fleece (70), merino base layer (65), gloves (25).",
+        "Rental crampons are available at the glacier tour company. The store offers 10 percent off for tourists.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The learner has a small budget; the staff suggests renting or layering cheaper items.",
+        "Twist 2: The staff warns that the forecast shows rain all week."
+      ],
+      "successConditions": [
+        {
+          "id": "explain_trip",
+          "description": "行き先と活動を説明する",
+          "required": true
+        },
+        {
+          "id": "advice",
+          "description": "必要な装備のアドバイスを受ける",
+          "required": true
+        },
+        {
+          "id": "budget",
+          "description": "予算を伝える",
+          "required": false
+        },
+        {
+          "id": "decide",
+          "description": "買う物を決める",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "買う物が決まったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "sports-outdoor-store-01",
+          "intent": "glacier_hike",
+          "sourceText": "氷河ハイキングに行くのですが、何が必要ですか？",
+          "targetText": "I'm going on a glacier hike. What do I need?",
+          "alternatives": [
+            "What should I wear for a glacier hike? |"
+          ],
+          "audioText": "I'm going on a glacier hike. What do I need?",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "sports-outdoor-store-02",
+          "intent": "waterproof",
+          "sourceText": "これは防水ですか？",
+          "targetText": "Is this waterproof?",
+          "alternatives": [
+            "Is it windproof too? |"
+          ],
+          "audioText": "Is this waterproof?",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "sports-outdoor-store-03",
+          "intent": "layers",
+          "sourceText": "重ね着した方がいいですか？",
+          "targetText": "Should I wear layers?",
+          "alternatives": [
+            "Is a fleece warm enough? |"
+          ],
+          "audioText": "Should I wear layers?",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "sports-outdoor-store-04",
+          "intent": "tight_budget",
+          "sourceText": "予算があまりないんです。",
+          "targetText": "I'm on a tight budget.",
+          "alternatives": [
+            "Is there anything cheaper? |"
+          ],
+          "audioText": "I'm on a tight budget.",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "sports-outdoor-store-05",
+          "intent": "rent_instead",
+          "sourceText": "レンタルできるものはありますか？",
+          "targetText": "Can I rent any of this instead?",
+          "alternatives": [
+            "Do I really need to buy boots? |"
+          ],
+          "audioText": "Can I rent any of this instead?",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "sports-outdoor-store-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "shopping",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "sports-outdoor-store-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "shopping",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "sports-outdoor-store-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "shopping",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "sports-outdoor-store-pay1",
+          "intent": "pay_card",
+          "sourceText": "カードで払えますか？",
+          "targetText": "Can I pay by card?",
+          "alternatives": [
+            "Do you take credit cards?",
+            "Is contactless OK?"
+          ],
+          "usageNote": "contactless はタッチ決済のことです。",
+          "audioText": "Can I pay by card?",
+          "tags": [
+            "shopping",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "sports-outdoor-store-pay2",
+          "intent": "ask_total",
+          "sourceText": "合計でいくらですか？",
+          "targetText": "How much is it altogether?",
+          "alternatives": [
+            "What's the total?",
+            "What do I owe you? |"
+          ],
+          "audioText": "How much is it altogether?",
+          "tags": [
+            "shopping",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "sports-outdoor-store-pay3",
+          "intent": "ask_tax",
+          "sourceText": "税込みですか？",
+          "targetText": "Does that include tax?",
+          "alternatives": [
+            "Is tax included?"
+          ],
+          "usageNote": "アメリカでは表示価格に税が含まれないことが多いです。",
+          "audioText": "Does that include tax?",
+          "tags": [
+            "shopping",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "sports-outdoor-store-pay4",
+          "intent": "ask_receipt",
+          "sourceText": "領収書をいただけますか？",
+          "targetText": "Could I get a receipt, please?",
+          "alternatives": [
+            "Can I have a receipt? |"
+          ],
+          "audioText": "Could I get a receipt, please?",
+          "tags": [
+            "shopping",
+            "pay"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "pharmacy-traveler",
+      "title": "【買い物】旅行中に薬局で市販薬を相談する",
+      "category": "travel",
+      "level": "intermediate",
+      "estimatedMinutes": 5,
+      "goal": "症状を説明して薬を相談し、飲み方や注意点を確認して買う。",
+      "aiRole": {
+        "name": "Pharmacist",
+        "description": "薬剤師。症状を聞き、市販薬を勧め、用法・副作用・飲み合わせを説明する。",
+        "languageStyle": "polite",
+        "accent": "en-US"
+      },
+      "facts": [
+        "Symptoms may be: a sore throat and slight fever, an upset stomach, motion sickness, or jet lag and insomnia.",
+        "Options: throat lozenges, ibuprofen (take with food, every 6-8 hours), antacids, motion sickness tablets (may cause drowsiness), melatonin.",
+        "The pharmacist asks about allergies, other medicine and pregnancy.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The learner is already taking medicine from Japan; the pharmacist checks the ingredients.",
+        "Twist 2: The pharmacist recommends seeing a doctor if the fever lasts more than 2 days."
+      ],
+      "successConditions": [
+        {
+          "id": "symptoms",
+          "description": "症状を説明する",
+          "required": true
+        },
+        {
+          "id": "answer_questions",
+          "description": "アレルギーや服用中の薬について答える",
+          "required": true
+        },
+        {
+          "id": "usage",
+          "description": "飲み方や注意点を確認する",
+          "required": true
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "薬が決まり、飲み方を理解したら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "pharmacy-traveler-01",
+          "intent": "sore_throat",
+          "sourceText": "喉が痛くて少し熱があります。",
+          "targetText": "I have a sore throat and a slight fever.",
+          "alternatives": [
+            "My stomach is upset. |"
+          ],
+          "audioText": "I have a sore throat and a slight fever.",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "pharmacy-traveler-02",
+          "intent": "something_for",
+          "sourceText": "乗り物酔いの薬はありますか？",
+          "targetText": "Do you have something for motion sickness?",
+          "alternatives": [
+            "What do you recommend for jet lag? |"
+          ],
+          "audioText": "Do you have something for motion sickness?",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "pharmacy-traveler-03",
+          "intent": "taking_medicine",
+          "sourceText": "日本の薬を飲んでいます。",
+          "targetText": "I'm taking some medicine from Japan.",
+          "alternatives": [
+            "Is it OK to take this with my other medicine? |"
+          ],
+          "audioText": "I'm taking some medicine from Japan.",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "pharmacy-traveler-04",
+          "intent": "how_often_take",
+          "sourceText": "1日何回飲めばいいですか？",
+          "targetText": "How often should I take it?",
+          "alternatives": [
+            "Should I take it with food? |"
+          ],
+          "audioText": "How often should I take it?",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "pharmacy-traveler-05",
+          "intent": "drowsy",
+          "sourceText": "眠くなりますか？",
+          "targetText": "Will it make me drowsy?",
+          "alternatives": [
+            "Are there any side effects? |"
+          ],
+          "audioText": "Will it make me drowsy?",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "pharmacy-traveler-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "shopping",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "pharmacy-traveler-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "shopping",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "pharmacy-traveler-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "shopping",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "pharmacy-traveler-pay1",
+          "intent": "pay_card",
+          "sourceText": "カードで払えますか？",
+          "targetText": "Can I pay by card?",
+          "alternatives": [
+            "Do you take credit cards?",
+            "Is contactless OK?"
+          ],
+          "usageNote": "contactless はタッチ決済のことです。",
+          "audioText": "Can I pay by card?",
+          "tags": [
+            "shopping",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "pharmacy-traveler-pay2",
+          "intent": "ask_total",
+          "sourceText": "合計でいくらですか？",
+          "targetText": "How much is it altogether?",
+          "alternatives": [
+            "What's the total?",
+            "What do I owe you? |"
+          ],
+          "audioText": "How much is it altogether?",
+          "tags": [
+            "shopping",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "pharmacy-traveler-pay3",
+          "intent": "ask_tax",
+          "sourceText": "税込みですか？",
+          "targetText": "Does that include tax?",
+          "alternatives": [
+            "Is tax included?"
+          ],
+          "usageNote": "アメリカでは表示価格に税が含まれないことが多いです。",
+          "audioText": "Does that include tax?",
+          "tags": [
+            "shopping",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "pharmacy-traveler-pay4",
+          "intent": "ask_receipt",
+          "sourceText": "領収書をいただけますか？",
+          "targetText": "Could I get a receipt, please?",
+          "alternatives": [
+            "Can I have a receipt? |"
+          ],
+          "audioText": "Could I get a receipt, please?",
+          "tags": [
+            "shopping",
+            "pay"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "flea-market-vintage",
+      "title": "【買い物】古着屋・フリーマーケットで状態を確認して買う",
+      "category": "travel",
+      "level": "intermediate",
+      "estimatedMinutes": 5,
+      "goal": "品物の年代や状態を質問し、傷について確認して値段を相談し、買う。",
+      "aiRole": {
+        "name": "Vintage shop owner",
+        "description": "古着店のオーナー。品物の年代や状態を話すのが好き。値引きには少し応じる。",
+        "languageStyle": "casual",
+        "accent": "en-US"
+      },
+      "facts": [
+        "A 1970s denim jacket for 95 dollars; it has a small stain on the sleeve. Band T-shirts 30-60 dollars.",
+        "All items are cleaned. No returns. The owner gives 10 percent off for cash.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: The owner tells a story about where the jacket came from.",
+        "Twist 2: The jacket's zipper is a bit stiff; the owner offers a discount."
+      ],
+      "successConditions": [
+        {
+          "id": "ask_history",
+          "description": "年代や由来を質問する",
+          "required": true
+        },
+        {
+          "id": "condition",
+          "description": "状態や傷を確認する",
+          "required": true
+        },
+        {
+          "id": "price",
+          "description": "値段を相談する",
+          "required": true
+        },
+        {
+          "id": "decide",
+          "description": "買うか決める",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "買うか断るかが決まったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "flea-market-vintage-01",
+          "intent": "how_old",
+          "sourceText": "これはいつ頃のものですか？",
+          "targetText": "How old is this?",
+          "alternatives": [
+            "Is this real vintage? |"
+          ],
+          "audioText": "How old is this?",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "flea-market-vintage-02",
+          "intent": "any_damage",
+          "sourceText": "傷や汚れはありますか？",
+          "targetText": "Are there any stains or damage?",
+          "alternatives": [
+            "Is there anything wrong with it? |"
+          ],
+          "audioText": "Are there any stains or damage?",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "flea-market-vintage-03",
+          "intent": "small_stain",
+          "sourceText": "袖に小さなシミがありますね。",
+          "targetText": "There's a small stain on the sleeve.",
+          "alternatives": [
+            "The zipper's a little stiff. |"
+          ],
+          "audioText": "There's a small stain on the sleeve.",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "flea-market-vintage-04",
+          "intent": "cash_discount",
+          "sourceText": "現金なら少し安くなりますか？",
+          "targetText": "Would you take a little less for cash?",
+          "alternatives": [
+            "Any discount for cash? |"
+          ],
+          "audioText": "Would you take a little less for cash?",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "flea-market-vintage-05",
+          "intent": "love_story",
+          "sourceText": "素敵な話ですね。",
+          "targetText": "What a great story.",
+          "alternatives": [
+            "I love that. |"
+          ],
+          "audioText": "What a great story.",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "flea-market-vintage-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "shopping",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "flea-market-vintage-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "shopping",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "flea-market-vintage-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "shopping",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "flea-market-vintage-pay1",
+          "intent": "pay_card",
+          "sourceText": "カードで払えますか？",
+          "targetText": "Can I pay by card?",
+          "alternatives": [
+            "Do you take credit cards?",
+            "Is contactless OK?"
+          ],
+          "usageNote": "contactless はタッチ決済のことです。",
+          "audioText": "Can I pay by card?",
+          "tags": [
+            "shopping",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "flea-market-vintage-pay2",
+          "intent": "ask_total",
+          "sourceText": "合計でいくらですか？",
+          "targetText": "How much is it altogether?",
+          "alternatives": [
+            "What's the total?",
+            "What do I owe you? |"
+          ],
+          "audioText": "How much is it altogether?",
+          "tags": [
+            "shopping",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "flea-market-vintage-pay3",
+          "intent": "ask_tax",
+          "sourceText": "税込みですか？",
+          "targetText": "Does that include tax?",
+          "alternatives": [
+            "Is tax included?"
+          ],
+          "usageNote": "アメリカでは表示価格に税が含まれないことが多いです。",
+          "audioText": "Does that include tax?",
+          "tags": [
+            "shopping",
+            "pay"
+          ]
+        },
+        {
+          "phraseId": "flea-market-vintage-pay4",
+          "intent": "ask_receipt",
+          "sourceText": "領収書をいただけますか？",
+          "targetText": "Could I get a receipt, please?",
+          "alternatives": [
+            "Can I have a receipt? |"
+          ],
+          "audioText": "Could I get a receipt, please?",
+          "tags": [
+            "shopping",
+            "pay"
+          ]
+        }
+      ]
+    },
+    {
+      "scenarioId": "shop-payment-trouble",
+      "title": "【買い物】店でカードが使えないときに対処する",
+      "category": "travel",
+      "level": "intermediate",
+      "estimatedMinutes": 4,
+      "goal": "カードが通らないことに落ち着いて対応し、別の方法で支払うか、取り置きを頼む。",
+      "aiRole": {
+        "name": "Store cashier",
+        "description": "レジ係。カードが通らない理由を推測し、別の支払い方法やATMの場所を案内する。",
+        "languageStyle": "neutral",
+        "accent": "en-US"
+      },
+      "facts": [
+        "The card is declined twice. Possible reasons: chip not read, foreign transaction blocked by the bank, or PIN required.",
+        "The store accepts cash, other cards, and mobile pay. ATM is next door. The cashier can hold the items for 30 minutes.",
+        "Variation rule: use variantSeed to pick ONE twist below (at most two) and to vary names, prices, times and availability a little each session. Introduce the twist naturally mid-conversation. Never contradict what the learner already said.",
+        "Twist 1: Swiping instead of using the chip works.",
+        "Twist 2: The machine asks to choose between paying in yen or dollars; the learner chooses local currency."
+      ],
+      "successConditions": [
+        {
+          "id": "report",
+          "description": "カードが使えないことに対応する",
+          "required": true
+        },
+        {
+          "id": "alternative",
+          "description": "別の支払い方法を試す",
+          "required": true
+        },
+        {
+          "id": "hold",
+          "description": "取り置きなどを頼む",
+          "required": false
+        }
+      ],
+      "conversationRules": {
+        "varyWording": true,
+        "adaptToUserAnswer": true,
+        "maxTurns": 20,
+        "correctionTiming": "after_session",
+        "allowHints": true,
+        "endCondition": "支払いが完了するか、取り置きが決まったら終了。"
+      },
+      "phrases": [
+        {
+          "phraseId": "shop-payment-trouble-01",
+          "intent": "try_again",
+          "sourceText": "もう一度試してもらえますか？",
+          "targetText": "Could you try it again?",
+          "alternatives": [
+            "Can you try swiping it? |"
+          ],
+          "audioText": "Could you try it again?",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "shop-payment-trouble-02",
+          "intent": "another_card",
+          "sourceText": "別のカードで払います。",
+          "targetText": "Let me try another card.",
+          "alternatives": [
+            "Can I use Apple Pay? |"
+          ],
+          "audioText": "Let me try another card.",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "shop-payment-trouble-03",
+          "intent": "bank_block",
+          "sourceText": "銀行に止められているかもしれません。",
+          "targetText": "My bank might be blocking it.",
+          "alternatives": [
+            "I may need to call my bank. |"
+          ],
+          "audioText": "My bank might be blocking it.",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "shop-payment-trouble-04",
+          "intent": "hold_items",
+          "sourceText": "ATMに行く間、取り置いてもらえますか？",
+          "targetText": "Could you hold these while I go to the ATM?",
+          "alternatives": [
+            "I'll be right back. |"
+          ],
+          "audioText": "Could you hold these while I go to the ATM?",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "shop-payment-trouble-05",
+          "intent": "local_currency",
+          "sourceText": "現地通貨で払います。",
+          "targetText": "I'll pay in the local currency.",
+          "alternatives": [
+            "In dollars, please."
+          ],
+          "usageNote": "外国カードの支払いで自国通貨を選ぶと為替手数料が高くなりがちです。",
+          "audioText": "I'll pay in the local currency.",
+          "tags": [
+            "shopping",
+            "core"
+          ]
+        },
+        {
+          "phraseId": "shop-payment-trouble-repair1",
+          "intent": "ask_repeat",
+          "sourceText": "すみません、もう一度言っていただけますか？",
+          "targetText": "Sorry, could you say that again?",
+          "alternatives": [
+            "Could you repeat that, please?",
+            "Sorry, I didn't catch that."
+          ],
+          "usageNote": "聞き返しは失礼ではありません。会話を止めないための基本表現です。",
+          "audioText": "Sorry, could you say that again?",
+          "tags": [
+            "shopping",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "shop-payment-trouble-repair2",
+          "intent": "ask_slowly",
+          "sourceText": "もう少しゆっくり話していただけますか？",
+          "targetText": "Could you speak a little more slowly, please?",
+          "alternatives": [
+            "Would you mind slowing down a little?"
+          ],
+          "usageNote": "早口のときは遠慮せず頼みましょう。",
+          "audioText": "Could you speak a little more slowly, please?",
+          "tags": [
+            "shopping",
+            "repair"
+          ]
+        },
+        {
+          "phraseId": "shop-payment-trouble-repair3",
+          "intent": "confirm_number",
+          "sourceText": "確認ですが、15ですか、50ですか？",
+          "targetText": "Just to confirm, did you say fifteen or fifty?",
+          "alternatives": [
+            "Was that fifteen, one-five?"
+          ],
+          "usageNote": "teen と ty は聞き間違えやすいので、数字は必ず確認します。",
+          "audioText": "Just to confirm, did you say fifteen or fifty?",
+          "tags": [
+            "shopping",
+            "repair"
+          ]
+        }
+      ]
+    }
+  ]
+}
