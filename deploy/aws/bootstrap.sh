@@ -63,13 +63,7 @@ certbot reconfigure --cert-name kotovira --webroot --webroot-path /var/www/acme 
 systemctl enable --now snap.certbot.renew.timer || true
 
 
-# 8. 日次バックアップ（JST 3:30）と証明書期限の監視
-cat > /etc/cron.d/kotovira <<CRON
-SHELL=/bin/bash
-PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-30 18 * * * root BACKUP_BUCKET=s3://${BUCKET} ${APP}/deploy/scripts/backup.sh >> /var/log/kotovira-backup.log 2>&1
-0 */6 * * * root ${APP}/deploy/scripts/cert-check.sh >> /var/log/kotovira-cert.log 2>&1
-CRON
-systemctl enable --now cron
+# 8. 日次バックアップ（JST 19:30）・起動時の証明書更新・証明書期限の監視
+"$APP/deploy/scripts/server-setup.sh" "$BUCKET"
 
 echo "KOTOVIRA_BOOTSTRAP_DONE"

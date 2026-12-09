@@ -12,6 +12,8 @@ cat > .env.production <<ENV
 DATABASE_URL=postgresql://kotovira:${DB_PASS}@db:5432/kotovira
 COOKIE_SECURE=true
 AI_PROVIDER=$(p ai_provider)
+AWS_REGION=${REGION}
+BEDROCK_MODEL_ID=$(p bedrock_model_id)
 OPENAI_API_KEY=${KEY}
 USD_JPY=155
 SEED_USER_EMAIL=$(p seed_user_email)

@@ -5,7 +5,7 @@
 ## 構成
 - Next.js 16（App Router）+ React 19 + TypeScript strict
 - PostgreSQL 16 + Prisma 6
-- AI接続部はアダプター方式：`AI_PROVIDER=stub`（開発・テスト用、費用ゼロ）/ `openai`（本番）
+- AI接続部はアダプター方式：`AI_PROVIDER=stub`（開発・テスト用、費用ゼロ）/ `bedrock`（本番既定：Amazon Nova + Amazon Transcribe、IAMロール認証）/ `openai`
 - 画面デザインは `mockup/index.html` を移植（`src/app/globals.css`）
 
 ## ローカル開発
